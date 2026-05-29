@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: article
+authors:
+  - family-names: "Smawfield"
+    given-names: "Matthew Lukin"
+    orcid: "https://orcid.org/0009-0003-8219-3159"
+title: "Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog"
+abstract: |
+    The May 2026 release of the LVK GWTC-5.0 catalog introduces highly
+    precise gravitational-wave observations that serve as direct,
+    independent cosmological distance indicators. The ongoing 5σ Hubble
+    Tension between local distance ladder measurements (H_0 ≈ 73 km/s/Mpc)
+    and early-universe CMB data (H_0 ≈ 67.4 km/s/Mpc) remains unresolved
+    within standard ΛCDM cosmology. Under the Temporal Equivalence
+    Principle (TEP), gravitational waves travel along the unscaled
+    Einstein metric while electromagnetic emissions and atomic clocks
+    couple to the disformally scaled matter metric. Applying the locked
+    2025 TEP conformal scaling factors to the GWTC-5.0 dataset
+    systematically shifts inferred luminosity distances, natively
+    reconciling the local and high-redshift H_0 calculations without
+    invoking dark energy.
+version: "v0.1 (Cascina)"
+date-released: 2026-05-29
+url: "https://github.com/matthewsmawfield/TEP-LVK"
+repository-code: "https://github.com/matthewsmawfield/TEP-LVK"
+license: CC-BY-4.0
+keywords:
+  - gravitational waves
+  - standard sirens
+  - Hubble tension
+  - bi-metric
+  - Temporal Equivalence Principle
+  - GWTC-5.0
+  - cosmology
+
+preferred-citation:
+  type: article
+  title: "Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog"
+  authors:
+    - family-names: Smawfield
+      given-names: Matthew Lukin
+      orcid: "https://orcid.org/0009-0003-8219-3159"
+  year: 2026
+  journal: Zenodo
+  url: "https://github.com/matthewsmawfield/TEP-LVK"
+  notes: "Preprint v0.1 (Cascina)"

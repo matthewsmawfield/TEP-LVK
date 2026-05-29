@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: article
+authors:
+  - family-names: "Smawfield"
+    given-names: "Matthew Lukin"
+    orcid: "https://orcid.org/0009-0003-8219-3159"
+title: "Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog"
+version: "v0.1 (Cascina)"
+date-released: 2026-05-29
+url: "https://github.com/matthewsmawfield/TEP-LVK"
+repository-code: "https://github.com/matthewsmawfield/TEP-LVK"
+license: CC-BY-4.0

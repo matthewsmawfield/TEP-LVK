@@ -1,0 +1,10 @@
+19:19:14 [PROCESS] [STEP 04] Computing TEP luminosity distances...
+19:19:14 [INFO] Total events: 45
+19:19:14 [INFO] Events with TEP scaling applied: 45
+19:19:14 [INFO] A(z=0) = 0.974335
+19:19:14 [INFO] A(z) mean = 0.966418, range [0.955271, 0.973069]
+19:19:14 [INFO] φ_0 = -0.013, n = 1.0
+19:19:14 [INFO] TEP prediction: distance bias grows with redshift
+19:19:14 [SUCCESS] 
+[STEP 04] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json
+/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json

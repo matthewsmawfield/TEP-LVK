@@ -1,0 +1,24 @@
+{
+  "step": "00",
+  "title": "Download GWTC-5.0 Catalog",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-05-29T16:19:12Z",
+  "note": "GWTC-5.0 data available with 104 events having d_L measurements.",
+  "data_sources": {
+    "gwosc": "https://gwosc.org/",
+    "gwtc5_api": "https://gwosc.org/eventapi/json/GWTC-5.0/"
+  },
+  "catalog_stats": {
+    "total_events": 161,
+    "events_with_dl": 104,
+    "events_with_redshift": 104,
+    "events_with_snr": 161
+  },
+  "files_downloaded": [
+    {
+      "file": "data/raw/gwtc5/gwtc5_event_catalog.json",
+      "sha256": "1f425acc338e483a6f14c1672bc717c700b60b251a41de931130684637e00216",
+      "size_bytes": 109302
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "tep-lvk-site",
+  "version": "0.1.0",
+  "description": "Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog",
+  "main": "index.html",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "python3 -m http.server 8000",
+    "build": "node build.js",
+    "build:dev": "npm run build && cd dist && python3 -m http.server 8350",
+    "build:markdown": "node build.js && node html-to-markdown.js",
+    "markdown": "node html-to-markdown.js",
+    "serve": "python3 -m http.server",
+    "serve:dist": "cd dist && python3 -m http.server 8351"
+  },
+  "keywords": [
+    "TEP-LVK",
+    "gravitational waves",
+    "standard sirens",
+    "cosmology",
+    "GWTC-5.0",
+    "Temporal Equivalence Principle"
+  ],
+  "author": "Matthew Lukin Smawfield",
+  "license": "CC-BY-4.0",
+  "devDependencies": {
+    "chokidar": "^4.0.3",
+    "js-yaml": "^4.1.1",
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

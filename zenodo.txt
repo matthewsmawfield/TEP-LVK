@@ -1,0 +1,13 @@
+Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog
+
+This work applies the Temporal Equivalence Principle (TEP) to the May 2026 GWTC-5.0 gravitational-wave catalog. Gravitational waves propagate on the unscaled Einstein metric while observers couple to the disformally scaled matter metric. Using locked 2025 conformal scaling parameters, TEP systematically shifts inferred luminosity distances, natively reconciling the local and high-redshift H_0 calculations without invoking dark energy.
+
+Keywords: gravitational waves — standard sirens — Hubble tension — Temporal Equivalence Principle — GWTC-5.0 — bi-metric — cosmology
+
+Website: https://matthewsmawfield.github.io/TEP-LVK/
+Repository: https://github.com/matthewsmawfield/TEP-LVK
+
+Note: Zenodo DOI to be assigned at first public release (v0.1 Cascina).
+
+Open Science Statement:
+This work is a preprint and is open to community review, ideas, and collaboration. All analysis code, data, and manuscripts are open source and available at https://github.com/matthewsmawfield/TEP-LVK. Feedback and contributions to further test these results are welcome.

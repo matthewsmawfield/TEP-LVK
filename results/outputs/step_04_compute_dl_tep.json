@@ -1,0 +1,388 @@
+{
+  "step": "04",
+  "title": "Compute d_L (TEP)",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-05-29T16:19:14Z",
+  "transformation": "d_L^(TEP) = A(z) * d_L^(GR)",
+  "cosmological_model": {
+    "phi_0": -0.013,
+    "n": 1.0,
+    "beta_conf": 1.0,
+    "phi_z_model": "phi(z) = phi_0 * (1+z)^n",
+    "A_z_model": "A(z) = exp(2 * beta * phi(z))",
+    "note": "Redshift-dependent scaling: A increases with z, producing a non-degenerate modification to the distance-redshift relation."
+  },
+  "scaling_stats": {
+    "A_at_z0": 0.9743350896087494,
+    "A_mean": 0.9664178855155661,
+    "A_min": 0.9552711997690495,
+    "A_max": 0.9730692769487556
+  },
+  "events": [
+    {
+      "event_name": "GW240413_022019-v1",
+      "commonName": "GW240413_022019",
+      "redshift": 0.12,
+      "d_L_GR_Mpc": 570.0,
+      "d_L_TEP_Mpc": 553.6409438463289,
+      "scaling_factor_A": 0.9712999014847876
+    },
+    {
+      "event_name": "GW240428_225440-v1",
+      "commonName": "GW240428_225440",
+      "redshift": 0.17,
+      "d_L_GR_Mpc": 840.0,
+      "d_L_TEP_Mpc": 814.8319468848149,
+      "scaling_factor_A": 0.970038032005732
+    },
+    {
+      "event_name": "GW240511_031507-v1",
+      "commonName": "GW240511_031507",
+      "redshift": 0.36,
+      "d_L_GR_Mpc": 1990.0,
+      "d_L_TEP_Mpc": 1920.8631431341594,
+      "scaling_factor_A": 0.9652578608714368
+    },
+    {
+      "event_name": "GW240513_183302-v1",
+      "commonName": "GW240513_183302",
+      "redshift": 0.4,
+      "d_L_GR_Mpc": 2250.0,
+      "d_L_TEP_Mpc": 2169.5726576849956,
+      "scaling_factor_A": 0.9642545145266648
+    },
+    {
+      "event_name": "GW240514_121713-v1",
+      "commonName": "GW240514_121713",
+      "redshift": 0.45,
+      "d_L_GR_Mpc": 2590.0,
+      "d_L_TEP_Mpc": 2494.1746570786936,
+      "scaling_factor_A": 0.9630017980998817
+    },
+    {
+      "event_name": "GW240515_005301-v1",
+      "commonName": "GW240515_005301",
+      "redshift": 0.63,
+      "d_L_GR_Mpc": 3800.0,
+      "d_L_TEP_Mpc": 3642.3208212544882,
+      "scaling_factor_A": 0.9585054792774969
+    },
+    {
+      "event_name": "GW240615_113620-v1",
+      "commonName": "GW240615_113620",
+      "redshift": 0.29,
+      "d_L_GR_Mpc": 1560.0,
+      "d_L_TEP_Mpc": 1508.5453185013962,
+      "scaling_factor_A": 0.9670162298085873
+    },
+    {
+      "event_name": "GW240615_160735-v1",
+      "commonName": "GW240615_160735",
+      "redshift": 0.65,
+      "d_L_GR_Mpc": 4000.0,
+      "d_L_TEP_Mpc": 3832.028743983016,
+      "scaling_factor_A": 0.958007185995754
+    },
+    {
+      "event_name": "GW240621_195059-v1",
+      "commonName": "GW240621_195059",
+      "redshift": 0.23,
+      "d_L_GR_Mpc": 1210.0,
+      "d_L_TEP_Mpc": 1171.9164024094955,
+      "scaling_factor_A": 0.9685259524045418
+    },
+    {
+      "event_name": "GW240622_004008-v1",
+      "commonName": "GW240622_004008",
+      "redshift": 0.28,
+      "d_L_GR_Mpc": 1470.0,
+      "d_L_TEP_Mpc": 1421.883499472989,
+      "scaling_factor_A": 0.967267686716319
+    },
+    {
+      "event_name": "GW240629_145256-v1",
+      "commonName": "GW240629_145256",
+      "redshift": 0.25,
+      "d_L_GR_Mpc": 1280.0,
+      "d_L_TEP_Mpc": 1239.0687357840718,
+      "scaling_factor_A": 0.968022449831306
+    },
+    {
+      "event_name": "GW240705_053215-v1",
+      "commonName": "GW240705_053215",
+      "redshift": 0.61,
+      "d_L_GR_Mpc": 3700.0,
+      "d_L_TEP_Mpc": 3548.31491743477,
+      "scaling_factor_A": 0.9590040317391271
+    },
+    {
+      "event_name": "GW240716_034900-v1",
+      "commonName": "GW240716_034900",
+      "redshift": 0.34,
+      "d_L_GR_Mpc": 1860.0,
+      "d_L_TEP_Mpc": 1796.3134614013118,
+      "scaling_factor_A": 0.9657599254845762
+    },
+    {
+      "event_name": "GW240910_103535-v1",
+      "commonName": "GW240910_103535",
+      "redshift": 0.15,
+      "d_L_GR_Mpc": 740.0,
+      "d_L_TEP_Mpc": 718.2015113861468,
+      "scaling_factor_A": 0.9705425829542524
+    },
+    {
+      "event_name": "GW240915_001357-v1",
+      "commonName": "GW240915_001357",
+      "redshift": 0.18,
+      "d_L_GR_Mpc": 920.0,
+      "d_L_TEP_Mpc": 892.2029865097063,
+      "scaling_factor_A": 0.9697858549018546
+    },
+    {
+      "event_name": "GW240915_105151-v1",
+      "commonName": "GW240915_105151",
+      "redshift": 0.13,
+      "d_L_GR_Mpc": 630.0,
+      "d_L_TEP_Mpc": 611.7598596926207,
+      "scaling_factor_A": 0.9710473963374932
+    },
+    {
+      "event_name": "GW240919_061559-v1",
+      "commonName": "GW240919_061559",
+      "redshift": 0.34,
+      "d_L_GR_Mpc": 1870.0,
+      "d_L_TEP_Mpc": 1805.9710606561575,
+      "scaling_factor_A": 0.9657599254845762
+    },
+    {
+      "event_name": "GW240920_073424-v1",
+      "commonName": "GW240920_073424",
+      "redshift": 0.27,
+      "d_L_GR_Mpc": 1440.0,
+      "d_L_TEP_Mpc": 1393.2276609763392,
+      "scaling_factor_A": 0.9675192090113467
+    },
+    {
+      "event_name": "GW240920_124024-v1",
+      "commonName": "GW240920_124024",
+      "redshift": 0.21,
+      "d_L_GR_Mpc": 1090.0,
+      "d_L_TEP_Mpc": 1056.242391385249,
+      "scaling_factor_A": 0.969029716867201
+    },
+    {
+      "event_name": "GW240922_142106-v1",
+      "commonName": "GW240922_142106",
+      "redshift": 0.24,
+      "d_L_GR_Mpc": 1230.0,
+      "d_L_TEP_Mpc": 1190.9772271200159,
+      "scaling_factor_A": 0.9682741683902568
+    },
+    {
+      "event_name": "GW240923_204006-v1",
+      "commonName": "GW240923_204006",
+      "redshift": 0.65,
+      "d_L_GR_Mpc": 4000.0,
+      "d_L_TEP_Mpc": 3832.028743983016,
+      "scaling_factor_A": 0.958007185995754
+    },
+    {
+      "event_name": "GW240925_005809-v2",
+      "commonName": "GW240925_005809",
+      "redshift": 0.08,
+      "d_L_GR_Mpc": 356.0,
+      "d_L_TEP_Mpc": 346.1425660682727,
+      "scaling_factor_A": 0.9723105788434626
+    },
+    {
+      "event_name": "GW240930_035959-v1",
+      "commonName": "GW240930_035959",
+      "redshift": 0.19,
+      "d_L_GR_Mpc": 950.0,
+      "d_L_TEP_Mpc": 921.0570561877264,
+      "scaling_factor_A": 0.9695337433555015
+    },
+    {
+      "event_name": "GW241006_015333-v1",
+      "commonName": "GW241006_015333",
+      "redshift": 0.34,
+      "d_L_GR_Mpc": 1850.0,
+      "d_L_TEP_Mpc": 1786.655862146466,
+      "scaling_factor_A": 0.9657599254845762
+    },
+    {
+      "event_name": "GW241009_084816-v1",
+      "commonName": "GW241009_084816",
+      "redshift": 0.22,
+      "d_L_GR_Mpc": 1130.0,
+      "d_L_TEP_Mpc": 1094.718916137035,
+      "scaling_factor_A": 0.9687778018911815
+    },
+    {
+      "event_name": "GW241011_233834-v2",
+      "commonName": "GW241011_233834",
+      "redshift": 0.05,
+      "d_L_GR_Mpc": 212.0,
+      "d_L_TEP_Mpc": 206.29068671313618,
+      "scaling_factor_A": 0.9730692769487556
+    },
+    {
+      "event_name": "GW241102_124058-v1",
+      "commonName": "GW241102_124058",
+      "redshift": 0.08,
+      "d_L_GR_Mpc": 390.0,
+      "d_L_TEP_Mpc": 379.2011257489504,
+      "scaling_factor_A": 0.9723105788434626
+    },
+    {
+      "event_name": "GW241102_144729-v1",
+      "commonName": "GW241102_144729",
+      "redshift": 0.57,
+      "d_L_GR_Mpc": 3400.0,
+      "d_L_TEP_Mpc": 3264.006510120605,
+      "scaling_factor_A": 0.9600019147413544
+    },
+    {
+      "event_name": "GW241111_111552-v1",
+      "commonName": "GW241111_111552",
+      "redshift": 0.29,
+      "d_L_GR_Mpc": 1550.0,
+      "d_L_TEP_Mpc": 1498.8751562033103,
+      "scaling_factor_A": 0.9670162298085873
+    },
+    {
+      "event_name": "GW241113_163507-v1",
+      "commonName": "GW241113_163507",
+      "redshift": 0.26,
+      "d_L_GR_Mpc": 1360.0,
+      "d_L_TEP_Mpc": 1316.1682835265156,
+      "scaling_factor_A": 0.9677707967106732
+    },
+    {
+      "event_name": "GW241114_235258-v1",
+      "commonName": "GW241114_235258",
+      "redshift": 0.16,
+      "d_L_GR_Mpc": 790.0,
+      "d_L_TEP_Mpc": 766.5293170005028,
+      "scaling_factor_A": 0.9702902746841808
+    },
+    {
+      "event_name": "GW241127_061008-v1",
+      "commonName": "GW241127_061008",
+      "redshift": 0.21,
+      "d_L_GR_Mpc": 1080.0,
+      "d_L_TEP_Mpc": 1046.552094216577,
+      "scaling_factor_A": 0.969029716867201
+    },
+    {
+      "event_name": "GW241129_021832-v1",
+      "commonName": "GW241129_021832",
+      "redshift": 0.45,
+      "d_L_GR_Mpc": 2550.0,
+      "d_L_TEP_Mpc": 2455.6545851546985,
+      "scaling_factor_A": 0.9630017980998817
+    },
+    {
+      "event_name": "GW241130_034908-v1",
+      "commonName": "GW241130_034908",
+      "redshift": 0.36,
+      "d_L_GR_Mpc": 1990.0,
+      "d_L_TEP_Mpc": 1920.8631431341594,
+      "scaling_factor_A": 0.9652578608714368
+    },
+    {
+      "event_name": "GW241210_060606-v1",
+      "commonName": "GW241210_060606",
+      "redshift": 0.45,
+      "d_L_GR_Mpc": 2600.0,
+      "d_L_TEP_Mpc": 2503.8046750596927,
+      "scaling_factor_A": 0.9630017980998817
+    },
+    {
+      "event_name": "GW241225_042553-v1",
+      "commonName": "GW241225_042553",
+      "redshift": 0.14,
+      "d_L_GR_Mpc": 660.0,
+      "d_L_TEP_Mpc": 640.7246715097821,
+      "scaling_factor_A": 0.9707949568330031
+    },
+    {
+      "event_name": "GW241225_082815-v1",
+      "commonName": "GW241225_082815",
+      "redshift": 0.34,
+      "d_L_GR_Mpc": 1880.0,
+      "d_L_TEP_Mpc": 1815.6286599110033,
+      "scaling_factor_A": 0.9657599254845762
+    },
+    {
+      "event_name": "GW241230_233618-v1",
+      "commonName": "GW241230_233618",
+      "redshift": 0.47,
+      "d_L_GR_Mpc": 2700.0,
+      "d_L_TEP_Mpc": 2598.7531518184,
+      "scaling_factor_A": 0.9625011673401482
+    },
+    {
+      "event_name": "GW241231_054133-v1",
+      "commonName": "GW241231_054133",
+      "redshift": 0.18,
+      "d_L_GR_Mpc": 910.0,
+      "d_L_TEP_Mpc": 882.5051279606878,
+      "scaling_factor_A": 0.9697858549018546
+    },
+    {
+      "event_name": "GW250104_015122-v1",
+      "commonName": "GW250104_015122",
+      "redshift": 0.76,
+      "d_L_GR_Mpc": 4800.0,
+      "d_L_TEP_Mpc": 4585.301758891437,
+      "scaling_factor_A": 0.9552711997690495
+    },
+    {
+      "event_name": "GW250109_010541-v1",
+      "commonName": "GW250109_010541",
+      "redshift": 0.56,
+      "d_L_GR_Mpc": 3400.0,
+      "d_L_TEP_Mpc": 3264.8552621462186,
+      "scaling_factor_A": 0.9602515476900643
+    },
+    {
+      "event_name": "GW250114_082203-v2",
+      "commonName": "GW250114_082203",
+      "redshift": 0.09,
+      "d_L_GR_Mpc": 405.0,
+      "d_L_TEP_Mpc": 393.6834134364562,
+      "scaling_factor_A": 0.9720578109542128
+    },
+    {
+      "event_name": "GW250118_170523-v1",
+      "commonName": "GW250118_170523",
+      "redshift": 0.35,
+      "d_L_GR_Mpc": 1910.0,
+      "d_L_TEP_Mpc": 1844.1219236386712,
+      "scaling_factor_A": 0.9655088605438069
+    },
+    {
+      "event_name": "GW250119_025138-v1",
+      "commonName": "GW250119_025138",
+      "redshift": 0.52,
+      "d_L_GR_Mpc": 3100.0,
+      "d_L_TEP_Mpc": 2979.8772592296905,
+      "scaling_factor_A": 0.9612507287837712
+    },
+    {
+      "event_name": "GW250119_190238-v1",
+      "commonName": "GW250119_190238",
+      "redshift": 0.07,
+      "d_L_GR_Mpc": 311.0,
+      "d_L_TEP_Mpc": 302.46722127534235,
+      "scaling_factor_A": 0.9725634124609078
+    }
+  ],
+  "stats": {
+    "total_events": 45,
+    "scaled_events": 45
+  },
+  "note": "Applied redshift-dependent TEP scaling A(z) to 45 events. The scaling grows with redshift, producing a non-uniform modification to the distance-redshift relation that is testable against \u039bCDM."
+}

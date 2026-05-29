@@ -1,0 +1,25 @@
+<h2>4. Computation</h2>
+
+<h2>4.1 Pipeline Architecture</h2>
+
+<p>
+    The reproducible analysis pipeline is implemented in Python and executed sequentially. Each step writes a JSON output to <code>results/outputs/</code> and a detailed log to <code>logs/</code>. Steps are fail-fast: execution halts on the first failure so that downstream steps do not consume stale data.
+</p>
+
+<h2>4.2 GR Distance Extraction</h2>
+
+<p>
+    The standard General Relativity luminosity distance posteriors d<sub>L</sub><sup>(GR)</sup> are extracted from the LVK HDF5 posterior sample files for each filtered event.
+</p>
+
+<h2>4.3 TEP Distance Transformation</h2>
+
+<p>
+    The locked TEP conformal scaling factor A(φ) is applied to the GR distances to compute the effective distance as distorted by the scalar field:
+</p>
+
+<div class="equation">
+    \begin{equation}
+    d_L^{(\text{TEP})} = A(\phi) \cdot d_L^{(\text{GR})}
+    \end{equation}
+</div>

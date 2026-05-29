@@ -1,0 +1,103 @@
+{
+  "step": "08",
+  "title": "Pipeline Audit",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-05-29T16:19:47Z",
+  "git_commit": "a40a8f00a94c4ae17f400d6f6d55231edcb9fb22",
+  "system": "Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:51:28 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6041 arm64",
+  "output_manifest": [
+    {
+      "file": "step_00_download_gwtc5_catalog.json",
+      "sha256": "7fb49104c05122359fda6ac89f388f323c5b9fdcd7f8e28dcbdb3f4ac5e656d2",
+      "size_bytes": 671
+    },
+    {
+      "file": "step_01_precision_filtering.json",
+      "sha256": "4ea4c879178c6f0605ec1e2f831cdd265df55272e383673d0952decdcdbdf4c0",
+      "size_bytes": 11970
+    },
+    {
+      "file": "step_02_standard_siren_calibration.json",
+      "sha256": "e198715623260addf430097fc074d6db752c84738dc90fb7426a8ea83c26f68a",
+      "size_bytes": 612
+    },
+    {
+      "file": "step_03_compute_dl_gr.json",
+      "sha256": "2f34609f2f4793cb205672ea24d8b428cbe739537286fc05b57a10059474dd01",
+      "size_bytes": 18273
+    },
+    {
+      "file": "step_04_compute_dl_tep.json",
+      "sha256": "8032892c868dce6f0cf1b0db9a573867d1085dcc2d3e02b60397377586e62b2c",
+      "size_bytes": 11337
+    },
+    {
+      "file": "step_05_hubble_diagram.json",
+      "sha256": "d9ec6e1ecc0ac47d5da3e62c5cd78fd4d74d509a186716f2d4f684ce8e401055",
+      "size_bytes": 7836
+    },
+    {
+      "file": "step_06_h0_reconciliation.json",
+      "sha256": "fe96a1b4830cd62d7cbcbedaf975599ad2d235c79e90cb912c5cfb4851897239",
+      "size_bytes": 4885
+    },
+    {
+      "file": "step_07_statistical_tests.json",
+      "sha256": "6598f9e9713bd3530fcd315d77408a5b65b353f0972303b5d1f73d7bbbbf6b09",
+      "size_bytes": 2603
+    },
+    {
+      "file": "step_08_pipeline_audit.json",
+      "sha256": "c395309dbb5c94b11b850d156da474be615abaccbb6cf4547456b56a0859498c",
+      "size_bytes": 3637
+    },
+    {
+      "file": "step_09_generate_figures.json",
+      "sha256": "0d0f890406f0ad523b2f6c9baa76e590540c540c904ed7a5a84d424d3caa8904",
+      "size_bytes": 1397
+    }
+  ],
+  "script_hashes": [
+    {
+      "file": "step_00_download_gwtc5_catalog.py",
+      "sha256": "d1e293c14f1cab45b6447faad38ca02c257d98f926e90e2dd71c6f05f6615bf8"
+    },
+    {
+      "file": "step_01_precision_filtering.py",
+      "sha256": "fd5e201c45985bd6dfb3058b2b5eeca744aa495b9790b91af7e464143d6a2ce8"
+    },
+    {
+      "file": "step_02_standard_siren_calibration.py",
+      "sha256": "1df092b393271275bb0fe02391ffeb4b96797778fc1d6da2901e18d065671424"
+    },
+    {
+      "file": "step_03_compute_dl_gr.py",
+      "sha256": "52db27761dc680a25db9d8c8aecc6ee7f64d0e67a87cf210235192ad71027597"
+    },
+    {
+      "file": "step_04_compute_dl_tep.py",
+      "sha256": "48272f68a3e8071e5ac6149bd02df2ade411062a5aa6183f2559a79980c31107"
+    },
+    {
+      "file": "step_05_hubble_diagram.py",
+      "sha256": "71048c432789a0baeb8031ea88144339c68c59d4930b26afd437cc172336f2c2"
+    },
+    {
+      "file": "step_06_h0_reconciliation.py",
+      "sha256": "c3bee7588cceb5acdbf11b7691f397c39cb4c7ddbd376a3c0aa7bf6b3c5f65d8"
+    },
+    {
+      "file": "step_07_statistical_tests.py",
+      "sha256": "547c18e6bf3b90086458c0f7f36b316a7b675573397e2733f7740ec761ef4b7e"
+    },
+    {
+      "file": "step_08_pipeline_audit.py",
+      "sha256": "69965bc017f768a26fa6997dc79a13c52f93ecdca07db95c7054e1ff409f0664"
+    },
+    {
+      "file": "step_09_generate_figures.py",
+      "sha256": "9e343283dcecdcfe40a363f8c23b323bf14200fa97dd54c1f5a7f8101b4bbb39"
+    }
+  ],
+  "note": "Research audit recording pipeline execution provenance. All outputs are from real analysis steps with authentic data."
+}

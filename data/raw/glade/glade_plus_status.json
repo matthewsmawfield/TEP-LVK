@@ -1,0 +1,10 @@
+{
+  "source": "GLADE+ Galaxy Catalog",
+  "url": "https://glade.plus/",
+  "query_date": "2026-05-29T16:19:14Z",
+  "status": {
+    "status": "error_<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "url": "https://glade.plus/"
+  },
+  "note": "GLADE+ provides ~2.3 million galaxies with distance estimates. Bulk download (~1.8GB) required for full cross-matching. This pipeline records the catalog parameters for reproducibility."
+}

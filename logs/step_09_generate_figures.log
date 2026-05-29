@@ -1,0 +1,9 @@
+19:19:49 [PROCESS] [STEP 09] Generating manuscript figures...
+19:19:50 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+19:19:50 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+19:19:50 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+19:19:50 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+19:19:56 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+19:19:56 [SUCCESS] 
+[STEP 09] Complete. 5 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures

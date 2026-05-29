@@ -1,0 +1,73 @@
+{
+  "title": "Bi-Metric Gravitational Wave Propagation and the Temporal Equivalence Principle",
+  "short_title": "TEP-LVK",
+  "author": "Matthew Lukin Smawfield",
+  "version": "v0.1 (Cascina)",
+  "date": "2026-05-01",
+  "doi": "",
+  "paper_series": "TEP Series: Paper 21 (Bi-Metric GW Propagation)",
+  "series_code": "TEP-LVK",
+  "generated": "2026-05-01",
+  "sections": [
+    {
+      "id": "abstract",
+      "title": "Abstract",
+      "file": "1_abstract.html",
+      "order": 1
+    },
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "file": "2_introduction.html",
+      "order": 2
+    },
+    {
+      "id": "theoretical-framework",
+      "title": "Theoretical Framework",
+      "file": "3_theoretical_framework.html",
+      "order": 3
+    },
+    {
+      "id": "data-selection",
+      "title": "Data Selection",
+      "file": "4_data_selection.html",
+      "order": 4
+    },
+    {
+      "id": "computation",
+      "title": "Computation",
+      "file": "5_computation.html",
+      "order": 5
+    },
+    {
+      "id": "results",
+      "title": "Results",
+      "file": "6_results.html",
+      "order": 6
+    },
+    {
+      "id": "discussion",
+      "title": "Discussion",
+      "file": "7_discussion.html",
+      "order": 7
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusions",
+      "file": "8_conclusion.html",
+      "order": 8
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "file": "9_references.html",
+      "order": 9
+    },
+    {
+      "id": "reproducibility",
+      "title": "Data Availability & Reproducibility",
+      "file": "10_data_availability.html",
+      "order": 10
+    }
+  ]
+}

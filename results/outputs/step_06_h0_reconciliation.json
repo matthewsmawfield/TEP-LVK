@@ -1,0 +1,116 @@
+{
+  "step": "06",
+  "title": "TEP Distance-Redshift Test",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-05-29T16:19:47Z",
+  "methodology": {
+    "description": "Fit \u039bCDM and TEP distance-redshift relations to GW standard siren data",
+    "lcdm_model": "d_L^\u039bCDM(z; H0) from numerical integral of 1/E(z)",
+    "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=-0.013, n=1.0) * d_L^\u039bCDM(z; H0)",
+    "tep_joint_model": "d_L^TEP(z; H0, phi_0, n) = A(z; phi_0, n) * d_L^\u039bCDM(z; H0)",
+    "distance_uncertainty": "Per-event fractional uncertainty from GWOSC upper/lower bounds; 15% default if unavailable",
+    "H0_grid": {
+      "min": 60.0,
+      "max": 80.0,
+      "n_points": 201
+    },
+    "joint_fit_method": "emcee MCMC with 32 walkers x 2000 steps, burn-in=1000, thin=10",
+    "mcmc_diagnostics": {
+      "autocorr_time": null,
+      "converged": false,
+      "n_samples": 3200
+    },
+    "note": "Three models compared: (1) \u039bCDM with H0 free; (2) TEP with lab-calibrated phi_0 and n, H0 free; (3) TEP with phi_0, n, and H0 all fitted jointly from GW data. The joint fit provides an independent cosmological calibration of TEP parameters, cross-checking the lab-scale NIST/BIPM calibration."
+  },
+  "reference_values": {
+    "planck_cmb": {
+      "h0_km_s_mpc": 67.4,
+      "source": "Planck 2018/2025"
+    },
+    "sh0es_local": {
+      "h0_km_s_mpc": 73.0,
+      "source": "Riess et al. SH0ES"
+    },
+    "tension": {
+      "sigma": 5.0,
+      "note": "Unresolved within \u039bCDM"
+    }
+  },
+  "lcdm_fit": {
+    "best_fit_h0": 67.9,
+    "chi2_min": 0.9550478582474986,
+    "distance_to_planck": 0.5,
+    "distance_to_sh0es": 5.099999999999994
+  },
+  "tep_lab_fixed_fit": {
+    "best_fit_h0": 65.6,
+    "chi2_min": 1.1258330957773166,
+    "distance_to_planck": 1.8000000000000114,
+    "distance_to_sh0es": 7.400000000000006,
+    "fixed_parameters": {
+      "phi_0": -0.013,
+      "n": 1.0,
+      "beta": 1.0
+    }
+  },
+  "tep_joint_fit": {
+    "best_fit_h0": 64.65085059769496,
+    "best_fit_phi0": -0.01942460055644534,
+    "best_fit_n": 1.1334378386911808,
+    "chi2_min": 1.3503965576876658,
+    "distance_to_planck": 2.7491494023050507,
+    "distance_to_sh0es": 8.349149402305045,
+    "posterior_statistics": {
+      "H0_mean": 64.65085059769496,
+      "H0_std": 2.3989102114194476,
+      "H0_ci_68": [
+        61.939114541491726,
+        67.16910258517794
+      ],
+      "H0_ci_95": [
+        60.5032654429996,
+        69.20249589480426
+      ],
+      "phi0_mean": -0.01942460055644534,
+      "phi0_std": 0.013360141475075176,
+      "phi0_ci_68": [
+        -0.03502608403190145,
+        -0.005021158529748359
+      ],
+      "phi0_ci_95": [
+        -0.046497955739476224,
+        -0.0008682471981969167
+      ],
+      "n_mean": 1.1334378386911808,
+      "n_std": 0.7951129702855607,
+      "n_ci_68": [
+        0.30466930346563803,
+        2.068689430006932
+      ],
+      "n_ci_95": [
+        0.04459022271453711,
+        2.8551197585550625
+      ]
+    },
+    "flat_samples_file": "step_06_joint_posterior_samples.npy"
+  },
+  "lab_vs_cosmo_crosscheck": {
+    "lab_phi0": -0.013,
+    "gw_fitted_phi0": -0.01942460055644534,
+    "lab_n": 1.0,
+    "gw_fitted_n": 1.1334378386911808,
+    "phi0_difference": -0.006424600556445342,
+    "n_difference": 0.13343783869118075,
+    "interpretation": "If the GW-fitted phi_0 and n agree with the lab-calibrated values, this validates the TEP parameter consistency across scales. If they differ significantly, it indicates either (a) scale-dependent physics, (b) systematic effects in one dataset, or (c) a need to refine the phi(z) functional form."
+  },
+  "model_comparison": {
+    "delta_chi2_lab_fixed": -0.170785237529818,
+    "delta_chi2_joint": -0.39534869944016715,
+    "interpretation": "\u0394chi2 > 0: TEP fits better than \u039bCDM. \u0394chi2 < 0: \u039bCDM fits better than TEP. |\u0394chi2| > 2.7 corresponds to ~90% confidence; |\u0394chi2| > 6.6 to ~99%."
+  },
+  "implications": {
+    "if_tep_preferred": "A positive \u0394chi2 would indicate that GW standard sirens prefer a distance-redshift relation with redshift-dependent conformal scaling, consistent with TEP bi-metric propagation. This would not resolve the Hubble tension by shifting H0, but by revealing that the underlying distance-redshift relation itself is modified \u2014 a fundamentally different explanation from dark energy or new physics in the early universe.",
+    "if_lcdm_preferred": "A negative \u0394chi2 would constrain the TEP cosmological coupling. The magnitude of the constraint depends on |\u0394chi2|."
+  },
+  "note": "This analysis tests the TEP prediction for the distance-redshift relation, distinguishing it from standard H0-measurement papers. The key TEP signature is a redshift-dependent scaling A(z) that produces a non-degenerate modification to the Hubble diagram, not merely a different H0 value."
+}

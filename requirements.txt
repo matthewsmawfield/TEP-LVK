@@ -1,0 +1,19 @@
+# TEP-LVK: Strong Lensing Time Delay Closure Tests
+# Locked dependencies for exact reproducibility
+
+# Astronomical computing
+astropy==6.1.0
+astroquery==0.4.7
+
+# Scientific computing
+numpy==2.3.4
+scipy==1.16.2
+pandas==2.3.3
+
+# Visualization
+matplotlib==3.10.7
+pytest==9.0.1
+
+# Manuscript PDF generation
+playwright>=1.44.0
+pyyaml>=6.0

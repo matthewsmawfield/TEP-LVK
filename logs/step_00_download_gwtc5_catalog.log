@@ -1,0 +1,9 @@
+19:19:10 [PROCESS] [STEP 00] Querying GWTC-5.0 catalog from GWOSC...
+19:19:12 [INFO] Total events in GWTC-5.0: 161
+19:19:12 [INFO] Events with d_L: 104
+19:19:12 [INFO] Events with redshift: 104
+19:19:12 [INFO] Events with SNR: 161
+19:19:12 [PROCESS] 
+[STEP 00] COMPLETE
+19:19:12 [INFO]            Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json
+alence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json

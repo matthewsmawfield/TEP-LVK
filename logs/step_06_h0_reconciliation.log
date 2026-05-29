@@ -1,0 +1,14 @@
+19:19:17 [PROCESS] [STEP 06] Testing TEP distance-redshift relation...
+19:19:18 [INFO] Running MCMC: 32 walkers x 2000 steps...
+19:19:47 [INFO] Events used: 45
+19:19:47 [INFO] ΛCDM best-fit H0: 67.90 km/s/Mpc (chi2=0.96)
+19:19:47 [INFO] TEP (lab-fixed)  H0: 65.60 km/s/Mpc (chi2=1.13)
+19:19:47 [INFO] TEP (joint-fit)  H0: 64.65 +/- 2.40, phi0=-0.01942 +/- 0.01336, n=1.13 +/- 0.80
+19:19:47 [INFO] phi0 68% CI: [-0.03503, -0.00502]
+19:19:47 [INFO] n 68% CI: [0.30, 2.07]
+19:19:47 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.171
+19:19:47 [INFO] Δchi2 (ΛCDM - TEP joint): -0.395
+19:19:47 [INFO] Lab phi0=-0.013, GW posterior mean phi0=-0.01942, diff=-0.00642
+19:19:47 [SUCCESS] 
+[STEP 06] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06_h0_reconciliation.json
+Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06_h0_reconciliation.json
