@@ -1,0 +1,16 @@
+[
+  {
+    "name": "WHL J123912.2+083059",
+    "catalog": "NED",
+    "ra_deg": 189.80083,
+    "dec_deg": 8.51639,
+    "redshift": 0.303195,
+    "redshift_err": 0.001,
+    "redshift_source": "NED_redshift",
+    "redshift_kind": "ned_spectroscopic_or_literature",
+    "object_type": "GClstr",
+    "magnitude_filter": "",
+    "angular_sep_deg": 0.046920802171090834,
+    "dist_mpc": null
+  }
+]

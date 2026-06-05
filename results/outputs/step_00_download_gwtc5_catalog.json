@@ -1,24 +1,53 @@
 {
   "step": "00",
-  "title": "Download GWTC-5.0 Catalog",
+  "title": "Download Combined GWTC Catalogs",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-05-29T16:19:12Z",
-  "note": "GWTC-5.0 data available with 104 events having d_L measurements.",
+  "timestamp_utc": "2026-06-04T23:07:20Z",
+  "note": "Combined GWTC data available with 189 unique events having d_L measurements across 4 catalogs.",
   "data_sources": {
     "gwosc": "https://gwosc.org/",
+    "gwtc1_api": "https://gwosc.org/eventapi/json/GWTC-1-confident/",
+    "gwtc2_api": "https://gwosc.org/eventapi/json/GWTC-2/",
+    "gwtc3_api": "https://gwosc.org/eventapi/json/GWTC-3-confident/",
     "gwtc5_api": "https://gwosc.org/eventapi/json/GWTC-5.0/"
   },
   "catalog_stats": {
-    "total_events": 161,
-    "events_with_dl": 104,
-    "events_with_redshift": 104,
-    "events_with_snr": 161
+    "GWTC-1-confident": {
+      "total_events": 11,
+      "events_with_dl": 11,
+      "events_with_redshift": 11,
+      "events_with_snr": 11
+    },
+    "GWTC-2": {
+      "total_events": 39,
+      "events_with_dl": 39,
+      "events_with_redshift": 39,
+      "events_with_snr": 39
+    },
+    "GWTC-3-confident": {
+      "total_events": 35,
+      "events_with_dl": 35,
+      "events_with_redshift": 35,
+      "events_with_snr": 35
+    },
+    "GWTC-5.0": {
+      "total_events": 161,
+      "events_with_dl": 104,
+      "events_with_redshift": 104,
+      "events_with_snr": 161
+    }
+  },
+  "combined_stats": {
+    "total_unique_events": 246,
+    "events_with_dl": 189,
+    "events_with_redshift": 189,
+    "events_with_snr": 246
   },
   "files_downloaded": [
     {
-      "file": "data/raw/gwtc5/gwtc5_event_catalog.json",
-      "sha256": "1f425acc338e483a6f14c1672bc717c700b60b251a41de931130684637e00216",
-      "size_bytes": 109302
+      "file": "data/raw/gwtc_combined/gwtc_combined_catalog.json",
+      "sha256": "3c35024a89095f8c97f522d8db48f6e331602878b17a5082bb62942af0d1b3a6",
+      "size_bytes": 177687
     }
   ]
 }

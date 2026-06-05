@@ -3,7 +3,6 @@ const chokidar = require('chokidar');
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
-const net = require('net');
 const { buildStaticSite } = require('./build.js');
 const { HTMLToMarkdownConverter } = require('./html-to-markdown.js');
 
@@ -13,7 +12,7 @@ class DevServer {
         this.buildQueue = false;
         this.liveServerProcess = null;
         this.watcherReady = false;
-        this.port = 51738; // Unique port for TEP-LHC
+        this.port = 51740; // Unique port for TEP-LVK
     }
 
     async killPort() {
@@ -29,10 +28,11 @@ class DevServer {
     async startLiveServer() {
         console.log('🚀 Starting live server...');
         if (this.liveServerProcess) this.liveServerProcess.kill();
-        this.liveServerProcess = spawn('npx', [
-            'live-server', 'dist', `--port=${this.port}`, '--host=localhost', '--no-browser', '--wait=500'
+        this.liveServerProcess = spawn('python3', [
+            '-m', 'http.server', String(this.port), '--bind', 'localhost', '--directory', 'dist'
         ], { stdio: 'pipe', cwd: __dirname });
         this.liveServerProcess.stdout.on('data', d => console.log('📡 ' + d.toString().trim()));
+        this.liveServerProcess.stderr.on('data', d => console.error('📡 ' + d.toString().trim()));
     }
 
     async build() {
@@ -55,7 +55,7 @@ class DevServer {
     }
 
     async start() {
-        console.log('\n🎯 TEP-LHC Development Server\n');
+        console.log('\n🎯 TEP-LVK Development Server\n');
         await this.killPort();
         const distDir = path.join(__dirname, 'dist');
         if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });

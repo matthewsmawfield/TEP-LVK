@@ -1,0 +1,26 @@
+00:34:32 [PROCESS] ======================================================================
+00:34:32 [PROCESS] TEP-LVK PIPELINE INITIATED (Paper 21 — Cascina)
+00:34:32 [PROCESS] ======================================================================
+00:34:32 [INFO] Total steps: 10
+00:34:32 [INFO] Results dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+00:34:32 [INFO] Figures dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+00:34:32 [INFO] Logs dir:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs
+00:34:32 [INFO] [SKIP] step_00_download_gwtc5_catalog.py (before --start 2)
+00:34:32 [INFO] [SKIP] step_01_precision_filtering.py (before --start 2)
+00:34:32 [INFO] ======================================================================
+00:34:32 [INFO] RUNNING: step_02_independent_redshifts.py
+00:34:32 [INFO] DESC:   Build independent-redshift dataset (bright sirens + GLADE+/NED dark sirens)
+00:34:32 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_02_independent_redshifts.log
+00:34:32 [INFO] ======================================================================
+00:34:33 [PROCESS] [STEP 02] Building independent-redshift standard-siren dataset...
+00:34:33 [ERROR] Required step outputs not found. Run steps 00 and 01 first.
+00:34:33 [ERROR] Pipeline stopped at step_02_independent_redshifts.py due to error. See /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_02_independent_redshifts.log
+00:34:33 [PROCESS] ======================================================================
+00:34:33 [PROCESS] PIPELINE COMPLETE
+00:34:33 [PROCESS] ======================================================================
+00:34:33 [INFO] Steps completed/skipped successfully: 2/10
+00:34:33 [INFO] Steps executed in this run: 0
+00:34:33 [INFO] Summary: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/pipeline_summary.json
+00:34:33 [INFO] Results saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+00:34:33 [INFO] Figures saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+00:34:33 [INFO] Logs saved to:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs

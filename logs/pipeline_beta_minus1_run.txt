@@ -1,0 +1,388 @@
+04:10:42 [PROCESS] ======================================================================
+04:10:42 [PROCESS] TEP-LVK PIPELINE INITIATED (Paper 21 — Cascina)
+04:10:42 [PROCESS] ======================================================================
+04:10:42 [INFO] Total steps: 11
+04:10:42 [INFO] Results dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+04:10:42 [INFO] Figures dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+04:10:42 [INFO] Logs dir:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs
+04:10:42 [INFO] ======================================================================
+04:10:42 [INFO] RUNNING: step_00_download_gwtc5_catalog.py
+04:10:42 [INFO] DESC:   Download combined GWTC catalogs (GWTC-1 through GWTC-5.0 + O4 Discovery Papers) from GWOSC
+04:10:42 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_00_download_gwtc5_catalog.log
+04:10:42 [INFO] ======================================================================
+04:10:42 [PROCESS] [STEP 00] Querying GWTC combined catalogs from GWOSC...
+04:10:42 [INFO] Fetching GWTC-1-confident...
+04:10:44 [INFO] GWTC-1-confident: 11 events, 11 with d_L, 11 with z, 11 with SNR
+04:10:44 [INFO] Fetching GWTC-2...
+04:10:51 [INFO] GWTC-2: 39 events, 39 with d_L, 39 with z, 39 with SNR
+04:10:51 [INFO] Fetching GWTC-2.1-confident...
+04:10:53 [INFO] GWTC-2.1-confident: 54 events, 54 with d_L, 54 with z, 54 with SNR
+04:10:53 [INFO] Fetching GWTC-3-confident...
+04:10:55 [INFO] GWTC-3-confident: 35 events, 35 with d_L, 35 with z, 35 with SNR
+04:10:55 [INFO] Fetching GWTC-4.0...
+04:10:57 [INFO] GWTC-4.0: 129 events, 86 with d_L, 86 with z, 129 with SNR
+04:10:57 [INFO] Fetching GWTC-4.1...
+04:11:15 [INFO] GWTC-4.1: 140 events, 88 with d_L, 88 with z, 140 with SNR
+04:11:15 [INFO] Fetching O4_Discovery_Papers...
+04:11:17 [INFO] O4_Discovery_Papers: 8 events, 8 with d_L, 6 with z, 5 with SNR
+04:11:17 [INFO] Fetching GWTC-5.0...
+04:11:35 [INFO] GWTC-5.0: 161 events, 104 with d_L, 104 with z, 161 with SNR
+04:11:35 [INFO] Combined unique events: 395
+04:11:35 [INFO] Events with d_L: 286
+04:11:35 [INFO] Events with redshift: 286
+04:11:35 [INFO] Events with SNR: 395
+04:11:35 [PROCESS] 
+[STEP 00] COMPLETE
+04:11:35 [INFO]            Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json
+04:11:35 [SUCCESS] Completed step_00_download_gwtc5_catalog.py in 52.4s
+04:11:35 [INFO] ======================================================================
+04:11:35 [INFO] RUNNING: step_01_precision_filtering.py
+04:11:35 [INFO] DESC:   Filter combined GWTC events by SNR > 12 and high confidence
+04:11:35 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_01_precision_filtering.log
+04:11:35 [INFO] ======================================================================
+04:11:35 [PROCESS] [STEP 01] Applying precision filtering to combined GWTC events...
+04:11:35 [INFO] Total events: 395
+04:11:35 [INFO] Events with SNR data: 395
+04:11:35 [INFO] Passed filters: 110
+04:11:35 [INFO] Rejected: {'low_snr': 281, 'high_far': 3, 'low_pastro': 1, 'missing_snr': 0}
+04:11:35 [SUCCESS] 
+[STEP 01] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_01_precision_filtering.json
+04:11:35 [SUCCESS] Completed step_01_precision_filtering.py in 0.0s
+04:11:35 [INFO] ======================================================================
+04:11:35 [INFO] RUNNING: step_02_independent_redshifts.py
+04:11:35 [INFO] DESC:   Build independent-redshift dataset (bright sirens + GLADE+/NED dark sirens)
+04:11:35 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_02_independent_redshifts.log
+04:11:35 [INFO] ======================================================================
+04:11:35 [PROCESS] [STEP 02] Building independent-redshift standard-siren dataset...
+04:11:35 [INFO] 110 events passed filtering
+04:11:35 [INFO] GW170817: bright siren z=0.0092 (NGC 4993)
+04:12:01 [INFO] GW170814: Simbad coordinates RA=47.75 Dec=-44.95
+04:12:01 [INFO] GW170814: dark siren z=0.1985 (NED/NED_redshift, 40/52 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 2, 'DESI_DR1_local': 0, 'merged_unique': 52, 'ned_radius_deg': 0.05, 'distance_window_compatible': 40}, post_ratio=N/A, ratio=0.63, quality=marginal)
+04:12:12 [INFO] GW190408_181802: skymap S190408an RA=305.11 Dec=25.04 90%R=15.0deg
+04:12:23 [WARNING] NED query timed out; circuit breaker opened. Skipping all remaining NED queries for this run.
+04:12:23 [INFO] GW190408_181802: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:12:25 [INFO] GW190412: skymap S190412m RA=327.08 Dec=34.95 90%R=15.0deg
+04:12:25 [INFO] GW190412: dark siren z=0.0387 (GLADE+/zcmb, 7/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 7}, post_ratio=12293.2, ratio=4.22, quality=marginal)
+04:12:27 [INFO] GW190503_185404: skymap S190503bf RA=228.08 Dec=-37.17 90%R=15.0deg
+04:12:27 [INFO] GW190503_185404: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:12:29 [INFO] GW190512_180714: skymap S190512at RA=94.30 Dec=-48.43 90%R=15.0deg
+04:12:29 [INFO] GW190512_180714: no galaxy-catalog candidates found
+04:12:31 [INFO] GW190513_205428: skymap S190513bm RA=213.15 Dec=-72.76 90%R=15.0deg
+04:12:31 [INFO] GW190513_205428: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:12:33 [INFO] GW190519_153544: skymap S190519bj RA=186.33 Dec=26.36 90%R=15.0deg
+04:12:33 [INFO] GW190519_153544: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:12:34 [INFO] GW190521: skymap S190521g RA=290.39 Dec=-21.14 90%R=15.0deg
+04:12:34 [INFO] GW190521: no galaxy-catalog candidates found
+04:12:36 [INFO] GW190521_074359: skymap S190521r RA=105.73 Dec=27.45 90%R=15.0deg
+04:12:36 [INFO] GW190521_074359: dark siren z=0.0979 (GLADE+/zcmb, 41/49 compatible/raw galaxies, catalogs={'GLADE+': 49, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 46}, post_ratio=1.2, ratio=2.40, quality=marginal)
+04:12:38 [INFO] GW190602_175927: skymap S190602aq RA=75.67 Dec=4.48 90%R=15.0deg
+04:12:38 [INFO] GW190602_175927: dark siren z=0.1929 (GLADE+/zcmb, 42/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 46}, post_ratio=1.0, ratio=3.02, quality=marginal)
+04:12:44 [INFO] GW190630_185205: skymap S190630ag RA=82.04 Dec=-44.40 90%R=15.0deg
+04:12:44 [INFO] GW190630_185205: dark siren z=0.0434 (GLADE+/zcmb, 5/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 5}, post_ratio=1.1, ratio=4.53, quality=marginal)
+04:12:46 [INFO] GW190706_222641: skymap S190706ai RA=308.50 Dec=33.06 90%R=15.0deg
+04:12:46 [INFO] GW190706_222641: dark siren z=0.1605 (GLADE+/zcmb, 11/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 12}, post_ratio=24.9, ratio=4.73, quality=marginal)
+04:12:47 [INFO] GW190707_093326: skymap S190707q RA=67.91 Dec=-49.31 90%R=15.0deg
+04:12:47 [INFO] GW190707_093326: dark siren z=0.0394 (GLADE+/zcmb, 2/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 2}, post_ratio=3.7, ratio=4.89, quality=marginal)
+04:12:54 [INFO] GW190728_064510: skymap S190728q RA=151.83 Dec=29.83 90%R=15.0deg
+04:12:54 [INFO] GW190728_064510: dark siren z=0.2556 (GLADE+/zcmb, 40/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 48}, post_ratio=22.4, ratio=0.68, quality=candidate)
+04:12:59 [INFO] GW190814: skymap S190814bv RA=223.55 Dec=18.78 90%R=15.0deg
+04:12:59 [INFO] GW190814: dark siren z=0.0664 (GLADE+/zcmb, 14/49 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 14}, post_ratio=1165617734.5, ratio=0.77, quality=candidate)
+04:13:00 [INFO] GW190828_063405: skymap S190828j RA=313.59 Dec=-33.60 90%R=15.0deg
+04:13:00 [INFO] GW190828_063405: no galaxy-catalog candidates found
+04:13:08 [INFO] GW190915_235702: skymap S190915ak RA=55.81 Dec=30.87 90%R=15.0deg
+04:13:08 [INFO] GW190915_235702: dark siren z=0.2349 (GLADE+/zcmb, 9/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 10}, post_ratio=498162560636.3, ratio=1.49, quality=candidate)
+04:13:09 [INFO] GW190924_021846: skymap S190924h RA=260.77 Dec=54.24 90%R=15.0deg
+04:13:09 [INFO] GW190924_021846: dark siren z=0.0353 (GLADE+/zcmb, 47/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.0, ratio=3.55, quality=marginal)
+04:13:11 [INFO] GW191109_010717: skymap S191109d RA=61.33 Dec=-49.90 90%R=15.0deg
+04:13:11 [INFO] GW191109_010717: no galaxy-catalog candidates found
+04:13:12 [INFO] GW191129_134029: skymap S191129u RA=200.68 Dec=-63.73 90%R=15.0deg
+04:13:12 [INFO] GW191129_134029: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:13:18 [INFO] GW191204_171526: skymap S191204r RA=57.26 Dec=-23.26 90%R=15.0deg
+04:13:18 [INFO] GW191204_171526: dark siren z=0.0657 (GLADE+/zcmb, 12/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 13}, post_ratio=16329486886.3, ratio=2.17, quality=marginal)
+04:13:19 [INFO] GW191216_213338: skymap S191216ap RA=286.35 Dec=27.70 90%R=15.0deg
+04:13:19 [INFO] GW191216_213338: dark siren z=0.0251 (GLADE+/zcmb, 27/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 28}, post_ratio=4.7, ratio=3.10, quality=marginal)
+04:13:21 [INFO] GW191222_033537: skymap S191222n RA=80.12 Dec=-50.09 90%R=15.0deg
+04:13:21 [INFO] GW191222_033537: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:13:22 [INFO] GW200112_155838: skymap S200112r RA=338.55 Dec=-12.48 90%R=15.0deg
+04:13:22 [INFO] GW200112_155838: dark siren z=0.0621 (GLADE+/zcmb, 7/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 7}, post_ratio=2.0, ratio=4.49, quality=marginal)
+04:13:28 [INFO] GW200129_065458: skymap S200129m RA=98.26 Dec=29.94 90%R=15.0deg
+04:13:28 [INFO] GW200129_065458: dark siren z=0.1201 (GLADE+/zcmb, 44/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 45}, post_ratio=220230.7, ratio=1.59, quality=marginal)
+04:13:30 [INFO] GW200224_222234: skymap S200224ca RA=49.00 Dec=-2.16 90%R=15.0deg
+04:13:30 [INFO] GW200224_222234: dark siren z=0.1823 (GLADE+/zcmb, 42/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 45}, post_ratio=1.7, ratio=1.94, quality=marginal)
+04:13:32 [INFO] GW200225_060421: skymap S200225q RA=162.55 Dec=45.78 90%R=15.0deg
+04:13:32 [INFO] GW200225_060421: dark siren z=0.2224 (GLADE+/zcmb, 47/49 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 47}, post_ratio=1.3, ratio=1.04, quality=marginal)
+04:13:34 [INFO] GW200311_115853: skymap S200311bg RA=312.41 Dec=17.11 90%R=15.0deg
+04:13:34 [INFO] GW200311_115853: dark siren z=0.2054 (GLADE+/zcmb, 47/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 47}, post_ratio=1.0, ratio=1.16, quality=marginal)
+04:13:36 [INFO] GW230518_125908: skymap S230518h RA=309.73 Dec=8.46 90%R=15.0deg
+04:13:36 [INFO] GW230518_125908: dark siren z=0.0560 (GLADE+/zcmb, 26/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 41}, post_ratio=2.2, ratio=0.95, quality=candidate)
+04:13:38 [INFO] GW230601_224134: skymap S230601bf RA=153.45 Dec=48.53 90%R=15.0deg
+04:13:38 [INFO] GW230601_224134: dark siren z=0.3971 (GLADE+/zcmb, 46/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 46}, post_ratio=1.3, ratio=1.73, quality=marginal)
+04:13:40 [INFO] GW230627_015337: skymap S230627c RA=74.36 Dec=49.31 90%R=15.0deg
+04:13:40 [INFO] GW230627_015337: dark siren z=0.0193 (GLADE+/zcmb, 27/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 32}, post_ratio=2.2, ratio=3.63, quality=marginal)
+04:13:42 [INFO] GW230628_231200: skymap S230628ax RA=37.81 Dec=49.70 90%R=15.0deg
+04:13:42 [INFO] GW230628_231200: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:13:43 [INFO] GW230731_215307: skymap S230731an RA=5.66 Dec=-62.88 90%R=15.0deg
+04:13:43 [INFO] GW230731_215307: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:13:45 [INFO] GW230811_032116: skymap S230811n RA=42.28 Dec=-38.49 90%R=15.0deg
+04:13:45 [INFO] GW230811_032116: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:13:46 [INFO] GW230814_230901: skymap S230814ah RA=68.20 Dec=38.68 90%R=15.0deg
+04:13:46 [INFO] GW230814_230901: dark siren z=0.0942 (GLADE+/zcmb, 49/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 49}, post_ratio=1.0, ratio=0.67, quality=marginal)
+04:13:48 [INFO] GW230914_111401: skymap S230914ak RA=35.86 Dec=-10.96 90%R=15.0deg
+04:13:48 [INFO] GW230914_111401: dark siren z=0.1485 (GLADE+/zcmb, 43/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 43}, post_ratio=412540.1, ratio=3.83, quality=marginal)
+04:13:50 [INFO] GW230919_215712: skymap S230919bj RA=1.23 Dec=18.21 90%R=15.0deg
+04:13:50 [INFO] GW230919_215712: dark siren z=0.1679 (GLADE+/zcmb, 48/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 48}, post_ratio=2.4, ratio=1.65, quality=marginal)
+04:13:51 [INFO] GW230922_020344: skymap S230922g RA=53.21 Dec=-76.45 90%R=15.0deg
+04:13:51 [INFO] GW230922_020344: dark siren z=0.3289 (GLADE+/zcmb, 3/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 45}, post_ratio=3.4, ratio=0.95, quality=candidate)
+04:13:53 [INFO] GW230922_040658: skymap S230922q RA=28.12 Dec=25.78 90%R=15.0deg
+04:13:53 [INFO] GW230922_040658: dark siren z=0.2747 (GLADE+/zcmb, 20/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 25}, post_ratio=17.2, ratio=4.65, quality=marginal)
+04:13:54 [INFO] GW230924_124453: skymap S230924an RA=217.41 Dec=68.21 90%R=15.0deg
+04:13:54 [INFO] GW230924_124453: dark siren z=0.2980 (GLADE+/zcmb, 44/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.3, ratio=1.56, quality=marginal)
+04:13:56 [INFO] GW230927_043729: skymap S230927l RA=316.58 Dec=-36.42 90%R=15.0deg
+04:13:56 [INFO] GW230927_043729: dark siren z=0.1979 (GLADE+/zcmb, 15/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 15}, post_ratio=1.7, ratio=3.31, quality=marginal)
+04:13:57 [INFO] GW230927_153832: skymap S230927be RA=210.88 Dec=-85.34 90%R=15.0deg
+04:13:57 [INFO] GW230927_153832: no valid host galaxy posterior
+04:13:59 [INFO] GW231020_142947: skymap S231020ba RA=255.61 Dec=48.53 90%R=15.0deg
+04:13:59 [INFO] GW231020_142947: dark siren z=0.1082 (GLADE+/zcmb, 47/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 47}, post_ratio=4.0, ratio=2.46, quality=marginal)
+04:14:00 [INFO] GW231028_153006: skymap S231028bg RA=288.81 Dec=18.60 90%R=15.0deg
+04:14:00 [INFO] GW231028_153006: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:14:02 [INFO] GW231102_071736: skymap S231102w RA=167.70 Dec=14.94 90%R=15.0deg
+04:14:02 [INFO] GW231102_071736: dark siren z=0.2218 (GLADE+/zcmb, 35/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 35}, post_ratio=1.5, ratio=3.46, quality=marginal)
+04:14:03 [INFO] GW231108_125142: skymap S231108u RA=259.48 Dec=-65.98 90%R=15.0deg
+04:14:03 [INFO] GW231108_125142: dark siren z=0.2336 (GLADE+/zcmb, 43/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 43}, post_ratio=2.0, ratio=1.76, quality=marginal)
+04:14:05 [INFO] GW231123_135430: skymap S231123cg RA=116.19 Dec=36.80 90%R=15.0deg
+04:14:05 [INFO] GW231123_135430: dark siren z=0.1525 (GLADE+/zcmb, 44/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 44}, post_ratio=1.5, ratio=3.04, quality=marginal)
+04:14:07 [INFO] GW231206_233134: skymap S231206ca RA=233.79 Dec=-34.77 90%R=15.0deg
+04:14:07 [INFO] GW231206_233134: dark siren z=0.1471 (GLADE+/zcmb, 3/49 compatible/raw galaxies, catalogs={'GLADE+': 49, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 16}, post_ratio=1.0, ratio=4.59, quality=marginal)
+04:14:08 [INFO] GW231206_233901: skymap S231206cc RA=349.45 Dec=11.80 90%R=15.0deg
+04:14:08 [INFO] GW231206_233901: dark siren z=0.3713 (GLADE+/zcmb, 48/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 49}, post_ratio=1.2, ratio=0.75, quality=marginal)
+04:14:10 [INFO] GW231224_024321: skymap S231224e RA=37.33 Dec=-52.90 90%R=15.0deg
+04:14:10 [INFO] GW231224_024321: dark siren z=0.1460 (GLADE+/zcmb, 50/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.1, ratio=1.37, quality=marginal)
+04:14:13 [INFO] GW231226_101520: skymap S231226av RA=198.24 Dec=45.73 90%R=15.0deg
+04:14:13 [INFO] GW231226_101520: dark siren z=0.2036 (GLADE+/zcmb, 45/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=21.9, ratio=1.18, quality=candidate)
+04:14:14 [INFO] GW231231_154016: skymap S231231ag RA=222.19 Dec=-25.28 90%R=15.0deg
+04:14:14 [INFO] GW231231_154016: dark siren z=0.1832 (GLADE+/zcmb, 48/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 48}, post_ratio=1.0, ratio=1.21, quality=marginal)
+04:14:15 [INFO] GW240104_164932: skymap S240104bl RA=251.02 Dec=-23.32 90%R=15.0deg
+04:14:15 [INFO] GW240104_164932: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:14:18 [INFO] GW240413_022019: skymap S240413p RA=177.41 Dec=-6.80 90%R=15.0deg
+04:14:18 [INFO] GW240413_022019: dark siren z=0.0768 (GLADE+/zcmb, 48/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.1, ratio=1.64, quality=marginal)
+04:14:20 [INFO] GW240428_225440: skymap S240428dr RA=228.82 Dec=42.36 90%R=15.0deg
+04:14:20 [INFO] GW240428_225440: dark siren z=0.1006 (GLADE+/zcmb, 36/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 36}, post_ratio=5.6, ratio=1.82, quality=marginal)
+04:14:22 [INFO] GW240511_031507: skymap S240511i RA=216.78 Dec=-1.64 90%R=15.0deg
+04:14:22 [INFO] GW240511_031507: dark siren z=0.1331 (GLADE+/zcmb, 35/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 35}, post_ratio=713.0, ratio=3.18, quality=marginal)
+04:14:27 [INFO] GW240513_183302: skymap S240513ei RA=193.57 Dec=72.43 90%R=15.0deg
+04:14:27 [INFO] GW240513_183302: dark siren z=0.4061 (GLADE+/zcmb, 28/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 28}, post_ratio=2.1, ratio=1.02, quality=candidate)
+04:14:29 [INFO] GW240514_121713: skymap S240514x RA=105.82 Dec=-20.62 90%R=15.0deg
+04:14:29 [INFO] GW240514_121713: dark siren z=0.3913 (GLADE+/zcmb, 45/49 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 45}, post_ratio=2.3, ratio=1.23, quality=candidate)
+04:14:31 [INFO] GW240515_005301: skymap S240515m RA=338.10 Dec=55.11 90%R=15.0deg
+04:14:31 [INFO] GW240515_005301: dark siren z=0.2746 (GLADE+/zcmb, 27/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 27}, post_ratio=1.0, ratio=2.72, quality=marginal)
+04:14:37 [INFO] GW240615_113620: skymap S240615dg RA=348.00 Dec=62.58 90%R=15.0deg
+04:14:37 [INFO] GW240615_113620: dark siren z=0.0986 (GLADE+/zcmb, 50/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.0, ratio=3.45, quality=marginal)
+04:14:38 [INFO] GW240615_160735: skymap S240615ea RA=158.29 Dec=-52.80 90%R=15.0deg
+04:14:38 [INFO] GW240615_160735: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:14:43 [INFO] GW240621_195059: skymap S240621dy RA=240.43 Dec=68.42 90%R=15.0deg
+04:14:44 [INFO] GW240621_195059: no galaxy-catalog candidates found
+04:14:46 [INFO] GW240622_004008: skymap S240622h RA=311.57 Dec=43.80 90%R=15.0deg
+04:14:46 [INFO] GW240622_004008: dark siren z=0.1284 (GLADE+/zcmb, 48/49 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 48}, post_ratio=1.1, ratio=2.45, quality=marginal)
+04:14:48 [INFO] GW240629_145256: skymap S240629by RA=187.60 Dec=76.72 90%R=15.0deg
+04:14:48 [INFO] GW240629_145256: dark siren z=0.2287 (GLADE+/zcmb, 49/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 49}, post_ratio=1.0, ratio=1.13, quality=marginal)
+04:14:49 [INFO] GW240705_053215: skymap S240705at RA=235.81 Dec=-19.00 90%R=15.0deg
+04:14:49 [INFO] GW240705_053215: dark siren z=0.1720 (GLADE+/zcmb, 11/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 12}, post_ratio=316.2, ratio=4.47, quality=marginal)
+04:14:51 [INFO] GW240716_034900: skymap S240716b RA=48.69 Dec=4.48 90%R=15.0deg
+04:14:51 [INFO] GW240716_034900: dark siren z=0.0877 (GLADE+/zcmb, 1/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 1}, post_ratio=inf, ratio=4.65, quality=marginal)
+04:14:53 [INFO] GW240910_103535: skymap S240910ci RA=18.79 Dec=-48.63 90%R=15.0deg
+04:14:53 [INFO] GW240910_103535: dark siren z=0.0550 (GLADE+/zcmb, 42/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=210253635629173216.0, ratio=3.02, quality=marginal)
+04:14:58 [INFO] GW240915_001357: skymap S240915b RA=116.74 Dec=-36.05 90%R=15.0deg
+04:14:58 [INFO] GW240915_001357: dark siren z=0.0520 (GLADE+/zcmb, 29/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 33}, post_ratio=17625.5, ratio=3.98, quality=marginal)
+04:14:59 [INFO] GW240915_105151: skymap S240915bd RA=332.56 Dec=82.50 90%R=15.0deg
+04:14:59 [INFO] GW240915_105151: dark siren z=0.1160 (GLADE+/zcmb, 50/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.1, ratio=1.17, quality=marginal)
+04:15:04 [INFO] GW240919_061559: skymap S240919bn RA=56.75 Dec=69.33 90%R=15.0deg
+04:15:04 [INFO] GW240919_061559: dark siren z=0.3159 (GLADE+/zcmb, 47/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 47}, post_ratio=1.0, ratio=1.14, quality=marginal)
+04:15:05 [INFO] GW240920_073424: skymap S240920bz RA=236.58 Dec=61.28 90%R=15.0deg
+04:15:06 [INFO] GW240920_073424: dark siren z=0.3258 (GLADE+/zcmb, 49/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 49}, post_ratio=1.0, ratio=0.85, quality=marginal)
+04:15:08 [INFO] GW240920_124024: skymap S240920dw RA=28.14 Dec=48.09 90%R=15.0deg
+04:15:08 [INFO] GW240920_124024: dark siren z=0.1961 (GLADE+/zcmb, 48/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=119.2, ratio=1.14, quality=candidate)
+04:15:09 [INFO] GW240922_142106: skymap S240922df RA=324.43 Dec=-64.95 90%R=15.0deg
+04:15:09 [INFO] GW240922_142106: dark siren z=0.0730 (GLADE+/zcmb, 30/49 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 31}, post_ratio=1729.9, ratio=3.73, quality=marginal)
+04:15:11 [INFO] GW240923_204006: skymap S240923ct RA=260.51 Dec=38.59 90%R=15.0deg
+04:15:11 [INFO] GW240923_204006: dark siren z=0.3655 (GLADE+/zcmb, 21/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 22}, post_ratio=1.3, ratio=2.06, quality=marginal)
+04:15:16 [INFO] GW240925_005809: skymap S240925n RA=188.31 Dec=-14.00 90%R=15.0deg
+04:15:16 [INFO] GW240925_005809: dark siren z=0.0492 (GLADE+/zcmb, 48/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 48}, post_ratio=273845103964078425988041160609524302335955844515502905147461441804365028108629406908416.0, ratio=1.63, quality=marginal)
+04:15:18 [INFO] GW240930_035959: skymap S240930aa RA=258.79 Dec=25.28 90%R=15.0deg
+04:15:18 [INFO] GW240930_035959: dark siren z=0.2470 (GLADE+/zcmb, 49/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 49}, post_ratio=1.5, ratio=0.77, quality=marginal)
+04:15:20 [INFO] GW241006_015333: skymap S241006k RA=154.20 Dec=20.58 90%R=15.0deg
+04:15:20 [INFO] GW241006_015333: dark siren z=0.3945 (GLADE+/zcmb, 44/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 49}, post_ratio=11.9, ratio=0.87, quality=candidate)
+04:15:21 [INFO] GW241009_084816: skymap S241009an RA=84.73 Dec=-3.66 90%R=15.0deg
+04:15:21 [INFO] GW241009_084816: dark siren z=0.0598 (GLADE+/zcmb, 2/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 2}, post_ratio=2.7, ratio=4.23, quality=marginal)
+04:15:24 [INFO] GW241011_233834: skymap S241011k RA=229.44 Dec=-13.63 90%R=15.0deg
+04:15:24 [INFO] GW241011_233834: dark siren z=0.0644 (GLADE+/zcmb, 50/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=509.8, ratio=0.73, quality=candidate)
+04:15:29 [INFO] GW241102_124058: skymap S241102br RA=195.78 Dec=26.21 90%R=15.0deg
+04:15:29 [INFO] GW241102_124058: no galaxy-catalog candidates found
+04:15:30 [INFO] GW241102_144729: skymap S241102cy RA=303.10 Dec=-58.16 90%R=15.0deg
+04:15:30 [INFO] GW241102_144729: dark siren z=0.1768 (GLADE+/zcmb, 9/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 11}, post_ratio=353325.6, ratio=3.99, quality=marginal)
+04:15:32 [INFO] GW241111_111552: skymap S241111bn RA=210.20 Dec=69.05 90%R=15.0deg
+04:15:32 [INFO] GW241111_111552: dark siren z=0.1384 (GLADE+/zcmb, 42/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 46}, post_ratio=1.5, ratio=2.38, quality=marginal)
+04:15:33 [INFO] GW241113_163507: skymap S241113p RA=14.41 Dec=-21.38 90%R=15.0deg
+04:15:33 [INFO] GW241113_163507: dark siren z=0.2608 (GLADE+/zcmb, 49/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 49}, post_ratio=1.0, ratio=1.03, quality=marginal)
+04:15:35 [INFO] GW241114_235258: skymap S241114bi RA=189.84 Dec=8.54 90%R=15.0deg
+04:15:35 [INFO] GW241114_235258: dark siren z=0.1656 (GLADE+/zcmb, 50/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.3, ratio=1.00, quality=marginal)
+04:15:39 [INFO] GW241127_061008: skymap S241127aj RA=239.27 Dec=-43.90 90%R=15.0deg
+04:15:39 [INFO] GW241127_061008: no galaxy-catalog candidates found
+04:15:41 [INFO] GW241129_021832: skymap S241129aa RA=19.60 Dec=-33.51 90%R=15.0deg
+04:15:41 [INFO] GW241129_021832: no galaxy-catalog candidates found
+04:15:43 [INFO] GW241130_034908: skymap S241130n RA=331.26 Dec=30.17 90%R=15.0deg
+04:15:43 [INFO] GW241130_034908: dark siren z=0.2426 (GLADE+/zcmb, 38/49 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 38}, post_ratio=2.3, ratio=1.64, quality=marginal)
+04:15:44 [INFO] GW241210_060606: skymap S241210cw RA=190.65 Dec=56.73 90%R=15.0deg
+04:15:44 [INFO] GW241210_060606: dark siren z=0.4080 (GLADE+/zcmb, 50/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 50}, post_ratio=1.2, ratio=1.17, quality=marginal)
+04:15:46 [INFO] GW241225_042553: skymap S241225c RA=58.39 Dec=67.75 90%R=15.0deg
+04:15:46 [INFO] GW241225_042553: dark siren z=0.5126 (GLADE+/zcmb, 1/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 1}, post_ratio=inf, ratio=0.23, quality=marginal)
+04:15:48 [INFO] GW241225_082815: skymap S241225v RA=342.74 Dec=-77.82 90%R=15.0deg
+04:15:48 [INFO] GW241225_082815: no galaxy candidates pass broad d_L window (50 raw candidates)
+04:15:49 [INFO] GW241230_233618: skymap S241230ev RA=97.92 Dec=77.00 90%R=15.0deg
+04:15:49 [INFO] GW241230_233618: dark siren z=0.1322 (GLADE+/zcmb, 24/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 24}, post_ratio=2.0, ratio=4.35, quality=marginal)
+04:15:51 [INFO] GW241231_054133: skymap S241231bg RA=154.00 Dec=74.70 90%R=15.0deg
+04:15:51 [INFO] GW241231_054133: dark siren z=0.2088 (GLADE+/zcmb, 44/49 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 49, 'ned_radius_deg': 0.05, 'distance_window_compatible': 46}, post_ratio=2.1, ratio=0.89, quality=candidate)
+04:15:53 [INFO] GW250104_015122: skymap S250104v RA=110.62 Dec=67.93 90%R=15.0deg
+04:15:53 [INFO] GW250104_015122: dark siren z=0.3601 (GLADE+/zcmb, 17/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 17}, post_ratio=1.0, ratio=2.51, quality=marginal)
+04:15:55 [INFO] GW250109_010541: skymap S250109f RA=356.86 Dec=70.26 90%R=15.0deg
+04:15:55 [INFO] GW250109_010541: dark siren z=0.1992 (GLADE+/zcmb, 20/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 20}, post_ratio=15.2, ratio=3.49, quality=marginal)
+04:16:00 [INFO] GW250114_082203: skymap S250114ax RA=332.36 Dec=51.69 90%R=15.0deg
+04:16:00 [INFO] GW250114_082203: no galaxy-catalog candidates found
+04:16:02 [INFO] GW250118_170523: skymap S250118dp RA=80.24 Dec=11.72 90%R=15.0deg
+04:16:02 [INFO] GW250118_170523: dark siren z=0.3872 (GLADE+/zcmb, 42/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 42}, post_ratio=6.3, ratio=0.92, quality=candidate)
+04:16:03 [INFO] GW250119_025138: skymap S250119ag RA=322.45 Dec=45.88 90%R=15.0deg
+04:16:03 [INFO] GW250119_025138: dark siren z=0.2018 (GLADE+/zcmb, 33/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 33}, post_ratio=1.1, ratio=3.14, quality=marginal)
+04:16:08 [INFO] GW250119_190238: skymap S250119cv RA=66.97 Dec=10.83 90%R=15.0deg
+04:16:08 [INFO] GW250119_190238: dark siren z=0.0783 (GLADE+/zcmb, 43/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 43}, post_ratio=307912988963159450008652562485707667453246676181387837440.0, ratio=0.88, quality=candidate)
+04:16:10 [INFO] GW250207_115645: skymap S250207bg RA=168.35 Dec=40.42 90%R=15.0deg
+04:16:10 [INFO] GW250207_115645: dark siren z=0.1178 (GLADE+/zcmb, 16/50 compatible/raw galaxies, catalogs={'GLADE+': 50, 'NED': 0, 'DESI_DR1_local': 0, 'merged_unique': 50, 'ned_radius_deg': 0.05, 'distance_window_compatible': 16}, post_ratio=60.0, ratio=0.34, quality=marginal)
+04:16:10 [INFO] Bright sirens: 1
+04:16:10 [INFO] Dark sirens attempted/failed/succeeded: 109/33/76
+04:16:10 [INFO] Events with independent z: 77/77
+04:16:10 [SUCCESS] 
+[STEP 02] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_02_independent_redshifts.json
+04:16:10 [SUCCESS] Completed step_02_independent_redshifts.py in 275.5s
+04:16:10 [INFO] ======================================================================
+04:16:10 [INFO] RUNNING: step_03_compute_dl_gr.py
+04:16:10 [INFO] DESC:   Extract GR luminosity distances from LVK posteriors
+04:16:10 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_03_compute_dl_gr.log
+04:16:10 [INFO] ======================================================================
+04:16:10 [PROCESS] [STEP 03] Computing GR luminosity distances...
+04:16:10 [INFO] Filtered events: 110
+04:16:10 [INFO] Events with d_L: 110
+04:16:10 [INFO] Events without d_L: 0
+04:16:10 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+04:16:10 [SUCCESS] Completed step_03_compute_dl_gr.py in 0.1s
+04:16:10 [INFO] ======================================================================
+04:16:10 [INFO] RUNNING: step_04_compute_dl_tep.py
+04:16:10 [INFO] DESC:   Compute locked TEP conformal scaling and matter-frame corrected distances
+04:16:10 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_04_compute_dl_tep.log
+04:16:10 [INFO] ======================================================================
+04:16:11 [PROCESS] [STEP 04] Computing TEP luminosity distances...
+04:16:11 [INFO] Total events: 110
+04:16:11 [INFO] Events with TEP scaling applied: 77
+04:16:11 [INFO] A(z=0) = 1.013085
+04:16:11 [INFO] A(z) mean = 1.015485, range [1.013206, 1.019858]
+04:16:11 [INFO] φ_0 = -0.013, n = 1.0
+04:16:11 [INFO] TEP prediction: distance bias grows with redshift
+04:16:11 [SUCCESS] 
+[STEP 04] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json
+04:16:11 [SUCCESS] Completed step_04_compute_dl_tep.py in 0.4s
+04:16:11 [INFO] ======================================================================
+04:16:11 [INFO] RUNNING: step_05_hubble_diagram.py
+04:16:11 [INFO] DESC:   Construct Hubble diagram data with ΛCDM, raw, and TEP-corrected distances
+04:16:11 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_05_hubble_diagram.log
+04:16:11 [INFO] ======================================================================
+04:16:11 [PROCESS] [STEP 05] Constructing Hubble diagram data...
+04:16:11 [INFO] Events with GR d_L+z: 77
+04:16:11 [INFO] Events with TEP d_L+z: 77
+04:16:11 [SUCCESS] 
+[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
+04:16:11 [SUCCESS] Completed step_05_hubble_diagram.py in 0.0s
+04:16:11 [INFO] ======================================================================
+04:16:11 [INFO] RUNNING: step_06_h0_reconciliation.py
+04:16:11 [INFO] DESC:   Compute H_0 from TEP-adjusted sirens and test CMB alignment
+04:16:11 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_06_h0_reconciliation.log
+04:16:11 [INFO] ======================================================================
+04:16:11 [PROCESS] [STEP 06] Testing TEP distance-redshift relation (independent redshifts)...
+04:16:11 [INFO] Using 15 candidate-quality events for H0 fit (62 marginal-quality events excluded)
+04:17:09 [INFO] Running MCMC: 32 walkers x 2000 steps...
+04:17:09 [INFO] Events used: 15
+04:17:09 [INFO] ΛCDM best-fit H0: 81.30 km/s/Mpc (chi2=5.56)
+04:17:09 [INFO] TEP (lab-fixed)  H0: 82.50 km/s/Mpc (chi2=5.53)
+04:17:09 [INFO] TEP (joint opt)   H0: 88.11, phi0=-0.05000, n=3.00 (chi2=5.15)
+04:17:09 [INFO] Host-marginalized diagnostic: ΛCDM H0=80.50, TEP H0=81.90, Δ(-2lnL)=+0.037
+04:17:09 [INFO] TEP posterior mean H0: 82.65 +/- 7.04, phi0=-0.00218 +/- 0.02889, n=1.50 +/- 0.87
+04:17:09 [INFO] phi0 68% CI: [-0.03519, 0.03198]
+04:17:09 [INFO] n 68% CI: [0.48, 2.51]
+04:17:09 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.031
+04:17:09 [INFO] Δchi2 (ΛCDM - TEP joint): +0.411
+04:17:09 [SUCCESS] 
+[STEP 06] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06_h0_reconciliation.json
+04:17:10 [SUCCESS] Completed step_06_h0_reconciliation.py in 58.7s
+04:17:10 [INFO] ======================================================================
+04:17:10 [INFO] RUNNING: step_07_statistical_tests.py
+04:17:10 [INFO] DESC:   Goodness-of-fit, tension metrics, and model comparison
+04:17:10 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_07_statistical_tests.log
+04:17:10 [INFO] ======================================================================
+04:17:10 [PROCESS] [STEP 07] Computing statistical tests...
+04:17:23 [INFO] Events with d_L and z: 77; candidate-quality events used for diagnostics: 15
+04:17:23 [INFO] ΛCDM:          H0=81.30, chi2=5.557, red_chi2=0.397
+04:17:23 [INFO] TEP lab-fixed:  H0=82.50, chi2=5.526, red_chi2=0.395
+04:17:23 [INFO] TEP joint:      H0=88.11, phi0=-0.0500, n=3.00, chi2=5.146, red_chi2=0.429
+04:17:23 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.031
+04:17:23 [INFO] Δchi2 (ΛCDM - TEP joint): +0.411
+04:17:23 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.031  (Inconclusive (|ΔBIC| < 2))
+04:17:23 [INFO] ΔBIC  (ΛCDM - TEP joint): -5.005  (Positive evidence for ΛCDM)
+04:17:23 [SUCCESS] 
+[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
+04:17:23 [SUCCESS] Completed step_07_statistical_tests.py in 13.6s
+04:17:23 [INFO] ======================================================================
+04:17:23 [INFO] RUNNING: step_08_synthetic_injections.py
+04:17:23 [INFO] DESC:   Synthetic injection test: recovery and false-positive calibration
+04:17:23 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_08_synthetic_injections.log
+04:17:23 [INFO] ======================================================================
+04:17:23 [PROCESS] [STEP 08] Running synthetic injection tests...
+04:17:43 [INFO] Synthetic injection tests complete for 4 amplitudes
+04:17:43 [INFO] Null (phi0=0) false-positive rate (Δχ²>2): 0.000
+04:17:43 [INFO] Lab-convention (phi0=-0.013) TEP recovery rate (Δχ²>2): 0.000
+04:17:43 [SUCCESS] 
+[STEP 08] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08_synthetic_injections.json
+04:17:43 [SUCCESS] Completed step_08_synthetic_injections.py in 20.1s
+04:17:43 [INFO] ======================================================================
+04:17:43 [INFO] RUNNING: step_08_pipeline_audit.py
+04:17:43 [INFO] DESC:   Pipeline audit: verify execution integrity and output consistency
+04:17:43 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_08_pipeline_audit.log
+04:17:43 [INFO] ======================================================================
+04:17:43 [PROCESS] [STEP 08] Running pipeline audit...
+04:17:43 [SUCCESS] 
+[STEP 08] Audit complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08_pipeline_audit.json
+04:17:43 [INFO]            11 step outputs verified.
+04:17:43 [INFO]            11 script hashes recorded.
+04:17:43 [SUCCESS] Completed step_08_pipeline_audit.py in 0.1s
+04:17:43 [INFO] ======================================================================
+04:17:43 [INFO] RUNNING: step_09_generate_figures.py
+04:17:43 [INFO] DESC:   Generate manuscript figures from real pipeline outputs
+04:17:43 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_09_generate_figures.log
+04:17:43 [INFO] ======================================================================
+04:17:44 [PROCESS] [STEP 09] Generating manuscript figures...
+04:17:44 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+04:17:44 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+04:17:44 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+04:17:44 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+04:17:45 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+04:17:46 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+04:17:46 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+04:17:46 [SUCCESS]   [FIG 8] Host-prior ablation plotted -> fig_08_host_prior_ablation.png
+04:17:46 [SUCCESS] 
+[STEP 09] Complete. 8 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+04:17:46 [SUCCESS] Completed step_09_generate_figures.py in 2.8s
+04:17:46 [PROCESS] ======================================================================
+04:17:46 [PROCESS] PIPELINE COMPLETE
+04:17:46 [PROCESS] ======================================================================
+04:17:46 [INFO] Steps completed/skipped successfully: 11/11
+04:17:46 [INFO] Steps executed in this run: 11
+04:17:46 [INFO] Summary: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/pipeline_summary.json
+04:17:46 [INFO] Results saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+04:17:46 [INFO] Figures saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+04:17:46 [INFO] Logs saved to:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs

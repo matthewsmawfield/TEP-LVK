@@ -1,0 +1,16 @@
+[
+  {
+    "name": "WISEA J011836.26-333053.2",
+    "catalog": "NED",
+    "ra_deg": 19.65111,
+    "dec_deg": -33.51479,
+    "redshift": 0.019554,
+    "redshift_err": 0.001,
+    "redshift_source": "NED_redshift",
+    "redshift_kind": "ned_spectroscopic_or_literature",
+    "object_type": "G",
+    "magnitude_filter": "15.3b",
+    "angular_sep_deg": 0.043199638376776345,
+    "dist_mpc": null
+  }
+]

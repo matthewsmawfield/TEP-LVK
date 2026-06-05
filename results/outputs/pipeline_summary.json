@@ -1,38 +1,39 @@
 {
   "project": "TEP-LVK",
-  "paper": 21,
-  "codename": "Cascina",
-  "timestamp": "2026-05-29T19:19:58.183380",
-  "total_steps": 10,
-  "completed": 10,
+  "paper": 22,
+  "codename": "Harare",
+  "timestamp": "2026-06-04T19:42:36.758488",
+  "total_steps": 11,
+  "completed": 11,
+  "executed_successfully": 11,
   "results": [
     {
       "step": "step_00_download_gwtc5_catalog.py",
-      "status": "ok (2.8s)",
+      "status": "ok (12.3s)",
       "index": 0,
       "success": true
     },
     {
       "step": "step_01_precision_filtering.py",
-      "status": "ok (0.1s)",
+      "status": "ok (0.2s)",
       "index": 1,
       "success": true
     },
     {
-      "step": "step_02_standard_siren_calibration.py",
-      "status": "ok (1.1s)",
+      "step": "step_02_independent_redshifts.py",
+      "status": "ok (285.9s)",
       "index": 2,
       "success": true
     },
     {
       "step": "step_03_compute_dl_gr.py",
-      "status": "ok (0.1s)",
+      "status": "ok (0.3s)",
       "index": 3,
       "success": true
     },
     {
       "step": "step_04_compute_dl_tep.py",
-      "status": "ok (0.5s)",
+      "status": "ok (0.4s)",
       "index": 4,
       "success": true
     },
@@ -44,26 +45,32 @@
     },
     {
       "step": "step_06_h0_reconciliation.py",
-      "status": "ok (32.8s)",
+      "status": "ok (5.3s)",
       "index": 6,
       "success": true
     },
     {
       "step": "step_07_statistical_tests.py",
-      "status": "ok (0.2s)",
+      "status": "ok (0.1s)",
       "index": 7,
       "success": true
     },
     {
-      "step": "step_08_pipeline_audit.py",
-      "status": "ok (0.2s)",
+      "step": "step_08_synthetic_injections.py",
+      "status": "ok (80.2s)",
       "index": 8,
       "success": true
     },
     {
       "step": "step_09_generate_figures.py",
-      "status": "ok (10.4s)",
+      "status": "ok (13.8s)",
       "index": 9,
+      "success": true
+    },
+    {
+      "step": "step_10_pipeline_audit.py",
+      "status": "ok (0.5s)",
+      "index": 10,
       "success": true
     }
   ]

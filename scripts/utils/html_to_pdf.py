@@ -26,8 +26,7 @@ import json
 import logging
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Union
-from urllib.parse import urljoin
+from typing import Dict, Optional, Union
 
 from playwright.async_api import async_playwright
 
@@ -196,27 +195,27 @@ class HTMLToPDFConverter:
             # Additional check for dynamic content completion
             try:
                 # Wait for the loading indicator to disappear (if present)
-                loading_hidden = await page.wait_for_function(
+                await page.wait_for_function(
                     "() => { const loading = document.getElementById('loading'); return !loading || loading.style.display === 'none' || loading.offsetParent === null; }",
                     timeout=30000
                 )
                 logger.info("Loading indicator hidden, content should be ready")
-            except:
+            except Exception:
                 logger.warning("Could not detect loading indicator state, proceeding anyway")
             
             # Final check for content presence
             try:
-                content_ready = await page.wait_for_function(
+                await page.wait_for_function(
                     "() => { const content = document.getElementById('content'); return content && content.children.length > 0; }",
                     timeout=10000
                 )
                 logger.info("Content container has content loaded")
-            except:
+            except Exception:
                 logger.warning("Could not verify content loading, proceeding anyway")
             
             # Wait specifically for images to load
             try:
-                images_loaded = await page.wait_for_function(
+                await page.wait_for_function(
                     """() => {
                         const images = document.querySelectorAll('img');
                         if (images.length === 0) return true;
@@ -226,14 +225,14 @@ class HTMLToPDFConverter:
                     }""",
                     timeout=15000
                 )
-                logger.info(f"All images loaded successfully")
-            except:
+                logger.info("All images loaded successfully")
+            except Exception:
                 logger.warning("Could not verify all images loaded, proceeding anyway")
                 # Log how many images we found
                 try:
                     image_count = await page.evaluate("document.querySelectorAll('img').length")
                     logger.info(f"Found {image_count} images in document")
-                except:
+                except Exception:
                     pass
             
             # Configure PDF options
@@ -481,7 +480,7 @@ Examples:
         
         if success:
             output_size = Path(args.output).stat().st_size / (1024 * 1024)
-            logger.info(f"✅ Conversion completed successfully")
+            logger.info("✅ Conversion completed successfully")
             logger.info(f"📄 Output: {args.output} ({output_size:.1f} MB)")
             return 0
         else:

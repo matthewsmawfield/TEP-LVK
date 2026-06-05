@@ -71,10 +71,10 @@ def main():
     # k = number of free parameters
     # ΛCDM: k=1 (H0)
     # TEP lab-fixed: k=1 (H0; phi_0 and n fixed)
-    # TEP joint: k=3 (H0, phi_0, n)
+    # TEP joint: k=4 (H0, phi_0, n, beta)
     k_lcdm = 1
     k_tep_fixed = 1
-    k_tep_joint = 3
+    k_tep_joint = 4
 
     lnN = np.log(n_events)
 

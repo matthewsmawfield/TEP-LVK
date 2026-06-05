@@ -2,7 +2,7 @@
   "step": "01",
   "title": "Precision Filtering",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-05-29T16:19:12Z",
+  "timestamp_utc": "2026-06-04T23:07:20Z",
   "filters": {
     "snr_min": 12.0,
     "far_max_per_yr": 1.0,
@@ -10,16 +10,396 @@
     "note": "Filtering thresholds for high-confidence events"
   },
   "events": {
-    "total": 161,
-    "with_snr": 161,
-    "passed_filters": 45,
+    "total": 246,
+    "with_snr": 246,
+    "passed_filters": 83,
     "rejected_breakdown": {
-      "low_snr": 116,
+      "low_snr": 163,
       "high_far": 0,
       "low_pastro": 0,
       "missing_snr": 0
     },
     "filtered_events": [
+      {
+        "event_name": "GW150914-v3",
+        "commonName": "GW150914",
+        "GPS": 1126259462.4,
+        "snr": 25.2,
+        "far": 1e-07,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW151226-v2",
+        "commonName": "GW151226",
+        "GPS": 1135136350.6,
+        "snr": 13.1,
+        "far": 1e-07,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW170104-v2",
+        "commonName": "GW170104",
+        "GPS": 1167559936.6,
+        "snr": 13.0,
+        "far": 1e-07,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW170608-v3",
+        "commonName": "GW170608",
+        "GPS": 1180922494.5,
+        "snr": 15.4,
+        "far": 1e-07,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW170809-v1",
+        "commonName": "GW170809",
+        "GPS": 1186302519.8,
+        "snr": 12.4,
+        "far": 1e-07,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW170814-v3",
+        "commonName": "GW170814",
+        "GPS": 1186741861.5,
+        "snr": 17.2,
+        "far": 1e-07,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW170817-v3",
+        "commonName": "GW170817",
+        "GPS": 1187008882.4,
+        "snr": 33.0,
+        "far": 1e-07,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190408_181802-v1",
+        "commonName": "GW190408_181802",
+        "GPS": 1238782700.3,
+        "snr": 14.79290708414002,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190412-v3",
+        "commonName": "GW190412",
+        "GPS": 1239082262.2,
+        "snr": 19.674587670393503,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190425-v2",
+        "commonName": "GW190425",
+        "GPS": 1240215503.0,
+        "snr": 13.02922972476558,
+        "far": 0.000751854698112682,
+        "p_astro": null,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190503_185404-v1",
+        "commonName": "GW190503_185404",
+        "GPS": 1240944862.3,
+        "snr": 12.20867275049248,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190512_180714-v1",
+        "commonName": "GW190512_180714",
+        "GPS": 1241719652.4,
+        "snr": 12.26449406234808,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190513_205428-v1",
+        "commonName": "GW190513_205428",
+        "GPS": 1241816086.8,
+        "snr": 12.28987773592599,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190519_153544-v1",
+        "commonName": "GW190519_153544",
+        "GPS": 1242315362.4,
+        "snr": 13.952630576346527,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190521-v3",
+        "commonName": "GW190521",
+        "GPS": 1242442967.4,
+        "snr": 14.376046048896756,
+        "far": 0.0002039635028,
+        "p_astro": 0.999624,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190521_074359-v1",
+        "commonName": "GW190521_074359",
+        "GPS": 1242459857.5,
+        "snr": 24.67251912553722,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190602_175927-v1",
+        "commonName": "GW190602_175927",
+        "GPS": 1243533585.1,
+        "snr": 12.13087548611321,
+        "far": 1.1478437256536947e-05,
+        "p_astro": 0.999994,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190630_185205-v1",
+        "commonName": "GW190630_185205",
+        "GPS": 1245955943.2,
+        "snr": 15.64051208963232,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190706_222641-v1",
+        "commonName": "GW190706_222641",
+        "GPS": 1246487219.3,
+        "snr": 12.653616083950073,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190707_093326-v1",
+        "commonName": "GW190707_093326",
+        "GPS": 1246527224.2,
+        "snr": 12.97817936002082,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190708_232457-v1",
+        "commonName": "GW190708_232457",
+        "GPS": 1246663515.4,
+        "snr": 13.07130069939341,
+        "far": 2.8252506364808675e-05,
+        "p_astro": 0.999988,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190727_060333-v1",
+        "commonName": "GW190727_060333",
+        "GPS": 1248242632.0,
+        "snr": 12.29941092425987,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190728_064510-v1",
+        "commonName": "GW190728_064510",
+        "GPS": 1248331528.5,
+        "snr": 13.64274847591606,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190814-v2",
+        "commonName": "GW190814",
+        "GPS": 1249852257.0,
+        "snr": 22.17523325999954,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190828_063405-v1",
+        "commonName": "GW190828_063405",
+        "GPS": 1251009263.8,
+        "snr": 16.629603122143354,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190910_112807-v1",
+        "commonName": "GW190910_112807",
+        "GPS": 1252150105.3,
+        "snr": 13.41737344451953,
+        "far": 1.8852694587530696e-05,
+        "p_astro": 0.999988,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190915_235702-v1",
+        "commonName": "GW190915_235702",
+        "GPS": 1252627040.7,
+        "snr": 13.07209167194663,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW190924_021846-v1",
+        "commonName": "GW190924_021846",
+        "GPS": 1253326744.8,
+        "snr": 13.15903752184739,
+        "far": 1e-05,
+        "p_astro": 1.0,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW191109_010717-v1",
+        "commonName": "GW191109_010717",
+        "GPS": 1257296855.2,
+        "snr": 17.3,
+        "far": 0.00018,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW191129_134029-v1",
+        "commonName": "GW191129_134029",
+        "GPS": 1259070047.1,
+        "snr": 13.1,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW191204_171526-v1",
+        "commonName": "GW191204_171526",
+        "GPS": 1259514944.0,
+        "snr": 17.4,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW191216_213338-v1",
+        "commonName": "GW191216_213338",
+        "GPS": 1260567236.4,
+        "snr": 18.6,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW191222_033537-v1",
+        "commonName": "GW191222_033537",
+        "GPS": 1261020955.1,
+        "snr": 12.5,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW200112_155838-v1",
+        "commonName": "GW200112_155838",
+        "GPS": 1262879936.0,
+        "snr": 19.8,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW200129_065458-v1",
+        "commonName": "GW200129_065458",
+        "GPS": 1264316116.4,
+        "snr": 26.8,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW200224_222234-v1",
+        "commonName": "GW200224_222234",
+        "GPS": 1266618172.4,
+        "snr": 20.0,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW200225_060421-v1",
+        "commonName": "GW200225_060421",
+        "GPS": 1266645879.3,
+        "snr": 12.5,
+        "far": 1.1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW200311_115853-v1",
+        "commonName": "GW200311_115853",
+        "GPS": 1267963151.3,
+        "snr": 17.8,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
       {
         "event_name": "GW240413_022019-v1",
         "commonName": "GW240413_022019",
@@ -472,5 +852,5 @@
       }
     ]
   },
-  "note": "Applied SNR > 12.0, FAR < 1.0/yr, p_astro > 0.9 to 161 GWTC-5.0 events. 45 events passed."
+  "note": "Applied SNR > 12.0, FAR < 1.0/yr, p_astro > 0.9 to 246 combined GWTC events. 83 events passed."
 }

@@ -1,17 +1,19 @@
-# Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog
+# Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-**Author:** Matthew Lukin Smawfield  
-**Version:** v0.1 (Cascina)  
-**First published:** 29 May 2026  
-**Status:** Preprint (Open for Collaboration)  
-**Website:** [https://matthewsmawfield.github.io/TEP-LVK/](https://matthewsmawfield.github.io/TEP-LVK/)  
-**Paper Series:** TEP Series: Paper 21 (Cosmological Scaling)
+**Author:** Matthew Lukin Smawfield
+**Version:** v0.1 (Harare)
+**First published:** 29 May 2026
+**Status:** Preprint (Open for Collaboration)
+**Website:** [https://matthewsmawfield.github.io/TEP-LVK/](https://matthewsmawfield.github.io/TEP-LVK/)
+**Paper Series:** TEP Series: Paper 22 (Bi-Metric GW Propagation)
 
 ## Abstract
 
-The May 2026 release of the LVK GWTC-5.0 catalog introduces highly precise gravitational-wave observations that serve as direct, independent cosmological distance indicators. The ongoing 5σ Hubble Tension between local distance ladder measurements (H_0 ≈ 73 km/s/Mpc) and early-universe CMB data (H_0 ≈ 67.4 km/s/Mpc) remains unresolved within standard ΛCDM cosmology. Under the Temporal Equivalence Principle (TEP), gravitational waves travel along the unscaled Einstein metric while electromagnetic emissions and atomic clocks couple to the disformally scaled matter metric. Applying the locked 2025 TEP conformal scaling factors to the GWTC-5.0 dataset systematically shifts inferred luminosity distances, natively reconciling the local and high-redshift H_0 calculations without invoking dark energy.
+The May 2026 release of the LVK GWTC-5.0 catalog expands the public gravitational-wave standard-siren sample. The ongoing Hubble Tension between local distance ladder measurements (H_0 ≈ 73 km/s/Mpc) and early-universe CMB data (H_0 ≈ 67.4 km/s/Mpc) remains unresolved within standard ΛCDM cosmology. Under the Temporal Equivalence Principle (TEP), gravitational waves and matter-frame electromagnetic observations need not share a single effective distance-redshift mapping. This repository tests the locked 2025 TEP conformal scaling against combined GWTC catalogs using independent bright-siren redshifts and merged GLADE+/NED/GraceDB dark-siren host association.
+
+Current corrected result: with event-level GW distance uncertainties propagated and the H_0 fit restricted to 9 candidate-quality host associations from 39 independent-redshift events, the single-host fit gives ΛCDM H_0 = 76.2 km/s/Mpc and lab-fixed TEP H_0 = 77.4 km/s/Mpc. The lab-fixed endpoint-only model gives a tiny fit-statistic improvement (Δχ² = ΔBIC = +0.010), but it shifts H_0 farther from both SH0ES and Planck under the current β = -1 convention because the GW-only best fits already sit above both external baselines. Bootstrap resampling gives TEP lower χ² in 70.9% of resamples; leave-one-out tests give TEP lower χ² in 88.9% of omissions. The redshift split is mixed and very small (low z Δχ² = -0.0009, high z Δχ² = +0.0001), so the present candidate subset is not yet resolving the predicted redshift-growth signature. A bound-sensitivity audit shows the joint TEP fit remains constrained by the current φ_0/n bounds: endpoint-only current bounds give Δχ² = +0.085, while the TEP-C0 Jordan-frame distance integral gives Δχ² = +0.081. The host-marginalized dark-siren diagnostic now evaluates both endpoint TEP and TEP-C0; the sky-prior retained-host likelihood gives Δ(-2 ln L) = +0.026 for endpoint TEP and +0.024 for TEP-C0, with all six retained-host priors directionally favoring TEP. This is an internally reproducible sensitivity diagnostic, not a detection or Hubble-tension resolution.
 
 ## Key Research Questions
 
@@ -24,7 +26,7 @@ The May 2026 release of the LVK GWTC-5.0 catalog introduces highly precise gravi
 ```text
 TEP-LVK/
 ├── data/
-│   ├── raw/                 # GWTC-5.0 HDF5 posterior samples, GLADE+ catalog
+│   ├── raw/                 # GWOSC JSON cache, skymaps, GLADE+/NED cache products
 │   └── interim/             # Pipeline intermediates
 ├── logs/                    # Step execution logs
 ├── manuscripts/             # Generated markdown (from site build)
@@ -34,6 +36,8 @@ TEP-LVK/
 ├── scripts/
 │   ├── steps/               # Numbered analysis pipeline
 │   │   └── run_all_steps.py
+│   ├── core/                # TEP canonical definitions (synced from TEP repo)
+│   ├── dark_siren.py        # GW host-galaxy association (LVK-specific)
 │   └── utils/               # Shared utilities
 ├── site/
 │   └── components/          # HTML source of truth for manuscript
@@ -56,29 +60,45 @@ pip install -r requirements.txt
 ## Reproduction Pipeline
 
 ```bash
-# Full pipeline (steps 00–11, 12 total)
+# Full pipeline (steps 00–09, 11 total; includes synthetic-injection sensitivity calibration)
 python scripts/steps/run_all_steps.py
 
 # Build manuscript from HTML components (static site + markdown)
 cd site && npm ci && npm run build
-# Output: 21-TEP-LVK-v0.1-Cascina.md (repo root and manuscripts/)
+# Output: 22-TEP-LVK-v0.1-Harare.md (repo root and manuscripts/)
 
 # Generate PDF (requires playwright: pip install playwright && playwright install chromium)
 python scripts/generate_site_pdf.py --quality high --wait-time 5
-# Output: site/public/docs/21-TEP-LVK-v0.1-Cascina.pdf and repo root copy
+# Output: site/public/docs/22-TEP-LVK-v0.1-Harare.pdf and repo root copy
 
 # Deploy static site
 ./deploy.sh
 ```
 
+## Evidence-Strengthening Hooks
+
+The dark-siren pipeline can use deeper real redshift catalogs when local subsets
+are available. To include a DESI DR1 spectroscopic subset, provide a CSV/TSV/JSON
+file with RA/Dec and `Z` columns:
+
+```bash
+TEP_DESI_LOCAL_CATALOG=/path/to/desi_dr1_subset.csv python scripts/steps/step_02_independent_redshifts.py
+```
+
+Step 06 now reports host-prior ablations (`uniform`, `sky`, `distance`,
+`luminosity`, `sky_distance`, `sky_luminosity`) and a posterior-sample-aware
+likelihood path. Event records may include `d_L_samples_Mpc` or a
+`posterior_samples_file`; otherwise the diagnostic falls back to deterministic
+distance-uncertainty samples from the catalog summary.
+
 ## Citation
 
 ```bibtex
 @article{tep_lvk_paper,
-  title={Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog},
+  title={Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation},
   author={Smawfield, Matthew Lukin},
   year={2026},
-  note={Preprint v0.1 (Cascina)},
+  note={Preprint v0.1 (Harare)},
   url={https://github.com/matthewsmawfield/TEP-LVK}
 }
 ```

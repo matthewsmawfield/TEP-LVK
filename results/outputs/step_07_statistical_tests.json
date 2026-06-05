@@ -2,51 +2,51 @@
   "step": "07",
   "title": "Statistical Tests \u2014 Model Comparison",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-05-29T16:19:47Z",
-  "events_used": 45,
+  "timestamp_utc": "2026-06-05T13:28:36Z",
+  "events_used": 83,
   "goodness_of_fit": {
     "lcdm": {
-      "chi2": 0.9550478582474986,
-      "reduced_chi2": 0.021705633141988603,
-      "best_fit_h0": 67.9,
+      "chi2": 50.81379818384831,
+      "reduced_chi2": 0.6196804656566868,
+      "best_fit_h0": 63.2,
       "k": 1
     },
     "tep_lab_fixed": {
-      "chi2": 1.1258330957773166,
-      "reduced_chi2": 0.02558711581312083,
-      "best_fit_h0": 65.6,
+      "chi2": 50.95360172983974,
+      "reduced_chi2": 0.6213853869492652,
+      "best_fit_h0": 64.2,
       "k": 1
     },
     "tep_joint": {
-      "chi2": 1.3503965576876658,
-      "reduced_chi2": 0.03215229899256347,
-      "best_fit_h0": 64.65085059769496,
-      "best_fit_phi0": -0.01942460055644534,
-      "best_fit_n": 1.1334378386911808,
-      "k": 3
+      "chi2": 50.398354091668224,
+      "reduced_chi2": 0.6299794261458528,
+      "best_fit_h0": 61.123901754095705,
+      "best_fit_phi0": -0.025015479697107813,
+      "best_fit_n": 1.4952766168835792,
+      "k": 4
     }
   },
   "model_comparison": {
-    "delta_chi2_lab_fixed": -0.170785237529818,
-    "delta_chi2_joint": -0.39534869944016715,
-    "delta_bic_lab_fixed": -0.17078523752981845,
-    "delta_bic_joint": -8.008673678980806,
+    "delta_chi2_lab_fixed": -0.13980354599142686,
+    "delta_chi2_joint": 0.4154440921800884,
+    "delta_bic_lab_fixed": -0.13980354599142686,
+    "delta_bic_joint": -12.841077731209715,
     "evidence_lab_fixed": "Inconclusive (|\u0394BIC| < 2)",
-    "evidence_joint": "Strong evidence for \u039bCDM",
+    "evidence_joint": "Very strong evidence for \u039bCDM",
     "parameter_counts": {
       "lcdm": 1,
       "tep_lab_fixed": 1,
-      "tep_joint": 3
+      "tep_joint": 4
     },
-    "bic_penalty_note": "BIC penalty for extra parameters: TEP joint pays 2 extra parameters \u00d7 ln(N=45) = 7.61 chi2 units. A model must improve chi2 by more than this to be preferred."
+    "bic_penalty_note": "BIC penalty for extra parameters: TEP joint pays 3 extra parameters \u00d7 ln(N=83) = 13.26 chi2 units. A model must improve chi2 by more than this to be preferred."
   },
   "lab_vs_cosmo_crosscheck": {
     "lab_phi0": -0.013,
-    "gw_fitted_phi0": -0.01942460055644534,
+    "gw_fitted_phi0": -0.025015479697107813,
     "lab_n": 1.0,
-    "gw_fitted_n": 1.1334378386911808,
-    "phi0_difference": -0.006424600556445342,
-    "n_difference": 0.13343783869118075
+    "gw_fitted_n": 1.4952766168835792,
+    "phi0_difference": -0.012015479697107813,
+    "n_difference": 0.49527661688357916
   },
   "implications": {
     "if_tep_preferred": "Positive \u0394BIC would indicate that the GW data prefer a distance-redshift relation with redshift-dependent conformal scaling, as predicted by TEP. This would be evidence for bi-metric propagation, not merely a different H0.",

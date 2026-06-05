@@ -2,10 +2,11 @@
 """
 TEP-LVK Step 04 — Compute d_L (TEP)
 
-Apply the TEP conformal scaling factor A(φ) to the GR
-luminosity distances to compute the effective distance:
+Compute the locked TEP conformal scaling factor A(z) and the
+matter-frame distance implied by a GW-inferred GR luminosity distance:
 
-    d_L^(TEP) = A(φ) * d_L^(GR)
+    d_L^GW(model) = A(z) * d_L^matter
+    d_L^matter(corrected) = d_L^GR(observed) / A(z)
 """
 
 import json
@@ -19,10 +20,8 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
-sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "tep_core"))
 
-import constants as tep_const
-import conformal_scaling as tep_cs
+from core import constants as tep_const
 
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -51,19 +50,19 @@ def phi_cosmological(z, phi_0=-0.013, n=1.0):
     For matter domination n ≈ 3/2 (since φ ∝ ρ_m^γ with γ ≈ 1/2).
 
     The conformal factor is then:
-        A(z) = exp(2 * β_conf * φ(z))
+        A(z) = exp(beta * phi(z))
 
-    For small |φ| this gives A(z) ≈ 1 + 2*β_conf*φ_0*(1+z)^n,
+    For small |φ| this gives A(z) ≈ 1 + beta_A*phi_0*(1+z)^n,
     which increases with redshift — the TEP signature is a
     redshift-dependent distance bias, not a uniform rescaling.
     """
     return phi_0 * np.power(1.0 + z, n)
 
 
-def conformal_factor_z(z, beta=tep_const.BETA_CONF, phi_0=-0.013, n=1.0):
+def phenomenological_redshift_factor(z, beta=tep_const.BETA_A, phi_0=-0.013, n=1.0):
     """Compute redshift-dependent conformal factor A(z)."""
     phi_z = phi_cosmological(z, phi_0, n)
-    return math.exp(2.0 * beta * phi_z)
+    return math.exp(beta * phi_z)
 
 
 def main():
@@ -74,13 +73,18 @@ def main():
         print_status("  [FAIL] Step 03 output not found. Run step 03 first.", "ERROR")
         sys.exit(1)
 
-    # TEP cosmological parameters
-    PHI_0 = -0.013          # Present-day scalar field (from lab-scale calibration)
-    N_INDEX = 1.0           # Matter-density scaling exponent
-    BETA = tep_const.BETA_CONF
+    # TEP cosmological parameters — lab-calibrated values
+    # These are FIXED inputs to this step, not fitted from GW data.
+    # The independent GW constraint on the conformal coupling amplitude
+    # is performed in step_06, where beta is left free in the MCMC.
+    PHI_0 = -0.013          # Lab-calibrated present-day scalar field
+    PHI_0_ERR = 0.003       # Lab calibration uncertainty (from NIST inter-site)
+    N_INDEX = 1.0           # Matter-density scaling exponent (lab convention)
+    N_INDEX_ERR = 0.3       # Prior uncertainty on redshift scaling
+    BETA = tep_const.BETA_A  # Lab-scale conformal coupling convention (locked here)
 
     # Representative A at z=0 for reference
-    A_Z0 = conformal_factor_z(0.0, BETA, PHI_0, N_INDEX)
+    A_Z0 = phenomenological_redshift_factor(0.0, BETA, PHI_0, N_INDEX)
 
     events = gr_data.get("events", [])
     tep_events = []
@@ -91,8 +95,8 @@ def main():
         z = evt.get("redshift")
 
         if dl_gr is not None and z is not None and z >= 0:
-            a_z = conformal_factor_z(z, BETA, PHI_0, N_INDEX)
-            dl_tep = a_z * dl_gr
+            a_z = phenomenological_redshift_factor(z, BETA, PHI_0, N_INDEX)
+            dl_tep = dl_gr / a_z
             scaled_count += 1
         else:
             dl_tep = None
@@ -102,9 +106,12 @@ def main():
             "event_name": evt.get("event_name"),
             "commonName": evt.get("commonName"),
             "redshift": z,
+            "redshift_posterior": evt.get("redshift_posterior"),
             "d_L_GR_Mpc": dl_gr,
             "d_L_TEP_Mpc": dl_tep,
+            "d_L_frac_uncertainty": evt.get("d_L_frac_uncertainty"),
             "scaling_factor_A": a_z,
+            "quality": evt.get("quality"),
         })
 
     # Compute mean scaling across the sample
@@ -126,14 +133,22 @@ def main():
         "title": "Compute d_L (TEP)",
         "status": "COMPLETE" if scaled_count > 0 else "PARTIAL",
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "transformation": "d_L^(TEP) = A(z) * d_L^(GR)",
+        "transformation": "d_L^matter(corrected) = d_L^GR(observed) / A(z); model prediction is d_L^GW = A(z) * d_L^ΛCDM",
         "cosmological_model": {
             "phi_0": PHI_0,
+            "phi_0_err": PHI_0_ERR,
             "n": N_INDEX,
-            "beta_conf": BETA,
+            "n_err": N_INDEX_ERR,
+            "beta_A": BETA,
             "phi_z_model": "phi(z) = phi_0 * (1+z)^n",
-            "A_z_model": "A(z) = exp(2 * beta * phi(z))",
-            "note": "Redshift-dependent scaling: A increases with z, producing a non-degenerate modification to the distance-redshift relation.",
+            "A_z_model": "A(z) = exp(beta * phi(z))",
+            "parameter_status": "FIXED_LAB_CALIBRATED",
+            "note": (
+                "These parameters are FIXED lab-calibrated inputs, not fitted from GW data. "
+                "The independent GW constraint on the conformal coupling amplitude is performed "
+                "in step_06, where beta is left FREE with a flat prior. This step computes the "
+                "forward model; it does not independently constrain the parameters."
+            ),
         },
         "scaling_stats": {
             "A_at_z0": A_Z0,
@@ -147,9 +162,9 @@ def main():
             "scaled_events": scaled_count,
         },
         "note": (
-            f"Applied redshift-dependent TEP scaling A(z) to {scaled_count} events. "
-            "The scaling grows with redshift, producing a non-uniform modification "
-            "to the distance-redshift relation that is testable against ΛCDM."
+            f"Computed redshift-dependent TEP scaling A(z) and matter-frame corrected "
+            f"distances for {scaled_count} events. The likelihood compares observed "
+            "GW distances to the forward model d_L^GW = A(z) d_L^ΛCDM."
         ),
     }
 

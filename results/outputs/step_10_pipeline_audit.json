@@ -1,0 +1,115 @@
+{
+  "step": "10",
+  "title": "Pipeline Audit",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-06-05T13:29:40Z",
+  "overall_status": "PASS",
+  "git_commit": "d65d4e079ffdbc59b7bed585733798a7668dfbd4",
+  "system": "Darwin MacBook-Pro.local 25.3.0 Darwin Kernel Version 25.3.0: Wed Jan 28 20:51:28 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T6041 arm64",
+  "output_manifest": [
+    {
+      "file": "step_00_download_gwtc5_catalog.json",
+      "sha256": "db1a313763fbe4c9c7eb2a71a84d88311d51c6188b415dda27cb48d24c9b3759",
+      "size_bytes": 1532
+    },
+    {
+      "file": "step_01_precision_filtering.json",
+      "sha256": "412006b7e05e17104a0af40fc25121a918c305827be84ba4b648e66503d67ed4",
+      "size_bytes": 21748
+    },
+    {
+      "file": "step_02_independent_redshifts.json",
+      "sha256": "c41f1311c6b244b95ea595aab300b59a8d778c055d802793575fb602f1f5d652",
+      "size_bytes": 7443768
+    },
+    {
+      "file": "step_03_compute_dl_gr.json",
+      "sha256": "b9ac285e1a1f3488e5bb912f8d873e3308164011340d0580381b7d46a55f5e30",
+      "size_bytes": 309652
+    },
+    {
+      "file": "step_04_compute_dl_tep.json",
+      "sha256": "0cc9c085768aa0b08fff2db3d300f8ed2f2c11a6643984433320fa72c65d2437",
+      "size_bytes": 292857
+    },
+    {
+      "file": "step_05_hubble_diagram.json",
+      "sha256": "4e2d8ff70203a4e0e82d5e4cb0125647dd23df006b685746f9b951dee5a9ea59",
+      "size_bytes": 13884
+    },
+    {
+      "file": "step_06_h0_reconciliation.json",
+      "sha256": "10853dd27850b221e31b62d321d2bdb6fddbcfd130118533bd31b26e1106144a",
+      "size_bytes": 5542
+    },
+    {
+      "file": "step_07_statistical_tests.json",
+      "sha256": "39ccc8eab281e6bd395b367893b2c3049445da694e211eacceb219d83c62017f",
+      "size_bytes": 2607
+    },
+    {
+      "file": "step_08_synthetic_injections.json",
+      "sha256": "15d09847f0d6d72a9d06970f812d94989eea05bb47a753155f4eaeb625f12362",
+      "size_bytes": 10140
+    },
+    {
+      "file": "step_09_generate_figures.json",
+      "sha256": "48806005ff39082b2049b2cfe0b138587eebd04854a496f6af482b669e0b98d2",
+      "size_bytes": 1397
+    },
+    {
+      "file": "step_10_pipeline_audit.json",
+      "sha256": "aa2ec7f7f7319240b7af1aac7e6bb156b604d2037df75322596079fa2b291cef",
+      "size_bytes": 4036
+    }
+  ],
+  "missing_canonical_outputs": [],
+  "extra_noncanonical_outputs": [],
+  "script_hashes": [
+    {
+      "file": "step_00_download_gwtc5_catalog.py",
+      "sha256": "f639b78aae5fd043e5476836bee5610168c47c77bdb941c00da915e03b4e07c4"
+    },
+    {
+      "file": "step_01_precision_filtering.py",
+      "sha256": "e65a866f2983fbf8f8c10ff321d92ce67ef22cabaf10884224712da6eb3c9070"
+    },
+    {
+      "file": "step_02_independent_redshifts.py",
+      "sha256": "93f6139e0c324b26b956a39afdab0dfa1e5b399abf3389ead6ddcc628ccbee07"
+    },
+    {
+      "file": "step_03_compute_dl_gr.py",
+      "sha256": "7cf29e8d0731012ac91fc3cbdc137577c99deb306f56684a3ab43e480489589e"
+    },
+    {
+      "file": "step_04_compute_dl_tep.py",
+      "sha256": "4e35c6bf5d71b90d26ce3835f290e76c6cbdf1110460bebff4fb6fdc01f3daa8"
+    },
+    {
+      "file": "step_05_hubble_diagram.py",
+      "sha256": "7ea846d3f39d97e51593101add3b5895b3ca7212f1d2449fc49dfcbf1725c7fa"
+    },
+    {
+      "file": "step_06_h0_reconciliation.py",
+      "sha256": "1bf6c2e6987caacd7598a4e4b819ba3beda95edde56014d1de52810f8835181e"
+    },
+    {
+      "file": "step_07_statistical_tests.py",
+      "sha256": "3a566821edd950fb9d2469d8cc4ce18f0438cf4cfeb12e1feeddc5e261fea445"
+    },
+    {
+      "file": "step_08_synthetic_injections.py",
+      "sha256": "4df72a1a38e7cfede02d15b1fa74c9515d5c372ea74c78642fc83733b3175ec5"
+    },
+    {
+      "file": "step_09_generate_figures.py",
+      "sha256": "ed05fcab072e9cafa15592c9cf26b6e4a9d7107a35471a48f73b05b33539ee32"
+    },
+    {
+      "file": "step_10_pipeline_audit.py",
+      "sha256": "f2a6450703f4a8fcf054beb6a20404c7f5aab61c6c9b09dea930278b75a42abd"
+    }
+  ],
+  "note": "Research audit recording pipeline execution provenance for the canonical run_all_steps.py step list."
+}

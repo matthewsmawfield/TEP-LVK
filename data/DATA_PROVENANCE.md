@@ -4,18 +4,24 @@ This document provides complete provenance information for all external data use
 
 ## 1. GWTC-5.0 Gravitational-Wave Catalog
 
-**Source:** LIGO-Virgo-KAGRA Collaboration (May 2026 release)  
-**Format:** HDF5 posterior sample files  
-**Ingestion:** `scripts/steps/step_02_download_gwtc5_catalog.py` downloads from GWOSC or Zenodo mirror  
-**URLs:**
+- **Source:** LIGO-Virgo-KAGRA Collaboration (May 2026 release)
+- **Format:** GWOSC event API JSON, cached as a combined catalog
+- **Ingestion:** `scripts/steps/step_00_download_gwtc5_catalog.py` downloads and merges GWTC-1 through GWTC-5.0 plus O4 discovery-paper catalogs
+- **URLs:**
 - GWOSC: https://gwosc.org/
 - Zenodo mirror: TBD upon official release
 
-## 2. GLADE+ Galaxy Catalog
+## 2. Galaxy Catalog Redshifts
 
-**Source:** Dálya et al. (GLADE+)  
-**Ingestion:** `scripts/steps/step_04_standard_siren_calibration.py`  
-**URL:** https://glade.plus/
+- **Source:** Dálya et al. (GLADE+)
+- **Ingestion:** `scripts/steps/step_02_independent_redshifts.py` queries GLADE+ through VizieR for dark-siren host candidates
+- **URL:** https://glade.plus/
+- **Source:** NASA/IPAC Extragalactic Database (NED)
+- **Ingestion:** Optional capped cone queries around high-probability skymap regions add redshift-bearing host candidates where enabled.
+- **URL:** https://ned.ipac.caltech.edu/
+- **Source:** DESI DR1 spectroscopic redshift subsets
+- **Ingestion:** Optional local CSV/TSV/JSON subsets can be provided with `TEP_DESI_LOCAL_CATALOG=/path/to/subset.csv`. The pipeline queries these rows as `DESI_DR1_local` candidates using RA/Dec and `Z` columns. The full DESI DR1 catalog is not downloaded automatically because it contains millions of spectra and should be subsetted offline by footprint/cone before pipeline use.
+- **URL:** https://data.desi.lbl.gov/doc/releases/dr1/
 
 ## 3. Planck CMB Baseline
 
@@ -48,7 +54,9 @@ ls -R data/raw/
 | Dataset | Source | Method | Verified |
 |---------|--------|--------|----------|
 | GWTC-5.0 posteriors | LVK Collaboration (May 2026) | Automated download from GWOSC | ✓ |
-| GLADE+ catalog | GLADE+ | Automated download | ✓ |
+| GLADE+ catalog | GLADE+ | Automated VizieR cone query | ✓ |
+| NED redshift cones | NASA/IPAC NED | Optional capped cone query | ✓ |
+| DESI DR1 subsets | DESI Collaboration | Optional local subset via `TEP_DESI_LOCAL_CATALOG` | ✓ |
 | Planck CMB | Planck 2018/2025 | Hardcoded published value | ✓ |
 | SH0ES H_0 | Riess et al. | Hardcoded published value | ✓ |
 

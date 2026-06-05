@@ -1,0 +1,112 @@
+01:02:58 [PROCESS] ======================================================================
+01:02:58 [PROCESS] TEP-LVK PIPELINE INITIATED (Paper 21 — Cascina)
+01:02:58 [PROCESS] ======================================================================
+01:02:58 [INFO] Total steps: 10
+01:02:58 [INFO] Results dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+01:02:58 [INFO] Figures dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+01:02:58 [INFO] Logs dir:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs
+01:02:58 [INFO] [SKIP] step_00_download_gwtc5_catalog.py (user requested)
+01:02:58 [INFO] [SKIP] step_01_precision_filtering.py (user requested)
+01:02:58 [INFO] [SKIP] step_02_independent_redshifts.py (user requested)
+01:02:58 [INFO] [SKIP] step_03_compute_dl_gr.py (user requested)
+01:02:58 [INFO] ======================================================================
+01:02:58 [INFO] RUNNING: step_04_compute_dl_tep.py
+01:02:58 [INFO] DESC:   Compute locked TEP conformal scaling and matter-frame corrected distances
+01:02:58 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_04_compute_dl_tep.log
+01:02:58 [INFO] ======================================================================
+01:02:59 [PROCESS] [STEP 04] Computing TEP luminosity distances...
+01:02:59 [INFO] Total events: 46
+01:02:59 [INFO] Events with TEP scaling applied: 39
+01:02:59 [INFO] A(z=0) = 0.987084
+01:02:59 [INFO] A(z) mean = 0.984492, range [0.980528, 0.986966]
+01:02:59 [INFO] φ_0 = -0.013, n = 1.0
+01:02:59 [INFO] TEP prediction: distance bias grows with redshift
+01:02:59 [SUCCESS] 
+[STEP 04] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json
+01:02:59 [SUCCESS] Completed step_04_compute_dl_tep.py in 0.7s
+01:02:59 [INFO] ======================================================================
+01:02:59 [INFO] RUNNING: step_05_hubble_diagram.py
+01:02:59 [INFO] DESC:   Construct Hubble diagram data with ΛCDM, raw, and TEP-corrected distances
+01:02:59 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_05_hubble_diagram.log
+01:02:59 [INFO] ======================================================================
+01:02:59 [PROCESS] [STEP 05] Constructing Hubble diagram data...
+01:02:59 [INFO] Events with GR d_L+z: 39
+01:02:59 [INFO] Events with TEP d_L+z: 39
+01:02:59 [SUCCESS] 
+[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
+01:02:59 [SUCCESS] Completed step_05_hubble_diagram.py in 0.1s
+01:02:59 [INFO] ======================================================================
+01:02:59 [INFO] RUNNING: step_06_h0_reconciliation.py
+01:02:59 [INFO] DESC:   Compute H_0 from TEP-adjusted sirens and test CMB alignment
+01:02:59 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_06_h0_reconciliation.log
+01:02:59 [INFO] ======================================================================
+01:03:00 [PROCESS] [STEP 06] Testing TEP distance-redshift relation (independent redshifts)...
+01:03:00 [INFO] Using 9 candidate-quality events for H0 fit (30 marginal-quality events excluded)
+01:03:23 [INFO] Running MCMC: 32 walkers x 2000 steps...
+01:03:24 [INFO] Events used: 9
+01:03:24 [INFO] ΛCDM best-fit H0: 75.40 km/s/Mpc (chi2=2.87)
+01:03:24 [INFO] TEP (lab-fixed)  H0: 74.30 km/s/Mpc (chi2=2.88)
+01:03:24 [INFO] TEP (joint opt)   H0: 81.71, phi0=0.05000, n=3.00 (chi2=2.72)
+01:03:24 [INFO] Host-marginalized diagnostic: ΛCDM H0=74.50, TEP H0=73.40, Δ(-2lnL)=-0.019
+01:03:24 [INFO] TEP posterior mean H0: 77.74 +/- 7.77, phi0=0.00218 +/- 0.02881, n=1.53 +/- 0.86
+01:03:24 [INFO] phi0 68% CI: [-0.03173, 0.03579]
+01:03:24 [INFO] n 68% CI: [0.52, 2.54]
+01:03:24 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.016
+01:03:24 [INFO] Δchi2 (ΛCDM - TEP joint): +0.153
+01:03:24 [SUCCESS] 
+[STEP 06] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06_h0_reconciliation.json
+01:03:24 [SUCCESS] Completed step_06_h0_reconciliation.py in 25.1s
+01:03:24 [INFO] ======================================================================
+01:03:24 [INFO] RUNNING: step_07_statistical_tests.py
+01:03:24 [INFO] DESC:   Goodness-of-fit, tension metrics, and model comparison
+01:03:24 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_07_statistical_tests.log
+01:03:24 [INFO] ======================================================================
+01:03:24 [PROCESS] [STEP 07] Computing statistical tests...
+01:03:39 [INFO] Events with d_L and z: 39; candidate-quality events used for diagnostics: 9
+01:03:39 [INFO] ΛCDM:          H0=75.40, chi2=2.869, red_chi2=0.359
+01:03:39 [INFO] TEP lab-fixed:  H0=74.30, chi2=2.885, red_chi2=0.361
+01:03:39 [INFO] TEP joint:      H0=81.71, phi0=0.0500, n=3.00, chi2=2.716, red_chi2=0.453
+01:03:39 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.016
+01:03:39 [INFO] Δchi2 (ΛCDM - TEP joint): +0.153
+01:03:39 [INFO] ΔBIC  (ΛCDM - TEP fixed): -0.016  (Inconclusive (|ΔBIC| < 2))
+01:03:39 [INFO] ΔBIC  (ΛCDM - TEP joint): -4.241  (Positive evidence for ΛCDM)
+01:03:39 [SUCCESS] 
+[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
+01:03:39 [SUCCESS] Completed step_07_statistical_tests.py in 15.3s
+01:03:39 [INFO] ======================================================================
+01:03:39 [INFO] RUNNING: step_08_pipeline_audit.py
+01:03:39 [INFO] DESC:   Pipeline audit: verify execution integrity and output consistency
+01:03:39 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_08_pipeline_audit.log
+01:03:39 [INFO] ======================================================================
+01:03:39 [PROCESS] [STEP 08] Running pipeline audit...
+01:03:39 [SUCCESS] 
+[STEP 08] Audit complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08_pipeline_audit.json
+01:03:39 [INFO]            10 step outputs verified.
+01:03:39 [INFO]            10 script hashes recorded.
+01:03:39 [SUCCESS] Completed step_08_pipeline_audit.py in 0.1s
+01:03:39 [INFO] ======================================================================
+01:03:39 [INFO] RUNNING: step_09_generate_figures.py
+01:03:39 [INFO] DESC:   Generate manuscript figures from real pipeline outputs
+01:03:39 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_09_generate_figures.log
+01:03:39 [INFO] ======================================================================
+01:03:40 [PROCESS] [STEP 09] Generating manuscript figures...
+01:03:40 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+01:03:40 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+01:03:40 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+01:03:40 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+01:03:42 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+01:03:42 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+01:03:42 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+01:03:42 [SUCCESS]   [FIG 8] Host-prior ablation plotted -> fig_08_host_prior_ablation.png
+01:03:42 [SUCCESS] 
+[STEP 09] Complete. 8 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+01:03:43 [SUCCESS] Completed step_09_generate_figures.py in 3.6s
+01:03:43 [PROCESS] ======================================================================
+01:03:43 [PROCESS] PIPELINE COMPLETE
+01:03:43 [PROCESS] ======================================================================
+01:03:43 [INFO] Steps completed/skipped successfully: 10/10
+01:03:43 [INFO] Steps executed in this run: 6
+01:03:43 [INFO] Summary: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/pipeline_summary.json
+01:03:43 [INFO] Results saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+01:03:43 [INFO] Figures saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+01:03:43 [INFO] Logs saved to:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs

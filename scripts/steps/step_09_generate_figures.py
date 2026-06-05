@@ -21,6 +21,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from core import constants as tep_const
 
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
 FIGURES_DIR = PROJECT_ROOT / "results" / "figures"
@@ -79,7 +80,7 @@ def main():
         for z in z_smooth:
             dl_lcdm_z = dL_LCDM(z, H0_tep)
             phi_z = phi0 * (1 + z)**n
-            a_z = math.exp(2.0 * beta * phi_z)
+            a_z = math.exp(beta * phi_z)
             dl_tep_curve.append(a_z * dl_lcdm_z)
 
         ax.plot(z_smooth, dl_lcdm_curve, "k--", lw=2, label=f"ΛCDM (H0={H0_lcdm:.1f})")
@@ -167,8 +168,8 @@ def main():
         z_range = np.linspace(0, 0.5, 200)
         phi0_lab = -0.013
         n_lab = 1.0
-        beta = 1.0
-        a_lab = [math.exp(2.0 * beta * phi0_lab * (1 + z)**n_lab) for z in z_range]
+        beta = tep_const.BETA_A  # -1.0, locked lab-scale convention
+        a_lab = [math.exp(beta * phi0_lab * (1 + z)**n_lab) for z in z_range]
 
         ax.plot(z_range, a_lab, "r-", lw=2, label=f"TEP: phi0={phi0_lab}, n={n_lab}")
         ax.axhline(1.0, color="gray", ls="--", label="LCDM (A=1)")
@@ -199,8 +200,8 @@ def main():
     if samples_file.exists():
         import corner
         flat_samples = np.load(samples_file)
-        labels = ["H0 (km/s/Mpc)", "phi0", "n"]
-        lab_truth = [None, -0.013, 1.0]  # Lab-calibrated values
+        labels = ["H0 (km/s/Mpc)", "phi0", "n", "beta"]
+        lab_truth = [None, -0.013, 1.0, -1.0]  # Lab-calibrated values
 
         fig = corner.corner(
             flat_samples,
@@ -214,7 +215,7 @@ def main():
             color="steelblue",
             hist_kwargs={"density": True},
         )
-        fig.suptitle("TEP Joint Fit Posterior: P(H0, phi0, n | GW data)", fontsize=13, y=1.02)
+        fig.suptitle("TEP Joint Fit Posterior: P(H0, phi0, n, beta | GW data)", fontsize=13, y=1.02)
         fpath = FIGURES_DIR / "fig_05_corner_posterior.png"
         fig.savefig(fpath, dpi=200, bbox_inches="tight")
         plt.close(fig)

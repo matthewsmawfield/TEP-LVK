@@ -1,9 +1,17 @@
-19:19:10 [PROCESS] [STEP 00] Querying GWTC-5.0 catalog from GWOSC...
-19:19:12 [INFO] Total events in GWTC-5.0: 161
-19:19:12 [INFO] Events with d_L: 104
-19:19:12 [INFO] Events with redshift: 104
-19:19:12 [INFO] Events with SNR: 161
-19:19:12 [PROCESS] 
+02:07:07 [PROCESS] [STEP 00] Querying GWTC combined catalogs from GWOSC...
+02:07:07 [INFO] Fetching GWTC-1-confident...
+02:07:08 [INFO] GWTC-1-confident: 11 events, 11 with d_L, 11 with z, 11 with SNR
+02:07:08 [INFO] Fetching GWTC-2...
+02:07:10 [INFO] GWTC-2: 39 events, 39 with d_L, 39 with z, 39 with SNR
+02:07:10 [INFO] Fetching GWTC-3-confident...
+02:07:16 [INFO] GWTC-3-confident: 35 events, 35 with d_L, 35 with z, 35 with SNR
+02:07:16 [INFO] Fetching GWTC-5.0...
+02:07:20 [INFO] GWTC-5.0: 161 events, 104 with d_L, 104 with z, 161 with SNR
+02:07:20 [INFO] Combined unique events: 246
+02:07:20 [INFO] Events with d_L: 189
+02:07:20 [INFO] Events with redshift: 189
+02:07:20 [INFO] Events with SNR: 246
+02:07:20 [PROCESS] 
 [STEP 00] COMPLETE
-19:19:12 [INFO]            Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json
-alence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json
+02:07:20 [INFO]            Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json
+ 02:07:20 [INFO]            Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json

@@ -9,17 +9,39 @@
 <h2>4.2 GR Distance Extraction</h2>
 
 <p>
-    The standard General Relativity luminosity distance posteriors d<sub>L</sub><sup>(GR)</sup> are extracted from the LVK HDF5 posterior sample files for each filtered event.
+    The standard General Relativity luminosity distance d<sub>L</sub><sup>(GR)</sup> and its upper/lower uncertainties are extracted from the GWOSC JSON API for each filtered event. Per-event fractional uncertainties are computed from the published distance bounds. Independent redshifts are taken from step 02 (bright-siren spectroscopy + GLADE+/DESI DR1 dark-siren Bayesian host association); GWOSC redshift fields are used only as a fallback when no catalog host can be identified.
 </p>
 
 <h2>4.3 TEP Distance Transformation</h2>
 
 <p>
-    The locked TEP conformal scaling factor A(φ) is applied to the GR distances to compute the effective distance as distorted by the scalar field:
+    The historical LVK diagnostic uses the locked TEP conformal scaling factor A(φ) in the endpoint GW-distance model:
 </p>
 
 <div class="equation">
     \begin{equation}
-    d_L^{(\text{TEP})} = A(\phi) \cdot d_L^{(\text{GR})}
+    d_L^{(\text{GW})}(z) = A(z) \, d_L^{\Lambda\text{CDM}}(z; H_0)
     \end{equation}
 </div>
+
+<p>
+    The TEP-C0 Jordan-frame audit additionally treats the pipeline redshift as the physical matter-frame redshift and modifies the distance integral itself:
+</p>
+
+<div class="equation">
+    \begin{equation}
+    \frac{H_J(z)}{H_{\Lambda\mathrm{CDM}}(z)} = \frac{A(z)}{1-\alpha_A}, \qquad
+    \alpha_A = \frac{d\ln A}{d\ln a_J},
+    \end{equation}
+</div>
+
+<div class="equation">
+    \begin{equation}
+    d_L^{(\text{GW,C0})}(z) =
+    A(z)(1+z)c\int_0^z \frac{dz'}{H_J(z')}.
+    \end{equation}
+</div>
+
+<p>
+    For observed GW-inferred distances, the corresponding endpoint-only matter-frame corrected distance is d<sub>L</sub><sup>GR</sup> / A(z). Downstream fits use the propagated per-event distance uncertainties from the GWOSC bounds and redshift uncertainty in distance space. The pipeline fails rather than silently reverting to a default uncertainty if the required uncertainty fields are missing from an upstream step.
+</p>

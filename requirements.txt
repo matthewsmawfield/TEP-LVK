@@ -1,4 +1,4 @@
-# TEP-LVK: Strong Lensing Time Delay Closure Tests
+# TEP-LVK: Bi-Metric Gravitational-Wave Propagation
 # Locked dependencies for exact reproducibility
 
 # Astronomical computing
@@ -9,6 +9,9 @@ astroquery==0.4.7
 numpy==2.3.4
 scipy==1.16.2
 pandas==2.3.3
+healpy==1.19.0
+corner==2.2.3
+emcee==3.1.6
 
 # Visualization
 matplotlib==3.10.7

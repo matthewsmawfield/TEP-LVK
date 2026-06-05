@@ -18,8 +18,8 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
-sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "tep_core"))
-import constants as tep_const
+
+from core import constants as tep_const
 
 import emcee
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
@@ -47,7 +47,7 @@ def dL_LCDM(z, H0, OmegaM=0.315, OmegaL=0.685):
     return c_over_H0 * (1 + z) * integral
 
 
-def tep_distance_residual(z, dl_gr, H0, phi_0=-0.013, n=1.0, beta=1.0):
+def tep_distance_residual(z, dl_gr, H0, phi_0=-0.013, n=1.0, beta=tep_const.BETA_A):
     """
     Compute the residual between the observed GR distance and the
     TEP-predicted distance for a given H0.
@@ -55,14 +55,14 @@ def tep_distance_residual(z, dl_gr, H0, phi_0=-0.013, n=1.0, beta=1.0):
     The TEP prediction is:
         d_L^TEP(z) = A(z) * d_L^ΛCDM(z; H0)
 
-    where A(z) = exp(2*beta*phi(z)) and phi(z) = phi_0*(1+z)^n.
+    where A(z) = exp(beta*phi(z)) and phi(z) = phi_0*(1+z)^n.
 
     The residual r = d_L^obs - d_L^TEP tells us how well the TEP model
     fits the data for a given H0.
     """
     dl_lcdm = dL_LCDM(z, H0)
     phi_z = phi_0 * (1 + z)**n
-    a_z = math.exp(2.0 * beta * phi_z)
+    a_z = math.exp(beta * phi_z)
     dl_tep = a_z * dl_lcdm
     return dl_gr - dl_tep
 
@@ -81,7 +81,8 @@ def main():
         sys.exit(1)
 
     events = [e for e in tep_dl_data.get("events", [])
-              if e.get("d_L_GR_Mpc") is not None and e.get("redshift") is not None]
+              if e.get("d_L_GR_Mpc") is not None and
+                 (e.get("redshift") is not None or e.get("redshift_posterior") is not None)]
 
     # --- Per-event uncertainties ---
     # Use GWOSC upper/lower bounds when available; fall back to 15% literature default
@@ -90,36 +91,59 @@ def main():
         frac_unc = evt.get("d_L_frac_uncertainty", 0.15)
         evt["sigma_dl"] = frac_unc * dl_obs
 
+    # --- Hierarchical host-marginalized chi2 helper ---
+    # For dark sirens with redshift_posterior, marginalize over galaxy candidates:
+    #   chi2_eff = -2 * log( sum_j w_j * exp(-0.5 * chi2_j) )
+    # For bright sirens with point redshift, use standard chi2.
+    def _event_chi2(evt, dl_model_func):
+        dl_obs = evt["d_L_GR_Mpc"]
+        sigma = evt["sigma_dl"]
+        z_post = evt.get("redshift_posterior")
+        if z_post:
+            log_terms = []
+            for sample in z_post:
+                z = sample["redshift"]
+                w = sample["weight"]
+                if w <= 0:
+                    continue
+                dl_model = dl_model_func(z)
+                chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                log_terms.append(np.log(w) + chi2_term)
+            if not log_terms:
+                return 1e6  # invalid posterior
+            return -2.0 * float(np.logaddexp.reduce(log_terms))
+        else:
+            z = evt["redshift"]
+            dl_model = dl_model_func(z)
+            return ((dl_obs - dl_model) / sigma) ** 2
+
     # --- ΛCDM baseline fit ---
     def chi2_lcdm(H0):
         chi2 = 0.0
         for evt in events:
-            z = evt["redshift"]
-            dl_obs = evt["d_L_GR_Mpc"]
-            dl_model = dL_LCDM(z, H0)
-            sigma = evt["sigma_dl"]
-            chi2 += ((dl_obs - dl_model) / sigma) ** 2
+            chi2 += _event_chi2(evt, lambda z: dL_LCDM(z, H0))
         return chi2
 
-    H0_grid = np.linspace(60.0, 80.0, 201)
+    H0_grid = np.linspace(40.0, 120.0, 401)
     chi2_lcdm_vals = [chi2_lcdm(H0) for H0 in H0_grid]
     H0_best_lcdm = float(H0_grid[np.argmin(chi2_lcdm_vals)])
     chi2_min_lcdm = float(min(chi2_lcdm_vals))
 
     # --- TEP model fit with LAB-FIXED parameters ---
     # phi_0 = -0.013, n = 1.0 from NIST lab-scale calibration
+    BETA_LAB = tep_const.BETA_A
+    PHI_0_LAB = -0.013
+    N_LAB = 1.0
+
     def chi2_tep_fixed(H0):
         chi2 = 0.0
         for evt in events:
-            z = evt["redshift"]
-            dl_obs = evt["d_L_GR_Mpc"]
-            dl_lcdm = dL_LCDM(z, H0)
-            a_z = evt.get("scaling_factor_A", 1.0)
-            if a_z is None:
-                a_z = 1.0
-            dl_model = a_z * dl_lcdm
-            sigma = evt["sigma_dl"]
-            chi2 += ((dl_obs - dl_model) / sigma) ** 2
+            def _dl_tep(z):
+                dl_lcdm = dL_LCDM(z, H0)
+                phi_z = PHI_0_LAB * (1.0 + z) ** N_LAB
+                a_z = math.exp(BETA_LAB * phi_z)
+                return a_z * dl_lcdm
+            chi2 += _event_chi2(evt, _dl_tep)
         return chi2
 
     chi2_tep_fixed_vals = [chi2_tep_fixed(H0) for H0 in H0_grid]
@@ -127,30 +151,50 @@ def main():
     chi2_min_tep_fixed = float(min(chi2_tep_fixed_vals))
 
     # --- JOINT cosmological TEP parameter fit ---
-    # Let GW data independently constrain (phi_0, n, H0) via MCMC.
-    # This provides a lab-vs-cosmo cross-check of the TEP parameters
-    # with proper posterior sampling and credible intervals.
+    # Let GW data independently constrain (H0, phi_0, n, beta) via MCMC.
+    # beta is the conformal coupling in A(phi) = exp(beta*phi), left FREE
+    # with a broad flat prior so the GW data independently constrain the
+    # amplitude of the conformal effect. This breaks the calibration loop
+    # where beta was previously locked to the lab-scale convention.
 
     def log_prior(theta):
-        H0, phi0, n = theta
-        if 60.0 < H0 < 80.0 and -0.05 < phi0 < 0.0 and 0.0 <= n <= 3.0:
+        H0, phi0, n, beta = theta
+        if (40.0 < H0 < 120.0 and -0.05 < phi0 < 0.0 and
+                0.0 <= n <= 3.0 and -5.0 < beta < 5.0):
             return 0.0
         return -np.inf
 
     def log_likelihood(theta, events):
-        H0, phi0, n = theta
-        chi2 = 0.0
+        H0, phi0, n, beta = theta
+        logL = 0.0
         for evt in events:
-            z = evt["redshift"]
             dl_obs = evt["d_L_GR_Mpc"]
-            dl_lcdm = dL_LCDM(z, H0)
-            phi_z = phi0 * (1.0 + z)**n
-            a_z = math.exp(2.0 * tep_const.BETA_CONF * phi_z)
-            dl_model = a_z * dl_lcdm
             sigma = evt["sigma_dl"]
-            chi2 += ((dl_obs - dl_model) / sigma) ** 2
-        # Gaussian likelihood: L ∝ exp(-chi2/2)
-        return -0.5 * chi2
+            z_post = evt.get("redshift_posterior")
+            if z_post:
+                log_terms = []
+                for sample in z_post:
+                    z = sample["redshift"]
+                    w = sample["weight"]
+                    if w <= 0:
+                        continue
+                    dl_lcdm = dL_LCDM(z, H0)
+                    phi_z = phi0 * (1.0 + z) ** n
+                    a_z = math.exp(beta * phi_z)
+                    dl_model = a_z * dl_lcdm
+                    chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                    log_terms.append(np.log(w) + chi2_term)
+                if not log_terms:
+                    return -np.inf
+                logL += float(np.logaddexp.reduce(log_terms))
+            else:
+                z = evt["redshift"]
+                dl_lcdm = dL_LCDM(z, H0)
+                phi_z = phi0 * (1.0 + z) ** n
+                a_z = math.exp(beta * phi_z)
+                dl_model = a_z * dl_lcdm
+                logL += -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+        return logL
 
     def log_prob(theta, events):
         lp = log_prior(theta)
@@ -158,18 +202,21 @@ def main():
             return -np.inf
         return lp + log_likelihood(theta, events)
 
-    n_dim = 3
+    n_dim = 4
     n_walkers = 32
     rng = np.random.default_rng(42)
-    # Initialize walkers near the grid-search best fit
+    # Initialize walkers near the grid-search best fit,
+    # but with beta spread broadly to avoid anchoring to lab value.
     p0 = np.zeros((n_walkers, n_dim))
     p0[:, 0] = H0_best_lcdm + rng.normal(0, 1.0, size=n_walkers)
     p0[:, 1] = -0.013 + rng.normal(0, 0.003, size=n_walkers)
     p0[:, 2] = 1.0 + rng.normal(0, 0.3, size=n_walkers)
+    p0[:, 3] = rng.normal(0, 1.5, size=n_walkers)  # beta: broad, centred at 0
     # Clip to prior bounds
-    p0[:, 0] = np.clip(p0[:, 0], 60.1, 79.9)
+    p0[:, 0] = np.clip(p0[:, 0], 40.1, 119.9)
     p0[:, 1] = np.clip(p0[:, 1], -0.049, -0.001)
     p0[:, 2] = np.clip(p0[:, 2], 0.01, 2.99)
+    p0[:, 3] = np.clip(p0[:, 3], -4.9, 4.9)
 
     sampler = emcee.EnsembleSampler(n_walkers, n_dim, log_prob, args=(events,))
     print_status(f"  [INFO] Running MCMC: {n_walkers} walkers x 2000 steps...", "INFO")
@@ -182,6 +229,7 @@ def main():
     H0_post = flat_samples[:, 0]
     phi0_post = flat_samples[:, 1]
     n_post = flat_samples[:, 2]
+    beta_post = flat_samples[:, 3]
 
     def credible_interval(samples, level=0.68):
         lower = np.percentile(samples, (1 - level) / 2 * 100)
@@ -194,6 +242,8 @@ def main():
     phi0_std = float(np.std(phi0_post))
     n_mean = float(np.mean(n_post))
     n_std = float(np.std(n_post))
+    beta_mean = float(np.mean(beta_post))
+    beta_std = float(np.std(beta_post))
 
     H0_ci68 = credible_interval(H0_post, 0.68)
     H0_ci95 = credible_interval(H0_post, 0.95)
@@ -201,12 +251,15 @@ def main():
     phi0_ci95 = credible_interval(phi0_post, 0.95)
     n_ci68 = credible_interval(n_post, 0.68)
     n_ci95 = credible_interval(n_post, 0.95)
+    beta_ci68 = credible_interval(beta_post, 0.68)
+    beta_ci95 = credible_interval(beta_post, 0.95)
 
     # Best-fit from posterior mode (approximated by mean for now)
     best_H0_joint = H0_mean
     best_phi0 = phi0_mean
     best_n = n_mean
-    best_chi2_joint = -2.0 * log_likelihood([best_H0_joint, best_phi0, best_n], events)
+    best_beta = beta_mean
+    best_chi2_joint = -2.0 * log_likelihood([best_H0_joint, best_phi0, best_n, best_beta], events)
 
     # Save samples for corner-plot generation
     np.save(RESULTS_DIR / "step_06_joint_posterior_samples.npy", flat_samples)
@@ -234,9 +287,11 @@ def main():
     print_status(f"  [INFO] Events used: {len(events)}", "INFO")
     print_status(f"  [INFO] ΛCDM best-fit H0: {H0_best_lcdm:.2f} km/s/Mpc (chi2={chi2_min_lcdm:.2f})", "INFO")
     print_status(f"  [INFO] TEP (lab-fixed)  H0: {H0_best_tep_fixed:.2f} km/s/Mpc (chi2={chi2_min_tep_fixed:.2f})", "INFO")
-    print_status(f"  [INFO] TEP (joint-fit)  H0: {best_H0_joint:.2f} +/- {H0_std:.2f}, phi0={best_phi0:.5f} +/- {phi0_std:.5f}, n={best_n:.2f} +/- {n_std:.2f}", "INFO")
+    print_status(f"  [INFO] TEP (joint-fit)  H0: {best_H0_joint:.2f} +/- {H0_std:.2f}, phi0={best_phi0:.5f} +/- {phi0_std:.5f}, n={best_n:.2f} +/- {n_std:.2f}, beta={best_beta:.3f} +/- {beta_std:.3f}", "INFO")
     print_status(f"  [INFO] phi0 68% CI: [{phi0_ci68[0]:.5f}, {phi0_ci68[1]:.5f}]", "INFO")
     print_status(f"  [INFO] n 68% CI: [{n_ci68[0]:.2f}, {n_ci68[1]:.2f}]", "INFO")
+    print_status(f"  [INFO] beta 68% CI: [{beta_ci68[0]:.3f}, {beta_ci68[1]:.3f}]", "INFO")
+    print_status(f"  [INFO] Lab beta={tep_const.BETA_A}, GW posterior mean beta={best_beta:.3f}, diff={best_beta - tep_const.BETA_A:+.3f}", "INFO")
     print_status(f"  [INFO] Δchi2 (ΛCDM - TEP fixed): {delta_chi2_fixed:+.3f}", "INFO")
     print_status(f"  [INFO] Δchi2 (ΛCDM - TEP joint): {delta_chi2_joint:+.3f}", "INFO")
     print_status(f"  [INFO] Lab phi0={-0.013}, GW posterior mean phi0={best_phi0:.5f}, diff={best_phi0 - (-0.013):+.5f}", "INFO")
@@ -250,7 +305,7 @@ def main():
             "description": "Fit ΛCDM and TEP distance-redshift relations to GW standard siren data",
             "lcdm_model": "d_L^ΛCDM(z; H0) from numerical integral of 1/E(z)",
             "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=-0.013, n=1.0) * d_L^ΛCDM(z; H0)",
-            "tep_joint_model": "d_L^TEP(z; H0, phi_0, n) = A(z; phi_0, n) * d_L^ΛCDM(z; H0)",
+            "tep_joint_model": "d_L^TEP(z; H0, phi_0, n, beta) = exp(beta*phi(z)) * d_L^ΛCDM(z; H0)",
             "distance_uncertainty": "Per-event fractional uncertainty from GWOSC upper/lower bounds; 15% default if unavailable",
             "H0_grid": {"min": 60.0, "max": 80.0, "n_points": 201},
             "joint_fit_method": "emcee MCMC with 32 walkers x 2000 steps, burn-in=1000, thin=10",
@@ -262,9 +317,11 @@ def main():
             "note": (
                 "Three models compared: (1) ΛCDM with H0 free; "
                 "(2) TEP with lab-calibrated phi_0 and n, H0 free; "
-                "(3) TEP with phi_0, n, and H0 all fitted jointly from GW data. "
-                "The joint fit provides an independent cosmological calibration of TEP parameters, "
-                "cross-checking the lab-scale NIST/BIPM calibration."
+                "(3) TEP with phi_0, n, H0, and beta all fitted jointly from GW data. "
+                "The joint fit leaves beta FREE with a flat prior (-5, 5) so the GW data "
+                "independently constrain the conformal coupling amplitude. "
+                "If the GW posterior for beta overlaps with the lab-calibrated value, "
+                "this constitutes independent cross-scale confirmation."
             ),
         },
         "reference_values": {
@@ -283,12 +340,13 @@ def main():
             "chi2_min": chi2_min_tep_fixed,
             "distance_to_planck": dist_planck_tep_fixed,
             "distance_to_sh0es": dist_sh0es_tep_fixed,
-            "fixed_parameters": {"phi_0": -0.013, "n": 1.0, "beta": tep_const.BETA_CONF},
+            "fixed_parameters": {"phi_0": -0.013, "n": 1.0, "beta": tep_const.BETA_A},
         },
         "tep_joint_fit": {
             "best_fit_h0": best_H0_joint,
             "best_fit_phi0": best_phi0,
             "best_fit_n": best_n,
+            "best_fit_beta": best_beta,
             "chi2_min": best_chi2_joint,
             "distance_to_planck": dist_planck_tep_joint,
             "distance_to_sh0es": dist_sh0es_tep_joint,
@@ -305,6 +363,10 @@ def main():
                 "n_std": n_std,
                 "n_ci_68": n_ci68,
                 "n_ci_95": n_ci95,
+                "beta_mean": beta_mean,
+                "beta_std": beta_std,
+                "beta_ci_68": beta_ci68,
+                "beta_ci_95": beta_ci95,
             },
             "flat_samples_file": "step_06_joint_posterior_samples.npy",
         },
@@ -313,14 +375,18 @@ def main():
             "gw_fitted_phi0": best_phi0,
             "lab_n": 1.0,
             "gw_fitted_n": best_n,
+            "lab_beta": tep_const.BETA_A,
+            "gw_fitted_beta": best_beta,
             "phi0_difference": best_phi0 - (-0.013),
             "n_difference": best_n - 1.0,
+            "beta_difference": best_beta - tep_const.BETA_A,
             "interpretation": (
-                "If the GW-fitted phi_0 and n agree with the lab-calibrated values, "
+                "If the GW-fitted phi_0, n, and beta agree with the lab-calibrated values, "
                 "this validates the TEP parameter consistency across scales. "
                 "If they differ significantly, it indicates either (a) scale-dependent "
                 "physics, (b) systematic effects in one dataset, or (c) a need to refine "
-                "the phi(z) functional form."
+                "the phi(z) functional form. A broad beta posterior means the GW data "
+                "do not yet independently bound the conformal coupling amplitude."
             ),
         },
         "model_comparison": {

@@ -28,6 +28,7 @@ OUTPUT = RESULTS_DIR / "step_03_compute_dl_gr.json"
 
 STEP00_OUTPUT = RESULTS_DIR / "step_00_download_gwtc5_catalog.json"
 STEP01_OUTPUT = RESULTS_DIR / "step_01_precision_filtering.json"
+STEP02_OUTPUT = RESULTS_DIR / "step_02_independent_redshifts.json"
 
 def load_json_safe(filepath):
     if not filepath.exists():
@@ -40,6 +41,7 @@ def main():
 
     catalog_data = load_json_safe(STEP00_OUTPUT)
     filter_data = load_json_safe(STEP01_OUTPUT)
+    ind_z_data = load_json_safe(STEP02_OUTPUT)
     if not catalog_data or not filter_data:
         print_status("  [FAIL] Required step outputs not found. Run steps 00 and 01 first.", "ERROR")
         sys.exit(1)
@@ -51,6 +53,20 @@ def main():
     # Build lookup by event name
     event_map = {e.get("event_name"): e for e in events}
 
+    # Build lookup of independent-redshift events from step_02
+    ind_events = {}
+    n_ind = 0
+    if ind_z_data:
+        ind_events = {e.get("event_name"): e for e in ind_z_data.get("events", [])}
+        n_ind = len(ind_events)
+
+    use_fallback = n_ind == 0
+    if use_fallback:
+        print_status(
+            "  [WARN] Step 02 has no independent redshifts. Falling back to GWOSC catalog redshifts.",
+            "ERROR",
+        )
+
     # Process filtered events
     filtered = filter_data.get("events", {}).get("filtered_events", [])
     events_dl = []
@@ -60,18 +76,46 @@ def main():
     for evt in filtered:
         name = evt.get("event_name")
         raw = event_map.get(name, {})
+        ind = ind_events.get(name, {})
+
         dl = raw.get("luminosity_distance")
         dl_lower = raw.get("luminosity_distance_lower")
         dl_upper = raw.get("luminosity_distance_upper")
-        z = raw.get("redshift")
-        z_lower = raw.get("redshift_lower")
-        z_upper = raw.get("redshift_upper")
+
+        # Use INDEPENDENT redshift from step_02; fall back to catalog only if step_02 is empty
+        if ind.get("redshift") is not None:
+            z = ind.get("redshift")
+            z_err = ind.get("redshift_err")
+            z_source = ind.get("redshift_source")
+            method = ind.get("method")
+            quality = ind.get("quality")
+            host_galaxy = ind.get("host_galaxy")
+        elif use_fallback:
+            z = raw.get("redshift")
+            z_err = raw.get("redshift_err")
+            z_source = "GWOSC_CIRCULAR_FALLBACK_CATALOG_REDSHIFT" if z is not None else None
+            method = None
+            quality = None
+            host_galaxy = None
+            if z is not None:
+                print_status(
+                    f"  [CRITICAL] {name}: USING GWOSC CIRCULAR REDSHIFT FALLBACK. "
+                    "This value is cosmology-derived and must NOT enter the H0 fit.",
+                    "ERROR",
+                )
+        else:
+            z = None
+            z_err = None
+            z_source = None
+            method = None
+            quality = None
+            host_galaxy = None
 
         # Per-event fractional distance uncertainty from GWOSC bounds
-        # If asymmetric, use the average; if bounds missing, use 15% default
-        if dl is not None and dl > 0 and dl_lower is not None and dl_upper is not None:
-            frac_lower = (dl - dl_lower) / dl
-            frac_upper = (dl_upper - dl) / dl
+        # GWOSC returns lower/upper as deviations from the median (can be negative)
+        if dl is not None and dl > 0:
+            frac_lower = abs(dl_lower) / dl if dl_lower is not None else 0.15
+            frac_upper = abs(dl_upper) / dl if dl_upper is not None else 0.15
             frac_uncertainty = (frac_lower + frac_upper) / 2.0
         else:
             frac_uncertainty = 0.15  # literature default
@@ -86,8 +130,12 @@ def main():
             "d_L_upper_Mpc": dl_upper,
             "d_L_frac_uncertainty": frac_uncertainty,
             "redshift": z,
-            "redshift_lower": z_lower,
-            "redshift_upper": z_upper,
+            "redshift_err": z_err,
+            "redshift_source": z_source,
+            "redshift_posterior": ind.get("redshift_posterior") if ind else None,
+            "method": method,
+            "quality": quality,
+            "host_galaxy": host_galaxy,
             "has_complete_posterior": dl is not None and z is not None,
         })
 
@@ -96,9 +144,49 @@ def main():
         else:
             events_without_dl += 1
 
+    # Include step_02 events not in step_01 filtered list (e.g., bright sirens)
+    filtered_names = {evt.get("event_name") for evt in filtered}
+    for name, ind in ind_events.items():
+        if name in filtered_names or not name:
+            continue
+        dl = ind.get("d_L_Mpc")
+        dl_lower = ind.get("d_L_lower_Mpc")
+        dl_upper = ind.get("d_L_upper_Mpc")
+        if dl is not None and dl > 0:
+            frac_lower = abs(dl_lower) / dl if dl_lower is not None else 0.15
+            frac_upper = abs(dl_upper) / dl if dl_upper is not None else 0.15
+            frac_uncertainty = (frac_lower + frac_upper) / 2.0
+        else:
+            frac_uncertainty = 0.15
+
+        events_dl.append({
+            "event_name": name,
+            "commonName": ind.get("commonName"),
+            "GPS": ind.get("GPS"),
+            "snr": ind.get("snr"),
+            "d_L_Mpc": dl,
+            "d_L_lower_Mpc": dl_lower,
+            "d_L_upper_Mpc": dl_upper,
+            "d_L_frac_uncertainty": frac_uncertainty,
+            "redshift": ind.get("redshift"),
+            "redshift_err": ind.get("redshift_err"),
+            "redshift_source": ind.get("redshift_source"),
+            "method": ind.get("method"),
+            "quality": ind.get("quality"),
+            "host_galaxy": ind.get("host_galaxy"),
+            "has_complete_posterior": dl is not None and ind.get("redshift") is not None,
+        })
+        if dl is not None:
+            events_with_dl += 1
+        else:
+            events_without_dl += 1
+
+    n_with_z = sum(1 for e in events_dl if e["redshift"] is not None)
+
     print_status(f"  [INFO] Filtered events: {len(filtered)}", "INFO")
     print_status(f"  [INFO] Events with d_L: {events_with_dl}", "INFO")
     print_status(f"  [INFO] Events without d_L: {events_without_dl}", "INFO")
+    print_status(f"  [INFO] Events with independent redshift: {n_with_z}", "INFO")
 
     if events_with_dl == 0:
         status = "PARTIAL"
@@ -111,7 +199,10 @@ def main():
         )
     else:
         status = "COMPLETE"
-        note = f"Extracted d_L for {events_with_dl} of {len(filtered)} filtered events."
+        note = (
+            f"Extracted d_L for {events_with_dl} of {len(filtered)} filtered events. "
+            f"{n_with_z} events have independent (non-circular) redshifts from step 02."
+        )
 
     result = {
         "step": "03",
@@ -120,13 +211,16 @@ def main():
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "method": (
             "Extract luminosity distance d_L from combined GWTC GWOSC metadata. "
-            "When full posteriors are available, read HDF5 sample files."
+            "Redshifts are taken from step_02 (independent sources: bright sirens + "
+            "GLADE+/DESI DR1 dark sirens) when available; GWOSC catalog redshifts "
+            "are used only as a fallback with a circularity caveat."
         ),
         "events": events_dl,
         "stats": {
             "filtered_events": len(filtered),
             "with_dl": events_with_dl,
             "without_dl": events_without_dl,
+            "with_independent_redshift": n_with_z,
         },
         "note": note,
     }

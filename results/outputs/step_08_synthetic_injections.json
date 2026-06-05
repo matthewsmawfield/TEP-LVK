@@ -1,0 +1,295 @@
+{
+  "step": "08",
+  "title": "Synthetic Injection Test",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-06-05T13:29:37Z",
+  "methodology": {
+    "description": "Inject TEP-like conformal scaling into mock GW catalogs using the real event redshift/uncertainty structure, then fit LCDM, endpoint lab-fixed TEP, and TEP-C0 lab-fixed.",
+    "injected_phi0_values": [
+      0.0,
+      -0.0065,
+      -0.013,
+      -0.026
+    ],
+    "injection_families": [
+      "endpoint",
+      "tep_c0"
+    ],
+    "n_mock_per_amplitude": 500,
+    "true_h0": 63.2,
+    "noise_model": "Split-normal: lower tail from GWOSC d_L_lower, upper tail from d_L_upper. Preserves the real asymmetric posterior shape.",
+    "fit_method": "Grid-minimized chi2 with asymmetric split-normal uncertainties",
+    "detection_threshold": "\u0394\u03c7\u00b2 > 2 (approx 90% confidence)"
+  },
+  "injection_results": {
+    "endpoint_injected": {
+      "0.0": {
+        "injected_phi0": 0.0,
+        "injection_model": "endpoint",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.496,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.496,
+        "median_delta_chi2": -0.0007840492164916668,
+        "median_delta_chi2_c0": -0.0007583095867929046,
+        "delta_chi2_16_84": [
+          -0.11448192872751292,
+          0.10580188352539607
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.11365240764081079,
+          0.1050888811983134
+        ],
+        "mean_h0_bias_lcdm": -0.18620000000000186,
+        "mean_h0_bias_tep": 0.8253999999999979,
+        "mean_h0_bias_tep_c0": 0.817799999999998,
+        "h0_bias_tep_16_84": [
+          -1.6000000000000014,
+          3.315999999999993
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -1.6000000000000014,
+          3.315999999999993
+        ],
+        "false_positive_rate_at_phi0_0": 0.0,
+        "false_positive_rate_c0_at_phi0_0": 0.0
+      },
+      "-0.0065": {
+        "injected_phi0": -0.0065,
+        "injection_model": "endpoint",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.516,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.516,
+        "median_delta_chi2": 0.0021779138314599322,
+        "median_delta_chi2_c0": 0.0022155967419053013,
+        "delta_chi2_16_84": [
+          -0.11267873571440873,
+          0.10936403634863097
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.11185958874274889,
+          0.10858796863676218
+        ],
+        "mean_h0_bias_lcdm": -0.6802000000000019,
+        "mean_h0_bias_tep": 0.3195999999999981,
+        "mean_h0_bias_tep_c0": 0.311599999999998,
+        "h0_bias_tep_16_84": [
+          -2.1000000000000014,
+          2.799999999999997
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -2.1000000000000014,
+          2.799999999999997
+        ],
+        "false_positive_rate_at_phi0_0": null,
+        "false_positive_rate_c0_at_phi0_0": null
+      },
+      "-0.013": {
+        "injected_phi0": -0.013,
+        "injection_model": "endpoint",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.524,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.524,
+        "median_delta_chi2": 0.0051484138050525985,
+        "median_delta_chi2_c0": 0.005076615085251035,
+        "delta_chi2_16_84": [
+          -0.11062227570851178,
+          0.11323175068724083
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.10980157354912251,
+          0.11243868977493775
+        ],
+        "mean_h0_bias_lcdm": -1.1724000000000014,
+        "mean_h0_bias_tep": -0.17680000000000187,
+        "mean_h0_bias_tep_c0": -0.18340000000000184,
+        "h0_bias_tep_16_84": [
+          -2.5,
+          2.299999999999997
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -2.5,
+          2.299999999999997
+        ],
+        "false_positive_rate_at_phi0_0": null,
+        "false_positive_rate_c0_at_phi0_0": null
+      },
+      "-0.026": {
+        "injected_phi0": -0.026,
+        "injection_model": "endpoint",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.548,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.548,
+        "median_delta_chi2": 0.011385361968883956,
+        "median_delta_chi2_c0": 0.011319068643480534,
+        "delta_chi2_16_84": [
+          -0.10639047218731776,
+          0.1210298021706228
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.10555224255921758,
+          0.12022904174834706
+        ],
+        "mean_h0_bias_lcdm": -2.142600000000001,
+        "mean_h0_bias_tep": -1.1656000000000017,
+        "mean_h0_bias_tep_c0": -1.172000000000002,
+        "h0_bias_tep_16_84": [
+          -3.4000000000000057,
+          1.2000000000000028
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -3.4160000000000044,
+          1.2000000000000028
+        ],
+        "false_positive_rate_at_phi0_0": null,
+        "false_positive_rate_c0_at_phi0_0": null
+      }
+    },
+    "tep_c0_injected": {
+      "0.0": {
+        "injected_phi0": 0.0,
+        "injection_model": "tep_c0",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.496,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.496,
+        "median_delta_chi2": -0.0007840492164845614,
+        "median_delta_chi2_c0": -0.0007583095867857992,
+        "delta_chi2_16_84": [
+          -0.11448192872750326,
+          0.10580188352538641
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.11365240764082045,
+          0.10508888119832534
+        ],
+        "mean_h0_bias_lcdm": -0.18620000000000186,
+        "mean_h0_bias_tep": 0.8253999999999979,
+        "mean_h0_bias_tep_c0": 0.817799999999998,
+        "h0_bias_tep_16_84": [
+          -1.6000000000000014,
+          3.315999999999993
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -1.6000000000000014,
+          3.315999999999993
+        ],
+        "false_positive_rate_at_phi0_0": 0.0,
+        "false_positive_rate_c0_at_phi0_0": 0.0
+      },
+      "-0.0065": {
+        "injected_phi0": -0.0065,
+        "injection_model": "tep_c0",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.516,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.516,
+        "median_delta_chi2": 0.0021515310806492494,
+        "median_delta_chi2_c0": 0.0021927708747568886,
+        "delta_chi2_16_84": [
+          -0.11268208291659391,
+          0.10935559235388381
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.11185925065371975,
+          0.10858324513140188
+        ],
+        "mean_h0_bias_lcdm": -0.6786000000000018,
+        "mean_h0_bias_tep": 0.321999999999998,
+        "mean_h0_bias_tep_c0": 0.31319999999999787,
+        "h0_bias_tep_16_84": [
+          -2.1000000000000014,
+          2.799999999999997
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -2.1000000000000014,
+          2.799999999999997
+        ],
+        "false_positive_rate_at_phi0_0": null,
+        "false_positive_rate_c0_at_phi0_0": null
+      },
+      "-0.013": {
+        "injected_phi0": -0.013,
+        "injection_model": "tep_c0",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.524,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.524,
+        "median_delta_chi2": 0.005091102051046903,
+        "median_delta_chi2_c0": 0.0050499734680897745,
+        "delta_chi2_16_84": [
+          -0.11061995220208758,
+          0.1132156134394006
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.10978410437075865,
+          0.11243760285989367
+        ],
+        "mean_h0_bias_lcdm": -1.1672000000000016,
+        "mean_h0_bias_tep": -0.1718000000000019,
+        "mean_h0_bias_tep_c0": -0.17700000000000188,
+        "h0_bias_tep_16_84": [
+          -2.5,
+          2.299999999999997
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -2.5,
+          2.299999999999997
+        ],
+        "false_positive_rate_at_phi0_0": null,
+        "false_positive_rate_c0_at_phi0_0": null
+      },
+      "-0.026": {
+        "injected_phi0": -0.026,
+        "injection_model": "tep_c0",
+        "n_mock": 500,
+        "true_h0": 63.2,
+        "fraction_tep_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_preferred_by_sign": 0.548,
+        "fraction_tep_c0_preferred_delta_chi2_gt_2": 0.0,
+        "fraction_tep_c0_preferred_by_sign": 0.548,
+        "median_delta_chi2": 0.01121965816915349,
+        "median_delta_chi2_c0": 0.011101897910329228,
+        "delta_chi2_16_84": [
+          -0.10644424951667304,
+          0.1206640581629409
+        ],
+        "delta_chi2_c0_16_84": [
+          -0.10572072207334657,
+          0.11973979844762764
+        ],
+        "mean_h0_bias_lcdm": -2.1188000000000016,
+        "mean_h0_bias_tep": -1.1386000000000018,
+        "mean_h0_bias_tep_c0": -1.1460000000000017,
+        "h0_bias_tep_16_84": [
+          -3.4000000000000057,
+          1.2000000000000028
+        ],
+        "h0_bias_tep_c0_16_84": [
+          -3.4000000000000057,
+          1.2000000000000028
+        ],
+        "false_positive_rate_at_phi0_0": null,
+        "false_positive_rate_c0_at_phi0_0": null
+      }
+    }
+  },
+  "interpretation": "At the current sample size, the test estimates sensitivity to a TEP signal and calibrates the false-positive rate under the null. As the sample grows, the recovery rate for the locked lab-scale convention should approach unity."
+}

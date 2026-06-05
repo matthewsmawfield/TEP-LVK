@@ -1,13 +1,13 @@
 <h2>1. Introduction</h2>
 
-<h2>1.1 The Hubble Tension and Its Interpretation</h2>
+<h2>1.1 Bi-Metric Propagation and the Hubble Tension</h2>
 
 <p>
-    The standard ΛCDM model predicts a single value for the Hubble constant <em>H</em><sub>0</sub>. Measurements from the cosmic microwave background (Planck, <em>H</em><sub>0</sub> ≈ 67.4 km/s/Mpc) and the local distance ladder (SH0ES, <em>H</em><sub>0</sub> ≈ 73 km/s/Mpc) differ by approximately 5σ. An extensive literature has attempted to resolve this discrepancy by measuring <em>H</em><sub>0</sub> with gravitational-wave standard sirens (Abbott <em>et al.</em> 2017, 2019, 2023), by proposing new physics in the early universe, or by invoking systematic errors in local calibrations. This paper takes a fundamentally different approach.
+    The standard ΛCDM model predicts a single value for the Hubble constant <em>H</em><sub>0</sub>. Measurements from the cosmic microwave background (Planck, <em>H</em><sub>0</sub> ≈ 67.4 km/s/Mpc) and the local distance ladder (SH0ES, <em>H</em><sub>0</sub> ≈ 73 km/s/Mpc) differ by approximately 5σ. Paper 11 demonstrates that this tension is resolved within the TEP framework via environment-dependent Cepheid clock bias, yielding a corrected local <em>H</em><sub>0</sub> = 68.17 km/s/Mpc consistent with Planck. The present paper does not revisit the tension itself; it tests a separate, falsifiable prediction of TEP: that gravitational waves and electromagnetic radiation propagate on different effective metrics, producing a <em>redshift-dependent</em> modification to the GW distance-redshift relation.
 </p>
 
 <p>
-    Rather than adding another <em>H</em><sub>0</sub> measurement to an already crowded field, we test a specific, falsifiable prediction of the Temporal Equivalence Principle (TEP): that gravitational waves propagate through a conformally scaled metric, producing a <em>redshift-dependent</em> modification to the distance-redshift relation. This modification is not degenerate with <em>H</em><sub>0</sub> or with dark energy; it predicts a particular functional form for how GW luminosity distances deviate from the ΛCDM expectation as a function of redshift. If confirmed, it would imply that the Hubble tension is not a discrepancy in cosmological parameters, but a signature of bi-metric propagation.
+    This modification is not degenerate with <em>H</em><sub>0</sub> or with dark energy; it predicts a particular functional form for how GW luminosity distances deviate from the ΛCDM expectation as a function of redshift. Rather than adding another <em>H</em><sub>0</sub> measurement, the question is whether the GW data prefer TEP's bi-metric scaling over the standard single-metric relation.
 </p>
 
 <h2>1.2 The TEP Bi-Metric Prediction</h2>
@@ -28,20 +28,20 @@
 
 <div class="equation">
     \begin{equation}
-    A(z) = \exp\!\bigl[2\beta\,\phi(z)\bigr], \qquad \phi(z) = \phi_0 (1+z)^n .
+    A(z) = \exp\!\bigl[\beta\,\phi(z)\bigr], \qquad \phi(z) = \phi_0 (1+z)^n .
     \end{equation}
 </div>
 
 <p>
-    The parameters <em>φ</em><sub>0</sub> and <em>n</em> are not free: <em>φ</em><sub>0</sub> is calibrated from independent lab-scale measurements (the NIST/BIPM <em>G</em> discrepancy, Paper 20), and <em>n</em> ≈ 1 follows from the matter-density scaling of the scalar field. The conformal coupling <em>β</em> is a universal constant of the theory. The key observational signature is that <em>A</em>(<em>z</em>) grows with redshift, so the TEP distance bias is stronger at higher <em>z</em>. This produces a Hubble diagram that cannot be reproduced by any choice of <em>H</em><sub>0</sub> within ΛCDM — a non-degenerate test.
+    In the lab-fixed test, the parameters <em>φ</em><sub>0</sub> and <em>n</em> are not free: <em>φ</em><sub>0</sub> follows from the locked 2025 lab-scale convention (the NIST/BIPM <em>G</em> discrepancy, Paper 21), and <em>n</em> ≈ 1 follows from the matter-density scaling of the scalar field. The dimensionless conformal coupling is <em>β</em> = &minus;1, with sign fixed by the same convention used in Paper 11: the Cepheid period-contraction effect requires <em>βφ</em> &lt; 0 in deep potentials, so with <em>φ</em><sub>0</sub> &lt; 0 the conformal factor satisfies <em>A</em>(<em>z</em>) &gt; 1 and the magnitude of the departure grows with redshift. This produces a redshift-dependent distance-scale distortion that is tested against ΛCDM in the current public sample.
 </p>
 
 <h2>1.3 This Work</h2>
 
 <p>
-    This paper tests the TEP bi-metric prediction against GWTC-5.0 standard siren data. We do not measure <em>H</em><sub>0</sub>; instead, we ask whether the GW data prefer a distance-redshift relation with the TEP-predicted redshift-dependent conformal scaling over the standard ΛCDM relation. The test is framed as a model comparison: we fit both ΛCDM and TEP distance-redshift relations to the data and compare their χ<sup>2</sup> values. The TEP model has the same number of free parameters as ΛCDM (only <em>H</em><sub>0</sub> is fitted in each case), so the comparison is straightforward.
+    This paper tests the TEP bi-metric prediction against combined GWTC standard siren data. Both ΛCDM and TEP distance-redshift relations are fitted to the independent-redshift sample and their χ<sup>2</sup>, AIC, and BIC values are compared. The primary lab-fixed comparison has the same number of fitted parameters as ΛCDM (only <em>H</em><sub>0</sub> is fitted in each case). A secondary joint-fit diagnostic lets <em>H</em><sub>0</sub>, <em>φ</em><sub>0</sub>, and <em>n</em> vary, with an explicit information-criterion penalty for the two additional parameters.
 </p>
 
 <p>
-    The structure is as follows: Section 2 derives the cosmological scalar field profile from lab-scale TEP parameters; Section 3 describes the GWTC-5.0 data selection; Section 4 details the computation pipeline; Section 5 reports the model comparison results; Section 6 discusses the implications for the Hubble tension; and Section 7 concludes.
+    The structure is as follows: Section 2 derives the cosmological scalar field profile from lab-scale TEP parameters; Section 3 describes the combined GWTC catalog data selection and independent-redshift methodology; Section 4 details the computation pipeline; Section 5 reports the model comparison results; Section 6 discusses the implications for bi-metric propagation; and Section 7 concludes.
 </p>

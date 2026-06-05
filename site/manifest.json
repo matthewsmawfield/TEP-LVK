@@ -1,11 +1,12 @@
 {
-  "title": "Bi-Metric Gravitational Wave Propagation and the Temporal Equivalence Principle",
+  "title": "Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation",
+  "name": "TEP-LVK",
   "short_title": "TEP-LVK",
   "author": "Matthew Lukin Smawfield",
-  "version": "v0.1 (Cascina)",
+  "version": "v0.1 (Harare)",
   "date": "2026-05-01",
   "doi": "",
-  "paper_series": "TEP Series: Paper 21 (Bi-Metric GW Propagation)",
+  "paper_series": "TEP Series: Paper 22 (Bi-Metric GW Propagation)",
   "series_code": "TEP-LVK",
   "generated": "2026-05-01",
   "sections": [

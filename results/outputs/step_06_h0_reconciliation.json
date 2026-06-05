@@ -2,12 +2,12 @@
   "step": "06",
   "title": "TEP Distance-Redshift Test",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-05-29T16:19:47Z",
+  "timestamp_utc": "2026-06-05T13:28:36Z",
   "methodology": {
     "description": "Fit \u039bCDM and TEP distance-redshift relations to GW standard siren data",
     "lcdm_model": "d_L^\u039bCDM(z; H0) from numerical integral of 1/E(z)",
     "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=-0.013, n=1.0) * d_L^\u039bCDM(z; H0)",
-    "tep_joint_model": "d_L^TEP(z; H0, phi_0, n) = A(z; phi_0, n) * d_L^\u039bCDM(z; H0)",
+    "tep_joint_model": "d_L^TEP(z; H0, phi_0, n, beta) = exp(beta*phi(z)) * d_L^\u039bCDM(z; H0)",
     "distance_uncertainty": "Per-event fractional uncertainty from GWOSC upper/lower bounds; 15% default if unavailable",
     "H0_grid": {
       "min": 60.0,
@@ -20,7 +20,7 @@
       "converged": false,
       "n_samples": 3200
     },
-    "note": "Three models compared: (1) \u039bCDM with H0 free; (2) TEP with lab-calibrated phi_0 and n, H0 free; (3) TEP with phi_0, n, and H0 all fitted jointly from GW data. The joint fit provides an independent cosmological calibration of TEP parameters, cross-checking the lab-scale NIST/BIPM calibration."
+    "note": "Three models compared: (1) \u039bCDM with H0 free; (2) TEP with lab-calibrated phi_0 and n, H0 free; (3) TEP with phi_0, n, H0, and beta all fitted jointly from GW data. The joint fit leaves beta FREE with a flat prior (-5, 5) so the GW data independently constrain the conformal coupling amplitude. If the GW posterior for beta overlaps with the lab-calibrated value, this constitutes independent cross-scale confirmation."
   },
   "reference_values": {
     "planck_cmb": {
@@ -37,75 +37,89 @@
     }
   },
   "lcdm_fit": {
-    "best_fit_h0": 67.9,
-    "chi2_min": 0.9550478582474986,
-    "distance_to_planck": 0.5,
-    "distance_to_sh0es": 5.099999999999994
+    "best_fit_h0": 63.2,
+    "chi2_min": 50.81379818384831,
+    "distance_to_planck": 4.200000000000003,
+    "distance_to_sh0es": 9.799999999999997
   },
   "tep_lab_fixed_fit": {
-    "best_fit_h0": 65.6,
-    "chi2_min": 1.1258330957773166,
-    "distance_to_planck": 1.8000000000000114,
-    "distance_to_sh0es": 7.400000000000006,
+    "best_fit_h0": 64.2,
+    "chi2_min": 50.95360172983974,
+    "distance_to_planck": 3.200000000000003,
+    "distance_to_sh0es": 8.799999999999997,
     "fixed_parameters": {
       "phi_0": -0.013,
       "n": 1.0,
-      "beta": 1.0
+      "beta": -1.0
     }
   },
   "tep_joint_fit": {
-    "best_fit_h0": 64.65085059769496,
-    "best_fit_phi0": -0.01942460055644534,
-    "best_fit_n": 1.1334378386911808,
-    "chi2_min": 1.3503965576876658,
-    "distance_to_planck": 2.7491494023050507,
-    "distance_to_sh0es": 8.349149402305045,
+    "best_fit_h0": 61.123901754095705,
+    "best_fit_phi0": -0.025015479697107813,
+    "best_fit_n": 1.4952766168835792,
+    "best_fit_beta": 1.0170123574281782,
+    "chi2_min": 50.398354091668224,
+    "distance_to_planck": 6.276098245904301,
+    "distance_to_sh0es": 11.876098245904295,
     "posterior_statistics": {
-      "H0_mean": 64.65085059769496,
-      "H0_std": 2.3989102114194476,
+      "H0_mean": 61.123901754095705,
+      "H0_std": 6.5543521804407785,
       "H0_ci_68": [
-        61.939114541491726,
-        67.16910258517794
+        54.389028993700315,
+        67.33599693600851
       ],
       "H0_ci_95": [
-        60.5032654429996,
-        69.20249589480426
+        48.367584441457375,
+        74.5041337333049
       ],
-      "phi0_mean": -0.01942460055644534,
-      "phi0_std": 0.013360141475075176,
+      "phi0_mean": -0.025015479697107813,
+      "phi0_std": 0.014459340237007212,
       "phi0_ci_68": [
-        -0.03502608403190145,
-        -0.005021158529748359
+        -0.04214819931304181,
+        -0.007872798504381261
       ],
       "phi0_ci_95": [
-        -0.046497955739476224,
-        -0.0008682471981969167
+        -0.04877680521201815,
+        -0.0013653167157241537
       ],
-      "n_mean": 1.1334378386911808,
-      "n_std": 0.7951129702855607,
+      "n_mean": 1.4952766168835792,
+      "n_std": 0.8467956451655497,
       "n_ci_68": [
-        0.30466930346563803,
-        2.068689430006932
+        0.5120374938607554,
+        2.471289522491884
       ],
       "n_ci_95": [
-        0.04459022271453711,
-        2.8551197585550625
+        0.08361594732921063,
+        2.9026687852475397
+      ],
+      "beta_mean": 1.0170123574281782,
+      "beta_std": 2.633158450863489,
+      "beta_ci_68": [
+        -2.0499741483960263,
+        3.820921833113797
+      ],
+      "beta_ci_95": [
+        -4.482928627965919,
+        4.782985550798922
       ]
     },
     "flat_samples_file": "step_06_joint_posterior_samples.npy"
   },
   "lab_vs_cosmo_crosscheck": {
     "lab_phi0": -0.013,
-    "gw_fitted_phi0": -0.01942460055644534,
+    "gw_fitted_phi0": -0.025015479697107813,
     "lab_n": 1.0,
-    "gw_fitted_n": 1.1334378386911808,
-    "phi0_difference": -0.006424600556445342,
-    "n_difference": 0.13343783869118075,
-    "interpretation": "If the GW-fitted phi_0 and n agree with the lab-calibrated values, this validates the TEP parameter consistency across scales. If they differ significantly, it indicates either (a) scale-dependent physics, (b) systematic effects in one dataset, or (c) a need to refine the phi(z) functional form."
+    "gw_fitted_n": 1.4952766168835792,
+    "lab_beta": -1.0,
+    "gw_fitted_beta": 1.0170123574281782,
+    "phi0_difference": -0.012015479697107813,
+    "n_difference": 0.49527661688357916,
+    "beta_difference": 2.017012357428178,
+    "interpretation": "If the GW-fitted phi_0, n, and beta agree with the lab-calibrated values, this validates the TEP parameter consistency across scales. If they differ significantly, it indicates either (a) scale-dependent physics, (b) systematic effects in one dataset, or (c) a need to refine the phi(z) functional form. A broad beta posterior means the GW data do not yet independently bound the conformal coupling amplitude."
   },
   "model_comparison": {
-    "delta_chi2_lab_fixed": -0.170785237529818,
-    "delta_chi2_joint": -0.39534869944016715,
+    "delta_chi2_lab_fixed": -0.13980354599142686,
+    "delta_chi2_joint": 0.4154440921800884,
     "interpretation": "\u0394chi2 > 0: TEP fits better than \u039bCDM. \u0394chi2 < 0: \u039bCDM fits better than TEP. |\u0394chi2| > 2.7 corresponds to ~90% confidence; |\u0394chi2| > 6.6 to ~99%."
   },
   "implications": {

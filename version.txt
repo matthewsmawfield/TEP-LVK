@@ -1,4 +1,4 @@
-v0.1 (Cascina) — Initial release of TEP-LVK manuscript
+v0.1 (Harare) — Initial release of TEP-LVK manuscript
 
 - 12-step gravitational-wave cosmology pipeline: bi-metric propagation via GWTC-5.0
 - Headline: TEP conformal scaling reconciles H_0 tension using locked 2025 equations

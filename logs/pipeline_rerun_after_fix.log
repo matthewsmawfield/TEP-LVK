@@ -1,0 +1,263 @@
+15:49:17 [PROCESS] ======================================================================
+15:49:17 [PROCESS] TEP-LVK PIPELINE INITIATED (Paper 22 — Harare)
+15:49:17 [PROCESS] ======================================================================
+15:49:17 [INFO] Total steps: 11
+15:49:17 [INFO] Results dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+15:49:17 [INFO] Figures dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+15:49:17 [INFO] Logs dir:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs
+15:49:17 [INFO] ======================================================================
+15:49:17 [INFO] RUNNING: step_00_download_gwtc5_catalog.py
+15:49:17 [INFO] DESC:   Download combined GWTC catalogs (GWTC-1 through GWTC-5.0 + O4 Discovery Papers) from GWOSC
+15:49:17 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_00_download_gwtc5_catalog.log
+15:49:17 [INFO] ======================================================================
+15:49:17 [PROCESS] [STEP 00] Querying GWTC combined catalogs from GWOSC...
+15:49:17 [INFO] Fetching GWTC-1-confident...
+15:49:19 [INFO] GWTC-1-confident: 11 events, 11 with d_L, 11 with z, 11 with SNR
+15:49:19 [INFO] Fetching GWTC-2...
+15:49:22 [INFO] GWTC-2: 39 events, 39 with d_L, 39 with z, 39 with SNR
+15:49:22 [INFO] Fetching GWTC-3-confident...
+15:49:24 [INFO] GWTC-3-confident: 35 events, 35 with d_L, 35 with z, 35 with SNR
+15:49:24 [INFO] Fetching GWTC-5.0...
+15:49:39 [INFO] GWTC-5.0: 161 events, 104 with d_L, 104 with z, 161 with SNR
+15:49:39 [INFO] Combined unique events: 246
+15:49:39 [INFO] Events with d_L: 189
+15:49:39 [INFO] Events with redshift: 189
+15:49:39 [INFO] Events with SNR: 246
+15:49:39 [PROCESS] 
+[STEP 00] COMPLETE
+15:49:39 [INFO]            Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_00_download_gwtc5_catalog.json
+15:49:40 [SUCCESS] Completed step_00_download_gwtc5_catalog.py in 22.7s
+15:49:40 [INFO] ======================================================================
+15:49:40 [INFO] RUNNING: step_01_precision_filtering.py
+15:49:40 [INFO] DESC:   Filter combined GWTC events by SNR > 12 and high confidence
+15:49:40 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_01_precision_filtering.log
+15:49:40 [INFO] ======================================================================
+15:49:40 [PROCESS] [STEP 01] Applying precision filtering to combined GWTC events...
+15:49:40 [INFO] Total events: 246
+15:49:40 [INFO] Events with SNR data: 246
+15:49:40 [INFO] Passed filters: 83
+15:49:40 [INFO] Rejected: {'low_snr': 163, 'high_far': 0, 'low_pastro': 0, 'missing_snr': 0}
+15:49:40 [SUCCESS] 
+[STEP 01] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_01_precision_filtering.json
+15:49:40 [SUCCESS] Completed step_01_precision_filtering.py in 0.1s
+15:49:40 [INFO] ======================================================================
+15:49:40 [INFO] RUNNING: step_02_independent_redshifts.py
+15:49:40 [INFO] DESC:   Build independent-redshift dataset (bright sirens + GLADE+/NED dark sirens)
+15:49:40 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_02_independent_redshifts.log
+15:49:40 [INFO] ======================================================================
+15:49:40 [PROCESS] [STEP 02] Building independent-redshift standard-siren dataset...
+15:49:40 [INFO] 83 events passed filtering
+15:54:17 [INFO] Bright sirens: 0
+15:54:17 [INFO] Dark sirens attempted/failed/succeeded: 83/83/0
+15:54:17 [INFO] Events with independent z: 0/83
+15:54:17 [SUCCESS] 
+[STEP 02] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_02_independent_redshifts.json
+15:54:17 [SUCCESS] Completed step_02_independent_redshifts.py in 277.8s
+15:54:18 [INFO] ======================================================================
+15:54:18 [INFO] RUNNING: step_03_compute_dl_gr.py
+15:54:18 [INFO] DESC:   Extract GR luminosity distances from LVK posteriors
+15:54:18 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_03_compute_dl_gr.log
+15:54:18 [INFO] ======================================================================
+15:54:18 [PROCESS] [STEP 03] Computing GR luminosity distances...
+15:54:18 [ERROR] Step 02 has no independent redshifts. Falling back to GWOSC catalog redshifts.
+15:54:18 [ERROR]   [CRITICAL] GW150914-v3: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW151226-v2: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW170104-v2: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW170608-v3: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW170809-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW170814-v3: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW170817-v3: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190408_181802-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190412-v3: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190425-v2: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190503_185404-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190512_180714-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190513_205428-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190519_153544-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190521-v3: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190521_074359-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190602_175927-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190630_185205-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190706_222641-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190707_093326-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190708_232457-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190727_060333-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190728_064510-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190814-v2: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190828_063405-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190910_112807-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190915_235702-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW190924_021846-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW191109_010717-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW191129_134029-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW191204_171526-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW191216_213338-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW191222_033537-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW200112_155838-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW200129_065458-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW200224_222234-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW200225_060421-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW200311_115853-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240413_022019-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240428_225440-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240511_031507-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240513_183302-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240514_121713-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240515_005301-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240615_113620-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240615_160735-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240621_195059-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240622_004008-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240629_145256-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240705_053215-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240716_034900-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240910_103535-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240915_001357-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240915_105151-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240919_061559-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240920_073424-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240920_124024-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240922_142106-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240923_204006-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240925_005809-v2: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW240930_035959-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241006_015333-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241009_084816-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241011_233834-v2: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241102_124058-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241102_144729-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241111_111552-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241113_163507-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241114_235258-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241127_061008-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241129_021832-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241130_034908-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241210_060606-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241225_042553-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241225_082815-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241230_233618-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW241231_054133-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW250104_015122-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW250109_010541-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW250114_082203-v2: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW250118_170523-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW250119_025138-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [ERROR]   [CRITICAL] GW250119_190238-v1: USING GWOSC CIRCULAR REDSHIFT FALLBACK. This value is cosmology-derived and must NOT enter the H0 fit.
+15:54:18 [INFO] Filtered events: 83
+15:54:18 [INFO] Events with d_L: 83
+15:54:18 [INFO] Events without d_L: 0
+15:54:18 [INFO] Events with independent redshift: 83
+15:54:18 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+15:54:18 [SUCCESS] Completed step_03_compute_dl_gr.py in 0.1s
+15:54:18 [INFO] ======================================================================
+15:54:18 [INFO] RUNNING: step_04_compute_dl_tep.py
+15:54:18 [INFO] DESC:   Compute locked TEP conformal scaling and matter-frame corrected distances
+15:54:18 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_04_compute_dl_tep.log
+15:54:18 [INFO] ======================================================================
+15:54:18 [PROCESS] [STEP 04] Computing TEP luminosity distances...
+15:54:18 [INFO] Total events: 83
+15:54:18 [INFO] Events with TEP scaling applied: 83
+15:54:18 [INFO] A(z=0) = 1.013085
+15:54:18 [INFO] A(z) mean = 1.016822, range [1.013217, 1.023144]
+15:54:18 [INFO] φ_0 = -0.013, n = 1.0
+15:54:18 [INFO] TEP prediction: distance bias grows with redshift
+15:54:18 [SUCCESS] 
+[STEP 04] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json
+15:54:18 [SUCCESS] Completed step_04_compute_dl_tep.py in 0.2s
+15:54:18 [INFO] ======================================================================
+15:54:18 [INFO] RUNNING: step_05_hubble_diagram.py
+15:54:18 [INFO] DESC:   Construct Hubble diagram data with ΛCDM, raw, and TEP-corrected distances
+15:54:18 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_05_hubble_diagram.log
+15:54:18 [INFO] ======================================================================
+15:54:18 [PROCESS] [STEP 05] Constructing Hubble diagram data...
+15:54:18 [INFO] Events with GR d_L+z: 83
+15:54:18 [INFO] Events with TEP d_L+z: 83
+15:54:18 [SUCCESS] 
+[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
+15:54:18 [SUCCESS] Completed step_05_hubble_diagram.py in 0.1s
+15:54:18 [INFO] ======================================================================
+15:54:18 [INFO] RUNNING: step_06_h0_reconciliation.py
+15:54:18 [INFO] DESC:   Compute H_0 from TEP-adjusted sirens and test CMB alignment
+15:54:18 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_06_h0_reconciliation.log
+15:54:18 [INFO] ======================================================================
+15:54:20 [PROCESS] [STEP 06] Testing TEP distance-redshift relation...
+15:54:21 [INFO] Running MCMC: 32 walkers x 2000 steps...
+15:54:51 [INFO] Events used: 83
+15:54:51 [INFO] ΛCDM best-fit H0: 67.80 km/s/Mpc (chi2=0.80)
+15:54:51 [INFO] TEP (lab-fixed)  H0: 69.00 km/s/Mpc (chi2=0.79)
+15:54:51 [INFO] TEP (joint-fit)  H0: 69.66 +/- 6.61, phi0=-0.02281 +/- 0.01443, n=1.27 +/- 0.83, beta=-0.272 +/- 2.735
+15:54:51 [INFO] phi0 68% CI: [-0.04050, -0.00642]
+15:54:51 [INFO] n 68% CI: [0.35, 2.25]
+15:54:51 [INFO] beta 68% CI: [-3.363, 2.887]
+15:54:51 [INFO] Lab beta=-1.0, GW posterior mean beta=-0.272, diff=+0.728
+15:54:51 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.012
+15:54:51 [INFO] Δchi2 (ΛCDM - TEP joint): -0.225
+15:54:51 [INFO] Lab phi0=-0.013, GW posterior mean phi0=-0.02281, diff=-0.00981
+15:54:51 [SUCCESS] 
+[STEP 06] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06_h0_reconciliation.json
+15:54:52 [SUCCESS] Completed step_06_h0_reconciliation.py in 33.6s
+15:54:52 [INFO] ======================================================================
+15:54:52 [INFO] RUNNING: step_07_statistical_tests.py
+15:54:52 [INFO] DESC:   Goodness-of-fit, tension metrics, and model comparison
+15:54:52 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_07_statistical_tests.log
+15:54:52 [INFO] ======================================================================
+15:54:52 [PROCESS] [STEP 07] Computing statistical tests...
+15:54:52 [INFO] Events used: 83
+15:54:52 [INFO] ΛCDM:          H0=67.80, chi2=0.803, red_chi2=0.010
+15:54:52 [INFO] TEP lab-fixed:  H0=69.00, chi2=0.791, red_chi2=0.010
+15:54:52 [INFO] TEP joint:      H0=69.66, phi0=-0.0228, n=1.27, chi2=1.028, red_chi2=0.013
+15:54:52 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.012
+15:54:52 [INFO] Δchi2 (ΛCDM - TEP joint): -0.225
+15:54:52 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.012  (Inconclusive (|ΔBIC| < 2))
+15:54:52 [INFO] ΔBIC  (ΛCDM - TEP joint): -9.063  (Strong evidence for ΛCDM)
+15:54:52 [SUCCESS] 
+[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
+15:54:52 [SUCCESS] Completed step_07_statistical_tests.py in 0.2s
+15:54:52 [INFO] ======================================================================
+15:54:52 [INFO] RUNNING: step_08_synthetic_injections.py
+15:54:52 [INFO] DESC:   Synthetic injection test: recovery and false-positive calibration
+15:54:52 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_08_synthetic_injections.log
+15:54:52 [INFO] ======================================================================
+15:54:53 [PROCESS] [STEP 08] Running synthetic injection tests...
+15:54:53 [WARNING] Fewer than 3 candidate-quality events; test is underpowered.
+15:55:45 [INFO] Synthetic injection tests complete for 4 amplitudes
+15:55:45 [INFO] Null (phi0=0) false-positive rate (Δχ²>2): 0.000 endpoint, 0.000 C0
+15:55:45 [INFO] Lab-convention (phi0=-0.013) TEP recovery rate (Δχ²>2): 0.000 endpoint, 0.000 C0
+15:55:45 [SUCCESS] 
+[STEP 08] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08_synthetic_injections.json
+15:55:45 [SUCCESS] Completed step_08_synthetic_injections.py in 53.2s
+15:55:45 [INFO] ======================================================================
+15:55:45 [INFO] RUNNING: step_09_generate_figures.py
+15:55:45 [INFO] DESC:   Generate manuscript figures from real pipeline outputs
+15:55:45 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_09_generate_figures.log
+15:55:45 [INFO] ======================================================================
+15:55:46 [PROCESS] [STEP 09] Generating manuscript figures...
+15:55:46 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+15:55:46 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+15:55:46 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+15:55:46 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+15:55:49 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+15:55:49 [SUCCESS] 
+[STEP 09] Complete. 5 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+15:55:49 [SUCCESS] Completed step_09_generate_figures.py in 4.0s
+15:55:49 [INFO] ======================================================================
+15:55:49 [INFO] RUNNING: step_10_pipeline_audit.py
+15:55:49 [INFO] DESC:   Pipeline audit: verify execution integrity and output consistency
+15:55:49 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_10_pipeline_audit.log
+15:55:49 [INFO] ======================================================================
+15:55:49 [PROCESS] [STEP 10] Running pipeline audit...
+15:55:49 [SUCCESS] 
+[STEP 10] Audit complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_pipeline_audit.json
+15:55:49 [INFO]            11 step outputs verified.
+15:55:49 [INFO]            11 script hashes recorded.
+15:55:49 [SUCCESS] Completed step_10_pipeline_audit.py in 0.1s
+15:55:49 [PROCESS] ======================================================================
+15:55:49 [PROCESS] PIPELINE COMPLETE
+15:55:49 [PROCESS] ======================================================================
+15:55:49 [INFO] Steps completed/skipped successfully: 11/11
+15:55:49 [INFO] Steps executed in this run: 11
+15:55:49 [INFO] Summary: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/pipeline_summary.json
+15:55:49 [INFO] Results saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+15:55:49 [INFO] Figures saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+15:55:49 [INFO] Logs saved to:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs

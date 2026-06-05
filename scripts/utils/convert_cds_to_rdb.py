@@ -3,7 +3,6 @@
 Convert CDS-format COSMOGRAIL light curves to RDB format for temporal shear analysis.
 """
 
-import sys
 from pathlib import Path
 
 
@@ -39,7 +38,8 @@ def convert_wfi2033(input_paths: list, output_path: Path):
                 mhjd = float(parts[0])
                 mag_a, err_a = float(parts[1]), float(parts[2])
                 mag_b, err_b = float(parts[3]), float(parts[4])
-                mag_c, err_c = float(parts[5]), float(parts[6]) if len(parts) > 6 else (0.0, 0.01)
+                mag_c = float(parts[5])
+                err_c = float(parts[6]) if len(parts) > 6 else 0.01
                 all_data.append((mhjd, mag_a, err_a, mag_b, err_b, mag_c, err_c))
     
     # Sort by time

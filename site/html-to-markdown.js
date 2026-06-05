@@ -138,7 +138,7 @@ class HTMLToMarkdownConverter {
             // still contain citation files for sibling TEP papers.
             const citationPath = path.join(__dirname, '..', 'CITATION.cff');
             let author = manifest.author || 'Matthew Lukin Smawfield';
-            let version = manifest.version || 'v0.1 (Cascina)';
+            let version = manifest.version || 'v0.1 (Harare)';
             let dateReleased = manifest.date || '2026-05-28';
             let doi = manifest.doi || '';
             
@@ -190,7 +190,7 @@ First published: ${dateReleased}${doi ? `\nDOI: ${doi}` : ''}
             const paperMatch = (manifest.paper_series || '').match(/Paper\s+(\d+)/);
             const paperNumber = paperMatch ? paperMatch[1] : 'XX';
             
-            // Extract version and release name from version field (e.g., "v0.1 (Cascina)")
+            // Extract version and release name from version field (e.g., "v0.1 (Harare)")
             const versionMatch = (manifest.version || '').match(/(v[\d.]+)\s*\(([^)]+)\)/);
             const versionClean = versionMatch ? versionMatch[1] : (manifest.version || 'v0.0');
             const releaseName = versionMatch ? versionMatch[2] : 'Unknown';

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-TEP-HC Logging Utilities
+TEP-LVK Logging Utilities
 ========================
-Standardized logging infrastructure for the TEP-HC hi_class/EFT analysis pipeline.
+Standardized logging infrastructure for the TEP-LVK analysis pipeline.
 
 Author: Matthew Lukin Smawfield
 Date: April 2026

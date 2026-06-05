@@ -3,7 +3,7 @@
 TEP-LVK: Run All Analysis Steps
 
 This script runs the complete reproducible analysis pipeline for
-Paper 21 — Bi-Metric Gravitational Wave Propagation.
+Paper 22 — Bi-Metric Gravitational Wave Propagation.
 
 All data downloads are authentic and verifiable against primary sources.
 No synthetic, fabricated, or simulated data is used in the main analysis.
@@ -31,17 +31,43 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger
 
 STEPS = [
-    ("step_00_download_gwtc5_catalog.py", "Download combined GWTC catalogs (GWTC-1,2,3,5) from GWOSC"),
+    ("step_00_download_gwtc5_catalog.py", "Download combined GWTC catalogs (GWTC-1 through GWTC-5.0 + O4 Discovery Papers) from GWOSC"),
     ("step_01_precision_filtering.py", "Filter combined GWTC events by SNR > 12 and high confidence"),
-    ("step_02_standard_siren_calibration.py", "Cross-match GW events with GLADE+ for redshift estimates"),
+    ("step_01b_download_desi.py", "Download DESI DR1 fastspec HEALPix tiles for deep galaxy redshifts (optional, large download)"),
+    ("step_02_independent_redshifts.py", "Build independent-redshift dataset (bright sirens + GLADE+/DESI DR1 dark sirens)"),
     ("step_03_compute_dl_gr.py", "Extract GR luminosity distances from LVK posteriors"),
-    ("step_04_compute_dl_tep.py", "Apply locked TEP conformal scaling to GR distances"),
-    ("step_05_hubble_diagram.py", "Construct Hubble diagram with ΛCDM, raw, and TEP-adjusted curves"),
+    ("step_04_compute_dl_tep.py", "Compute locked TEP conformal scaling and matter-frame corrected distances"),
+    ("step_05_hubble_diagram.py", "Construct Hubble diagram data with ΛCDM, raw, and TEP-corrected distances"),
     ("step_06_h0_reconciliation.py", "Compute H_0 from TEP-adjusted sirens and test CMB alignment"),
     ("step_07_statistical_tests.py", "Goodness-of-fit, tension metrics, and model comparison"),
-    ("step_08_pipeline_audit.py", "Pipeline audit: verify execution integrity and output consistency"),
+    ("step_08_synthetic_injections.py", "Synthetic injection test: recovery and false-positive calibration"),
     ("step_09_generate_figures.py", "Generate manuscript figures from real pipeline outputs"),
+    ("step_10_pipeline_audit.py", "Pipeline audit: verify execution integrity and output consistency"),
 ]
+
+
+def parse_skip_indices(skip_arg, total_steps):
+    """Parse and validate comma-separated step indices for --skip."""
+    skip_indices = set()
+    if not skip_arg:
+        return skip_indices
+
+    for raw in skip_arg.split(","):
+        item = raw.strip()
+        if not item:
+            continue
+        try:
+            idx = int(item)
+        except ValueError as exc:
+            raise ValueError(f"Invalid --skip index '{item}': expected an integer") from exc
+        if idx < 0 or idx >= total_steps:
+            raise ValueError(
+                f"Invalid --skip index {idx}: expected 0 through {total_steps - 1}"
+            )
+        skip_indices.add(idx)
+
+    return skip_indices
+
 
 def run_step(step_script, description, master_logger):
     """Run a single python script step and stream its output to console and log file."""
@@ -92,8 +118,14 @@ def main():
     parser.add_argument("--start", type=int, default=0, help="Start from step index (0-based)")
     parser.add_argument("--skip", type=str, default="", help="Comma-separated step indices to skip")
     args = parser.parse_args()
-    
-    skip_indices = {int(x) for x in args.skip.split(",") if x.strip()}
+
+    if args.start < 0 or args.start >= len(STEPS):
+        parser.error(f"--start must be between 0 and {len(STEPS) - 1}")
+
+    try:
+        skip_indices = parse_skip_indices(args.skip, len(STEPS))
+    except ValueError as exc:
+        parser.error(str(exc))
     
     # Initialize master pipeline logger
     master_log = LOGS_DIR / "pipeline.log"
@@ -101,7 +133,7 @@ def main():
     set_step_logger(master_logger)
     
     master_logger.process("=" * 70)
-    master_logger.process("TEP-LVK PIPELINE INITIATED (Paper 21 — Cascina)")
+    master_logger.process("TEP-LVK PIPELINE INITIATED (Paper 22 — Harare)")
     master_logger.process("=" * 70)
     master_logger.info(f"Total steps: {len(STEPS)}")
     master_logger.info(f"Results dir: {RESULTS_DIR}")
@@ -114,23 +146,27 @@ def main():
     
     results = []
     successful_steps = 0
+    completed_or_skipped_steps = 0
     
     for idx, (step_script, description) in enumerate(STEPS):
         if idx < args.start:
             master_logger.info(f"[SKIP] {step_script} (before --start {args.start})")
-            results.append({"step": step_script, "status": "skipped (start)", "index": idx})
+            results.append({"step": step_script, "status": "skipped (start)", "index": idx, "success": True})
+            completed_or_skipped_steps += 1
             continue
             
         if idx in skip_indices:
             master_logger.info(f"[SKIP] {step_script} (user requested)")
-            results.append({"step": step_script, "status": "skipped (user)", "index": idx})
+            results.append({"step": step_script, "status": "skipped (user)", "index": idx, "success": True})
+            completed_or_skipped_steps += 1
             continue
             
         if args.resume:
             json_out = RESULTS_DIR / f"{step_script.replace('.py', '')}.json"
             if json_out.exists():
                 master_logger.info(f"[RESUME] {step_script} — output exists, skipping")
-                results.append({"step": step_script, "status": "skipped (resume)", "index": idx})
+                results.append({"step": step_script, "status": "skipped (resume)", "index": idx, "success": True})
+                completed_or_skipped_steps += 1
                 continue
         
         success, detail = run_step(step_script, description, master_logger)
@@ -138,6 +174,7 @@ def main():
         
         if success:
             successful_steps += 1
+            completed_or_skipped_steps += 1
         else:
             break
     
@@ -145,18 +182,20 @@ def main():
     with open(summary_path, "w") as f:
         json.dump({
             "project": "TEP-LVK",
-            "paper": 21,
-            "codename": "Cascina",
+            "paper": 22,
+            "codename": "Harare",
             "timestamp": datetime.now().isoformat(),
             "total_steps": len(STEPS),
-            "completed": successful_steps,
+            "completed": completed_or_skipped_steps,
+            "executed_successfully": successful_steps,
             "results": results,
         }, f, indent=2)
     
     master_logger.process("=" * 70)
     master_logger.process("PIPELINE COMPLETE")
     master_logger.process("=" * 70)
-    master_logger.info(f"Steps completed: {successful_steps}/{len(STEPS)}")
+    master_logger.info(f"Steps completed/skipped successfully: {completed_or_skipped_steps}/{len(STEPS)}")
+    master_logger.info(f"Steps executed in this run: {successful_steps}")
     master_logger.info(f"Summary: {summary_path}")
     master_logger.info(f"Results saved to: {RESULTS_DIR}")
     master_logger.info(f"Figures saved to: {FIGURES_DIR}")

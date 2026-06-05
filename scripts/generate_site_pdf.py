@@ -28,9 +28,9 @@ try:
 except ImportError:
     yaml = None
 
-PAPER_ID = '19'
+PAPER_ID = '22'
 PROJECT_CODE = 'TEP-LVK'
-DEFAULT_CODENAME = 'Lisboa'
+DEFAULT_CODENAME = 'Harare'
 
 
 def load_citation_metadata():

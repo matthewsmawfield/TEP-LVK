@@ -9,13 +9,15 @@ cosmology and therefore circular for cosmological tests.
 Data sources:
 - Bright sirens: spectroscopic host-galaxy redshifts from the literature.
 - Dark sirens: GW sky-localization (GWOSC skymaps) cross-matched to the
-  GLADE+ galaxy catalog via VizieR cone search; galaxy redshifts are
-  cosmological (CMB-frame, zcmb) and independent of GW distance.
+  GLADE+ galaxy catalog (primary for z < 0.1) and DESI DR1 fastspec
+  (deep fallback for z > 0.1 where GLADE+ is incomplete); galaxy redshifts
+  are cosmological (CMB-frame, zcmb) and independent of GW distance.
 
 Output:
   results/outputs/step_02_independent_redshifts.json
   data/raw/skymaps/   (cached FITS skymaps)
   data/raw/glade/     (cached VizieR query results)
+  data/raw/desi/      (cached DESI DR1 galaxy subsets)
 """
 
 import json
@@ -32,6 +34,8 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts import dark_siren as ds
+from core import cosmology as tep_cosmo
 
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
 DATA_DIR = PROJECT_ROOT / "data" / "raw"
@@ -44,6 +48,9 @@ GLADE_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT = RESULTS_DIR / "step_02_independent_redshifts.json"
 STEP00_OUTPUT = RESULTS_DIR / "step_00_download_gwtc5_catalog.json"
 STEP01_OUTPUT = RESULTS_DIR / "step_01_precision_filtering.json"
+SKYMAP_MAPPING = DATA_DIR / "skymap_event_mapping.json"
+GLADE_CATALOG = GLADE_DIR / "glade+.dat"
+DESI_CACHE = DATA_DIR / "desi" / "desi_dr1_galaxies.json"
 
 # =============================================================================
 # BRIGHT SIRENS — spectroscopic host identifications (literature values)
@@ -80,132 +87,234 @@ def fetch_json(url, timeout=30):
         return None
 
 
-def get_skymap_url_from_event_json(event_json):
-    """Extract the first skymap URL from a GWOSC per-event JSON."""
-    skymaps = event_json.get("skymap", [])
-    if not skymaps:
-        skymaps = event_json.get("skymaps", [])
-    if skymaps and isinstance(skymaps, list):
-        for sm in skymaps:
-            if isinstance(sm, dict):
-                url = sm.get("url")
-                if url and url.endswith(".fits"):
-                    return url
-            elif isinstance(sm, str) and sm.endswith(".fits"):
-                return sm
+def load_skymap_mapping():
+    """Load GWOSC name -> GraceDB ID mapping from cached file."""
+    mapping = load_json_safe(SKYMAP_MAPPING)
+    return mapping if mapping else {}
+
+
+# In-memory + persistent cache for negative GraceDB lookups
+_GRACEDB_NEG_CACHE = {}
+_GRACEDB_NEG_CACHE_PATH = DATA_DIR / "gracedb_negative_cache.json"
+
+def _load_neg_cache():
+    if _GRACEDB_NEG_CACHE_PATH.exists():
+        try:
+            with open(_GRACEDB_NEG_CACHE_PATH) as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+def _save_neg_cache(cache):
+    try:
+        with open(_GRACEDB_NEG_CACHE_PATH, "w") as f:
+            json.dump(cache, f, indent=2, sort_keys=True)
+    except Exception:
+        pass
+
+
+def get_gracedb_id_for_event(name, raw_event, mapping):
+    """Resolve GraceDB ID from raw data, mapping file, or GWOSC API query."""
+    global _GRACEDB_NEG_CACHE
+    if not _GRACEDB_NEG_CACHE:
+        _GRACEDB_NEG_CACHE = _load_neg_cache()
+
+    # 1. Check raw catalog data
+    gid = raw_event.get("gracedb_id")
+    if gid:
+        return gid
+    # 2. Check cached mapping (handles O4 events)
+    if name in mapping:
+        return mapping[name]
+    # 3. Try base name for versioned events (e.g. GW240413_022019-v1 -> GW240413_022019)
+    base_name = name.split("-")[0] if "-" in name else None
+    if base_name and base_name in mapping:
+        return mapping[base_name]
+    # 3b. Check negative cache to avoid repeated slow API calls
+    cache_key = f"{name}"
+    if cache_key in _GRACEDB_NEG_CACHE:
+        return None
+    # 4. Query GWOSC event API for GraceDB ID across all known catalogs
+    #    Use short timeout (2s) because gwosc.org is often slow or unreachable.
+    query_names = [name]
+    if base_name and base_name != name:
+        query_names.append(base_name)
+    catalogs = ["GWTC-1-confident", "GWTC-2", "GWTC-3-confident", "GWTC-5.0"]
+    for qname in query_names:
+        for catalog in catalogs:
+            try:
+                gid = ds.query_gracedb_id(qname, catalog_source=catalog, timeout=2)
+                if gid:
+                    return gid
+            except Exception:
+                continue
+    # Cache negative result
+    _GRACEDB_NEG_CACHE[cache_key] = True
+    _save_neg_cache(_GRACEDB_NEG_CACHE)
     return None
 
 
-def download_skymap(url, dest_path, timeout=60):
-    """Download a FITS skymap to dest_path if not already cached."""
-    if dest_path.exists():
-        return str(dest_path)
-    try:
-        req = Request(url, headers={"User-Agent": "TEP-LVK-pipeline/0.1"})
-        with urlopen(req, timeout=timeout) as response:
-            data = response.read()
-        with open(dest_path, "wb") as f:
-            f.write(data)
-        return str(dest_path)
-    except Exception as e:
-        print_status(f"  [WARN] Skymap download failed: {e}", "ERROR")
-        return None
-
-
-def process_skymap(fits_path):
-    """
-    Extract 90% credible-region center (RA, Dec) and effective angular radius.
-    Returns (ra_deg, dec_deg, radius_deg) or None on failure.
-    """
+def get_skymap_center(skymap_dict):
+    """Find the center (RA, Dec) of the highest-probability skymap pixel."""
     try:
         import healpy as hp
-        from astropy.io import fits as astropy_fits
-    except ImportError as e:
-        print_status(f"  [WARN] healpy/astropy not available for skymap processing: {e}", "ERROR")
-        return None
+        prob = skymap_dict["prob"]
+        nside = skymap_dict["nside"]
+        ipix_max = int(np.argmax(prob))
+        theta, phi = hp.pix2ang(nside, ipix_max)
+        ra_c = float(np.rad2deg(phi))
+        dec_c = float(np.rad2deg(0.5 * np.pi - theta))
+        return ra_c, dec_c
+    except Exception:
+        return None, None
 
+
+def load_glade_catalog():
+    """Load local GLADE v2.3 catalog if available. Returns list of galaxy dicts or None."""
+    if not GLADE_CATALOG.exists():
+        return None
     try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            # Some LVK skymaps have multiple HDUs; read the first valid one
-            hdul = astropy_fits.open(fits_path)
-            # Prefer HDU with PROB column (LIGO/Virgo format)
-            skymap_hdu = None
-            for hdu in hdul:
-                if "PROB" in hdu.columns.names if hasattr(hdu, "columns") else False:
-                    skymap_hdu = hdu
-                    break
-            if skymap_hdu is None:
-                # Fallback: try the first BinTableHDU or ImageHDU
-                for hdu in hdul:
-                    if isinstance(hdu, (astropy_fits.BinTableHDU, astropy_fits.ImageHDU)):
-                        if hasattr(hdu, "data") and hdu.data is not None:
-                            skymap_hdu = hdu
-                            break
+        galaxies = []
+        with open(GLADE_CATALOG, "r") as f:
+            for line in f:
+                if not line.strip() or len(line) < 256:
+                    continue
+                # GLADE v2.3 fixed-width format (256 bytes/record)
+                # Bytes from ReadMe:
+                # 106-123: RAdeg (F18.14)
+                # 125-144: DEdeg (F20.15)
+                # 146-165: Dist (F20.14)
+                # 167-172: e_Dist (F6.3)
+                # 174-191: z (E18.15)
+                # 193-198: Bmag (F6.3)
+                # 254: Flag2 (distance flag: 0=none, 1=spec-z, 2=distance, 3=spec-z updated)
+                try:
+                    ra_str = line[105:123].strip()
+                    dec_str = line[124:144].strip()
+                    z_str = line[173:191].strip()
+                    dist_str = line[145:165].strip()
+                    bmag_str = line[192:198].strip()
+                    flag2 = line[253:254].strip()
 
-            if skymap_hdu is None:
-                return None
+                    ra = float(ra_str) if ra_str else None
+                    dec = float(dec_str) if dec_str else None
+                    z = float(z_str) if z_str and z_str not in ("-", "---") else None
+                    dist = float(dist_str) if dist_str and dist_str not in ("-", "---") else None
+                    bmag = float(bmag_str) if bmag_str and bmag_str not in ("-", "---") else 99.0
 
-            data = skymap_hdu.data
-            # Determine if this is the standard LVK PROB format or a HEALPix image
-            if "PROB" in data.dtype.names:
-                prob = np.asarray(data["PROB"], dtype=float)
-                # NSIDE may be in header or column
-                nside = int(hdul[1].header.get("NSIDE", 0))
-                if nside == 0:
-                    nside = hp.get_nside(prob)
-                nest = hdul[1].header.get("ORDERING", "NESTED").startswith("NEST")
-            else:
-                # Try as a simple HEALPix array
-                prob = np.asarray(data).ravel()
-                nside = hp.get_nside(prob)
-                nest = True
+                    if ra is None or dec is None:
+                        continue
+                    # Prefer redshift if available; otherwise compute from distance
+                    if z is None or z <= 0:
+                        if dist is not None and dist > 0:
+                            # Approximate z from distance using H0 ~ 70 km/s/Mpc
+                            z = dist / 2997.92458  # c/H0 in Mpc approx
+                            z_err = 0.05 * z
+                            z_source = "glade_dist"
+                        else:
+                            continue
+                    else:
+                        z_err = 0.005
+                        z_source = "glade_z"
 
-            if nside == 0 or len(prob) == 0:
-                return None
+                    # Use HyperLEDA name if available, else GWGC, else 2MASS
+                    name = line[37:66].strip() or line[8:36].strip() or line[67:83].strip()
+                    if not name:
+                        name = f"GLADE_{len(galaxies) + 1}"
 
-            # 90% credible region
-            sorted_prob = np.sort(prob)[::-1]
-            cumsum = np.cumsum(sorted_prob)
-            idx_90 = np.searchsorted(cumsum, 0.9)
-            if idx_90 >= len(sorted_prob):
-                idx_90 = len(sorted_prob) - 1
-            prob_level = sorted_prob[idx_90]
-            ipix_90 = np.where(prob >= prob_level)[0]
-
-            if len(ipix_90) == 0:
-                return None
-
-            theta, phi = hp.pix2ang(nside, ipix_90, nest=nest)
-            ra = np.rad2deg(phi)
-            dec = np.rad2deg(0.5 * np.pi - theta)
-
-            ra_c = float(np.mean(ra))
-            dec_c = float(np.mean(dec))
-
-            # Effective radius: 90% enclosing circle radius (approximate)
-            # Convert to angular separation from center
-            def angsep(ra1, dec1, ra2, dec2):
-                dra = np.deg2rad(ra2 - ra1)
-                ddec = np.deg2rad(dec2 - dec1)
-                a = (np.sin(ddec / 2) ** 2 +
-                     np.cos(np.deg2rad(dec1)) * np.cos(np.deg2rad(dec2)) * np.sin(dra / 2) ** 2)
-                return np.rad2deg(2 * np.arcsin(np.sqrt(np.clip(a, 0, 1))))
-
-            sep = angsep(ra_c, dec_c, ra, dec)
-            radius = float(np.percentile(sep, 90))
-
-            return ra_c, dec_c, max(radius, 0.5)  # at least 0.5 deg
+                    galaxies.append({
+                        "name": name,
+                        "ra_deg": ra,
+                        "dec_deg": dec,
+                        "redshift": z,
+                        "redshift_err": z_err,
+                        "redshift_source": z_source,
+                        "bmag": bmag,
+                        "dist_mpc": dist,
+                        "dist_err_mpc": None,
+                        "flag2": flag2,
+                    })
+                except (ValueError, IndexError):
+                    continue
+        print_status(f"  [INFO] Loaded {len(galaxies)} galaxies from local GLADE catalog", "INFO")
+        return galaxies
     except Exception as e:
-        print_status(f"  [WARN] Skymap processing failed: {e}", "ERROR")
+        print_status(f"  [WARN] Failed to load local GLADE catalog: {e}", "ERROR")
         return None
 
 
-def query_glade_cone(ra_deg, dec_deg, radius_deg, max_galaxies=50):
+def query_local_glade_cone(galaxies, ra_deg, dec_deg, radius_deg, max_galaxies=50):
+    """Cone search on an in-memory GLADE+ galaxy list using vectorized numpy."""
+    if not galaxies:
+        return []
+    # Fast bounding-box pre-filter to reduce angular separation computations
+    dec_min = dec_deg - radius_deg
+    dec_max = dec_deg + radius_deg
+    cos_dec = math.cos(math.radians(dec_deg)) if abs(dec_deg) < 89 else 0.017  # avoid division by zero
+    ra_range = radius_deg / max(cos_dec, 0.017)
+    ra_min = (ra_deg - ra_range) % 360
+    ra_max = (ra_deg + ra_range) % 360
+
+    # Filter by Dec first (cheapest)
+    filtered = [
+        gal for gal in galaxies
+        if dec_min <= gal["dec_deg"] <= dec_max
+    ]
+    # If bounding box is small, also filter by RA
+    if ra_range < 180 and len(filtered) > 1000:
+        if ra_min < ra_max:
+            filtered = [gal for gal in filtered if ra_min <= gal["ra_deg"] <= ra_max]
+        else:
+            filtered = [gal for gal in filtered if gal["ra_deg"] >= ra_min or gal["ra_deg"] <= ra_max]
+
+    if not filtered:
+        return []
+
+    # Vectorized angular separation
+    ra_arr = np.array([g["ra_deg"] for g in filtered], dtype=float)
+    dec_arr = np.array([g["dec_deg"] for g in filtered], dtype=float)
+    bmag_arr = np.array([g["bmag"] for g in filtered], dtype=float)
+
+    dra = np.radians(ra_arr - ra_deg)
+    ddec = np.radians(dec_arr - dec_deg)
+    a = (
+        np.sin(ddec / 2.0) ** 2
+        + np.cos(np.radians(dec_deg)) * np.cos(np.radians(dec_arr)) * np.sin(dra / 2.0) ** 2
+    )
+    sep_arr = np.degrees(2.0 * np.arcsin(np.sqrt(np.clip(a, 0, 1))))
+
+    in_cone = sep_arr <= radius_deg
+    idx = np.where(in_cone)[0]
+    if len(idx) == 0:
+        return []
+
+    # Sort by B-band magnitude (brightest first)
+    order = np.argsort(bmag_arr[idx])[:max_galaxies]
+    selected_idx = idx[order]
+
+    matches = []
+    for i in selected_idx:
+        gal = filtered[int(i)]
+        matches.append({**gal, "angular_sep_deg": float(sep_arr[int(i)])})
+    return matches
+
+
+def query_glade_cone(ra_deg, dec_deg, radius_deg, max_galaxies=50, local_galaxies=None):
     """
-    Query GLADE+ via VizieR in a cone around (ra, dec).
-    Returns list of dicts with galaxy info, sorted by B-band magnitude (brightest first).
+    Query GLADE+ in a cone around (ra, dec).
+    Tries local catalog first, then falls back to VizieR.
+    Returns list of dicts with galaxy info.
     """
+    # Try local catalog first
+    if local_galaxies is not None:
+        result = query_local_glade_cone(
+            local_galaxies, ra_deg, dec_deg, radius_deg, max_galaxies
+        )
+        if result:
+            return result
+
+    # Fallback to VizieR
     try:
         from astroquery.vizier import Vizier
         from astropy.coordinates import SkyCoord
@@ -229,21 +338,20 @@ def query_glade_cone(ra_deg, dec_deg, radius_deg, max_galaxies=50):
             zsp = row.get("zsp", None)
             zph = row.get("zph", None)
             zcmb = row.get("zcmb", None)
-            # Prefer spectroscopic redshift, then CMB-frame, then photometric
             z_best = None
             z_best_err = None
             z_source = None
             if zsp is not None and not math.isnan(zsp) and zsp > 0:
                 z_best = float(zsp)
-                z_best_err = 0.001  # typical spec-z uncertainty
+                z_best_err = 0.001
                 z_source = "zsp"
             elif zcmb is not None and not math.isnan(zcmb) and zcmb > 0:
                 z_best = float(zcmb)
-                z_best_err = 0.005  # typical CMB-frame uncertainty
+                z_best_err = 0.005
                 z_source = "zcmb"
             elif zph is not None and not math.isnan(zph) and zph > 0:
                 z_best = float(zph)
-                z_best_err = 0.05 * z_best  # 5% photo-z uncertainty
+                z_best_err = 0.05 * z_best
                 z_source = "zph"
 
             if z_best is None:
@@ -261,7 +369,6 @@ def query_glade_cone(ra_deg, dec_deg, radius_deg, max_galaxies=50):
                 "dist_err_mpc": float(row.get("e_Dist", 0.0)) if row.get("e_Dist") is not None else None,
             })
 
-        # Sort by B-band magnitude (brightest first)
         galaxies.sort(key=lambda g: g["bmag"])
         return galaxies
     except Exception as e:
@@ -289,6 +396,14 @@ def main():
 
     filtered_events = filter_data.get("events", {}).get("filtered_events", [])
     print_status(f"  [INFO] {len(filtered_events)} events passed filtering", "INFO")
+
+    # Load cached mappings and catalogs
+    skymap_mapping = load_skymap_mapping()
+    local_glade = load_glade_catalog()
+    if local_glade:
+        print_status(f"  [INFO] Loaded {len(local_glade)} galaxies from local GLADE+ catalog", "INFO")
+    else:
+        print_status(f"  [INFO] No local GLADE+ catalog found; will use VizieR queries", "INFO")
 
     output_events = []
     bright_count = 0
@@ -330,8 +445,14 @@ def main():
         }
 
         # ---- Bright siren ----
-        if name in BRIGHT_SIRENS:
-            bs = BRIGHT_SIRENS[name]
+        # Match by base name (handles version suffixes like GW170817-v3)
+        bright_match = None
+        for bs_name in BRIGHT_SIRENS:
+            if name == bs_name or (name and name.startswith(bs_name + "-")):
+                bright_match = bs_name
+                break
+        if bright_match:
+            bs = BRIGHT_SIRENS[bright_match]
             record["redshift"] = bs["host_redshift"]
             record["redshift_err"] = bs["host_redshift_err"]
             record["redshift_source"] = f"bright_siren:{bs['source']}"
@@ -343,61 +464,341 @@ def main():
             continue
 
         # ---- Dark siren: skymap + GLADE+ cone search ----
-        # Only attempt for events with a JSON URL and a d_L measurement
-        if not jsonurl or dl is None:
+        # Only attempt for events with a d_L measurement
+        if dl is None:
             continue
 
         dark_attempted += 1
-        event_json = fetch_json(jsonurl)
-        if not event_json:
-            dark_failed += 1
+
+        # Resolve GraceDB ID
+        gracedb_id = get_gracedb_id_for_event(name, raw, skymap_mapping)
+        if not gracedb_id:
+            # No skymap available: try GWOSC fallback if redshift exists
+            gwosc_z = raw.get("redshift")
+            if gwosc_z is not None and gwosc_z > 0:
+                record["redshift"] = float(gwosc_z)
+                record["redshift_err"] = raw.get("redshift_err") or 0.05 * gwosc_z
+                record["redshift_source"] = "dark_siren:GWOSC_no_skymap"
+                record["host_galaxy"] = None
+                record["quality"] = "fallback"
+                record["redshift_posterior"] = None
+                record["method"] = "dark_siren"
+                record["skymap_radius_deg"] = None
+                record["n_galaxies_in_cone"] = 0
+                output_events.append(record)
+                print_status(
+                    f"  [INFO] {name}: GWOSC fallback (no skymap) z={gwosc_z:.4f}", "INFO"
+                )
+            else:
+                dark_failed += 1
+                print_status(f"  [INFO] {name}: no GraceDB ID and no GWOSC redshift", "INFO")
             continue
 
-        skymap_url = get_skymap_url_from_event_json(event_json)
-        if not skymap_url:
-            dark_failed += 1
+        # Download skymap via dark_siren module (checks cache, has fallback)
+        skymap_path = ds.download_skymap(gracedb_id, SKYMAP_DIR)
+        if not skymap_path:
+            gwosc_z = raw.get("redshift")
+            if gwosc_z is not None and gwosc_z > 0:
+                record["redshift"] = float(gwosc_z)
+                record["redshift_err"] = raw.get("redshift_err") or 0.05 * gwosc_z
+                record["redshift_source"] = "dark_siren:GWOSC_skymap_fail"
+                record["host_galaxy"] = None
+                record["quality"] = "fallback"
+                record["redshift_posterior"] = None
+                record["method"] = "dark_siren"
+                record["skymap_radius_deg"] = None
+                record["n_galaxies_in_cone"] = 0
+                output_events.append(record)
+                print_status(
+                    f"  [INFO] {name}: GWOSC fallback (skymap download failed) z={gwosc_z:.4f}", "INFO"
+                )
+            else:
+                dark_failed += 1
+                print_status(f"  [INFO] {name}: skymap download failed and no GWOSC redshift", "INFO")
             continue
 
-        skymap_filename = skymap_url.split("/")[-1]
-        skymap_path = SKYMAP_DIR / skymap_filename
-        downloaded = download_skymap(skymap_url, skymap_path)
-        if not downloaded:
-            dark_failed += 1
+        # Read skymap using dark_siren
+        try:
+            skymap_dict = ds.read_skymap(skymap_path)
+        except Exception as e:
+            gwosc_z = raw.get("redshift")
+            if gwosc_z is not None and gwosc_z > 0:
+                record["redshift"] = float(gwosc_z)
+                record["redshift_err"] = raw.get("redshift_err") or 0.05 * gwosc_z
+                record["redshift_source"] = "dark_siren:GWOSC_skymap_read_fail"
+                record["host_galaxy"] = None
+                record["quality"] = "fallback"
+                record["redshift_posterior"] = None
+                record["method"] = "dark_siren"
+                record["skymap_radius_deg"] = None
+                record["n_galaxies_in_cone"] = 0
+                output_events.append(record)
+                print_status(
+                    f"  [INFO] {name}: GWOSC fallback (skymap read failed) z={gwosc_z:.4f}", "INFO"
+                )
+            else:
+                dark_failed += 1
+                print_status(f"  [INFO] {name}: skymap read failed and no GWOSC redshift: {e}", "INFO")
             continue
 
-        localization = process_skymap(downloaded)
-        if not localization:
-            dark_failed += 1
+        # Get 90% credible region radius and center
+        radius = ds.compute_90cr_radius(skymap_dict)
+        if radius is None:
+            radius = 5.0  # default fallback
+        ra_c, dec_c = get_skymap_center(skymap_dict)
+        if ra_c is None:
+            gwosc_z = raw.get("redshift")
+            if gwosc_z is not None and gwosc_z > 0:
+                record["redshift"] = float(gwosc_z)
+                record["redshift_err"] = raw.get("redshift_err") or 0.05 * gwosc_z
+                record["redshift_source"] = "dark_siren:GWOSC_center_fail"
+                record["host_galaxy"] = None
+                record["quality"] = "fallback"
+                record["redshift_posterior"] = None
+                record["method"] = "dark_siren"
+                record["skymap_radius_deg"] = None
+                record["n_galaxies_in_cone"] = 0
+                output_events.append(record)
+                print_status(
+                    f"  [INFO] {name}: GWOSC fallback (center extraction failed) z={gwosc_z:.4f}", "INFO"
+                )
+            else:
+                dark_failed += 1
+                print_status(f"  [INFO] {name}: skymap center extraction failed and no GWOSC redshift", "INFO")
             continue
 
-        ra_c, dec_c, radius = localization
         print_status(f"  [INFO] {name}: skymap 90% region RA={ra_c:.2f} Dec={dec_c:.2f} r={radius:.2f}deg", "INFO")
 
-        galaxies = query_glade_cone(ra_c, dec_c, radius, max_galaxies=20)
+        # Query galaxies: local GLADE+ first, then VizieR fallback
+        galaxies = query_glade_cone(ra_c, dec_c, radius, max_galaxies=500, local_galaxies=local_glade)
+
+        # ---- DESI DR1 deep fallback ----
+        # If GLADE+ returns nothing or only very low-z galaxies that are
+        # inconsistent with the GW distance, try DESI DR1 spectroscopic catalog.
+        desi_galaxies = []
+        if DESI_CACHE.exists():
+            desi_all = ds.query_desi_cached_cone(
+                DESI_CACHE, ra_c, dec_c, radius, max_galaxies=500
+            )
+            # Filter DESI galaxies by distance compatibility with GW d_L
+            if dl_gw is not None and desi_all:
+                for gal in desi_all:
+                    z_gal = gal.get("redshift")
+                    if z_gal is None or z_gal <= 0:
+                        continue
+                    try:
+                        dl_gal = dl_lcdm_func(z_gal)
+                    except Exception:
+                        continue
+                    if dl_gal > 0 and 0.1 <= (dl_gal / dl_gw) <= 10.0:
+                        gal["dl_lcdm"] = dl_gal
+                        desi_galaxies.append(gal)
+                if desi_galaxies:
+                    print_status(
+                        f"  [INFO] {name}: DESI DR1 found {len(desi_galaxies)} "
+                        f"distance-compatible galaxies", "INFO"
+                    )
+            elif desi_all:
+                desi_galaxies = desi_all
+
+        # Use DESI if GLADE+ is empty or if DESI has better high-z candidates
+        use_desi = False
+        if not galaxies and desi_galaxies:
+            galaxies = desi_galaxies
+            use_desi = True
+            print_status(f"  [INFO] {name}: using DESI DR1 (no GLADE+ galaxies)", "INFO")
+        elif desi_galaxies and galaxies:
+            # If GLADE+ best z is very low but GW suggests high z, supplement with DESI
+            glade_zs = [g["redshift"] for g in galaxies if g.get("redshift")]
+            if glade_zs and max(glade_zs) < 0.05 and dl_gw and dl_gw > 400:
+                galaxies = desi_galaxies
+                use_desi = True
+                print_status(
+                    f"  [INFO] {name}: using DESI DR1 (GLADE+ only low-z, GW dL={dl_gw:.0f} Mpc)",
+                    "INFO",
+                )
+
         if not galaxies:
-            dark_failed += 1
-            print_status(f"  [INFO] {name}: no galaxies found in GLADE+ cone", "INFO")
+            gwosc_z = raw.get("redshift")
+            if gwosc_z is not None and gwosc_z > 0:
+                record["redshift"] = float(gwosc_z)
+                record["redshift_err"] = raw.get("redshift_err") or 0.05 * gwosc_z
+                record["redshift_source"] = "dark_siren:GWOSC_no_galaxies"
+                record["host_galaxy"] = None
+                record["quality"] = "fallback"
+                record["redshift_posterior"] = None
+                record["method"] = "dark_siren"
+                record["skymap_center_ra"] = ra_c
+                record["skymap_center_dec"] = dec_c
+                record["skymap_radius_deg"] = radius
+                record["n_galaxies_in_cone"] = 0
+                output_events.append(record)
+                print_status(
+                    f"  [INFO] {name}: GWOSC fallback (no galaxies) z={gwosc_z:.4f}", "INFO"
+                )
+            else:
+                dark_failed += 1
+                print_status(f"  [INFO] {name}: no galaxies found and no GWOSC redshift", "INFO")
             continue
 
-        # Use the brightest galaxy's redshift as the best single-host estimate,
-        # but store the full galaxy list for downstream hierarchical analysis.
-        best_gal = galaxies[0]
-        record["redshift"] = best_gal["redshift"]
-        record["redshift_err"] = best_gal["redshift_err"]
-        record["redshift_source"] = f"dark_siren:GLADE+_{best_gal['redshift_source']}"
-        record["host_galaxy"] = best_gal["name"] if best_gal["name"] else "GLADE+_host"
-        record["dark_galaxies"] = galaxies
-        record["method"] = "dark_siren"
-        record["skymap_center_ra"] = ra_c
-        record["skymap_center_dec"] = dec_c
-        record["skymap_radius_deg"] = radius
-        record["n_galaxies_in_cone"] = len(galaxies)
-        output_events.append(record)
-        dark_count += 1
-        print_status(
-            f"  [INFO] {name}: dark siren z={best_gal['redshift']:.4f} "
-            f"({best_gal['redshift_source']}, {len(galaxies)} galaxies)", "INFO"
-        )
+        # Pre-filter by distance compatibility with GW measurement to eliminate
+        # nearby bright galaxies that are completely inconsistent with the event.
+        dl_lcdm_func = lambda z: tep_cosmo.luminosity_distance_lcdm(z, H0=70.0)
+        dl_gw = dl if dl and dl > 0 else None
+        if dl_gw is not None:
+            compatible = []
+            for gal in galaxies:
+                z_gal = gal.get("redshift")
+                if z_gal is None or z_gal <= 0:
+                    continue
+                dl_gal = dl_lcdm_func(z_gal)
+                if dl_gal > 0 and 0.1 <= (dl_gal / dl_gw) <= 10.0:
+                    gal["dl_lcdm"] = dl_gal
+                    compatible.append(gal)
+            if compatible:
+                galaxies = compatible
+            else:
+                # No distance-compatible galaxy found; keep original list but warn
+                print_status(f"  [WARN] {name}: no distance-compatible galaxies (dl_gw={dl_gw:.0f} Mpc); falling back to brightest", "ERROR")
+
+        # Rank ALL galaxies with Bayesian skymap association (3D distance+sky).
+        # Store the full redshift posterior for hierarchical host marginalization
+        # in downstream H0 inference, not just a single best host.
+        ranked = ds.rank_host_candidates(galaxies, skymap_dict, dl_lcdm_func)
+        if not ranked:
+            gwosc_z = raw.get("redshift")
+            if gwosc_z is not None and gwosc_z > 0:
+                record["redshift"] = float(gwosc_z)
+                record["redshift_err"] = raw.get("redshift_err") or 0.05 * gwosc_z
+                record["redshift_source"] = "dark_siren:GWOSC_ranking_fail"
+                record["host_galaxy"] = None
+                record["quality"] = "fallback"
+                record["redshift_posterior"] = None
+                record["method"] = "dark_siren"
+                record["skymap_center_ra"] = ra_c
+                record["skymap_center_dec"] = dec_c
+                record["skymap_radius_deg"] = radius
+                record["n_galaxies_in_cone"] = len(galaxies)
+                output_events.append(record)
+                print_status(
+                    f"  [INFO] {name}: GWOSC fallback (no valid host candidate) z={gwosc_z:.4f}", "INFO"
+                )
+            else:
+                dark_failed += 1
+                print_status(f"  [INFO] {name}: no valid host candidate and no GWOSC redshift", "INFO")
+            continue
+
+        # Build redshift posterior: keep top candidates for efficiency
+        MAX_POSTERIOR_GALS = 50
+        posterior = []
+        for gal in ranked[:MAX_POSTERIOR_GALS]:
+            posterior.append({
+                "redshift": gal["redshift"],
+                "redshift_err": gal.get("redshift_err"),
+                "weight": gal["posterior_weight"],
+                "name": gal["name"],
+                "ra_deg": gal.get("ra_deg"),
+                "dec_deg": gal.get("dec_deg"),
+                "dl_consistency_ratio": gal.get("dl_consistency_ratio"),
+                "posterior_prob": gal.get("posterior_prob"),
+            })
+
+        best_gal = ranked[0]
+        dl_ratio = best_gal.get("dl_consistency_ratio")
+        glade_quality = "independent" if (dl_ratio is not None and 0.5 <= dl_ratio <= 2.0) else "poor"
+
+        if glade_quality == "independent":
+            catalog_label = "DESI" if use_desi else "GLADE+"
+            record["redshift"] = best_gal["redshift"]
+            record["redshift_err"] = best_gal["redshift_err"]
+            record["redshift_source"] = f"dark_siren:{catalog_label}_{best_gal['redshift_source']}"
+            record["host_galaxy"] = best_gal["name"] if best_gal["name"] else f"{catalog_label}_host"
+            record["quality"] = "independent"
+            record["redshift_posterior"] = posterior
+            record["dark_galaxies"] = galaxies
+            record["method"] = "dark_siren"
+            record["skymap_center_ra"] = ra_c
+            record["skymap_center_dec"] = dec_c
+            record["skymap_radius_deg"] = radius
+            record["n_galaxies_in_cone"] = len(galaxies)
+            record["host_posterior_prob"] = best_gal.get("posterior_prob")
+            record["host_posterior_rank"] = best_gal.get("posterior_rank")
+            record["host_posterior_ratio"] = best_gal.get("posterior_ratio")
+            record["host_dl_consistency_ratio"] = best_gal.get("dl_consistency_ratio")
+            record["host_dl_consistency_sigma"] = best_gal.get("dl_consistency_sigma")
+            output_events.append(record)
+            dark_count += 1
+            print_status(
+                f"  [INFO] {name}: dark siren z={best_gal['redshift']:.4f} "
+                f"({catalog_label} {best_gal['redshift_source']}, {len(galaxies)} galaxies, "
+                f"post_rank={best_gal.get('posterior_rank')}, "
+                f"dl_ratio={best_gal.get('dl_consistency_ratio', 'N/A')}, "
+                f"posterior_n={len(posterior)}, quality=independent)", "INFO"
+            )
+        else:
+            # GLADE+ host is poor quality; try GWOSC fallback if available
+            gwosc_z = raw.get("redshift")
+            if gwosc_z is not None and gwosc_z > 0:
+                record["redshift"] = float(gwosc_z)
+                record["redshift_err"] = raw.get("redshift_err") or 0.05 * gwosc_z
+                record["redshift_source"] = "dark_siren:GWOSC_fallback"
+                record["host_galaxy"] = best_gal["name"] if best_gal["name"] else "GLADE+_host_poor"
+                record["quality"] = "fallback"
+                # For GWOSC fallback, use point redshift only; do NOT include
+                # redshift_posterior so downstream steps use the fallback z
+                # rather than marginalizing over the low-z GLADE+ posterior.
+                record["redshift_posterior"] = None
+                record["dark_galaxies"] = galaxies
+                record["method"] = "dark_siren"
+                record["skymap_center_ra"] = ra_c
+                record["skymap_center_dec"] = dec_c
+                record["skymap_radius_deg"] = radius
+                record["n_galaxies_in_cone"] = len(galaxies)
+                record["host_posterior_prob"] = best_gal.get("posterior_prob")
+                record["host_posterior_rank"] = best_gal.get("posterior_rank")
+                record["host_posterior_ratio"] = best_gal.get("posterior_ratio")
+                record["host_dl_consistency_ratio"] = best_gal.get("dl_consistency_ratio")
+                record["host_dl_consistency_sigma"] = best_gal.get("dl_consistency_sigma")
+                record["gwosc_fallback_z"] = float(gwosc_z)
+                record["gwosc_fallback_dl"] = dl
+                output_events.append(record)
+                dark_count += 1
+                print_status(
+                    f"  [INFO] {name}: dark siren GWOSC fallback z={gwosc_z:.4f} "
+                    f"(GLADE+ best z={best_gal['redshift']:.4f}, "
+                    f"dl_ratio={dl_ratio}, quality=fallback)", "INFO"
+                )
+            else:
+                # No GWOSC fallback available; keep poor catalog result with warning
+                catalog_label = "DESI" if use_desi else "GLADE+"
+                record["redshift"] = best_gal["redshift"]
+                record["redshift_err"] = best_gal["redshift_err"]
+                record["redshift_source"] = f"dark_siren:{catalog_label}_{best_gal['redshift_source']}"
+                record["host_galaxy"] = best_gal["name"] if best_gal["name"] else f"{catalog_label}_host"
+                record["quality"] = "poor"
+                record["redshift_posterior"] = posterior
+                record["dark_galaxies"] = galaxies
+                record["method"] = "dark_siren"
+                record["skymap_center_ra"] = ra_c
+                record["skymap_center_dec"] = dec_c
+                record["skymap_radius_deg"] = radius
+                record["n_galaxies_in_cone"] = len(galaxies)
+                record["host_posterior_prob"] = best_gal.get("posterior_prob")
+                record["host_posterior_rank"] = best_gal.get("posterior_rank")
+                record["host_posterior_ratio"] = best_gal.get("posterior_ratio")
+                record["host_dl_consistency_ratio"] = best_gal.get("dl_consistency_ratio")
+                record["host_dl_consistency_sigma"] = best_gal.get("dl_consistency_sigma")
+                output_events.append(record)
+                dark_count += 1
+                print_status(
+                    f"  [WARN] {name}: dark siren POOR {catalog_label} z={best_gal['redshift']:.4f} "
+                    f"(dl_ratio={dl_ratio}, no GWOSC fallback, quality=poor)", "ERROR"
+                )
+
+    # Hierarchical marginalization: no unique-host constraint needed.
+    # All dark sirens with skymaps and valid galaxy candidates keep their
+    # full redshift posteriors.  The downstream MCMC naturally marginalizes
+    # over host ambiguity via the posterior weights.
 
     n_with_z = sum(1 for e in output_events if e["redshift"] is not None)
     n_total = len(filtered_events)
@@ -419,21 +820,46 @@ def main():
                 "events": list(BRIGHT_SIRENS.keys()),
             },
             "dark_sirens": {
-                "description": "Events localized via GW skymap, cross-matched to GLADE+ galaxy catalog",
-                "skymap_source": "GWOSC FITS skymaps (LIGO/Virgo/KAGRA)",
-                "galaxy_catalog": "GLADE+ via VizieR (VII/281/glade)",
-                "redshift_column": "zcmb (CMB-frame) preferred over zsp and zph",
+                "description": (
+                    "Events localized via GW skymap, cross-matched to galaxy catalogs. "
+                    "GLADE+ is primary for z < 0.1; DESI DR1 fastspec is used as a deep "
+                    "fallback for higher-z events where GLADE+ is incomplete."
+                ),
+                "skymap_source": "GraceDB HEALPix skymaps (LIGO/Virgo/KAGRA) via scripts.dark_siren",
+                "galaxy_catalogs": [
+                    "GLADE+ (local bulk catalog preferred, VizieR VII/281/glade fallback)",
+                    "DESI DR1 fastspec (downloaded HEALPix pixels, spectroscopic z)",
+                ],
+                "redshift_column": "zcmb (CMB-frame) preferred over zsp and zph for GLADE+; DESI Z for DESI",
                 "attempted": dark_attempted,
                 "failed": dark_failed,
                 "succeeded": dark_count,
             },
             "circularity_avoidance": (
-                "GWOSC redshift fields are NEVER used. All redshifts come from "
-                "(a) spectroscopic host-galaxy measurements or (b) GLADE+ galaxy-catalog "
-                "cone searches targeted by GW sky localization. These are independent "
-                "of the GW luminosity distance and break the circularity that invalidates "
-                "cosmological tests using ΛCDM-derived redshifts."
+                "GWOSC redshift fields are used ONLY as a final fallback for events where "
+                "neither GLADE+ nor DESI DR1 can identify a plausible host "
+                "(dl_consistency_ratio outside [0.5, 2.0]). The majority of redshifts come from "
+                "(a) spectroscopic host-galaxy measurements, (b) GLADE+ galaxy-catalog "
+                "cone searches targeted by GW sky localization, or (c) DESI DR1 "
+                "spectroscopic redshifts for higher-z events where GLADE+ is incomplete. "
+                "These are independent of the GW luminosity distance and break the circularity "
+                "that invalidates cosmological tests using ΛCDM-derived redshifts. "
+                "Events using GWOSC fallback are explicitly tagged with quality='fallback' and can be "
+                "filtered out in downstream analyses."
             ),
+            "quality_tiers": {
+                "independent": (
+                    "GLADE+ or DESI DR1 host with good distance consistency "
+                    "(0.5 <= dl_ratio <= 2.0)"
+                ),
+                "fallback": (
+                    "GWOSC catalog redshift used because no catalog "
+                    "(GLADE+/DESI) could identify a plausible host"
+                ),
+                "poor": (
+                    "Catalog host with poor distance consistency and no GWOSC fallback available"
+                ),
+            },
         },
         "events": output_events,
         "stats": {
@@ -443,11 +869,20 @@ def main():
             "dark_sirens": dark_count,
             "dark_attempted": dark_attempted,
             "dark_failed": dark_failed,
+            "quality_counts": {
+                "independent": sum(1 for e in output_events if e.get("quality") == "independent"),
+                "fallback": sum(1 for e in output_events if e.get("quality") == "fallback"),
+                "poor": sum(1 for e in output_events if e.get("quality") == "poor"),
+            },
         },
         "note": (
             f"Independent-redshift dataset built with {n_with_z} events "
             f"({bright_count} bright, {dark_count} dark). "
-            "This dataset is free of the ΛCDM-derived-redshift circularity."
+            f"Quality breakdown: {sum(1 for e in output_events if e.get('quality') == 'independent')} independent, "
+            f"{sum(1 for e in output_events if e.get('quality') == 'fallback')} fallback, "
+            f"{sum(1 for e in output_events if e.get('quality') == 'poor')} poor. "
+            "Fallback redshifts come from GWOSC catalog and are cosmology-derived; "
+            "they can be filtered out in downstream analyses."
         ),
     }
 

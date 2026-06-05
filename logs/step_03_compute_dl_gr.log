@@ -1,7 +1,85 @@
-19:19:14 [PROCESS] [STEP 03] Computing GR luminosity distances...
-19:19:14 [INFO] Filtered events: 45
-19:19:14 [INFO] Events with d_L: 45
-19:19:14 [INFO] Events without d_L: 0
-19:19:14 [PROCESS] 
+19:40:55 [PROCESS] [STEP 03] Computing GR luminosity distances...
+19:40:55 [INFO] Filtered events: 83
+19:40:55 [INFO] Events with d_L: 83
+19:40:55 [INFO] Events without d_L: 0
+19:40:55 [INFO] Events with independent redshift: 1
+19:40:55 [PROCESS] 
 [STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
-ple/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+ence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 02:22:57 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 02:22:57 [INFO] Filtered events: 83
+2026-06-05 02:22:57 [INFO] Events with d_L: 83
+2026-06-05 02:22:57 [INFO] Events without d_L: 0
+2026-06-05 02:22:57 [INFO] Events with independent redshift: 75
+2026-06-05 02:22:57 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 02:57:22 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 02:57:22 [INFO] Filtered events: 83
+2026-06-05 02:57:22 [INFO] Events with d_L: 83
+2026-06-05 02:57:22 [INFO] Events without d_L: 0
+2026-06-05 02:57:22 [INFO] Events with independent redshift: 69
+2026-06-05 02:57:22 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 03:10:39 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 03:10:39 [INFO] Filtered events: 83
+2026-06-05 03:10:39 [INFO] Events with d_L: 83
+2026-06-05 03:10:39 [INFO] Events without d_L: 0
+2026-06-05 03:10:39 [INFO] Events with independent redshift: 9
+2026-06-05 03:10:39 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 05:46:45 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 05:46:45 [INFO] Filtered events: 83
+2026-06-05 05:46:45 [INFO] Events with d_L: 83
+2026-06-05 05:46:45 [INFO] Events without d_L: 0
+2026-06-05 05:46:45 [INFO] Events with independent redshift: 21
+2026-06-05 05:46:45 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 06:32:31 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 06:32:32 [INFO] Filtered events: 83
+2026-06-05 06:32:32 [INFO] Events with d_L: 83
+2026-06-05 06:32:32 [INFO] Events without d_L: 0
+2026-06-05 06:32:32 [INFO] Events with independent redshift: 69
+2026-06-05 06:32:32 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 12:59:55 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 12:59:55 [INFO] Filtered events: 83
+2026-06-05 12:59:55 [INFO] Events with d_L: 83
+2026-06-05 12:59:55 [INFO] Events without d_L: 0
+2026-06-05 12:59:55 [INFO] Events with independent redshift: 75
+2026-06-05 12:59:55 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 13:13:28 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 13:13:28 [INFO] Filtered events: 83
+2026-06-05 13:13:28 [INFO] Events with d_L: 83
+2026-06-05 13:13:28 [INFO] Events without d_L: 0
+2026-06-05 13:13:28 [INFO] Events with independent redshift: 75
+2026-06-05 13:13:28 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 15:10:33 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 15:10:33 [INFO] Filtered events: 83
+2026-06-05 15:10:33 [INFO] Events with d_L: 83
+2026-06-05 15:10:33 [INFO] Events without d_L: 0
+2026-06-05 15:10:33 [INFO] Events with independent redshift: 75
+2026-06-05 15:10:33 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 15:22:27 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 15:22:27 [INFO] Filtered events: 83
+2026-06-05 15:22:27 [INFO] Events with d_L: 83
+2026-06-05 15:22:27 [INFO] Events without d_L: 0
+2026-06-05 15:22:27 [INFO] Events with independent redshift: 75
+2026-06-05 15:22:27 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 15:52:27 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 15:52:27 [INFO] Filtered events: 83
+2026-06-05 15:52:27 [INFO] Events with d_L: 83
+2026-06-05 15:52:27 [INFO] Events without d_L: 0
+2026-06-05 15:52:27 [INFO] Events with independent redshift: 75
+2026-06-05 15:52:27 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
+2026-06-05 16:25:32 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-06-05 16:25:32 [INFO] Filtered events: 83
+2026-06-05 16:25:32 [INFO] Events with d_L: 83
+2026-06-05 16:25:32 [INFO] Events without d_L: 0
+2026-06-05 16:25:32 [INFO] Events with independent redshift: 83
+2026-06-05 16:25:32 [PROCESS] 
+[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json

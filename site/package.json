@@ -1,7 +1,7 @@
 {
   "name": "tep-lvk-site",
   "version": "0.1.0",
-  "description": "Bi-Metric Gravitational Wave Propagation: Out-of-Sample Constraints from the GWTC-5.0 Catalog",
+  "description": "Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation",
   "main": "index.html",
   "scripts": {
     "dev": "node dev-server.js",
@@ -18,15 +18,14 @@
     "gravitational waves",
     "standard sirens",
     "cosmology",
-    "GWTC-5.0",
+    "combined GWTC catalogs",
     "Temporal Equivalence Principle"
   ],
   "author": "Matthew Lukin Smawfield",
   "license": "CC-BY-4.0",
   "devDependencies": {
     "chokidar": "^4.0.3",
-    "js-yaml": "^4.1.1",
-    "live-server": "^1.2.2"
+    "js-yaml": "^4.1.1"
   },
   "engines": {
     "node": ">=16.0.0"

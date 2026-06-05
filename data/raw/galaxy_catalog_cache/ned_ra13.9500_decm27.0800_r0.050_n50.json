@@ -1,0 +1,44 @@
+[
+  {
+    "name": "GWE 190814",
+    "catalog": "NED",
+    "ra_deg": 13.95,
+    "dec_deg": -27.08,
+    "redshift": 0.05,
+    "redshift_err": 0.001,
+    "redshift_source": "NED_redshift",
+    "redshift_kind": "ned_spectroscopic_or_literature",
+    "object_type": "VisS",
+    "magnitude_filter": "",
+    "angular_sep_deg": 0.0,
+    "dist_mpc": null
+  },
+  {
+    "name": "WISEA J005547.41-270433.1",
+    "catalog": "NED",
+    "ra_deg": 13.94737,
+    "dec_deg": -27.076,
+    "redshift": 0.0738,
+    "redshift_err": 0.001,
+    "redshift_source": "NED_redshift",
+    "redshift_kind": "ned_spectroscopic_or_literature",
+    "object_type": "G",
+    "magnitude_filter": "19.43",
+    "angular_sep_deg": 0.004635045886898805,
+    "dist_mpc": null
+  },
+  {
+    "name": "WISEA J005539.64-270529.2",
+    "catalog": "NED",
+    "ra_deg": 13.91542,
+    "dec_deg": -27.09106,
+    "redshift": 0.084135,
+    "redshift_err": 0.001,
+    "redshift_source": "NED_redshift",
+    "redshift_kind": "ned_spectroscopic_or_literature",
+    "object_type": "G",
+    "magnitude_filter": "19.42",
+    "angular_sep_deg": 0.03271384982793697,
+    "dist_mpc": null
+  }
+]

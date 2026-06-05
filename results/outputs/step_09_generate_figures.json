@@ -2,7 +2,7 @@
   "step": "09",
   "title": "Generate Figures",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-05-29T16:19:56Z",
+  "timestamp_utc": "2026-06-05T13:29:40Z",
   "note": "5 figures generated from real pipeline data using matplotlib.",
   "figures": [
     {
