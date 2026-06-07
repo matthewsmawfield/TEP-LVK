@@ -2,11 +2,16 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
+
+## Abstract
+
+Abstract Standard ΛCDM assumes that gravitational waves and electromagnetic radiation propagate through the same effective distance-redshift relation. The Temporal Equivalence Principle (TEP) relaxes this assumption, predicting a conformal scaling factor A ( z ) that modifies gravitational-wave luminosity distances relative to matter-frame observations. This paper tests that prediction using combined GWTC catalogs (GWTC-1 through GWTC-5.0, plus O4 Discovery Papers), bright-siren spectroscopy, and GLADE+/GraceDB dark-siren host association. The locked lab-scale model uses A ( z ) = exp( β φ 0 (1+ z ) n ) with β = &minus;1 and φ 0 = &minus;0.013, so A ( z ) rises above unity with growing redshift-dependent amplitude. With corrected per-event distance uncertainties and hierarchical Bayesian host marginalization, the pipeline identifies 23 events with truly independent GLADE+ host-galaxy redshifts and 59 events with GWOSC-catalog fallback redshifts (one bright siren, GW170817). The ΛCDM best-fit gives H 0 = 63.2 km/s/Mpc and the lab-fixed TEP best-fit gives H 0 = 64.2 km/s/Mpc (Δ&chi;&sup2; = &minus;0.14, |ΔBIC| &lt; 2), both below the Planck CMB value (67.4 km/s/Mpc) and the SH0ES local-ladder value (73 km/s/Mpc). The joint MCMC fit to ( H 0 , φ 0 , n , β ) with 32 walkers &times; 2000 steps gives posterior mean H 0 = 61.1 &pm; 6.6, φ 0 = &minus;0.025 &pm; 0.014, n = 1.50 &pm; 0.85, β = 1.02 &pm; 2.63; the lab-calibrated values ( φ 0 = &minus;0.013, n = 1.0, β = &minus;1.0) are consistent with these intervals within 1 σ . The corresponding ΔBIC = &minus;12.8 favors ΛCDM because the TEP joint model adds three parameters for only Δ&chi;&sup2; &approx; +0.4 improvement over the current sample size. Robustness diagnostics, adversarial controls, host-prior ablation, and synthetic injection tests confirm the analysis is stable, but the current sample does not yet provide decisive evidence for TEP over ΛCDM.
+
 **Author:** Matthew Lukin Smawfield
 **Version:** v0.1 (Harare)
 **First published:** 29 May 2026
-**Status:** Preprint (Open for Collaboration)
-**Website:** [https://matthewsmawfield.github.io/TEP-LVK/](https://matthewsmawfield.github.io/TEP-LVK/)
+**Status:** In Development
+**Website:** [https://mlsmawfield.com/tep/lvk](https://mlsmawfield.com/tep/lvk)
 **Paper Series:** TEP Series: Paper 22 (Bi-Metric GW Propagation)
 
 ## Abstract

@@ -5,8 +5,7 @@ authors:
 - family-names: Smawfield
   given-names: Matthew Lukin
   orcid: https://orcid.org/0009-0003-8219-3159
-title: 'Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave
-  Propagation'
+title: 'Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation'
 abstract: 'The May 2026 release of the LVK GWTC-5.0 catalog introduces highly
 
   precise gravitational-wave observations that serve as direct,
@@ -33,9 +32,10 @@ abstract: 'The May 2026 release of the LVK GWTC-5.0 catalog introduces highly
 
   '
 version: v0.1 (Harare)
-date-released: 2026-06-07
-url: https://github.com/matthewsmawfield/TEP-LVK
+date-released: 2026-06-06
+url: https://mlsmawfield.com/tep/lvk
 repository-code: https://github.com/matthewsmawfield/TEP-LVK
+doi: 10.5281/zenodo.20572696
 license: CC-BY-4.0
 keywords:
 - Temporal Equivalence Principle
@@ -63,5 +63,5 @@ preferred-citation:
     orcid: https://orcid.org/0009-0003-8219-3159
   year: 2026
   journal: Zenodo
-  url: https://github.com/matthewsmawfield/TEP-LVK
+  url: https://mlsmawfield.com/tep/lvk
   notes: Preprint v0.1 (Harare)
