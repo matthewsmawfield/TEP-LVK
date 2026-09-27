@@ -31,16 +31,23 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger
 
 STEPS = [
-    ("step_00_download_gwtc5_catalog.py", "Download combined GWTC catalogs (GWTC-1 through GWTC-5.0 + O4 Discovery Papers) from GWOSC"),
+    ("step_00_download_gwtc5_catalog.py", "Download combined GWTC catalogs (GWTC-1 through GWTC-5.0 + GWTC-4.0/4.1 + O4 Discovery Papers) from GWOSC"),
     ("step_01_precision_filtering.py", "Filter combined GWTC events by SNR > 12 and high confidence"),
     ("step_01b_download_desi.py", "Download DESI DR1 fastspec HEALPix tiles for deep galaxy redshifts (optional, large download)"),
     ("step_02_independent_redshifts.py", "Build independent-redshift dataset (bright sirens + GLADE+/DESI DR1 dark sirens)"),
+    ("step_02b_host_association_systematics.py", "Quantify dark-siren host-association systematics: cone coverage, misassociation bound, and A(z) concordance-bias injection"),
     ("step_03_compute_dl_gr.py", "Extract GR luminosity distances from LVK posteriors"),
     ("step_04_compute_dl_tep.py", "Compute locked TEP conformal scaling and matter-frame corrected distances"),
+    ("step_04b_metric_direction_audit.py", "Audit A(z) vs 1/A(z), model-side vs data-side transformation conventions"),
     ("step_05_hubble_diagram.py", "Construct Hubble diagram data with ΛCDM, raw, and TEP-corrected distances"),
-    ("step_06_h0_reconciliation.py", "Compute H_0 from TEP-adjusted sirens and test CMB alignment"),
-    ("step_07_statistical_tests.py", "Goodness-of-fit, tension metrics, and model comparison"),
+    ("step_06_h0_reconciliation.py", "Secondary analysis: fit H_0 from full sample including fallback redshifts"),
+    ("step_06b_h0_reconciliation_independent.py", "Primary analysis: fit H_0 from independent-only redshifts (no circularity)"),
+    ("step_07_statistical_tests.py", "Goodness-of-fit, tension metrics, and model comparison for both analyses"),
+    ("step_07b_tep_matched_filter.py", "Primary discovery statistic: TEP-template residual projection and wrong-sign test"),
+    ("step_07c_independent_only_mcmc.py", "Primary independent-only joint MCMC with posterior gamma projection"),
+    ("step_07d_fallback_only_control.py", "Fallback-only control MCMC (circular redshifts should suppress signal)"),
     ("step_08_synthetic_injections.py", "Synthetic injection test: recovery and false-positive calibration"),
+    ("step_08e_event_jackknife_influence.py", "Event jackknife: leave-one-out, redshift cuts, and precision cuts"),
     ("step_09_generate_figures.py", "Generate manuscript figures from real pipeline outputs"),
     ("step_10_pipeline_audit.py", "Pipeline audit: verify execution integrity and output consistency"),
 ]
@@ -133,7 +140,7 @@ def main():
     set_step_logger(master_logger)
     
     master_logger.process("=" * 70)
-    master_logger.process("TEP-LVK PIPELINE INITIATED (Paper 22 — Harare)")
+    master_logger.process("TEP-LVK PIPELINE INITIATED (Paper 22 — Maputo)")
     master_logger.process("=" * 70)
     master_logger.info(f"Total steps: {len(STEPS)}")
     master_logger.info(f"Results dir: {RESULTS_DIR}")
@@ -183,7 +190,7 @@ def main():
         json.dump({
             "project": "TEP-LVK",
             "paper": 22,
-            "codename": "Harare",
+            "codename": "Maputo",
             "timestamp": datetime.now().isoformat(),
             "total_steps": len(STEPS),
             "completed": completed_or_skipped_steps,

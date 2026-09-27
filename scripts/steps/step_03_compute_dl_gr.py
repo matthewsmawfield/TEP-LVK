@@ -182,11 +182,18 @@ def main():
             events_without_dl += 1
 
     n_with_z = sum(1 for e in events_dl if e["redshift"] is not None)
+    from scripts.utils.canonical_radiation import redshift_provenance
+    provenance_counts = {}
+    for event in events_dl:
+        category = redshift_provenance(event)
+        provenance_counts[category] = provenance_counts.get(category, 0) + 1
+    n_external = (provenance_counts.get("independent_bright_siren", 0)
+                  + provenance_counts.get("host_catalog_requires_joint_likelihood", 0))
 
     print_status(f"  [INFO] Filtered events: {len(filtered)}", "INFO")
     print_status(f"  [INFO] Events with d_L: {events_with_dl}", "INFO")
     print_status(f"  [INFO] Events without d_L: {events_without_dl}", "INFO")
-    print_status(f"  [INFO] Events with independent redshift: {n_with_z}", "INFO")
+    print_status(f"  [INFO] Events with redshift: {n_with_z}; external-redshift sources: {n_external}", "INFO")
 
     if events_with_dl == 0:
         status = "PARTIAL"
@@ -201,7 +208,9 @@ def main():
         status = "COMPLETE"
         note = (
             f"Extracted d_L for {events_with_dl} of {len(filtered)} filtered events. "
-            f"{n_with_z} events have independent (non-circular) redshifts from step 02."
+            f"{n_external} events have external-redshift sources from step 02. "
+            "Host-catalog candidates still require a joint host/distance likelihood; "
+            "the remaining point redshifts must not be counted as independent sirens."
         )
 
     result = {
@@ -220,7 +229,9 @@ def main():
             "filtered_events": len(filtered),
             "with_dl": events_with_dl,
             "without_dl": events_without_dl,
-            "with_independent_redshift": n_with_z,
+            "with_redshift": n_with_z,
+            "with_independent_redshift": n_external,
+            "redshift_provenance_counts": provenance_counts,
         },
         "note": note,
     }

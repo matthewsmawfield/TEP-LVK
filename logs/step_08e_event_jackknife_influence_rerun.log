@@ -1,0 +1,8 @@
+04:24:43 [PROCESS] [STEP 08e] Event jackknife influence...
+04:24:43 [INFO] dL LUT built for 2395 unique redshifts
+04:24:43 [INFO] Baseline: 51 events, gamma=-95.10800920080472, Z=-2.590260819315079
+04:24:44 [INFO] Jackknife variants computed: 6
+04:24:44 [INFO] Gamma always positive: False
+04:24:44 [INFO] Sign changes: 6/6
+04:24:44 [SUCCESS] 
+[STEP 08e] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08e_event_jackknife_influence.json

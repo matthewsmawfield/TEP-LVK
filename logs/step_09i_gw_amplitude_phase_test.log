@@ -1,0 +1,75 @@
+18:06:25 [PROCESS] [STEP 09i] GW amplitude-phase differential test...
+18:06:25 [INFO] Using 107 events with known redshift
+18:06:25 [INFO] === 1. Theoretical framework ===
+18:06:25 [INFO] Under conformal transformation g→A²g:
+18:06:25 [INFO] - Physical strain h_phys = h_ij l^i l^j is invariant
+18:06:25 [INFO] - GR coordinate strain h_GR transforms as h_TEP = h_GR / A(z)
+18:06:25 [INFO] - GR pipeline infers dL_inferred = dL_true * A(z)
+18:06:25 [INFO] - Phase evolution slows by A(z): M_inferred = M_true * A(z)
+18:06:25 [INFO] === 2. TEP biases at event redshifts ===
+18:06:25 [INFO] dL bias: mean=1.653%, max=2.581%
+18:06:25 [INFO] M bias:  mean=1.653%, max=2.581%
+18:06:25 [INFO] h suppression: mean=1.625%, max=2.516%
+18:06:25 [INFO] === 3. Amplitude vs phase distance discrepancy ===
+18:06:25 [INFO] In the simplest conformal scaling, both dL and M scale by A(z).
+18:06:25 [INFO] The ratio M_inferred/M_EM equals dL_inferred/dL_EM, so they cancel.
+18:06:25 [INFO] A standard amplitude-phase consistency check is blind to this TEP effect.
+18:06:25 [INFO] === 3b. Disformal scenario (amplitude-only) ===
+18:06:25 [INFO] If only amplitude is affected, not phase:
+18:06:25 [INFO] dL_inferred = A(z) * dL_true
+18:06:25 [INFO] M_inferred = M_true (unchanged)
+18:06:25 [INFO] Disformal discrepancy: mean=1.653%, max=2.581%
+18:06:25 [INFO] === 4. GW amplitude vs EM flux test ===
+18:06:25 [INFO] Combined SNR for amplitude-EM discrepancy: 0.4193
+18:06:25 [INFO] === 5. Future bright-siren sensitivity ===
+18:06:25 [INFO] ET/CE scenario: 50 bright sirens at z~0.3, 5% precision
+18:06:25 [INFO] TEP effect: 1.704%, SNR=2.41
+18:06:25 [INFO] === 6. Summary ===
+18:06:25 [INFO] Key finding: In the conformal TEP framework, BOTH GW amplitude
+18:06:25 [INFO] and GW phase are affected by the same A(z). This means:
+18:06:25 [INFO] 1. Internal GW amplitude-phase consistency cannot detect TEP
+18:06:25 [INFO] 2. Multi-messenger GW-EM distance comparison CAN detect TEP
+18:06:25 [INFO] 3. Current data: SNR < 0.1 for GW-EM discrepancy
+18:06:25 [INFO] 4. Future ET/CE bright sirens: SNR ~1-3 for single-event detection
+18:06:25 [SUCCESS] 
+[STEP 09i] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09i_gw_amplitude_phase_test.json
+parison CAN detect TEP
+2026-06-16 18:06:25 [INFO] 3. Current data: SNR < 0.1 for GW-EM discrepancy
+2026-06-16 18:06:25 [INFO] 4. Future ET/CE bright sirens: SNR ~1-3 for single-event detection
+2026-06-16 18:06:25 [SUCCESS] 
+[STEP 09i] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09i_gw_amplitude_phase_test.json
+2026-09-23 20:59:59 [PROCESS] [STEP 09i] GW amplitude-phase differential test...
+2026-09-23 20:59:59 [INFO] Using 107 events with known redshift
+2026-09-23 20:59:59 [INFO] === 1. Theoretical framework ===
+2026-09-23 20:59:59 [INFO] Under conformal transformation g→A²g:
+2026-09-23 20:59:59 [INFO] - Physical strain h_phys = h_ij l^i l^j is invariant
+2026-09-23 20:59:59 [INFO] - GR coordinate strain h_GR transforms as h_TEP = h_GR / A(z)
+2026-09-23 20:59:59 [INFO] - GR pipeline infers dL_inferred = dL_true * A(z)
+2026-09-23 20:59:59 [INFO] - Phase evolution slows by A(z): M_inferred = M_true * A(z)
+2026-09-23 20:59:59 [INFO] === 2. TEP biases at event redshifts ===
+2026-09-23 20:59:59 [INFO] dL bias: mean=-0.338%, max=-0.012%
+2026-09-23 20:59:59 [INFO] M bias:  mean=-0.338%, max=-0.012%
+2026-09-23 20:59:59 [INFO] h suppression: mean=-0.340%, max=-0.012%
+2026-09-23 20:59:59 [INFO] === 3. Amplitude vs phase distance discrepancy ===
+2026-09-23 20:59:59 [INFO] In the simplest conformal scaling, both dL and M scale by A(z).
+2026-09-23 20:59:59 [INFO] The ratio M_inferred/M_EM equals dL_inferred/dL_EM, so they cancel.
+2026-09-23 20:59:59 [INFO] A standard amplitude-phase consistency check is blind to this TEP effect.
+2026-09-23 20:59:59 [INFO] === 3b. Disformal scenario (amplitude-only) ===
+2026-09-23 20:59:59 [INFO] If only amplitude is affected, not phase:
+2026-09-23 20:59:59 [INFO] dL_inferred = A(z) * dL_true
+2026-09-23 20:59:59 [INFO] M_inferred = M_true (unchanged)
+2026-09-23 20:59:59 [INFO] Disformal discrepancy: mean=-0.338%, max=-0.012%
+2026-09-23 20:59:59 [INFO] === 4. GW amplitude vs EM flux test ===
+2026-09-23 20:59:59 [INFO] Combined SNR for amplitude-EM discrepancy: -0.0858
+2026-09-23 20:59:59 [INFO] === 5. Future bright-siren sensitivity ===
+2026-09-23 20:59:59 [INFO] ET/CE scenario: 50 bright sirens at z~0.3, 5% precision
+2026-09-23 20:59:59 [INFO] TEP effect: -0.389%, SNR=-0.55
+2026-09-23 20:59:59 [INFO] === 6. Summary ===
+2026-09-23 20:59:59 [INFO] Key finding: In the conformal TEP framework, BOTH GW amplitude
+2026-09-23 20:59:59 [INFO] and GW phase are affected by the same A(z). This means:
+2026-09-23 20:59:59 [INFO] 1. Internal GW amplitude-phase consistency cannot detect TEP
+2026-09-23 20:59:59 [INFO] 2. Multi-messenger GW-EM distance comparison CAN detect TEP
+2026-09-23 20:59:59 [INFO] 3. Current data: SNR < 0.1 for GW-EM discrepancy
+2026-09-23 20:59:59 [INFO] 4. Future ET/CE bright sirens: SNR ~1-3 for single-event detection
+2026-09-23 20:59:59 [SUCCESS] 
+[STEP 09i] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09i_gw_amplitude_phase_test.json

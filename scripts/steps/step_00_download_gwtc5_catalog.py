@@ -38,11 +38,16 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT = RESULTS_DIR / "step_00_download_gwtc5_catalog.json"
 
 # Catalog priority for deduplication: higher index = preferred
+# GWTC-5.0 supersedes GWTC-4.x; O4_Discovery_Papers may contain events
+# not yet in any formal catalog (post-GWTC-5.0 cutoff).
 CATALOGS = [
     ("GWTC-1-confident", "https://gwosc.org/eventapi/json/GWTC-1-confident/"),
     ("GWTC-2", "https://gwosc.org/eventapi/json/GWTC-2/"),
     ("GWTC-3-confident", "https://gwosc.org/eventapi/json/GWTC-3-confident/"),
+    ("GWTC-4.0", "https://gwosc.org/eventapi/json/GWTC-4.0/"),
+    ("GWTC-4.1", "https://gwosc.org/eventapi/json/GWTC-4.1/"),
     ("GWTC-5.0", "https://gwosc.org/eventapi/json/GWTC-5.0/"),
+    ("O4_Discovery_Papers", "https://gwosc.org/eventapi/json/O4_Discovery_Papers/"),
 ]
 
 def sha256_file(filepath: Path) -> str:

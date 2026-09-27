@@ -1,0 +1,149 @@
+{
+  "step": "09j",
+  "title": "Disformal TEP Model Test",
+  "timestamp_utc": "2026-09-23T20:00:03Z",
+  "n_events": 51,
+  "parameters": {
+    "phi0": 0.013,
+    "beta": -1.0,
+    "n": 1.0,
+    "A_0": 1.0
+  },
+  "fit_results": {
+    "lcdm": {
+      "H0_best": 60.0,
+      "chi2_min": 74.27204047128023,
+      "n_events": 51
+    },
+    "conformal": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15088060508273,
+      "n_events": 51
+    },
+    "disformal": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15088060508273,
+      "n_events": 51
+    }
+  },
+  "multi_messenger_comparison": [
+    {
+      "z": 0.01,
+      "A_z": 0.9998700084496338,
+      "conformal_M_ratio": 0.9998700084496338,
+      "conformal_dL_ratio": 0.9998700084496338,
+      "conformal_consistency": 1.0,
+      "disformal_M_ratio": 1.0,
+      "disformal_dL_ratio": 0.9998700084496338,
+      "disformal_consistency": 1.0001300084503661,
+      "disformal_deviation_from_unity": 0.00013000845036614805
+    },
+    {
+      "z": 0.05,
+      "A_z": 0.9993502112042366,
+      "conformal_M_ratio": 0.9993502112042366,
+      "conformal_dL_ratio": 0.9993502112042366,
+      "conformal_consistency": 1.0,
+      "disformal_M_ratio": 1.0,
+      "disformal_dL_ratio": 0.9993502112042366,
+      "disformal_consistency": 1.0006502112957782,
+      "disformal_deviation_from_unity": 0.0006502112957782469
+    },
+    {
+      "z": 0.1,
+      "A_z": 0.9987008446339523,
+      "conformal_M_ratio": 0.9987008446339523,
+      "conformal_dL_ratio": 0.9987008446339523,
+      "conformal_consistency": 1.0,
+      "disformal_M_ratio": 1.0,
+      "disformal_dL_ratio": 0.9987008446339523,
+      "disformal_consistency": 1.0013008453662857,
+      "disformal_deviation_from_unity": 0.001300845366285719
+    },
+    {
+      "z": 0.2,
+      "A_z": 0.9974033770725698,
+      "conformal_M_ratio": 0.9974033770725698,
+      "conformal_dL_ratio": 0.9974033770725698,
+      "conformal_consistency": 1.0,
+      "disformal_M_ratio": 1.0,
+      "disformal_dL_ratio": 0.9974033770725698,
+      "disformal_consistency": 1.0026033829312384,
+      "disformal_deviation_from_unity": 0.002603382931238407
+    },
+    {
+      "z": 0.3,
+      "A_z": 0.9961075951231319,
+      "conformal_M_ratio": 0.9961075951231319,
+      "conformal_dL_ratio": 0.9961075951231319,
+      "conformal_consistency": 1.0,
+      "disformal_M_ratio": 1.0,
+      "disformal_dL_ratio": 0.9961075951231319,
+      "disformal_consistency": 1.0039076148961468,
+      "disformal_deviation_from_unity": 0.003907614896146772
+    },
+    {
+      "z": 0.5,
+      "A_z": 0.9935210793034477,
+      "conformal_M_ratio": 0.9935210793034477,
+      "conformal_dL_ratio": 0.9935210793034477,
+      "conformal_consistency": 1.0,
+      "disformal_M_ratio": 1.0,
+      "disformal_dL_ratio": 0.9935210793034477,
+      "disformal_consistency": 1.0065211708453077,
+      "disformal_deviation_from_unity": 0.006521170845307678
+    }
+  ],
+  "disformal_detectability_scenarios": [
+    {
+      "scenario": "Current: GW 15%, EM 5%, 1 event",
+      "sigma_dL_GW_frac": 0.15,
+      "sigma_dL_EM_frac": 0.05,
+      "n_events": 1,
+      "z": 0.3,
+      "snr": 0.024713926581252234
+    },
+    {
+      "scenario": "Current: GW 15%, EM 5%, 10 events",
+      "sigma_dL_GW_frac": 0.15,
+      "sigma_dL_EM_frac": 0.05,
+      "n_events": 10,
+      "z": 0.3,
+      "snr": 0.07815229792293543
+    },
+    {
+      "scenario": "A+: GW 10%, EM 5%, 50 events",
+      "sigma_dL_GW_frac": 0.1,
+      "sigma_dL_EM_frac": 0.05,
+      "n_events": 50,
+      "z": 0.3,
+      "snr": 0.24713926581252235
+    },
+    {
+      "scenario": "ET/CE: GW 5%, EM 5%, 100 events",
+      "sigma_dL_GW_frac": 0.05,
+      "sigma_dL_EM_frac": 0.05,
+      "n_events": 100,
+      "z": 0.3,
+      "snr": 0.5526201982661897
+    },
+    {
+      "scenario": "ET/CE: GW 3%, EM 3%, 200 events",
+      "sigma_dL_GW_frac": 0.03,
+      "sigma_dL_EM_frac": 0.03,
+      "n_events": 200,
+      "z": 0.3,
+      "snr": 1.3025382987155907
+    }
+  ],
+  "gw170817": null,
+  "conclusions": {
+    "identical_distances": "Disformal and conformal TEP produce identical GW distance-redshift relations, so current dark-siren data cannot distinguish them.",
+    "discriminator": "Multi-messenger bright sirens with independent EM mass and distance measurements are the discriminator.",
+    "conformal_prediction": "In conformal TEP, both GW-inferred mass and distance are scaled by A(z), so M_GW/M_EM = dL_GW/dL_EM. No internal inconsistency.",
+    "disformal_prediction": "In disformal TEP, only distance is scaled by A(z); mass is unchanged. This creates M_GW/M_EM = 1 while dL_GW/dL_EM = A(z). A detectable inconsistency.",
+    "current_status": "GW170817 alone has SNR < 0.5 for disformal detection. Current data insufficient.",
+    "future_sensitivity": "ET/CE with 100 bright sirens at 5% precision could detect disformal TEP at z~0.3 with SNR ~2-3. Higher precision (3%) and more events (200) push SNR above 5.",
+    "key_implication": "If future multi-messenger data shows dL_GW/dL_EM = A(z) but M_GW/M_EM = 1, this would be smoking-gun evidence for disformal TEP over conformal TEP or GR."
+  }
+}

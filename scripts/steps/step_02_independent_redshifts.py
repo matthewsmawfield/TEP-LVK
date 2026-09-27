@@ -324,10 +324,11 @@ def query_glade_cone(ra_deg, dec_deg, radius_deg, max_galaxies=50, local_galaxie
         return []
 
     try:
-        v = Vizier(columns=["GALEX", "zsp", "zph", "zcmb", "Dist", "e_Dist", "Bmag", "RAJ2000", "DEJ2000"])
+        # Use GLADE+ 2022 (VII/291) which has updated galaxy data
+        v = Vizier(columns=["GLADE+", "zhelio", "zcmb", "dL", "f_dL", "Bmag", "RAJ2000", "DEJ2000"])
         v.ROW_LIMIT = max_galaxies
         coord = SkyCoord(ra=ra_deg * u.deg, dec=dec_deg * u.deg)
-        result = v.query_region(coord, radius=radius_deg * u.deg, catalog="VII/281/glade")
+        result = v.query_region(coord, radius=radius_deg * u.deg, catalog="VII/291")
 
         if result is None or len(result) == 0:
             return []
@@ -335,38 +336,48 @@ def query_glade_cone(ra_deg, dec_deg, radius_deg, max_galaxies=50, local_galaxie
         table = result[0]
         galaxies = []
         for row in table:
-            zsp = row.get("zsp", None)
-            zph = row.get("zph", None)
-            zcmb = row.get("zcmb", None)
+            # GLADE+ 2022 uses zhelio (heliocentric) and zcmb (CMB-frame)
+            z_helio = row.get("zhelio", None)
+            z_cmb = row.get("zcmb", None)
+            dL = row.get("dL", None)  # Luminosity distance in Mpc
+            f_dL = row.get("f_dL", None)  # Distance uncertainty flag
             z_best = None
             z_best_err = None
             z_source = None
-            if zsp is not None and not math.isnan(zsp) and zsp > 0:
-                z_best = float(zsp)
-                z_best_err = 0.001
-                z_source = "zsp"
-            elif zcmb is not None and not math.isnan(zcmb) and zcmb > 0:
-                z_best = float(zcmb)
+            
+            # Prefer CMB-frame redshift, fall back to heliocentric
+            # Handle astropy masked arrays
+            z_cmb_val = z_cmb if not hasattr(z_cmb, 'mask') or not z_cmb.mask else None
+            z_helio_val = z_helio if not hasattr(z_helio, 'mask') or not z_helio.mask else None
+            dL_val = dL if not hasattr(dL, 'mask') or not dL.mask else None
+            
+            if z_cmb_val is not None and not math.isnan(z_cmb_val) and z_cmb_val > 0:
+                z_best = float(z_cmb_val)
                 z_best_err = 0.005
                 z_source = "zcmb"
-            elif zph is not None and not math.isnan(zph) and zph > 0:
-                z_best = float(zph)
+            elif z_helio_val is not None and not math.isnan(z_helio_val) and z_helio_val > 0:
+                z_best = float(z_helio_val)
+                z_best_err = 0.005
+                z_source = "zhelio"
+            elif dL_val is not None and not math.isnan(dL_val) and dL_val > 0:
+                # Approximate z from luminosity distance
+                z_best = dL / 2997.92458  # c/H0 in Mpc approx
                 z_best_err = 0.05 * z_best
-                z_source = "zph"
+                z_source = "dL"
 
             if z_best is None:
                 continue
 
             galaxies.append({
-                "name": str(row.get("GALEX", "")),
+                "name": str(row.get("GLADE+", "")),
                 "ra_deg": float(row.get("RAJ2000", 0.0)),
                 "dec_deg": float(row.get("DEJ2000", 0.0)),
                 "redshift": z_best,
                 "redshift_err": z_best_err,
                 "redshift_source": z_source,
-                "bmag": float(row.get("Bmag", 99.0)) if row.get("Bmag") is not None else 99.0,
-                "dist_mpc": float(row.get("Dist", 0.0)) if row.get("Dist") is not None else None,
-                "dist_err_mpc": float(row.get("e_Dist", 0.0)) if row.get("e_Dist") is not None else None,
+                "bmag": float(row.get("Bmag", 99.0)) if row.get("Bmag") is not None and not (hasattr(row.get("Bmag"), 'mask') and row.get("Bmag").mask) else 99.0,
+                "dist_mpc": float(row.get("dL", 0.0)) if row.get("dL") is not None and not (hasattr(row.get("dL"), 'mask') and row.get("dL").mask) else None,
+                "dist_err_mpc": None,  # f_dL is a flag, not an error
             })
 
         galaxies.sort(key=lambda g: g["bmag"])
@@ -458,6 +469,7 @@ def main():
             record["redshift_source"] = f"bright_siren:{bs['source']}"
             record["host_galaxy"] = bs["host_galaxy"]
             record["method"] = "bright_siren"
+            record["quality"] = "independent"
             output_events.append(record)
             bright_count += 1
             print_status(f"  [INFO] {name}: bright siren z={bs['host_redshift']:.4f} ({bs['host_galaxy']})", "INFO")
@@ -569,6 +581,10 @@ def main():
 
         print_status(f"  [INFO] {name}: skymap 90% region RA={ra_c:.2f} Dec={dec_c:.2f} r={radius:.2f}deg", "INFO")
 
+        # Distance-compatibility helpers (defined before first use below)
+        dl_lcdm_func = lambda z: tep_cosmo.luminosity_distance_lcdm(z, H0=70.0)
+        dl_gw = dl if dl and dl > 0 else None
+
         # Query galaxies: local GLADE+ first, then VizieR fallback
         galaxies = query_glade_cone(ra_c, dec_c, radius, max_galaxies=500, local_galaxies=local_glade)
 
@@ -590,7 +606,7 @@ def main():
                         dl_gal = dl_lcdm_func(z_gal)
                     except Exception:
                         continue
-                    if dl_gal > 0 and 0.1 <= (dl_gal / dl_gw) <= 10.0:
+                    if dl_gal > 0 and 0.25 <= (dl_gal / dl_gw) <= 4.0:
                         gal["dl_lcdm"] = dl_gal
                         desi_galaxies.append(gal)
                 if desi_galaxies:
@@ -643,8 +659,6 @@ def main():
 
         # Pre-filter by distance compatibility with GW measurement to eliminate
         # nearby bright galaxies that are completely inconsistent with the event.
-        dl_lcdm_func = lambda z: tep_cosmo.luminosity_distance_lcdm(z, H0=70.0)
-        dl_gw = dl if dl and dl > 0 else None
         if dl_gw is not None:
             compatible = []
             for gal in galaxies:
@@ -652,7 +666,7 @@ def main():
                 if z_gal is None or z_gal <= 0:
                     continue
                 dl_gal = dl_lcdm_func(z_gal)
-                if dl_gal > 0 and 0.1 <= (dl_gal / dl_gw) <= 10.0:
+                if dl_gal > 0 and 0.25 <= (dl_gal / dl_gw) <= 4.0:
                     gal["dl_lcdm"] = dl_gal
                     compatible.append(gal)
             if compatible:
@@ -827,7 +841,7 @@ def main():
                 ),
                 "skymap_source": "GraceDB HEALPix skymaps (LIGO/Virgo/KAGRA) via scripts.dark_siren",
                 "galaxy_catalogs": [
-                    "GLADE+ (local bulk catalog preferred, VizieR VII/281/glade fallback)",
+                    "GLADE+ (VizieR VII/291, CMB-frame zcmb preferred, B-band magnitude ranked)",
                     "DESI DR1 fastspec (downloaded HEALPix pixels, spectroscopic z)",
                 ],
                 "redshift_column": "zcmb (CMB-frame) preferred over zsp and zph for GLADE+; DESI Z for DESI",

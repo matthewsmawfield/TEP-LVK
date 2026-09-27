@@ -1,0 +1,1092 @@
+{
+  "model_id": "TEP_RULE16_EXACT_ENDPOINT_V1",
+  "status": "CONTRACT_CHECK_ONLY_NOT_A_LIKELIHOOD",
+  "source_path": "results/outputs/step_03_compute_dl_gr.json",
+  "source_sha256": "3f177ce898df172313adef13b5684b8f2e636b903ca8f4d4d8dcbc67543aae40",
+  "rules_sha256": "698dbca580724d6e27760ac218d0dbfb4e42a741005b2bdb95d0a0f6f9ba0fe3",
+  "source_scope": "Cached point redshifts retained only to check transforms; circular catalog redshifts must not enter independent inference. Host-catalog posteriors require joint distance/redshift reanalysis.",
+  "counts_by_redshift_provenance": {
+    "circular_gw_distance_redshift": 56,
+    "independent_bright_siren": 1,
+    "host_catalog_requires_joint_likelihood": 50
+  },
+  "n_events": 107,
+  "events": [
+    {
+      "event_name": "GW150914-v3",
+      "redshift": 0.09,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.9174311926605504,
+      "gr_detector_mass_over_matter_mass": 0.9174311926605504,
+      "gr_reported_source_mass_over_matter_mass": 0.84167999326656,
+      "conditional_matter_distance_Mpc": 479.6
+    },
+    {
+      "event_name": "GW151226-v2",
+      "redshift": 0.09,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.9174311926605504,
+      "gr_detector_mass_over_matter_mass": 0.9174311926605504,
+      "gr_reported_source_mass_over_matter_mass": 0.84167999326656,
+      "conditional_matter_distance_Mpc": 490.50000000000006
+    },
+    {
+      "event_name": "GW170104-v2",
+      "redshift": 0.2,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8333333333333334,
+      "gr_detector_mass_over_matter_mass": 0.8333333333333334,
+      "gr_reported_source_mass_over_matter_mass": 0.6944444444444445,
+      "conditional_matter_distance_Mpc": 1188.0
+    },
+    {
+      "event_name": "GW170608-v3",
+      "redshift": 0.07,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.9345794392523364,
+      "gr_detector_mass_over_matter_mass": 0.9345794392523364,
+      "gr_reported_source_mass_over_matter_mass": 0.8734387282732117,
+      "conditional_matter_distance_Mpc": 342.4
+    },
+    {
+      "event_name": "GW170809-v1",
+      "redshift": 0.2,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8333333333333334,
+      "gr_detector_mass_over_matter_mass": 0.8333333333333334,
+      "gr_reported_source_mass_over_matter_mass": 0.6944444444444445,
+      "conditional_matter_distance_Mpc": 1236.0
+    },
+    {
+      "event_name": "GW170814-v3",
+      "redshift": 0.12,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8928571428571428,
+      "gr_detector_mass_over_matter_mass": 0.8928571428571428,
+      "gr_reported_source_mass_over_matter_mass": 0.7971938775510203,
+      "conditional_matter_distance_Mpc": 672.0
+    },
+    {
+      "event_name": "GW170817-v3",
+      "redshift": 0.0092,
+      "redshift_source": "bright_siren:Hjorth et al. (2017); Abbott et al. (2017)",
+      "redshift_provenance": "independent_bright_siren",
+      "Xi": 0.9908838684106221,
+      "gr_detector_mass_over_matter_mass": 0.9908838684106221,
+      "gr_reported_source_mass_over_matter_mass": 0.9818508406763992,
+      "conditional_matter_distance_Mpc": 40.368
+    },
+    {
+      "event_name": "GW190408_181802-v1",
+      "redshift": 0.29,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7751937984496123,
+      "gr_detector_mass_over_matter_mass": 0.7751937984496123,
+      "gr_reported_source_mass_over_matter_mass": 0.6009254251547382,
+      "conditional_matter_distance_Mpc": 1999.5000000000002
+    },
+    {
+      "event_name": "GW190412-v3",
+      "redshift": 0.15,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8695652173913044,
+      "gr_detector_mass_over_matter_mass": 0.8695652173913044,
+      "gr_reported_source_mass_over_matter_mass": 0.7561436672967865,
+      "conditional_matter_distance_Mpc": 850.9999999999999
+    },
+    {
+      "event_name": "GW190425-v2",
+      "redshift": 0.03,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.970873786407767,
+      "gr_detector_mass_over_matter_mass": 0.970873786407767,
+      "gr_reported_source_mass_over_matter_mass": 0.9425959091337544,
+      "conditional_matter_distance_Mpc": 164.8
+    },
+    {
+      "event_name": "GW190503_185404-v1",
+      "redshift": 0.055244,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9476481268787124,
+      "gr_detector_mass_over_matter_mass": 0.9476481268787124,
+      "gr_reported_source_mass_over_matter_mass": 0.8980369723767321,
+      "conditional_matter_distance_Mpc": 1530.1038
+    },
+    {
+      "event_name": "GW190512_180714-v1",
+      "redshift": 0.120625,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8923591745677636,
+      "gr_detector_mass_over_matter_mass": 0.8923591745677636,
+      "gr_reported_source_mass_over_matter_mass": 0.7963048964352604,
+      "conditional_matter_distance_Mpc": 1602.4937499999999
+    },
+    {
+      "event_name": "GW190513_205428-v1",
+      "redshift": 0.37,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7299270072992701,
+      "gr_detector_mass_over_matter_mass": 0.7299270072992701,
+      "gr_reported_source_mass_over_matter_mass": 0.5327934359848686,
+      "conditional_matter_distance_Mpc": 2822.2
+    },
+    {
+      "event_name": "GW190519_153544-v1",
+      "redshift": 0.329833,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.751974120058684,
+      "gr_detector_mass_over_matter_mass": 0.751974120058684,
+      "gr_reported_source_mass_over_matter_mass": 0.5654650772380322,
+      "conditional_matter_distance_Mpc": 3364.47749
+    },
+    {
+      "event_name": "GW190521-v3",
+      "redshift": 0.215657,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8226004539109305,
+      "gr_detector_mass_over_matter_mass": 0.8226004539109305,
+      "gr_reported_source_mass_over_matter_mass": 0.6766715067744689,
+      "conditional_matter_distance_Mpc": 4765.37544
+    },
+    {
+      "event_name": "GW190521_074359-v1",
+      "redshift": 0.084737,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9218824470816428,
+      "gr_detector_mass_over_matter_mass": 0.9218824470816428,
+      "gr_reported_source_mass_over_matter_mass": 0.849867246237238,
+      "conditional_matter_distance_Mpc": 1345.0738800000001
+    },
+    {
+      "event_name": "GW190602_175927-v1",
+      "redshift": 0.194174,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8373989050171917,
+      "gr_detector_mass_over_matter_mass": 0.8373989050171917,
+      "gr_reported_source_mass_over_matter_mass": 0.7012369261239917,
+      "conditional_matter_distance_Mpc": 3212.3280600000003
+    },
+    {
+      "event_name": "GW190630_185205-v1",
+      "redshift": 0.328161,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.7529207678888328,
+      "gr_detector_mass_over_matter_mass": 0.7529207678888328,
+      "gr_reported_source_mass_over_matter_mass": 0.5668896827183096,
+      "conditional_matter_distance_Mpc": 1182.06329
+    },
+    {
+      "event_name": "GW190706_222641-v1",
+      "redshift": 0.474357,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.6782617778462069,
+      "gr_detector_mass_over_matter_mass": 0.6782617778462069,
+      "gr_reported_source_mass_over_matter_mass": 0.46003903928709733,
+      "conditional_matter_distance_Mpc": 6516.65794
+    },
+    {
+      "event_name": "GW190707_093326-v1",
+      "redshift": 0.16,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8620689655172414,
+      "gr_detector_mass_over_matter_mass": 0.8620689655172414,
+      "gr_reported_source_mass_over_matter_mass": 0.7431629013079668,
+      "conditional_matter_distance_Mpc": 893.1999999999999
+    },
+    {
+      "event_name": "GW190708_232457-v1",
+      "redshift": 0.18,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8474576271186441,
+      "gr_detector_mass_over_matter_mass": 0.8474576271186441,
+      "gr_reported_source_mass_over_matter_mass": 0.7181844297615629,
+      "conditional_matter_distance_Mpc": 1038.3999999999999
+    },
+    {
+      "event_name": "GW190727_060333-v1",
+      "redshift": 0.55,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6451612903225806,
+      "gr_detector_mass_over_matter_mass": 0.6451612903225806,
+      "gr_reported_source_mass_over_matter_mass": 0.4162330905306972,
+      "conditional_matter_distance_Mpc": 5115.0
+    },
+    {
+      "event_name": "GW190728_064510-v1",
+      "redshift": 0.1035,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9062075215224287,
+      "gr_detector_mass_over_matter_mass": 0.9062075215224287,
+      "gr_reported_source_mass_over_matter_mass": 0.8212120720638231,
+      "conditional_matter_distance_Mpc": 960.045
+    },
+    {
+      "event_name": "GW190814-v2",
+      "redshift": 0.061995,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9416240189454752,
+      "gr_detector_mass_over_matter_mass": 0.9416240189454752,
+      "gr_reported_source_mass_over_matter_mass": 0.8866557930550286,
+      "conditional_matter_distance_Mpc": 254.8788
+    },
+    {
+      "event_name": "GW190828_063405-v1",
+      "redshift": 0.208331,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8275878049971407,
+      "gr_detector_mass_over_matter_mass": 0.8275878049971407,
+      "gr_reported_source_mass_over_matter_mass": 0.6849015749799854,
+      "conditional_matter_distance_Mpc": 2573.74503
+    },
+    {
+      "event_name": "GW190910_112807-v1",
+      "redshift": 0.28,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.78125,
+      "gr_detector_mass_over_matter_mass": 0.78125,
+      "gr_reported_source_mass_over_matter_mass": 0.6103515625,
+      "conditional_matter_distance_Mpc": 1868.8
+    },
+    {
+      "event_name": "GW190915_235702-v1",
+      "redshift": 0.290181,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.775085046206695,
+      "gr_detector_mass_over_matter_mass": 0.775085046206695,
+      "gr_reported_source_mass_over_matter_mass": 0.6007568288532346,
+      "conditional_matter_distance_Mpc": 2090.0932199999997
+    },
+    {
+      "event_name": "GW190924_021846-v1",
+      "redshift": 0.094793,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9134146820449164,
+      "gr_detector_mass_over_matter_mass": 0.9134146820449164,
+      "gr_reported_source_mass_over_matter_mass": 0.8343263813752156,
+      "conditional_matter_distance_Mpc": 624.0320099999999
+    },
+    {
+      "event_name": "GW191109_010717-v1",
+      "redshift": 0.195942,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8361609509491262,
+      "gr_detector_mass_over_matter_mass": 0.8361609509491262,
+      "gr_reported_source_mass_over_matter_mass": 0.6991651358921471,
+      "conditional_matter_distance_Mpc": 1542.76518
+    },
+    {
+      "event_name": "GW191129_134029-v1",
+      "redshift": 0.16,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8620689655172414,
+      "gr_detector_mass_over_matter_mass": 0.8620689655172414,
+      "gr_reported_source_mass_over_matter_mass": 0.7431629013079668,
+      "conditional_matter_distance_Mpc": 916.4
+    },
+    {
+      "event_name": "GW191204_171526-v1",
+      "redshift": 0.105315,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9047194691106155,
+      "gr_detector_mass_over_matter_mass": 0.9047194691106155,
+      "gr_reported_source_mass_over_matter_mass": 0.818517317787794,
+      "conditional_matter_distance_Mpc": 707.4016
+    },
+    {
+      "event_name": "GW191216_213338-v1",
+      "redshift": 0.08663,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9202764510458942,
+      "gr_detector_mass_over_matter_mass": 0.9202764510458942,
+      "gr_reported_source_mass_over_matter_mass": 0.8469087463496261,
+      "conditional_matter_distance_Mpc": 369.4542
+    },
+    {
+      "event_name": "GW191222_033537-v1",
+      "redshift": 0.159756,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8622503354153804,
+      "gr_detector_mass_over_matter_mass": 0.8622503354153804,
+      "gr_reported_source_mass_over_matter_mass": 0.743475640923936,
+      "conditional_matter_distance_Mpc": 3479.268
+    },
+    {
+      "event_name": "GW200112_155838-v1",
+      "redshift": 0.163988,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8591153860692722,
+      "gr_detector_mass_over_matter_mass": 0.8591153860692722,
+      "gr_reported_source_mass_over_matter_mass": 0.7380792465809546,
+      "conditional_matter_distance_Mpc": 1454.9850000000001
+    },
+    {
+      "event_name": "GW200129_065458-v1",
+      "redshift": 0.130719,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.884393027799126,
+      "gr_detector_mass_over_matter_mass": 0.884393027799126,
+      "gr_reported_source_mass_over_matter_mass": 0.7821510276197057,
+      "conditional_matter_distance_Mpc": 1006.33991
+    },
+    {
+      "event_name": "GW200224_222234-v1",
+      "redshift": 0.32,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7575757575757576,
+      "gr_detector_mass_over_matter_mass": 0.7575757575757576,
+      "gr_reported_source_mass_over_matter_mass": 0.573921028466483,
+      "conditional_matter_distance_Mpc": 2257.2
+    },
+    {
+      "event_name": "GW200225_060421-v1",
+      "redshift": 0.240716,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8059862208595683,
+      "gr_detector_mass_over_matter_mass": 0.8059862208595683,
+      "gr_reported_source_mass_over_matter_mass": 0.6496137882154888,
+      "conditional_matter_distance_Mpc": 1426.8233999999998
+    },
+    {
+      "event_name": "GW200311_115853-v1",
+      "redshift": 0.238488,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8074361640968665,
+      "gr_detector_mass_over_matter_mass": 0.8074361640968665,
+      "gr_reported_source_mass_over_matter_mass": 0.6519531590914619,
+      "conditional_matter_distance_Mpc": 1449.03096
+    },
+    {
+      "event_name": "GW230518_125908-v2",
+      "redshift": 0.05,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.9523809523809523,
+      "gr_detector_mass_over_matter_mass": 0.9523809523809523,
+      "gr_reported_source_mass_over_matter_mass": 0.9070294784580498,
+      "conditional_matter_distance_Mpc": 247.8
+    },
+    {
+      "event_name": "GW230601_224134-v2",
+      "redshift": 0.6,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.625,
+      "gr_detector_mass_over_matter_mass": 0.625,
+      "gr_reported_source_mass_over_matter_mass": 0.390625,
+      "conditional_matter_distance_Mpc": 5920.0
+    },
+    {
+      "event_name": "GW230627_015337-v2",
+      "redshift": 0.07,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.9345794392523364,
+      "gr_detector_mass_over_matter_mass": 0.9345794392523364,
+      "gr_reported_source_mass_over_matter_mass": 0.8734387282732117,
+      "conditional_matter_distance_Mpc": 326.35
+    },
+    {
+      "event_name": "GW230628_231200-v2",
+      "redshift": 0.4,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7142857142857143,
+      "gr_detector_mass_over_matter_mass": 0.7142857142857143,
+      "gr_reported_source_mass_over_matter_mass": 0.5102040816326531,
+      "conditional_matter_distance_Mpc": 3164.0
+    },
+    {
+      "event_name": "GW230731_215307-v2",
+      "redshift": 0.22,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.819672131147541,
+      "gr_detector_mass_over_matter_mass": 0.819672131147541,
+      "gr_reported_source_mass_over_matter_mass": 0.6718624025799517,
+      "conditional_matter_distance_Mpc": 1342.0
+    },
+    {
+      "event_name": "GW230811_032116-v2",
+      "redshift": 0.38,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7246376811594204,
+      "gr_detector_mass_over_matter_mass": 0.7246376811594204,
+      "gr_reported_source_mass_over_matter_mass": 0.5250997689561018,
+      "conditional_matter_distance_Mpc": 2897.9999999999995
+    },
+    {
+      "event_name": "GW230814_230901-v2",
+      "redshift": 0.06,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.9433962264150942,
+      "gr_detector_mass_over_matter_mass": 0.9433962264150942,
+      "gr_reported_source_mass_over_matter_mass": 0.8899964400142397,
+      "conditional_matter_distance_Mpc": 306.34000000000003
+    },
+    {
+      "event_name": "GW230914_111401-v2",
+      "redshift": 0.47,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6802721088435374,
+      "gr_detector_mass_over_matter_mass": 0.6802721088435374,
+      "gr_reported_source_mass_over_matter_mass": 0.4627701420704336,
+      "conditional_matter_distance_Mpc": 3969.0
+    },
+    {
+      "event_name": "GW230919_215712-v2",
+      "redshift": 0.25,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8,
+      "gr_detector_mass_over_matter_mass": 0.8,
+      "gr_reported_source_mass_over_matter_mass": 0.6400000000000001,
+      "conditional_matter_distance_Mpc": 1662.5
+    },
+    {
+      "event_name": "GW230922_020344-v2",
+      "redshift": 0.31,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7633587786259541,
+      "gr_detector_mass_over_matter_mass": 0.7633587786259541,
+      "gr_reported_source_mass_over_matter_mass": 0.5827166249053084,
+      "conditional_matter_distance_Mpc": 2148.4
+    },
+    {
+      "event_name": "GW230922_040658-v2",
+      "redshift": 0.96,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.5102040816326531,
+      "gr_detector_mass_over_matter_mass": 0.5102040816326531,
+      "gr_reported_source_mass_over_matter_mass": 0.2603082049146189,
+      "conditional_matter_distance_Mpc": 12740.0
+    },
+    {
+      "event_name": "GW230924_124453-v2",
+      "redshift": 0.42,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7042253521126761,
+      "gr_detector_mass_over_matter_mass": 0.7042253521126761,
+      "gr_reported_source_mass_over_matter_mass": 0.4959333465582227,
+      "conditional_matter_distance_Mpc": 3407.9999999999995
+    },
+    {
+      "event_name": "GW230927_043729-v2",
+      "redshift": 0.55,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6451612903225806,
+      "gr_detector_mass_over_matter_mass": 0.6451612903225806,
+      "gr_reported_source_mass_over_matter_mass": 0.4162330905306972,
+      "conditional_matter_distance_Mpc": 4960.0
+    },
+    {
+      "event_name": "GW230927_153832-v2",
+      "redshift": 0.23,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8130081300813008,
+      "gr_detector_mass_over_matter_mass": 0.8130081300813008,
+      "gr_reported_source_mass_over_matter_mass": 0.6609822195782933,
+      "conditional_matter_distance_Mpc": 1463.7
+    },
+    {
+      "event_name": "GW231020_142947-v2",
+      "redshift": 0.24,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8064516129032259,
+      "gr_detector_mass_over_matter_mass": 0.8064516129032259,
+      "gr_reported_source_mass_over_matter_mass": 0.6503642039542145,
+      "conditional_matter_distance_Mpc": 1525.1999999999998
+    },
+    {
+      "event_name": "GW231028_153006-v2",
+      "redshift": 0.68,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.5952380952380952,
+      "gr_detector_mass_over_matter_mass": 0.5952380952380952,
+      "gr_reported_source_mass_over_matter_mass": 0.3543083900226757,
+      "conditional_matter_distance_Mpc": 7056.0
+    },
+    {
+      "event_name": "GW231102_071736-v2",
+      "redshift": 0.63,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6134969325153374,
+      "gr_detector_mass_over_matter_mass": 0.6134969325153374,
+      "gr_reported_source_mass_over_matter_mass": 0.3763784862057285,
+      "conditional_matter_distance_Mpc": 6194.0
+    },
+    {
+      "event_name": "GW231108_125142-v2",
+      "redshift": 0.37,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7299270072992701,
+      "gr_detector_mass_over_matter_mass": 0.7299270072992701,
+      "gr_reported_source_mass_over_matter_mass": 0.5327934359848686,
+      "conditional_matter_distance_Mpc": 2808.5
+    },
+    {
+      "event_name": "GW231123_135430-v1",
+      "redshift": 0.4,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7142857142857143,
+      "gr_detector_mass_over_matter_mass": 0.7142857142857143,
+      "gr_reported_source_mass_over_matter_mass": 0.5102040816326531,
+      "conditional_matter_distance_Mpc": 3080.0
+    },
+    {
+      "event_name": "GW231206_233134-v2",
+      "redshift": 0.54,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6493506493506493,
+      "gr_detector_mass_over_matter_mass": 0.6493506493506493,
+      "gr_reported_source_mass_over_matter_mass": 0.42165626581210996,
+      "conditional_matter_distance_Mpc": 4928.0
+    },
+    {
+      "event_name": "GW231206_233901-v2",
+      "redshift": 0.28,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.78125,
+      "gr_detector_mass_over_matter_mass": 0.78125,
+      "gr_reported_source_mass_over_matter_mass": 0.6103515625,
+      "conditional_matter_distance_Mpc": 1907.2
+    },
+    {
+      "event_name": "GW231224_024321-v2",
+      "redshift": 0.19,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8403361344537815,
+      "gr_detector_mass_over_matter_mass": 0.8403361344537815,
+      "gr_reported_source_mass_over_matter_mass": 0.706164818868724,
+      "conditional_matter_distance_Mpc": 1130.5
+    },
+    {
+      "event_name": "GW231226_101520-v2",
+      "redshift": 0.23,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8130081300813008,
+      "gr_detector_mass_over_matter_mass": 0.8130081300813008,
+      "gr_reported_source_mass_over_matter_mass": 0.6609822195782933,
+      "conditional_matter_distance_Mpc": 1451.4
+    },
+    {
+      "event_name": "GW231231_154016-v2",
+      "redshift": 0.21,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8264462809917356,
+      "gr_detector_mass_over_matter_mass": 0.8264462809917356,
+      "gr_reported_source_mass_over_matter_mass": 0.6830134553650707,
+      "conditional_matter_distance_Mpc": 1294.7
+    },
+    {
+      "event_name": "GW240104_164932-v2",
+      "redshift": 0.35,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7407407407407407,
+      "gr_detector_mass_over_matter_mass": 0.7407407407407407,
+      "gr_reported_source_mass_over_matter_mass": 0.5486968449931412,
+      "conditional_matter_distance_Mpc": 2578.5
+    },
+    {
+      "event_name": "GW240413_022019-v1",
+      "redshift": 0.057177,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9459153954352014,
+      "gr_detector_mass_over_matter_mass": 0.9459153954352014,
+      "gr_reported_source_mass_over_matter_mass": 0.8947559353213335,
+      "conditional_matter_distance_Mpc": 602.5908900000001
+    },
+    {
+      "event_name": "GW240428_225440-v1",
+      "redshift": 0.17,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8547008547008548,
+      "gr_detector_mass_over_matter_mass": 0.8547008547008548,
+      "gr_reported_source_mass_over_matter_mass": 0.7305135510263716,
+      "conditional_matter_distance_Mpc": 982.8
+    },
+    {
+      "event_name": "GW240511_031507-v1",
+      "redshift": 0.28691,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.7770551165194147,
+      "gr_detector_mass_over_matter_mass": 0.7770551165194147,
+      "gr_reported_source_mass_over_matter_mass": 0.6038146541090011,
+      "conditional_matter_distance_Mpc": 2560.9509
+    },
+    {
+      "event_name": "GW240513_183302-v1",
+      "redshift": 0.4,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7142857142857143,
+      "gr_detector_mass_over_matter_mass": 0.7142857142857143,
+      "gr_reported_source_mass_over_matter_mass": 0.5102040816326531,
+      "conditional_matter_distance_Mpc": 3150.0
+    },
+    {
+      "event_name": "GW240514_121713-v1",
+      "redshift": 0.189619,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8406052694181919,
+      "gr_detector_mass_over_matter_mass": 0.8406052694181919,
+      "gr_reported_source_mass_over_matter_mass": 0.7066172189736311,
+      "conditional_matter_distance_Mpc": 3081.11321
+    },
+    {
+      "event_name": "GW240515_005301-v1",
+      "redshift": 0.24292,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.804557010909793,
+      "gr_detector_mass_over_matter_mass": 0.804557010909793,
+      "gr_reported_source_mass_over_matter_mass": 0.6473119838041008,
+      "conditional_matter_distance_Mpc": 4723.0960000000005
+    },
+    {
+      "event_name": "GW240615_113620-v1",
+      "redshift": 0.29,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7751937984496123,
+      "gr_detector_mass_over_matter_mass": 0.7751937984496123,
+      "gr_reported_source_mass_over_matter_mass": 0.6009254251547382,
+      "conditional_matter_distance_Mpc": 2012.4
+    },
+    {
+      "event_name": "GW240615_160735-v1",
+      "redshift": 0.210838,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8258743118402296,
+      "gr_detector_mass_over_matter_mass": 0.8258743118402296,
+      "gr_reported_source_mass_over_matter_mass": 0.6820683789575729,
+      "conditional_matter_distance_Mpc": 4843.352
+    },
+    {
+      "event_name": "GW240621_195059-v1",
+      "redshift": 0.145998,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8726018719055355,
+      "gr_detector_mass_over_matter_mass": 0.8726018719055355,
+      "gr_reported_source_mass_over_matter_mass": 0.7614340268530446,
+      "conditional_matter_distance_Mpc": 1386.65758
+    },
+    {
+      "event_name": "GW240622_004008-v1",
+      "redshift": 0.28,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.78125,
+      "gr_detector_mass_over_matter_mass": 0.78125,
+      "gr_reported_source_mass_over_matter_mass": 0.6103515625,
+      "conditional_matter_distance_Mpc": 1881.6
+    },
+    {
+      "event_name": "GW240629_145256-v1",
+      "redshift": 0.15903,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8627904368307981,
+      "gr_detector_mass_over_matter_mass": 0.8627904368307981,
+      "gr_reported_source_mass_over_matter_mass": 0.7444073378866795,
+      "conditional_matter_distance_Mpc": 1483.5584000000001
+    },
+    {
+      "event_name": "GW240705_053215-v1",
+      "redshift": 0.61,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6211180124223603,
+      "gr_detector_mass_over_matter_mass": 0.6211180124223603,
+      "gr_reported_source_mass_over_matter_mass": 0.38578758535550334,
+      "conditional_matter_distance_Mpc": 5956.999999999999
+    },
+    {
+      "event_name": "GW240716_034900-v1",
+      "redshift": 0.34,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7462686567164178,
+      "gr_detector_mass_over_matter_mass": 0.7462686567164178,
+      "gr_reported_source_mass_over_matter_mass": 0.5569169079973267,
+      "conditional_matter_distance_Mpc": 2492.4
+    },
+    {
+      "event_name": "GW240910_103535-v1",
+      "redshift": 0.156838,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8644252695710203,
+      "gr_detector_mass_over_matter_mass": 0.8644252695710203,
+      "gr_reported_source_mass_over_matter_mass": 0.747231046672931,
+      "conditional_matter_distance_Mpc": 856.06012
+    },
+    {
+      "event_name": "GW240915_001357-v1",
+      "redshift": 0.18,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.8474576271186441,
+      "gr_detector_mass_over_matter_mass": 0.8474576271186441,
+      "gr_reported_source_mass_over_matter_mass": 0.7181844297615629,
+      "conditional_matter_distance_Mpc": 1085.6
+    },
+    {
+      "event_name": "GW240915_105151-v1",
+      "redshift": 0.115963,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8960870566497277,
+      "gr_detector_mass_over_matter_mass": 0.8960870566497277,
+      "gr_reported_source_mass_over_matter_mass": 0.8029720130951722,
+      "conditional_matter_distance_Mpc": 703.05669
+    },
+    {
+      "event_name": "GW240919_061559-v1",
+      "redshift": 0.34,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7462686567164178,
+      "gr_detector_mass_over_matter_mass": 0.7462686567164178,
+      "gr_reported_source_mass_over_matter_mass": 0.5569169079973267,
+      "conditional_matter_distance_Mpc": 2505.8
+    },
+    {
+      "event_name": "GW240920_073424-v1",
+      "redshift": 0.311299,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.7626025795794857,
+      "gr_detector_mass_over_matter_mass": 0.7626025795794857,
+      "gr_reported_source_mass_over_matter_mass": 0.5815626943812858,
+      "conditional_matter_distance_Mpc": 1888.27056
+    },
+    {
+      "event_name": "GW240920_124024-v1",
+      "redshift": 0.188973,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8410619921562558,
+      "gr_detector_mass_over_matter_mass": 0.8410619921562558,
+      "gr_reported_source_mass_over_matter_mass": 0.7073852746498497,
+      "conditional_matter_distance_Mpc": 1295.9805700000002
+    },
+    {
+      "event_name": "GW240922_142106-v1",
+      "redshift": 0.246612,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8021742129868796,
+      "gr_detector_mass_over_matter_mass": 0.8021742129868796,
+      "gr_reported_source_mass_over_matter_mass": 0.6434834679811198,
+      "conditional_matter_distance_Mpc": 1533.33276
+    },
+    {
+      "event_name": "GW240923_204006-v1",
+      "redshift": 0.65,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6060606060606061,
+      "gr_detector_mass_over_matter_mass": 0.6060606060606061,
+      "gr_reported_source_mass_over_matter_mass": 0.36730945821854916,
+      "conditional_matter_distance_Mpc": 6600.0
+    },
+    {
+      "event_name": "GW240925_005809-v1",
+      "redshift": 0.061314,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9422282189813759,
+      "gr_detector_mass_over_matter_mass": 0.9422282189813759,
+      "gr_reported_source_mass_over_matter_mass": 0.8877940166448156,
+      "conditional_matter_distance_Mpc": 377.827784
+    },
+    {
+      "event_name": "GW240930_035959-v1",
+      "redshift": 0.265244,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.790361384839604,
+      "gr_detector_mass_over_matter_mass": 0.790361384839604,
+      "gr_reported_source_mass_over_matter_mass": 0.6246711186455767,
+      "conditional_matter_distance_Mpc": 1201.9818
+    },
+    {
+      "event_name": "GW241006_015333-v1",
+      "redshift": 0.474456,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.6782162370392877,
+      "gr_detector_mass_over_matter_mass": 0.6782162370392877,
+      "gr_reported_source_mass_over_matter_mass": 0.45997726418373125,
+      "conditional_matter_distance_Mpc": 2727.7436000000002
+    },
+    {
+      "event_name": "GW241009_084816-v1",
+      "redshift": 0.22,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.819672131147541,
+      "gr_detector_mass_over_matter_mass": 0.819672131147541,
+      "gr_reported_source_mass_over_matter_mass": 0.6718624025799517,
+      "conditional_matter_distance_Mpc": 1378.6
+    },
+    {
+      "event_name": "GW241102_124058-v1",
+      "redshift": 0.040818,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9607827689375088,
+      "gr_detector_mass_over_matter_mass": 0.9607827689375088,
+      "gr_reported_source_mass_over_matter_mass": 0.9231035290872265,
+      "conditional_matter_distance_Mpc": 405.91902
+    },
+    {
+      "event_name": "GW241102_144729-v1",
+      "redshift": 0.57,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6369426751592357,
+      "gr_detector_mass_over_matter_mass": 0.6369426751592357,
+      "gr_reported_source_mass_over_matter_mass": 0.4056959714390037,
+      "conditional_matter_distance_Mpc": 5337.999999999999
+    },
+    {
+      "event_name": "GW241111_111552-v1",
+      "redshift": 0.292167,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.7738937768879719,
+      "gr_detector_mass_over_matter_mass": 0.7738937768879719,
+      "gr_reported_source_mass_over_matter_mass": 0.59891157790593,
+      "conditional_matter_distance_Mpc": 2002.85885
+    },
+    {
+      "event_name": "GW241113_163507-v1",
+      "redshift": 0.20674,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8286789200656314,
+      "gr_detector_mass_over_matter_mass": 0.8286789200656314,
+      "gr_reported_source_mass_over_matter_mass": 0.6867087525611411,
+      "conditional_matter_distance_Mpc": 1641.1664
+    },
+    {
+      "event_name": "GW241114_235258-v1",
+      "redshift": 0.147244,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8716541555240211,
+      "gr_detector_mass_over_matter_mass": 0.8716541555240211,
+      "gr_reported_source_mass_over_matter_mass": 0.7597809668422945,
+      "conditional_matter_distance_Mpc": 906.3227599999999
+    },
+    {
+      "event_name": "GW241127_061008-v1",
+      "redshift": 0.078071,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.9275826916780063,
+      "gr_detector_mass_over_matter_mass": 0.9275826916780063,
+      "gr_reported_source_mass_over_matter_mass": 0.8604096499006153,
+      "conditional_matter_distance_Mpc": 1164.3166800000001
+    },
+    {
+      "event_name": "GW241129_021832-v1",
+      "redshift": 0.209668,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8266731036945675,
+      "gr_detector_mass_over_matter_mass": 0.8266731036945675,
+      "gr_reported_source_mass_over_matter_mass": 0.6833884203720091,
+      "conditional_matter_distance_Mpc": 3084.6533999999997
+    },
+    {
+      "event_name": "GW241130_034908-v1",
+      "redshift": 0.362583,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.733900246810653,
+      "gr_detector_mass_over_matter_mass": 0.733900246810653,
+      "gr_reported_source_mass_over_matter_mass": 0.5386095722687374,
+      "conditional_matter_distance_Mpc": 2711.5401699999998
+    },
+    {
+      "event_name": "GW241210_060606-v1",
+      "redshift": 0.345669,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.7431247951762283,
+      "gr_detector_mass_over_matter_mass": 0.7431247951762283,
+      "gr_reported_source_mass_over_matter_mass": 0.5522344612057113,
+      "conditional_matter_distance_Mpc": 3498.7394
+    },
+    {
+      "event_name": "GW241225_042553-v1",
+      "redshift": 0.164478,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8587538794206504,
+      "gr_detector_mass_over_matter_mass": 0.8587538794206504,
+      "gr_reported_source_mass_over_matter_mass": 0.7374582254200169,
+      "conditional_matter_distance_Mpc": 768.5554799999999
+    },
+    {
+      "event_name": "GW241225_082815-v1",
+      "redshift": 0.34,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.7462686567164178,
+      "gr_detector_mass_over_matter_mass": 0.7462686567164178,
+      "gr_reported_source_mass_over_matter_mass": 0.5569169079973267,
+      "conditional_matter_distance_Mpc": 2519.2000000000003
+    },
+    {
+      "event_name": "GW241230_233618-v1",
+      "redshift": 0.47,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.6802721088435374,
+      "gr_detector_mass_over_matter_mass": 0.6802721088435374,
+      "gr_reported_source_mass_over_matter_mass": 0.4627701420704336,
+      "conditional_matter_distance_Mpc": 3969.0
+    },
+    {
+      "event_name": "GW241231_054133-v1",
+      "redshift": 0.131599,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.8837052701531196,
+      "gr_detector_mass_over_matter_mass": 0.8837052701531196,
+      "gr_reported_source_mass_over_matter_mass": 0.7809350044963981,
+      "conditional_matter_distance_Mpc": 1029.75509
+    },
+    {
+      "event_name": "GW250104_015122-v1",
+      "redshift": 0.76,
+      "redshift_source": "dark_siren:GWOSC_fallback",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.5681818181818182,
+      "gr_detector_mass_over_matter_mass": 0.5681818181818182,
+      "gr_reported_source_mass_over_matter_mass": 0.32283057851239677,
+      "conditional_matter_distance_Mpc": 8448.0
+    },
+    {
+      "event_name": "GW250109_010541-v1",
+      "redshift": 0.451583,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.6889030802923429,
+      "gr_detector_mass_over_matter_mass": 0.6889030802923429,
+      "gr_reported_source_mass_over_matter_mass": 0.4745874540362783,
+      "conditional_matter_distance_Mpc": 4935.3822
+    },
+    {
+      "event_name": "GW250118_170523-v1",
+      "redshift": 0.116079,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.895993921577236,
+      "gr_detector_mass_over_matter_mass": 0.895993921577236,
+      "gr_reported_source_mass_over_matter_mass": 0.8028051075033541,
+      "conditional_matter_distance_Mpc": 2131.71089
+    },
+    {
+      "event_name": "GW250119_025138-v1",
+      "redshift": 0.226241,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.815500378799926,
+      "gr_detector_mass_over_matter_mass": 0.815500378799926,
+      "gr_reported_source_mass_over_matter_mass": 0.6650408678228228,
+      "conditional_matter_distance_Mpc": 3801.3471
+    },
+    {
+      "event_name": "GW250119_190238-v1",
+      "redshift": 0.108325,
+      "redshift_source": "dark_siren:GLADE+_zcmb",
+      "redshift_provenance": "host_catalog_requires_joint_likelihood",
+      "Xi": 0.902262423025737,
+      "gr_detector_mass_over_matter_mass": 0.902262423025737,
+      "gr_reported_source_mass_over_matter_mass": 0.814077480004274,
+      "conditional_matter_distance_Mpc": 344.689075
+    },
+    {
+      "event_name": "GW250207_115645-v1",
+      "redshift": 0.04,
+      "redshift_source": "dark_siren:GWOSC_no_skymap",
+      "redshift_provenance": "circular_gw_distance_redshift",
+      "Xi": 0.9615384615384615,
+      "gr_detector_mass_over_matter_mass": 0.9615384615384615,
+      "gr_reported_source_mass_over_matter_mass": 0.9245562130177513,
+      "conditional_matter_distance_Mpc": 194.48000000000002
+    }
+  ],
+  "next_likelihood_requirements": [
+    "Independent bright-siren redshifts or raw galaxy candidate redshifts with completeness and sky weights",
+    "Joint GW distance and detector-mass posteriors with original priors removed once",
+    "Rule 16 matter-mass map and selection normalization from the same population model",
+    "Coupled-action waveform, polarizations and binary energy-loss consistency"
+  ]
+}

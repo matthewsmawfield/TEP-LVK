@@ -25,7 +25,9 @@ class HTMLToMarkdownConverter {
                 .replace(/<(em|i)[^>]*>([\s\S]*?)<\/(em|i)>/gi, '*$2*')
                 .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
                 .replace(/<br\s*\/?>/gi, ' ')
-                .replace(/<\/?[a-zA-Z][^>]*>/g, '')
+                .replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, '<sub>$1</sub>')
+                .replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, '<sup>$1</sup>')
+                .replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '')
         )
             .replace(/\s+/g, ' ')
             .trim();
@@ -114,7 +116,9 @@ class HTMLToMarkdownConverter {
         html = html.replace(/<br\s*\/?>/gi, '\n');
         html = html.replace(/<hr\s*\/?>/gi, '\n---\n');
 
-        html = html.replace(/<\/?[a-zA-Z][^>]*>/g, '');
+        html = html.replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, '<sub>$1</sub>');
+        html = html.replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, '<sup>$1</sup>');
+        html = html.replace(/<\/?(?!sub|sup)[a-zA-Z][^>]*>/g, '');
         html = this.decodeEntities(html);
         html = html.replace(/@@@CODEBLOCK_START:([^@]*)@@@[\r\n]+([\s\S]*?)[\r\n]+@@@CODEBLOCK_END@@@/g, (match, lang, code) => {
             const language = lang.trim();
@@ -138,7 +142,7 @@ class HTMLToMarkdownConverter {
             // still contain citation files for sibling TEP papers.
             const citationPath = path.join(__dirname, '..', 'CITATION.cff');
             let author = manifest.author || 'Matthew Lukin Smawfield';
-            let version = manifest.version || 'v0.1 (Harare)';
+            let version = manifest.version || 'v0.1 (Maputo)';
             let dateReleased = manifest.date || '2026-05-28';
             let doi = manifest.doi || '';
             
@@ -190,7 +194,7 @@ First published: ${dateReleased}${doi ? `\nDOI: ${doi}` : ''}
             const paperMatch = (manifest.paper_series || '').match(/Paper\s+(\d+)/);
             const paperNumber = paperMatch ? paperMatch[1] : 'XX';
             
-            // Extract version and release name from version field (e.g., "v0.1 (Harare)")
+            // Extract version and release name from version field (e.g., "v0.1 (Maputo)")
             const versionMatch = (manifest.version || '').match(/(v[\d.]+)\s*\(([^)]+)\)/);
             const versionClean = versionMatch ? versionMatch[1] : (manifest.version || 'v0.0');
             const releaseName = versionMatch ? versionMatch[2] : 'Unknown';
@@ -201,6 +205,24 @@ First published: ${dateReleased}${doi ? `\nDOI: ${doi}` : ''}
             const outputPath = path.join(__dirname, '..', filename);
             fs.writeFileSync(outputPath, finalMarkdown, 'utf8');
             console.log(`✅ Markdown saved to: ${outputPath} (${(finalMarkdown.length / 1024).toFixed(1)} KB)`);
+
+            // Keep the shared collection archive (../manuscripts/) in sync
+            try {
+                const sharedArchiveDir = path.join(__dirname, '..', '..', 'manuscripts');
+                if (fs.existsSync(sharedArchiveDir)) {
+                    const archiveName = path.basename(outputPath);
+                    const paperPrefix = archiveName.split('-')[0];
+                    for (const staleFile of fs.readdirSync(sharedArchiveDir)) {
+                        if (staleFile !== archiveName && staleFile.endsWith('.md') && staleFile.startsWith(`${paperPrefix}-TEP`)) {
+                            fs.rmSync(path.join(sharedArchiveDir, staleFile));
+                        }
+                    }
+                    fs.copyFileSync(outputPath, path.join(sharedArchiveDir, archiveName));
+                    console.log(`📄 Copied to shared archive: manuscripts/${archiveName}`);
+                }
+            } catch (archiveError) {
+                console.warn(`⚠️  Could not update shared manuscripts archive: ${archiveError.message}`);
+            }
         } catch (error) {
             console.error('❌ Markdown conversion failed:', error.message);
         }

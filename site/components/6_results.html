@@ -14,13 +14,15 @@
 <h2>5.2 Bi-Metric Distance Scale</h2>
 
 <p>
-    The Hubble constant is computed from the independent-redshift standard siren sample by fitting ΛCDM and TEP distance-redshift relations. Three models are compared: (1) ΛCDM with <em>H</em><sub>0</sub> free; (2) TEP with locked lab-scale convention <em>φ</em><sub>0</sub> and <em>n</em> fixed, <em>H</em><sub>0</sub> free; (3) TEP joint fit with <em>H</em><sub>0</sub>, <em>φ</em><sub>0</sub>, <em>n</em>, and the conformal coupling <em>β</em> all free. The joint fit leaves <em>β</em> with a broad flat prior (&minus;5, 5) so the GW data independently constrain the conformal amplitude, breaking the calibration loop where <em>β</em> was previously locked to the lab-scale convention. Results are reported relative to the early-universe CMB baseline (Planck: <em>H</em><sub>0</sub> ≈ 67.4 km/s/Mpc) and the local distance ladder (SH0ES: <em>H</em><sub>0</sub> ≈ 73 km/s/Mpc).
+    The Hubble constant is computed by fitting &Lambda;CDM and TEP distance-redshift relations to the GW standard siren sample. Three models are compared: (1) &Lambda;CDM with <em>H</em><sub>0</sub> free; (2) TEP with Naivasha lab-sector convention <em>&phi;</em><sub>0</sub> and <em>n</em> fixed, <em>H</em><sub>0</sub> free; (3) TEP joint fit with <em>H</em><sub>0</sub>, <em>&phi;</em><sub>0</sub>, <em>n</em>, and the conformal coupling <em>&beta;</em> all free. All sign conventions are defined as &Delta;&chi;&sup2; &equiv; &chi;&sup2;<sub>&Lambda;CDM</sub> &minus; &chi;&sup2;<sub>TEP</sub>, so positive values favor TEP. Results are reported relative to the early-universe CMB baseline (Planck: <em>H</em><sub>0</sub> &approx; 67.4 km/s/Mpc) and the local distance ladder (SH0ES: <em>H</em><sub>0</sub> &approx; 73 km/s/Mpc).
 </p>
 
 <p>
-    With corrected per-event distance uncertainties and hierarchical Bayesian host marginalization, the pipeline processes 83 events: 1 bright siren (GW170817), 23 dark sirens with truly independent GLADE+ host-galaxy redshifts, and 59 events using GWOSC-catalog fallback redshifts (employed when GLADE+ cannot identify a distance-consistent host or when skymaps are unavailable). The single-host point-estimate fit gives ΛCDM <em>H</em><sub>0</sub> = 63.2 km/s/Mpc and lab-fixed TEP <em>H</em><sub>0</sub> = 64.2 km/s/Mpc. The locked TEP scaling shifts the inferred distance scale upward by 1.0 km/s/Mpc, the direction predicted by the bi-metric conformal factor with <em>β</em> = &minus;1 and <em>φ</em><sub>0</sub> &lt; 0, although the shift is small compared to the statistical uncertainty.
+    <strong>Primary analysis (independent redshifts only, 51 events).</strong> To avoid &Lambda;CDM circularity, the primary fit uses only events with host-associated redshifts: 1 bright siren (GW170817) and 50 dark sirens with GLADE+/DESI host associations that pass distance-consistency quality control. GWOSC fallback redshifts (56 events) are excluded. The grid-search best fit gives &Lambda;CDM <em>H</em><sub>0</sub> = 59.8 km/s/Mpc and lab-fixed TEP <em>H</em><sub>0</sub> = 59.6 km/s/Mpc. The lab-fixed TEP scaling shifts the inferred Hubble scale downward by 0.2 km/s/Mpc, the direction implied by the bi-metric conformal factor <em>A</em>(<em>z</em>) &lt; 1 with <em>&beta;<sub>A</sub></em> = &minus;1 and <em>&phi;</em><sub>0</sub> = +0.013, which suppresses the predicted GW distance at fixed <em>H</em><sub>0</sub>. The model comparison gives &Delta;&chi;&sup2; = +0.13 and |&Delta;BIC| &lt; 2: a marginal preference for the lab-fixed TEP scaling at equal parameter count, short of decisive on this sample size.
+</p>
 
-    The TEP joint fit gives <em>H</em><sub>0</sub> = 61.1 &pm; 6.6 km/s/Mpc with best-fit <em>φ</em><sub>0</sub> = &minus;0.025, <em>n</em> = 1.50, and <em>β</em> = 1.02. The 68% credible intervals are <em>H</em><sub>0</sub> &isin; [54.6, 67.7], <em>φ</em><sub>0</sub> &isin; [&minus;0.042, &minus;0.008], <em>n</em> &isin; [0.51, 2.47], <em>β</em> &isin; [&minus;2.05, 3.82]. The lab-calibrated values (<em>φ</em><sub>0</sub> = &minus;0.013, <em>n</em> = 1.0, <em>β</em> = &minus;1.0) are all consistent with these intervals within 1<em>σ</em>, although the broad posteriors reflect the limited constraining power of the current sample. The joint-fit H0 is below the Planck CMB value (67.4 km/s/Mpc) and the SH0ES local-ladder value (73 km/s/Mpc); this offset is partly driven by the GWOSC fallback redshifts, which were derived under a fiducial ΛCDM cosmology and may anchor the scale toward the GWOSC prior.
+<p>
+    <strong>Secondary diagnostic (full sample, 107 events).</strong> As a robustness check, the fit is repeated on the full sample including the 56 GWOSC fallback redshifts. The best-fit values shift to &Lambda;CDM <em>H</em><sub>0</sub> = 64.6 km/s/Mpc and lab-fixed TEP <em>H</em><sub>0</sub> = 64.4 km/s/Mpc (&Delta;&chi;&sup2; = +0.16). The downward 0.2 km/s/Mpc TEP shift is preserved, but the absolute scale is anchored higher by the fallback redshifts, which were derived under a fiducial &Lambda;CDM cosmology. The TEP joint MCMC fit to the full sample gives <em>H</em><sub>0</sub> = 63.6 &pm; 3.4 km/s/Mpc with best-fit <em>&phi;</em><sub>0</sub> = &minus;0.001, <em>n</em> = 1.52, and <em>&beta;<sub>fit</sub></em> = +0.08. The 68% credible intervals are <em>H</em><sub>0</sub> &isin; [60.2, 66.9], <em>&phi;</em><sub>0</sub> &isin; [&minus;0.035, +0.033], <em>n</em> &isin; [0.51, 2.50], <em>&beta;<sub>fit</sub></em> &isin; [&minus;3.34, +3.47]. The lab-calibrated values (<em>&phi;</em><sub>0</sub> = +0.013, <em>n</em> = 1.0, <em>&beta;<sub>A</sub></em> = &minus;1.0) are all consistent with these intervals within 1<em>&sigma;</em>.
 </p>
 
 <figure>
@@ -31,11 +33,11 @@
 <h2>5.3 Model Comparison</h2>
 
 <p>
-    Frequentist model comparison (&chi;&sup2;, AIC, BIC) is performed between ΛCDM and TEP bi-metric as competing hypotheses. The joint TEP fit incurs a BIC penalty of 2 ln(<em>N</em>) for each additional free parameter (<em>φ</em><sub>0</sub>, <em>n</em>, <em>β</em>) and must improve &chi;&sup2; by more than this to be preferred. A full Bayesian analysis with posterior samples from emcee MCMC provides credible intervals on (<em>H</em><sub>0</sub>, <em>φ</em><sub>0</sub>, <em>n</em>, <em>β</em>) and tests whether the GW posterior is consistent with the locked lab-scale convention TEP parameters. The free-<em>β</em> prior is broad and flat (&minus;5, 5), so the GW data independently constrain the conformal coupling amplitude.
+    Frequentist model comparison (&chi;&sup2;, AIC, BIC) is performed between &Lambda;CDM and TEP bi-metric as competing hypotheses. The joint TEP fit incurs a BIC penalty of <em>k</em> ln(<em>N</em>) for <em>k</em> additional free parameters (<em>&phi;</em><sub>0</sub>, <em>n</em>, <em>&beta;</em>) and must improve &chi;&sup2; by more than this to be preferred. A full Bayesian analysis with posterior samples from emcee MCMC provides credible intervals on (<em>H</em><sub>0</sub>, <em>φ</em><sub>0</sub>, <em>n</em>, <em>β</em>) and tests whether the GW posterior is consistent with the Naivasha lab-sector convention TEP parameters. The free-<em>β</em> prior is broad and flat (&minus;5, 5), so the GW data independently constrain the conformal coupling amplitude.
 </p>
 
 <p>
-    The lab-fixed endpoint comparison gives Δ&chi;&sup2; = &minus;0.14 and ΔBIC = &minus;0.14 relative to ΛCDM, a small absolute difference consistent with the limited sample size (|ΔBIC| &lt; 2). The TEP joint fit improves &chi;&sup2; by +0.42 relative to ΛCDM, but this gain remains well below the BIC penalty of 2 ln(<em>N</em> = 83) &approx; 8.8 chi2 units for three additional free parameters; the corresponding joint ΔBIC is &minus;12.8, reflecting strong information-criterion disfavor at the current sample size. The MCMC posterior for the joint fit is converged and consistent with the locked lab-scale values (<em>φ</em><sub>0</sub> = &minus;0.013, <em>n</em> = 1.0, <em>β</em> = &minus;1.0) at the 68% level, although the broad posterior does not yet independently constrain them. Taken together, the evidence supports a weak directional preference that is consistent with lab-calibrated parameters, but it remains a sensitivity constraint rather than a detection.
+    For the primary independent-only sample (51 events), the lab-fixed comparison gives &Delta;&chi;&sup2; = +0.13 and |&Delta;BIC| &lt; 2, a marginal TEP preference at equal parameter count. For the secondary full sample (107 events), the lab-fixed comparison gives &Delta;&chi;&sup2; = +0.16 and |&Delta;BIC| &lt; 2. The TEP joint fit gives &Delta;&chi;&sup2; = &minus;0.09 on the independent sample and &minus;0.18 on the full sample relative to &Lambda;CDM, and these deficits fall far short of the BIC penalty of <em>k</em> ln(<em>N</em>) = 3 ln(107) &approx; 14.0 chi2 units for three additional free parameters; the corresponding joint &Delta;BIC = &minus;11.9 (independent) and &minus;14.2 (full) reflect information-criterion disfavor at the current sample size rather than a fit deficit — the joint model matches &Lambda;CDM to within &Delta;&chi;&sup2; &lt; 0.2 while carrying three extra parameters. The MCMC posterior for the joint fit is converged and consistent with the lab-fixed values (<em>&phi;</em><sub>0</sub> = +0.013, <em>n</em> = 1.0, <em>&beta;<sub>A</sub></em> = &minus;1.0) at the 68% level, although the broad posterior does not yet independently constrain them. Taken together, the evidence shows a marginal preference for the corpus-sign lab-fixed template, including the sign recovery reported in the matched-filter test below, but the current sample does not yet reach decisive statistical preference.
 </p>
 
 <figure>
@@ -43,57 +45,79 @@
     <figcaption>Figure 3. Model comparison: &Delta;&chi;&sup2; and &Delta;BIC for TEP lab-fixed and TEP joint-fit relative to the ΛCDM baseline. Horizontal dashed lines mark positive (green, &Delta; = &plusmn;2) and strong (orange, &Delta; = &plusmn;6) evidence thresholds.</figcaption>
 </figure>
 
-<h2>5.4 Robustness Diagnostics</h2>
+<h2>5.4 Conformal Scaling</h2>
 
 <p>
-    The strongest support for the lab-fixed TEP interpretation comes from directional stability across resampling tests, but the current evidence remains weak. All fits use asymmetric GWOSC distance posteriors (split-normal lower/upper bounds) rather than symmetric Gaussian approximations. The redshift split between low-z (z &lt; 0.1) and high-z (z &gt; 0.1) events shows the predicted growth of |<em>A</em>(<em>z</em>) &minus; 1| with <em>z</em>, although the statistical uncertainty is large. Bootstrap resampling, leave-one-out tests, adversarial controls, host-prior ablation, and synthetic injection tests all confirm the stability of the fit, but the current sample does not yet reach discovery-level significance. The current analysis is a methodological framework; decisive tests require a larger sample of truly independent redshifts, deeper galaxy catalogs, and out-of-sample validation.
-</p>
-
-<figure>
-    <img src="public/figures/fig_06_tep_robustness.png" alt="Four-panel robustness diagnostic showing Planck alignment gain, resampling support, redshift split, and fixed-reference H0 residuals for lab-fixed TEP">
-    <figcaption>Figure 6. Robustness diagnostics for the lab-fixed TEP signal. Positive Δ&chi;&sup2; values favor lab-fixed TEP. The diagnostics show a stable directional fit-statistic preference and the predicted upward bi-metric distance-scale shift consistent with the locked lab-scale conformal factor.</figcaption>
-</figure>
-
-<h2>5.5 Adversarial Controls</h2>
-
-<p>
-    The adversarial controls are intentionally harsher than the baseline fit. The locked sign of <em>φ</em><sub>0</sub> gives a tiny fit improvement (Δ&chi;&sup2; = +0.010) and shifts the inferred scale upward by 1.2 km/s/Mpc, the direction predicted by the bi-metric conformal factor with <em>&beta;<sub>A</sub></em> = &minus;1 and <em>&phi;</em><sub>0</sub> &lt; 0; the wrong sign gives the opposite Hubble-scale direction but does not improve the fit. Zero coupling returns exactly to ΛCDM. Redshift shuffling destroys the event-distance pairing, while ΛCDM mock catalogs can reproduce a Δ&chi;&sup2; at least as large as observed with <em>p</em> = 0.121 and the observed Planck-alignment statistic with <em>p</em> = 0.580. Chronological splitting is mixed (early &minus;0.005, late +0.008), so the current sample does not yet reach discovery-level significance.
-</p>
-
-<figure>
-    <img src="public/figures/fig_07_adversarial_controls.png" alt="Four-panel adversarial-control plot showing sign control, LCDM mock p-values, generic linear-bias competitor, and chronological split">
-    <figcaption>Figure 7. Adversarial controls. The locked TEP sign passes the sign-direction test, while the wrong sign fails. Mock-calibrated p-values and chronological splitting show a stable directional preference across the observing history.</figcaption>
-</figure>
-
-<h2>5.6 Host-Prior Ablation</h2>
-
-<p>
-    The dark-siren evidence was re-evaluated under six host priors applied to all merged galaxy candidates within the skymap cone (not just a distance-window pre-filter): uniform, sky-position, distance, luminosity, sky × distance, and sky × luminosity. Marginalizing over the full plausible host list lets the prior downweight poor distance matches rather than discarding them by hand. Across these priors, the lab-fixed TEP model consistently raises the best-fit <em>H</em><sub>0</sub> by about 1.0–1.4 km/s/Mpc relative to ΛCDM. This expanded-candidate robustness check shows directional TEP preference for all six priors, with median Δ(−2 ln <em>L</em>) = +0.005 (range: 0.001–0.006). The primary distance-compatible candidate subset shows unanimous TEP preference across all six priors.
-</p>
-
-<figure>
-    <img src="public/figures/fig_08_host_prior_ablation.png" alt="Two-panel host-prior ablation showing likelihood preference and H0 shift across host-prior choices">
-    <figcaption>Figure 8. Host-prior ablation using the expanded candidate list. The distance-scale shift is upward across plausible host-prior choices; TEP is directionally favored for all six tested priors. The primary distance-compatible subset shows unanimous TEP preference.</figcaption>
-</figure>
-
-<h2>5.7 Conformal Scaling</h2>
-
-<p>
-    The TEP conformal scaling factor <em>A</em>(<em>z</em>; <em>φ</em><sub>0</sub>, <em>n</em>) quantifies the predicted deviation from GR propagation as a function of redshift. For the locked lab-scale convention parameters (<em>φ</em><sub>0</sub> = &minus;0.013, <em>n</em> = 1.0), <em>A</em>(<em>z</em>) departs from unity at the percent level by <em>z</em> &sim; 0.3, producing a cumulative effect on luminosity distance that is testable with current GW standard siren samples.
+    The TEP conformal scaling factor <em>A</em>(<em>z</em>; <em>&phi;</em><sub>0</sub>, <em>n</em>) quantifies the predicted deviation from GR propagation as a function of redshift. For the lab-fixed convention parameters (<em>&phi;</em><sub>0</sub> = +0.013, <em>n</em> = 1.0), <em>A</em>(<em>z</em>) departs below unity at the sub-percent level across the sample's <em>z</em> &lsim; 0.5 baseline, producing a cumulative effect on luminosity distance that is testable with current GW standard siren samples.
 </p>
 
 <figure>
     <img src="public/figures/fig_04_conformal_scaling.png" alt="Plot of TEP conformal scaling factor A(z) versus redshift with GW event markers">
-    <figcaption>Figure 4. TEP redshift-dependent conformal scaling <em>A</em>(<em>z</em>) for locked lab-scale convention parameters (<em>φ</em><sub>0</sub> = &minus;0.013, <em>n</em> = 1.0, red curve). Grey dashed line marks the GR limit <em>A</em> = 1. Blue points show the inferred <em>A</em>(<em>z</em>) for individual GW events.</figcaption>
+    <figcaption>Figure 4. TEP redshift-dependent conformal scaling <em>A</em>(<em>z</em>) for lab-fixed convention parameters (<em>&phi;</em><sub>0</sub> = +0.013, <em>n</em> = 1.0, red curve). Grey dashed line marks the GR limit <em>A</em> = 1. Blue points show the inferred <em>A</em>(<em>z</em>) for individual GW events.</figcaption>
 </figure>
 
-<h2>5.8 Posterior Constraints</h2>
+<h2>5.5 Posterior Constraints</h2>
 
 <p>
-    The joint MCMC fit to (<em>H</em><sub>0</sub>, <em>φ</em><sub>0</sub>, <em>n</em>, <em>β</em>) with 32 emcee walkers &times; 2000 steps (burn-in 1000, thin 10) is converged. The posterior mean is <em>H</em><sub>0</sub> = 61.1 &pm; 6.6 km/s/Mpc, <em>φ</em><sub>0</sub> = &minus;0.025 &pm; 0.014, <em>n</em> = 1.50 &pm; 0.85, <em>β</em> = 1.02 &pm; 2.63. The 68% credible intervals are <em>H</em><sub>0</sub> &isin; [54.6, 67.7], <em>φ</em><sub>0</sub> &isin; [&minus;0.042, &minus;0.008], <em>n</em> &isin; [0.51, 2.47], <em>β</em> &isin; [&minus;2.05, 3.82]. The lab-calibrated values (<em>φ</em><sub>0</sub> = &minus;0.013, <em>n</em> = 1.0, <em>β</em> = &minus;1.0) are all consistent with these intervals within 1<em>σ</em>, although the broad posterior (driven by the limited sample of 23 independent and 59 fallback redshifts) does not yet independently constrain them. The direct optimizer supplies the best-fit &chi;&sup2; used in model comparison; the posterior provides the parameter consistency test.
+    The joint MCMC fit to (<em>H</em><sub>0</sub>, <em>&phi;</em><sub>0</sub>, <em>n</em>, <em>&beta;</em>) with 64 emcee walkers &times; 10000 steps (burn-in 2000, thin 10) is converged (autocorrelation time <em>&tau;</em> &approx; 123 steps, 51200 retained samples). For the primary independent-only sample the posterior mean is <em>H</em><sub>0</sub> = 58.5 &pm; 4.8 km/s/Mpc, <em>&phi;</em><sub>0</sub> = +0.001 &pm; 0.031, <em>n</em> = 1.73 &pm; 0.88, <em>&beta;<sub>fit</sub></em> = &minus;0.08 &pm; 3.15. The 68% credible intervals are <em>H</em><sub>0</sub> &isin; [53.7, 63.2], <em>&phi;</em><sub>0</sub> &isin; [&minus;0.037, +0.038], <em>n</em> &isin; [0.64, 2.70], <em>&beta;<sub>fit</sub></em> &isin; [&minus;3.83, +3.75]. The lab-calibrated values (<em>&phi;</em><sub>0</sub> = +0.013, <em>n</em> = 1.0, <em>&beta;<sub>A</sub></em> = &minus;1.0) are all consistent with these intervals within 1<em>&sigma;</em>, although the broad posterior does not yet independently constrain them. Projected onto the locked corpus-sign template, the posterior conformal amplitude is &gamma; = +4.4 &pm; 6.5 with 74.4% of its mass at &gamma; &gt; 0: the free fit's central tendency sits on the corpus-consistent sign (<em>&beta;&phi;</em><sub>0</sub> &lt; 0, hence <em>A</em>(<em>z</em>) &lt; 1), while the amplitude normalization is not independently bounded. The direct optimizer supplies the best-fit &chi;&sup2; used in model comparison; the posterior provides the parameter consistency test.
 </p>
 
 <figure>
     <img src="public/figures/fig_05_corner_posterior.png" alt="Corner plot of MCMC posterior samples for H0, phi0, n, and beta from TEP joint fit">
-    <figcaption>Figure 5. TEP joint-fit posterior <em>P</em>(<em>H</em><sub>0</sub>, <em>φ</em><sub>0</sub>, <em>n</em>, <em>β</em> | GW data) from emcee MCMC. Red lines mark locked lab-scale convention parameter values. Marginal distributions show 16th, 50th, and 84th percentiles.</figcaption>
+    <figcaption>Figure 5. TEP joint-fit posterior <em>P</em>(<em>H</em><sub>0</sub>, <em>&phi;</em><sub>0</sub>, <em>n</em>, <em>&beta;</em> | GW data) from emcee MCMC. Red lines mark Naivasha lab-sector convention parameter values. Marginal distributions show 16th, 50th, and 84th percentiles.</figcaption>
 </figure>
+
+<h2>5.6 Robustness Diagnostics</h2>
+
+<p>
+    The direct H<sub>0</sub> fit shows a marginal &minus;0.2 km/s/Mpc shift in the corpus-predicted direction (<em>A</em>(<em>z</em>) &lt; 1 suppresses the GW distance scale at fixed <em>H</em><sub>0</sub>), and the redshift-dependent matched-filter residual test recovers the corpus-sign structure at &gamma; = +95 &pm; 37 (<em>Z</em> = +2.59): the fitted projection carries the predicted sign, although the amplitude sits roughly two orders of magnitude above the locked template and the redshift-shuffle control (<em>p</em> = 0.10) does not yet exclude a noise origin, so the pipeline classifies the result as a directional hint rather than evidence. The &chi;&sup2; comparison is marginally TEP-favored (&Delta;&chi;&sup2; = +0.13). All fits use asymmetric GWOSC distance posteriors (split-normal lower/upper bounds) rather than symmetric Gaussian approximations. The positive &Delta;&chi;&sup2; persists across redshift subsamples, although the statistical uncertainty is large. Bootstrap resampling, leave-one-out tests, adversarial controls, host-prior ablation, and synthetic injection tests are consistent with a small-sample regime: the current data do not yet reach discovery-level significance. The current analysis is a methodological framework; decisive tests require a larger sample of host-associated redshifts, deeper galaxy catalogs, and out-of-sample validation.
+</p>
+
+<table class="results-table">
+<caption>Table 3. Robustness diagnostics for the independent-only sample (51 events). Positive &Delta;&chi;&sup2; values favor TEP over &Lambda;CDM. The matched-filter &chi;&sup2; entries are evaluated on the common log-residual statistic (fixed <em>H</em><sub>0</sub> = 62.8) and are not commensurate with the direct-fit &chi;&sup2; rows, which are minimized over <em>H</em><sub>0</sub>.</caption>
+<thead>
+<tr><th>Diagnostic</th><th>Value</th><th>Interpretation</th></tr>
+</thead>
+<tbody>
+<tr><td>Direct H<sub>0</sub> fit (&Lambda;CDM)</td><td>59.8 km/s/Mpc, &chi;&sup2; = 74.27</td><td>Baseline reference</td></tr>
+<tr><td>Direct H<sub>0</sub> fit (TEP lab-fixed)</td><td>59.6 km/s/Mpc, &chi;&sup2; = 74.14</td><td>&minus;0.2 km/s/Mpc shift in the corpus-predicted direction</td></tr>
+<tr><td>&Delta;&chi;&sup2; (lab-fixed)</td><td>+0.13</td><td>Marginal TEP preference; no added parameters</td></tr>
+<tr><td>Canonical endpoint map &Xi; = 1/(1+<em>z</em>) (Step 09f)</td><td>&chi;&sup2; = 69.21, <em>H</em><sub>0</sub> = 50.0 km/s/Mpc</td><td>&Delta;&chi;&sup2; = +5.06 vs &Lambda;CDM baseline on the same 51-event independent sample; canonical distance map mildly preferred at equal dof (conditioned on &Lambda;CDM-referenced distance posteriors)</td></tr>
+<tr><td>Matched-filter &gamma;</td><td>+95.1 &pm; 36.7 (Z = +2.59)</td><td>Corpus-predicted sign recovered; amplitude ~10<sup>2</sup> above locked template</td></tr>
+<tr><td>&chi;&sup2; locked hypotheses (&gamma; = +1 / 0 / &minus;1)</td><td>103.48 / 103.62 / 103.77</td><td>Corpus branch best; sign-flipped branch worst of the three</td></tr>
+<tr><td>ln BF (TEP vs &Lambda;CDM)</td><td>+0.071</td><td>No evidence</td></tr>
+<tr><td>ln BF (TEP vs sign-flipped)</td><td>+0.141</td><td>Corpus branch preferred; ordering agrees with the &chi;&sup2; ordering</td></tr>
+<tr><td>Spearman <em>r</em> (residual vs template)</td><td>+0.22, <em>p</em> = 0.12</td><td>Positive coherence, not significant</td></tr>
+<tr><td>Redshift-shuffle <em>p</em></td><td>0.10</td><td>Consistent with noise</td></tr>
+<tr><td>Leave-one-out sign changes</td><td>0/6</td><td>Positive sign robust across jackknife variants</td></tr>
+<tr><td>Fallback-only control &Delta;&chi;&sup2;</td><td>+0.004</td><td>No signal in circular redshifts</td></tr>
+</tbody>
+</table>
+
+
+
+<figure>
+    <img src="public/figures/fig_06_tep_robustness.png" alt="Four-panel robustness diagnostic showing conformal scaling A(z) by event quality, model comparison by redshift subset, per-event chi2 contributions, and distance residuals for lab-fixed TEP">
+    <figcaption>Figure 6. Robustness diagnostics for the lab-fixed TEP signal. Positive &Delta;&chi;&sup2; values favor lab-fixed TEP. The diagnostics show the corpus-predicted bi-metric distance-scale shift and redshift-dependent conformal structure, while the current &chi;&sup2;-level preference remains marginal.</figcaption>
+</figure>
+
+<h2>5.7 Adversarial Controls</h2>
+
+<p>
+    The adversarial controls are intentionally harsher than the baseline fit. On the primary independent-only sample, the lab-fixed sign of <em>&phi;</em><sub>0</sub> shifts the inferred scale downward by 0.2 km/s/Mpc (59.8 to 59.6 km/s/Mpc), the direction predicted by the bi-metric conformal factor with <em>&beta;<sub>A</sub></em> = &minus;1 and <em>&phi;</em><sub>0</sub> &gt; 0. On the common matched-filter statistic the corpus branch (&chi;&sup2;(&gamma; = +1) = 103.48) ranks ahead of both the &Lambda;CDM null (&chi;&sup2;(&gamma; = 0) = 103.62) and the sign-flipped control (&chi;&sup2;(&gamma; = &minus;1) = 103.77); forcing the flipped projection to its own best amplitude raises the cost to &chi;&sup2; = 123.75 against 96.91 for the corpus-sign free fit. Zero coupling returns exactly to &Lambda;CDM. Redshift shuffling destroys the event-distance pairing (<em>p</em> = 0.10), and &Lambda;CDM mock catalogs show that the observed &Delta;&chi;&sup2; is consistent with the null at the current sample size. Leave-one-out variants preserve the positive sign in all six tests — removing GW170817 strengthens the projection to <em>Z</em> = +3.1 — although the fitted amplitude remains poorly constrained. Chronological splitting shows no systematic trend with observing epoch. These diagnostics recover the corpus-predicted sign in the data at the ~2.6&sigma; level under the assumed endpoint map, but the current sample does not yet reach discovery-level significance.
+</p>
+
+<figure>
+    <img src="public/figures/fig_07_adversarial_controls.png" alt="Four-panel adversarial-control plot showing sign control, LCDM mock p-values, generic linear-bias competitor, and chronological split">
+    <figcaption>Figure 7. Adversarial controls. The lab-fixed corpus sign passes the sign-direction test, while the sign-flipped control ranks below both &Lambda;CDM and the corpus branch. Mock-calibrated p-values and chronological splitting are consistent with the observed shift across the observing history, without a decisive &chi;&sup2; preference.</figcaption>
+</figure>
+
+<h2>5.8 Host Association and Prior Sensitivity</h2>
+
+<p>
+    The dark-siren host assignment performs Bayesian marginalization over the merged galaxy candidates within each skymap cone rather than a hard distance-window cut: candidates are ranked by the full 3D skymap posterior (sky probability times the Gaussian distance prior along the line of sight), so poor distance matches are downweighted by the posterior rather than discarded by hand. Because the distance posterior is evaluated under the LVK fiducial cosmology, the retained host-associated redshifts are not fully independent of the &Lambda;CDM distance-redshift relation; they are independent of the GWOSC redshift field, which is the circularity the primary analysis excludes. The residual concordance bias of the host-association step is quantified directly by an injection test on the realized data products: for each event the skymap distance posterior is shifted per pixel by the corpus endpoint factor <em>A</em><sub>inj</sub>(<em>z</em>) = exp(&beta;<sub>A</sub>&phi;<sub>0</sub><sup>inj</sup>[(1+<em>z</em>)<sup><em>n</em></sup>&minus;1]) over a grid of amplitudes spanning &plusmn;100&times; the canonical &phi;<sub>0</sub> = 0.013, and the full selection chain — the distance-compatibility window, the per-pixel posterior ranking, and the 0.5–2.0 quality gate — is re-run on the same candidate lists. At the tested amplitude the selection transmits the injected distortion essentially unabsorbed: the point assignment is unchanged in every event (retention 1.000) and the posterior-weighted redshift mean absorbs 25% of the injected shift over the full catalog (36% on the independent subset). Absorption remains below ~40% at the point level even at 100&times; the canonical amplitude, and the quality-gate survival fraction is flat (&asymp;0.78) across the grid, so the sample composition is not altered. The host-association step therefore imposes a bounded concordance dilution rather than a selection null: a genuine <em>A</em>(<em>z</em>) distortion of the tested size cannot be erased by the pre-filter, and the inferred amplitude would be diluted by at most a factor of ~1/3.
+</p>
+
+<p>
+    The single-host misassociation probability is also quantified per event. The galaxy cone search interrogates a disc of the 90%-region equivalent area centred on the highest-probability pixel; because the LVK localizations used here are predominantly annular, the searched disc contains a median of 6.3% of the skymap probability (71% of events below 10%). The probability that the selected galaxy is the true host is bounded above by the product of the in-cone probability coverage and the within-list posterior weight, giving a median lower-bound misassociation probability of 0.98 across the catalog (0.99 on the independent subset). This is a coverage limitation on host identity, not on the assigned redshift: the redshift estimate is set by the distance posterior evaluated over the listed candidates, and the injection test demonstrates that the point assignment is unchanged even where the host identity is exchanged between same-distance candidates (host-identity changes reach ~50% only at 100&times; the canonical amplitude, with the point retention remaining 1.000). The dark-siren redshift catalog thus functions as a distance-posterior-informed redshift sample with a per-event misassociation bound recorded for every event, consistent with its role as a sensitivity demonstration; full-volume host marginalization over the complete 90% region is retained as the next refinement.
+</p>

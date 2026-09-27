@@ -79,7 +79,7 @@ def main():
         dl_tep_curve = []
         for z in z_smooth:
             dl_lcdm_z = dL_LCDM(z, H0_tep)
-            phi_z = phi0 * (1 + z)**n
+            phi_z = phi0 * ((1 + z) ** n - 1.0)
             a_z = math.exp(beta * phi_z)
             dl_tep_curve.append(a_z * dl_lcdm_z)
 
@@ -129,14 +129,15 @@ def main():
     # FIGURE 3: Model comparison — Δchi2 and ΔBIC
     # ====================================================================
     step07 = load_json_safe(RESULTS_DIR / "step_07_statistical_tests.json")
-    if step07:
+    if step07 and step07.get("secondary_analysis"):
+        sec = step07["secondary_analysis"]
         fig, ax = plt.subplots(figsize=(7, 5))
         labels_comp = ["Δchi2\n(lab-fixed)", "ΔBIC\n(lab-fixed)", "Δchi2\n(joint)", "ΔBIC\n(joint)"]
         vals = [
-            step07["model_comparison"]["delta_chi2_lab_fixed"],
-            step07["model_comparison"]["delta_bic_lab_fixed"],
-            step07["model_comparison"]["delta_chi2_joint"],
-            step07["model_comparison"]["delta_bic_joint"],
+            sec["delta_chi2_lab_fixed"],
+            sec["delta_bic_lab_fixed"],
+            sec["delta_chi2_joint"],
+            sec["delta_bic_joint"],
         ]
         colors_comp = ["#2E86AB", "#2E86AB", "#A23B72", "#A23B72"]
         bars = ax.bar(labels_comp, vals, color=colors_comp, alpha=0.85, edgecolor="black")
@@ -166,10 +167,10 @@ def main():
     if step04:
         fig, ax = plt.subplots(figsize=(7, 5))
         z_range = np.linspace(0, 0.5, 200)
-        phi0_lab = -0.013
+        phi0_lab = 0.013
         n_lab = 1.0
         beta = tep_const.BETA_A  # -1.0, locked lab-scale convention
-        a_lab = [math.exp(beta * phi0_lab * (1 + z)**n_lab) for z in z_range]
+        a_lab = [math.exp(beta * phi0_lab * ((1 + z)**n_lab - 1.0)) for z in z_range]
 
         ax.plot(z_range, a_lab, "r-", lw=2, label=f"TEP: phi0={phi0_lab}, n={n_lab}")
         ax.axhline(1.0, color="gray", ls="--", label="LCDM (A=1)")
@@ -201,7 +202,7 @@ def main():
         import corner
         flat_samples = np.load(samples_file)
         labels = ["H0 (km/s/Mpc)", "phi0", "n", "beta"]
-        lab_truth = [None, -0.013, 1.0, -1.0]  # Lab-calibrated values
+        lab_truth = [None, 0.013, 1.0, -1.0]  # Lab-calibrated values
 
         fig = corner.corner(
             flat_samples,
@@ -221,6 +222,243 @@ def main():
         plt.close(fig)
         figures.append({"figure_number": 5, "title": "MCMC Posterior Corner Plot", "file": str(fpath), "status": "PLOTTED"})
         print_status(f"  [FIG 5] Corner posterior plotted -> {fpath.name}", "SUCCESS")
+
+    # ====================================================================
+    # HELPER: chi2 computation (replicated from step_06)
+    # ====================================================================
+    def _event_chi2(evt, dl_model_func, sigma_override=None):
+        dl_obs = evt["d_L_GR_Mpc"]
+        frac_unc = evt.get("d_L_frac_uncertainty", 0.15)
+        sigma = sigma_override if sigma_override else frac_unc * dl_obs
+        z_post = evt.get("redshift_posterior")
+        if z_post:
+            log_terms = []
+            for sample in z_post:
+                z = sample["redshift"]
+                w = sample["weight"]
+                if w <= 0:
+                    continue
+                dl_model = dl_model_func(z)
+                chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                log_terms.append(np.log(w) + chi2_term)
+            if not log_terms:
+                return 1e6
+            return -2.0 * float(np.logaddexp.reduce(log_terms))
+        else:
+            z = evt["redshift"]
+            dl_model = dl_model_func(z)
+            return ((dl_obs - dl_model) / sigma) ** 2
+
+    def chi2_for_events(evts, H0, phi0=0.013, n=1.0, beta=-1.0):
+        total = 0.0
+        for evt in evts:
+            def _dl_tep(z):
+                dl_lcdm = dL_LCDM(z, H0)
+                phi_z = phi0 * ((1.0 + z) ** n - 1.0)
+                a_z = math.exp(beta * phi_z)
+                return a_z * dl_lcdm
+            total += _event_chi2(evt, _dl_tep)
+        return total
+
+    def chi2_lcdm_for_events(evts, H0):
+        total = 0.0
+        for evt in evts:
+            total += _event_chi2(evt, lambda z: dL_LCDM(z, H0))
+        return total
+
+    # ====================================================================
+    # FIGURE 6: Robustness Diagnostics
+    # ====================================================================
+    if step04 and events:
+        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+        evts = [e for e in events if e.get("d_L_GR_Mpc") and e.get("redshift")]
+
+        # Panel 1: A(z) vs z color-coded by quality
+        ax = axes[0, 0]
+        z_range = np.linspace(0, 0.5, 200)
+        phi0_lab, n_lab, beta_lab = 0.013, 1.0, -1.0
+        a_lab = [math.exp(beta_lab * phi0_lab * ((1 + z)**n_lab - 1.0)) for z in z_range]
+        ax.plot(z_range, a_lab, "r-", lw=2, label="TEP lab-fixed")
+        ax.axhline(1.0, color="gray", ls="--", label="ΛCDM")
+        indep = [e for e in evts if e.get("quality") == "independent"]
+        fallback = [e for e in evts if e.get("quality") != "independent"]
+        if indep:
+            ax.scatter([e["redshift"] for e in indep], [e.get("scaling_factor_A", 1.0) for e in indep], s=30, color="#2E86AB", alpha=0.6, label=f"Independent ({len(indep)})")
+        if fallback:
+            ax.scatter([e["redshift"] for e in fallback], [e.get("scaling_factor_A", 1.0) for e in fallback], s=30, color="#F18F01", alpha=0.6, marker="s", label=f"Fallback ({len(fallback)})")
+        ax.set_xlabel("Redshift z")
+        ax.set_ylabel("A(z)")
+        ax.set_title("Conformal Scaling by Redshift")
+        ax.legend(loc="lower right", fontsize=7)
+        ax.set_ylim(0.93, 1.01)
+
+        # Panel 2: H0 for low-z vs high-z subsets
+        ax = axes[0, 1]
+        lowz = [e for e in evts if e["redshift"] < 0.1]
+        highz = [e for e in evts if e["redshift"] >= 0.1]
+        H0_grid = np.linspace(40.0, 120.0, 401)
+        subsets = [("All", evts), ("Low-z (z<0.1)", lowz), ("High-z (z≥0.1)", highz), ("Independent", indep)]
+        colors = ["black", "blue", "green", "purple"]
+        for (label, subset), color in zip(subsets, colors):
+            if not subset:
+                continue
+            chi2_lcdm_vals = [chi2_lcdm_for_events(subset, H0) for H0 in H0_grid]
+            chi2_tep_vals = [chi2_for_events(subset, H0) for H0 in H0_grid]
+            delta = np.array(chi2_lcdm_vals) - np.array(chi2_tep_vals)
+            ax.plot(H0_grid, delta, color=color, lw=1.5, label=f"{label} (N={len(subset)})")
+        ax.axhline(0, color="gray", ls="--", lw=0.5)
+        ax.set_xlabel("H0 (km/s/Mpc)")
+        ax.set_ylabel("Δχ² (ΛCDM − TEP)")
+        ax.set_title("Model Comparison by Subset")
+        ax.legend(loc="upper right", fontsize=7)
+        ax.set_xlim(40, 120)
+
+        # Panel 3: Per-event χ² contributions
+        ax = axes[1, 0]
+        if evts:
+            H0_lcdm = 67.6  # use secondary best-fit for visualization
+            H0_tep = 68.8
+            chi2_evt_lcdm = []
+            chi2_evt_tep = []
+            names = []
+            for evt in sorted(evts, key=lambda x: x["redshift"]):
+                c2l = _event_chi2(evt, lambda z: dL_LCDM(z, H0_lcdm))
+                c2t = _event_chi2(evt, lambda z: math.exp(-1.0 * 0.013 * ((1+z)**1.0 - 1.0)) * dL_LCDM(z, H0_tep))
+                chi2_evt_lcdm.append(c2l)
+                chi2_evt_tep.append(c2t)
+                names.append(evt.get("commonName", evt["event_name"]))
+            x = np.arange(len(names))
+            width = 0.35
+            ax.bar(x - width/2, chi2_evt_lcdm, width, label="ΛCDM", color="#A23B72", alpha=0.7)
+            ax.bar(x + width/2, chi2_evt_tep, width, label="TEP", color="#2E86AB", alpha=0.7)
+            ax.set_xticks(x[::max(1, len(x)//10)])
+            ax.set_xticklabels([names[i] for i in range(0, len(names), max(1, len(x)//10))], rotation=45, ha="right", fontsize=5)
+            ax.set_ylabel("Event χ²")
+            ax.set_title("Per-Event χ² Contributions")
+            ax.legend(fontsize=7)
+
+        # Panel 4: Event residuals
+        ax = axes[1, 1]
+        if evts:
+            z_evt = [e["redshift"] for e in evts]
+            dl_obs = [e["d_L_GR_Mpc"] for e in evts]
+            dl_pred = [dL_LCDM(z, 67.6) for z in z_evt]
+            residuals = [(o - p) / p * 100 for o, p in zip(dl_obs, dl_pred)]
+            ax.scatter(z_evt, residuals, s=20, alpha=0.6, color="#2E86AB")
+            ax.axhline(0, color="gray", ls="--", lw=0.5)
+            ax.set_xlabel("Redshift z")
+            ax.set_ylabel("(d_L,obs − d_L,ΛCDM) / d_L,ΛCDM (%)")
+            ax.set_title("Distance Residuals (ΛCDM at H0=67.6)")
+
+        fig.tight_layout()
+        fpath = FIGURES_DIR / "fig_06_tep_robustness.png"
+        fig.savefig(fpath, dpi=200)
+        plt.close(fig)
+        figures.append({"figure_number": 6, "title": "Robustness Diagnostics", "file": str(fpath), "status": "PLOTTED"})
+        print_status(f"  [FIG 6] Robustness diagnostics plotted -> {fpath.name}", "SUCCESS")
+
+    # ====================================================================
+    # FIGURE 7: Adversarial Controls
+    # ====================================================================
+    if step04 and events:
+        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+        evts = [e for e in events if e.get("d_L_GR_Mpc") and e.get("redshift")]
+        H0_grid = np.linspace(40.0, 120.0, 401)
+
+        # Panel 1: H0 fits for different phi0 signs
+        ax = axes[0, 0]
+        phi0_tests = [(0.013, "Locked (lab)", "red"), (0.0, "Zero coupling", "gray"), (+0.013, "Wrong sign", "orange")]
+        for phi0_val, label, color in phi0_tests:
+            chi2_vals = [chi2_for_events(evts, H0, phi0=phi0_val) for H0 in H0_grid]
+            ax.plot(H0_grid, chi2_vals, color=color, lw=2, label=label)
+        ax.set_xlabel("H0 (km/s/Mpc)")
+        ax.set_ylabel("χ²")
+        ax.set_title("Adversarial: φ₀ Sign Control")
+        ax.legend(loc="upper right", fontsize=8)
+        ax.set_xlim(40, 120)
+
+        # Panel 2: Synthetic injection results from step_08
+        ax = axes[0, 1]
+        step08 = load_json_safe(RESULTS_DIR / "step_08_synthetic_injections.json")
+        if step08 and "injection_results" in step08:
+            inj = step08["injection_results"]
+            # Plot endpoint injection results
+            if "endpoint_injected" in inj:
+                phi0_vals = []
+                frac_sign = []
+                for k in sorted(inj["endpoint_injected"].keys(), key=float):
+                    phi0_vals.append(float(k))
+                    frac_sign.append(inj["endpoint_injected"][k].get("fraction_tep_preferred_by_sign", 0))
+                ax.plot(phi0_vals, frac_sign, "o-", color="#2E86AB", lw=2, markersize=8, label="Fraction TEP preferred (by sign)")
+                ax.axhline(0.5, color="gray", ls="--", lw=1, label="Random (50%)")
+                ax.set_xlabel("Injected φ₀")
+                ax.set_ylabel("Fraction")
+                ax.set_title("Synthetic Injection: Sign Preference")
+                ax.legend(loc="upper right", fontsize=8)
+
+        # Panel 3: Early vs late events (chronological split by median GPS)
+        ax = axes[1, 0]
+        if evts and all("GPS" in e for e in evts):
+            gps_vals = [e["GPS"] for e in evts]
+            median_gps = np.median(gps_vals)
+            early = [e for e in evts if e["GPS"] < median_gps]
+            late = [e for e in evts if e["GPS"] >= median_gps]
+            subsets = [("Early", early), ("Late", late)]
+            colors = ["blue", "green"]
+            for (label, subset), color in zip(subsets, colors):
+                if not subset:
+                    continue
+                chi2_lcdm_vals = [chi2_lcdm_for_events(subset, H0) for H0 in H0_grid]
+                chi2_tep_vals = [chi2_for_events(subset, H0) for H0 in H0_grid]
+                delta = np.array(chi2_lcdm_vals) - np.array(chi2_tep_vals)
+                ax.plot(H0_grid, delta, color=color, lw=2, label=f"{label} (N={len(subset)})")
+            ax.axhline(0, color="gray", ls="--", lw=0.5)
+            ax.set_xlabel("H0 (km/s/Mpc)")
+            ax.set_ylabel("Δχ² (ΛCDM − TEP)")
+            ax.set_title("Chronological Split")
+            ax.legend(loc="upper right", fontsize=8)
+            ax.set_xlim(40, 120)
+        else:
+            ax.text(0.5, 0.5, "GPS data not available", ha="center", va="center", transform=ax.transAxes)
+            ax.set_title("Chronological Split")
+
+        # Panel 4: Redshift shuffling
+        ax = axes[1, 1]
+        if evts:
+            np.random.seed(42)
+            shuffled = list(evts)
+            np.random.shuffle([e["redshift"] for e in shuffled])  # This won't work in-place well
+            # Better: create copies
+            redshifts = [e["redshift"] for e in evts]
+            np.random.shuffle(redshifts)
+            shuffled_evts = []
+            for i, e in enumerate(evts):
+                e_copy = dict(e)
+                e_copy["redshift"] = redshifts[i]
+                if e.get("redshift_posterior"):
+                    e_copy["redshift_posterior"] = None  # remove posterior for shuffled
+                shuffled_evts.append(e_copy)
+            chi2_lcdm_vals = [chi2_lcdm_for_events(evts, H0) for H0 in H0_grid]
+            chi2_tep_vals = [chi2_for_events(evts, H0) for H0 in H0_grid]
+            chi2_shuf_lcdm = [chi2_lcdm_for_events(shuffled_evts, H0) for H0 in H0_grid]
+            chi2_shuf_tep = [chi2_for_events(shuffled_evts, H0) for H0 in H0_grid]
+            delta_real = np.array(chi2_lcdm_vals) - np.array(chi2_tep_vals)
+            delta_shuf = np.array(chi2_shuf_lcdm) - np.array(chi2_shuf_tep)
+            ax.plot(H0_grid, delta_real, color="#2E86AB", lw=2, label="Real data")
+            ax.plot(H0_grid, delta_shuf, color="gray", lw=2, ls="--", label="Shuffled redshifts")
+            ax.axhline(0, color="black", lw=0.5)
+            ax.set_xlabel("H0 (km/s/Mpc)")
+            ax.set_ylabel("Δχ² (ΛCDM − TEP)")
+            ax.set_title("Redshift Shuffling Test")
+            ax.legend(loc="upper right", fontsize=8)
+            ax.set_xlim(40, 120)
+
+        fig.tight_layout()
+        fpath = FIGURES_DIR / "fig_07_adversarial_controls.png"
+        fig.savefig(fpath, dpi=200)
+        plt.close(fig)
+        figures.append({"figure_number": 7, "title": "Adversarial Controls", "file": str(fpath), "status": "PLOTTED"})
+        print_status(f"  [FIG 7] Adversarial controls plotted -> {fpath.name}", "SUCCESS")
 
     plotted_count = sum(1 for f in figures if f["status"] == "PLOTTED")
 

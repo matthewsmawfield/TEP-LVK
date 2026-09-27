@@ -1,133 +1,41 @@
-19:41:01 [PROCESS] [STEP 07] Computing statistical tests...
-19:41:01 [INFO] Events used: 1
-19:41:01 [INFO] ΛCDM:          H0=69.40, chi2=0.000, red_chi2=0.000
-19:41:01 [INFO] TEP lab-fixed:  H0=70.40, chi2=0.000, red_chi2=0.000
-19:41:01 [INFO] TEP joint:      H0=80.46, phi0=-0.0255, n=1.55, chi2=0.235, red_chi2=0.235
-19:41:01 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.000
-19:41:01 [INFO] Δchi2 (ΛCDM - TEP joint): -0.235
-19:41:01 [INFO] ΔBIC  (ΛCDM - TEP fixed): -0.000  (Inconclusive (|ΔBIC| < 2))
-19:41:01 [INFO] ΔBIC  (ΛCDM - TEP joint): -0.235  (Inconclusive (|ΔBIC| < 2))
-19:41:01 [SUCCESS] 
+20:36:14 [PROCESS] [STEP 07] Computing statistical tests...
+20:36:14 [INFO] --- PRIMARY (independent-only) (51 events) ---
+20:36:14 [INFO] ΛCDM:          H0=59.80, chi2=74.269
+20:36:14 [INFO] TEP lab-fixed:  H0=59.60, chi2=74.142
+20:36:14 [INFO] TEP joint:      H0=58.54, chi2=74.364
+20:36:14 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.127
+20:36:14 [INFO] Δchi2 (ΛCDM - TEP joint): -0.095
+20:36:14 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.127  (Inconclusive (|ΔBIC| < 2))
+20:36:14 [INFO] ΔBIC  (ΛCDM - TEP joint): -11.890  (Very strong evidence for ΛCDM)
+20:36:14 [INFO] --- SECONDARY (full sample) (107 events) ---
+20:36:14 [INFO] ΛCDM:          H0=64.60, chi2=76.443
+20:36:14 [INFO] TEP lab-fixed:  H0=64.40, chi2=76.288
+20:36:14 [INFO] TEP joint:      H0=63.56, chi2=76.622
+20:36:14 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.155
+20:36:14 [INFO] Δchi2 (ΛCDM - TEP joint): -0.179
+20:36:14 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.155  (Inconclusive (|ΔBIC| < 2))
+20:36:14 [INFO] ΔBIC  (ΛCDM - TEP joint): -14.198  (Very strong evidence for ΛCDM)
+20:36:14 [SUCCESS] 
 [STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-rs/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 02:23:32 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 02:23:32 [INFO] Events used: 75
-2026-06-05 02:23:32 [INFO] ΛCDM:          H0=69.20, chi2=614.466, red_chi2=8.304
-2026-06-05 02:23:32 [INFO] TEP lab-fixed:  H0=70.00, chi2=614.466, red_chi2=8.304
-2026-06-05 02:23:32 [INFO] TEP joint:      H0=78.69, phi0=-0.0254, n=1.47, chi2=614.650, red_chi2=8.537
-2026-06-05 02:23:32 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.000
-2026-06-05 02:23:32 [INFO] Δchi2 (ΛCDM - TEP joint): -0.184
-2026-06-05 02:23:32 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.000  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 02:23:32 [INFO] ΔBIC  (ΛCDM - TEP joint): -13.137  (Very strong evidence for ΛCDM)
-2026-06-05 02:23:32 [SUCCESS] 
+nce for ΛCDM)
+2026-09-23 20:36:14 [SUCCESS] 
 [STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 02:57:46 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 02:57:46 [INFO] Events used: 69
-2026-06-05 02:57:46 [INFO] ΛCDM:          H0=53.00, chi2=315.121, red_chi2=4.634
-2026-06-05 02:57:46 [INFO] TEP lab-fixed:  H0=54.00, chi2=315.509, red_chi2=4.640
-2026-06-05 02:57:46 [INFO] TEP joint:      H0=42.50, phi0=-0.0391, n=2.60, chi2=301.355, red_chi2=4.566
-2026-06-05 02:57:46 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.388
-2026-06-05 02:57:46 [INFO] Δchi2 (ΛCDM - TEP joint): +13.766
-2026-06-05 02:57:46 [INFO] ΔBIC  (ΛCDM - TEP fixed): -0.388  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 02:57:46 [INFO] ΔBIC  (ΛCDM - TEP joint): +1.064  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 02:57:46 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 03:10:42 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 03:10:42 [INFO] Events used: 9
-2026-06-05 03:10:42 [INFO] ΛCDM:          H0=40.00, chi2=54.539, red_chi2=6.817
-2026-06-05 03:10:42 [INFO] TEP lab-fixed:  H0=40.00, chi2=54.409, red_chi2=6.801
-2026-06-05 03:10:42 [INFO] TEP joint:      H0=45.03, phi0=-0.0270, n=1.53, chi2=55.352, red_chi2=9.225
-2026-06-05 03:10:42 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.131
-2026-06-05 03:10:42 [INFO] Δchi2 (ΛCDM - TEP joint): -0.813
-2026-06-05 03:10:42 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.131  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 03:10:42 [INFO] ΔBIC  (ΛCDM - TEP joint): -7.405  (Strong evidence for ΛCDM)
-2026-06-05 03:10:42 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 05:46:52 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 05:46:52 [INFO] Events used: 21
-2026-06-05 05:46:52 [INFO] ΛCDM:          H0=40.00, chi2=137.498, red_chi2=6.875
-2026-06-05 05:46:52 [INFO] TEP lab-fixed:  H0=40.00, chi2=136.891, red_chi2=6.845
-2026-06-05 05:46:52 [INFO] TEP joint:      H0=42.18, phi0=-0.0368, n=1.62, chi2=133.887, red_chi2=7.438
-2026-06-05 05:46:52 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.607
-2026-06-05 05:46:52 [INFO] Δchi2 (ΛCDM - TEP joint): +3.611
-2026-06-05 05:46:52 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.607  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 05:46:52 [INFO] ΔBIC  (ΛCDM - TEP joint): -5.522  (Positive evidence for ΛCDM)
-2026-06-05 05:46:52 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 06:32:59 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 06:32:59 [INFO] Events used: 69
-2026-06-05 06:32:59 [INFO] ΛCDM:          H0=53.00, chi2=315.121, red_chi2=4.634
-2026-06-05 06:32:59 [INFO] TEP lab-fixed:  H0=54.00, chi2=315.509, red_chi2=4.640
-2026-06-05 06:32:59 [INFO] TEP joint:      H0=42.81, phi0=-0.0391, n=2.53, chi2=302.149, red_chi2=4.578
-2026-06-05 06:32:59 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.388
-2026-06-05 06:32:59 [INFO] Δchi2 (ΛCDM - TEP joint): +12.972
-2026-06-05 06:32:59 [INFO] ΔBIC  (ΛCDM - TEP fixed): -0.388  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 06:32:59 [INFO] ΔBIC  (ΛCDM - TEP joint): +0.270  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 06:32:59 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 13:08:10 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 13:08:10 [INFO] Events used: 75
-2026-06-05 13:08:10 [INFO] ΛCDM:          H0=40.00, chi2=246.032, red_chi2=3.325
-2026-06-05 13:08:10 [INFO] TEP lab-fixed:  H0=40.00, chi2=245.644, red_chi2=3.320
-2026-06-05 13:08:10 [INFO] TEP joint:      H0=43.24, phi0=-0.0293, n=1.56, chi2=245.606, red_chi2=3.411
-2026-06-05 13:08:10 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.388
-2026-06-05 13:08:10 [INFO] Δchi2 (ΛCDM - TEP joint): +0.426
-2026-06-05 13:08:10 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.388  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 13:08:10 [INFO] ΔBIC  (ΛCDM - TEP joint): -12.526  (Very strong evidence for ΛCDM)
-2026-06-05 13:08:10 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 13:23:11 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 13:23:11 [INFO] Events used: 75
-2026-06-05 13:23:11 [INFO] ΛCDM:          H0=40.00, chi2=246.032, red_chi2=3.325
-2026-06-05 13:23:11 [INFO] TEP lab-fixed:  H0=40.00, chi2=245.644, red_chi2=3.320
-2026-06-05 13:23:11 [INFO] TEP joint:      H0=43.30, phi0=-0.0306, n=1.48, chi2=245.491, red_chi2=3.410
-2026-06-05 13:23:11 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.388
-2026-06-05 13:23:11 [INFO] Δchi2 (ΛCDM - TEP joint): +0.541
-2026-06-05 13:23:11 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.388  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 13:23:11 [INFO] ΔBIC  (ΛCDM - TEP joint): -12.412  (Very strong evidence for ΛCDM)
-2026-06-05 13:23:11 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 15:18:44 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 15:18:44 [INFO] Events used: 75
-2026-06-05 15:18:44 [INFO] ΛCDM:          H0=40.00, chi2=246.032, red_chi2=3.325
-2026-06-05 15:18:44 [INFO] TEP lab-fixed:  H0=40.00, chi2=245.644, red_chi2=3.320
-2026-06-05 15:18:44 [INFO] TEP joint:      H0=43.27, phi0=-0.0297, n=1.58, chi2=245.737, red_chi2=3.413
-2026-06-05 15:18:44 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.388
-2026-06-05 15:18:44 [INFO] Δchi2 (ΛCDM - TEP joint): +0.294
-2026-06-05 15:18:44 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.388  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 15:18:44 [INFO] ΔBIC  (ΛCDM - TEP joint): -12.658  (Very strong evidence for ΛCDM)
-2026-06-05 15:18:44 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 15:25:17 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 15:25:17 [INFO] Events used: 75
-2026-06-05 15:25:17 [INFO] ΛCDM:          H0=62.80, chi2=50.561, red_chi2=0.683
-2026-06-05 15:25:17 [INFO] TEP lab-fixed:  H0=63.80, chi2=50.709, red_chi2=0.685
-2026-06-05 15:25:17 [INFO] TEP joint:      H0=60.18, phi0=-0.0261, n=1.47, chi2=50.078, red_chi2=0.696
-2026-06-05 15:25:17 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.149
-2026-06-05 15:25:17 [INFO] Δchi2 (ΛCDM - TEP joint): +0.483
-2026-06-05 15:25:17 [INFO] ΔBIC  (ΛCDM - TEP fixed): -0.149  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 15:25:17 [INFO] ΔBIC  (ΛCDM - TEP joint): -12.470  (Very strong evidence for ΛCDM)
-2026-06-05 15:25:17 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 15:56:14 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 15:56:14 [INFO] Events used: 75
-2026-06-05 15:56:14 [INFO] ΛCDM:          H0=62.80, chi2=50.561, red_chi2=0.683
-2026-06-05 15:56:14 [INFO] TEP lab-fixed:  H0=63.80, chi2=50.709, red_chi2=0.685
-2026-06-05 15:56:14 [INFO] TEP joint:      H0=59.60, phi0=-0.0241, n=1.64, chi2=49.869, red_chi2=0.693
-2026-06-05 15:56:14 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.149
-2026-06-05 15:56:14 [INFO] Δchi2 (ΛCDM - TEP joint): +0.691
-2026-06-05 15:56:14 [INFO] ΔBIC  (ΛCDM - TEP fixed): -0.149  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 15:56:14 [INFO] ΔBIC  (ΛCDM - TEP joint): -12.261  (Very strong evidence for ΛCDM)
-2026-06-05 15:56:14 [SUCCESS] 
-[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
-2026-06-05 16:28:36 [PROCESS] [STEP 07] Computing statistical tests...
-2026-06-05 16:28:36 [INFO] Events used: 83
-2026-06-05 16:28:36 [INFO] ΛCDM:          H0=63.20, chi2=50.814, red_chi2=0.620
-2026-06-05 16:28:36 [INFO] TEP lab-fixed:  H0=64.20, chi2=50.954, red_chi2=0.621
-2026-06-05 16:28:36 [INFO] TEP joint:      H0=61.12, phi0=-0.0250, n=1.50, chi2=50.398, red_chi2=0.630
-2026-06-05 16:28:36 [INFO] Δchi2 (ΛCDM - TEP fixed): -0.140
-2026-06-05 16:28:36 [INFO] Δchi2 (ΛCDM - TEP joint): +0.415
-2026-06-05 16:28:36 [INFO] ΔBIC  (ΛCDM - TEP fixed): -0.140  (Inconclusive (|ΔBIC| < 2))
-2026-06-05 16:28:36 [INFO] ΔBIC  (ΛCDM - TEP joint): -12.841  (Very strong evidence for ΛCDM)
-2026-06-05 16:28:36 [SUCCESS] 
+2026-09-26 11:46:29 [PROCESS] [STEP 07] Computing statistical tests...
+2026-09-26 11:46:29 [INFO] --- PRIMARY (independent-only) (51 events) ---
+2026-09-26 11:46:29 [INFO] ΛCDM:          H0=59.80, chi2=74.269
+2026-09-26 11:46:29 [INFO] TEP lab-fixed:  H0=59.60, chi2=74.142
+2026-09-26 11:46:29 [INFO] TEP joint:      H0=58.54, chi2=74.364
+2026-09-26 11:46:29 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.127
+2026-09-26 11:46:29 [INFO] Δchi2 (ΛCDM - TEP joint): -0.095
+2026-09-26 11:46:29 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.127  (Inconclusive (|ΔBIC| < 2))
+2026-09-26 11:46:29 [INFO] ΔBIC  (ΛCDM - TEP joint): -11.890  (Very strong evidence for ΛCDM)
+2026-09-26 11:46:29 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-09-26 11:46:29 [INFO] ΛCDM:          H0=64.60, chi2=76.443
+2026-09-26 11:46:29 [INFO] TEP lab-fixed:  H0=64.40, chi2=76.288
+2026-09-26 11:46:29 [INFO] TEP joint:      H0=63.56, chi2=76.622
+2026-09-26 11:46:29 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.155
+2026-09-26 11:46:29 [INFO] Δchi2 (ΛCDM - TEP joint): -0.179
+2026-09-26 11:46:29 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.155  (Inconclusive (|ΔBIC| < 2))
+2026-09-26 11:46:29 [INFO] ΔBIC  (ΛCDM - TEP joint): -14.198  (Very strong evidence for ΛCDM)
+2026-09-26 11:46:29 [SUCCESS] 
 [STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json

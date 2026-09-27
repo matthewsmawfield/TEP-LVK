@@ -1,0 +1,436 @@
+#!/usr/bin/env python3
+"""
+TEP-LVK Step 06b — H_0 Reconciliation (Independent Redshifts Only)
+
+Compute H_0 from standard sirens with QUALITY=INDEPENDENT redshifts only.
+This is the PRIMARY analysis: bright sirens + GLADE+/DESI dark sirens
+with good distance consistency. GWOSC fallback redshifts are excluded
+to avoid ΛCDM circularity. The full-sample analysis remains in step_06
+as a secondary robustness check.
+"""
+
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+
+from core import constants as tep_const
+
+import emcee
+RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+OUTPUT = RESULTS_DIR / "step_06b_h0_reconciliation_independent.json"
+
+def load_json_safe(filepath):
+    if not filepath.exists():
+        return None
+    with open(filepath) as f:
+        return json.load(f)
+
+from core.cosmology import luminosity_distance_lcdm
+
+_DL_LUT = {}
+_H0_REF = 70.0
+
+def dL_LCDM(z, H0, OmegaM=0.315, OmegaL=0.685):
+    """Fast ΛCDM luminosity distance via LUT + 1/H0 scaling (flat universe exact)."""
+    z = float(z)
+    if z not in _DL_LUT:
+        _DL_LUT[z] = float(luminosity_distance_lcdm(z, _H0_REF, OmegaM))
+    return _DL_LUT[z] * (_H0_REF / H0)
+
+
+def tep_distance_residual(z, dl_gr, H0, phi_0=0.013, n=1.0, beta=tep_const.BETA_A):
+    dl_lcdm = dL_LCDM(z, H0)
+    phi_z = phi_0 * ((1 + z) ** n - 1.0)
+    a_z = math.exp(beta * phi_z)
+    dl_tep = a_z * dl_lcdm
+    return dl_gr - dl_tep
+
+
+def main():
+    print_status("[STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...", "PROCESS")
+
+    H0_PLANCK = 67.4
+    H0_SH0ES = 73.0
+    TENSION_SIGMA = 5.0
+
+    tep_dl_data = load_json_safe(RESULTS_DIR / "step_04_compute_dl_tep.json")
+
+    if not tep_dl_data:
+        print_status("  [FAIL] Step 04 output not found. Run step 04 first.", "ERROR")
+        sys.exit(1)
+
+    events_all = [e for e in tep_dl_data.get("events", [])
+                  if e.get("d_L_GR_Mpc") is not None and
+                     (e.get("redshift") is not None or e.get("redshift_posterior") is not None)]
+
+    # PRIMARY: independent redshifts only (bright sirens + GLADE+/DESI with good dl consistency)
+    events = [e for e in events_all if e.get("quality") == "independent"]
+
+    if not events:
+        print_status("  [FAIL] No independent-quality events found in step 04 output.", "ERROR")
+        sys.exit(1)
+
+    print_status(f"  [INFO] Total events with redshift: {len(events_all)}", "INFO")
+    print_status(f"  [INFO] Independent-quality events used (PRIMARY): {len(events)}", "INFO")
+
+    # Pre-build dL LUT for all unique redshifts to avoid repeated quad integrations
+    _zs = set()
+    for evt in events:
+        z_post = evt.get("redshift_posterior")
+        if z_post:
+            for sample in z_post:
+                _zs.add(float(sample["redshift"]))
+        elif evt.get("redshift") is not None:
+            _zs.add(float(evt["redshift"]))
+    for _z in _zs:
+        if _z not in _DL_LUT:
+            _DL_LUT[_z] = float(luminosity_distance_lcdm(_z, _H0_REF, 0.315))
+    print_status(f"  [INFO] dL LUT pre-built for {len(_DL_LUT)} unique redshifts", "INFO")
+
+    # --- Per-event uncertainties ---
+    for evt in events:
+        dl_obs = evt["d_L_GR_Mpc"]
+        frac_unc = evt.get("d_L_frac_uncertainty", 0.15)
+        evt["sigma_dl"] = frac_unc * dl_obs
+
+    # --- Hierarchical host-marginalized chi2 helper ---
+    def _event_chi2(evt, dl_model_func):
+        dl_obs = evt["d_L_GR_Mpc"]
+        sigma = evt["sigma_dl"]
+        z_post = evt.get("redshift_posterior")
+        if z_post:
+            log_terms = []
+            for sample in z_post:
+                z = sample["redshift"]
+                w = sample["weight"]
+                if w <= 0:
+                    continue
+                dl_model = dl_model_func(z)
+                chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                log_terms.append(np.log(w) + chi2_term)
+            if not log_terms:
+                return 1e6
+            return -2.0 * float(np.logaddexp.reduce(log_terms))
+        else:
+            z = evt["redshift"]
+            dl_model = dl_model_func(z)
+            return ((dl_obs - dl_model) / sigma) ** 2
+
+    # --- ΛCDM baseline fit ---
+    def chi2_lcdm(H0):
+        chi2 = 0.0
+        for evt in events:
+            chi2 += _event_chi2(evt, lambda z: dL_LCDM(z, H0))
+        return chi2
+
+    H0_grid = np.linspace(40.0, 120.0, 401)
+    chi2_lcdm_vals = [chi2_lcdm(H0) for H0 in H0_grid]
+    H0_best_lcdm = float(H0_grid[np.argmin(chi2_lcdm_vals)])
+    chi2_min_lcdm = float(min(chi2_lcdm_vals))
+
+    # --- TEP model fit with LAB-FIXED parameters ---
+    BETA_LAB = tep_const.BETA_A
+    PHI_0_LAB = 0.013
+    N_LAB = 1.0
+
+    def chi2_tep_fixed(H0):
+        chi2 = 0.0
+        for evt in events:
+            def _dl_tep(z):
+                dl_lcdm = dL_LCDM(z, H0)
+                phi_z = PHI_0_LAB * ((1.0 + z) ** N_LAB - 1.0)
+                a_z = math.exp(BETA_LAB * phi_z)
+                return a_z * dl_lcdm
+            chi2 += _event_chi2(evt, _dl_tep)
+        return chi2
+
+    chi2_tep_fixed_vals = [chi2_tep_fixed(H0) for H0 in H0_grid]
+    H0_best_tep_fixed = float(H0_grid[np.argmin(chi2_tep_fixed_vals)])
+    chi2_min_tep_fixed = float(min(chi2_tep_fixed_vals))
+
+    # --- JOINT cosmological TEP parameter fit ---
+    def log_prior(theta):
+        H0, phi0, n, beta = theta
+        if (40.0 < H0 < 120.0 and -0.05 < phi0 < 0.05 and
+                0.0 <= n <= 3.0 and -5.0 < beta < 5.0):
+            return 0.0
+        return -np.inf
+
+    def log_likelihood(theta, events):
+        H0, phi0, n, beta = theta
+        logL = 0.0
+        for evt in events:
+            dl_obs = evt["d_L_GR_Mpc"]
+            sigma = evt["sigma_dl"]
+            z_post = evt.get("redshift_posterior")
+            if z_post:
+                log_terms = []
+                for sample in z_post:
+                    z = sample["redshift"]
+                    w = sample["weight"]
+                    if w <= 0:
+                        continue
+                    dl_lcdm = dL_LCDM(z, H0)
+                    phi_z = phi0 * ((1.0 + z) ** n - 1.0)
+                    a_z = math.exp(beta * phi_z)
+                    dl_model = a_z * dl_lcdm
+                    chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                    log_terms.append(np.log(w) + chi2_term)
+                if not log_terms:
+                    return -np.inf
+                logL += float(np.logaddexp.reduce(log_terms))
+            else:
+                z = evt["redshift"]
+                dl_lcdm = dL_LCDM(z, H0)
+                phi_z = phi0 * ((1.0 + z) ** n - 1.0)
+                a_z = math.exp(beta * phi_z)
+                dl_model = a_z * dl_lcdm
+                logL += -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+        return logL
+
+    def log_prob(theta, events):
+        lp = log_prior(theta)
+        if not np.isfinite(lp):
+            return -np.inf
+        return lp + log_likelihood(theta, events)
+
+    n_dim = 4
+    n_walkers = 64
+    n_steps = 10000
+    rng = np.random.default_rng(42)
+    p0 = np.zeros((n_walkers, n_dim))
+    p0[:, 0] = H0_best_lcdm + rng.normal(0, 1.0, size=n_walkers)
+    p0[:, 1] = 0.013 + rng.normal(0, 0.003, size=n_walkers)
+    p0[:, 2] = 1.0 + rng.normal(0, 0.3, size=n_walkers)
+    p0[:, 3] = rng.normal(0, 1.5, size=n_walkers)
+    p0[:, 0] = np.clip(p0[:, 0], 40.1, 119.9)
+    p0[:, 1] = np.clip(p0[:, 1], -0.049, 0.049)
+    p0[:, 2] = np.clip(p0[:, 2], 0.01, 2.99)
+    p0[:, 3] = np.clip(p0[:, 3], -4.9, 4.9)
+
+    sampler = emcee.EnsembleSampler(n_walkers, n_dim, log_prob, args=(events,))
+    print_status(f"  [INFO] Running MCMC: {n_walkers} walkers x {n_steps} steps...", "INFO")
+    sampler.run_mcmc(p0, n_steps, progress=False)
+
+    flat_samples = sampler.get_chain(discard=2000, thin=10, flat=True)
+
+    H0_post = flat_samples[:, 0]
+    phi0_post = flat_samples[:, 1]
+    n_post = flat_samples[:, 2]
+    beta_post = flat_samples[:, 3]
+
+    def credible_interval(samples, level=0.68):
+        lower = np.percentile(samples, (1 - level) / 2 * 100)
+        upper = np.percentile(samples, (1 + level) / 2 * 100)
+        return float(lower), float(upper)
+
+    H0_mean = float(np.mean(H0_post))
+    H0_std = float(np.std(H0_post))
+    phi0_mean = float(np.mean(phi0_post))
+    phi0_std = float(np.std(phi0_post))
+    n_mean = float(np.mean(n_post))
+    n_std = float(np.std(n_post))
+    beta_mean = float(np.mean(beta_post))
+    beta_std = float(np.std(beta_post))
+
+    H0_ci68 = credible_interval(H0_post, 0.68)
+    H0_ci95 = credible_interval(H0_post, 0.95)
+    phi0_ci68 = credible_interval(phi0_post, 0.68)
+    phi0_ci95 = credible_interval(phi0_post, 0.95)
+    n_ci68 = credible_interval(n_post, 0.68)
+    n_ci95 = credible_interval(n_post, 0.95)
+    beta_ci68 = credible_interval(beta_post, 0.68)
+    beta_ci95 = credible_interval(beta_post, 0.95)
+
+    best_H0_joint = H0_mean
+    best_phi0 = phi0_mean
+    best_n = n_mean
+    best_beta = beta_mean
+    best_chi2_joint = -2.0 * log_likelihood([best_H0_joint, best_phi0, best_n, best_beta], events)
+
+    np.save(RESULTS_DIR / "step_06b_joint_posterior_samples.npy", flat_samples)
+
+    try:
+        tau_arr = sampler.get_autocorr_time(discard=2000, thin=1)
+        tau = float(np.mean(tau_arr))
+        tau_max = float(np.max(tau_arr))
+        n_steps_after_burnin = n_steps - 2000
+        converged = tau_max * 10 < n_steps_after_burnin
+        print_status(f"  [INFO] MCMC autocorr times: H0={tau_arr[0]:.1f}, phi0={tau_arr[1]:.1f}, n={tau_arr[2]:.1f}, beta={tau_arr[3]:.1f}", "INFO")
+        n_eff_total = (n_walkers * n_steps_after_burnin) / tau_max if tau_max > 0 else 0
+        print_status(f"  [INFO] MCMC effective samples: {n_eff_total:.0f}, converged={converged}", "INFO")
+    except emcee.autocorr.AutocorrError as e:
+        tau = None
+        converged = False
+        print_status(f"  [WARN] Autocorrelation estimate failed: {e}", "WARN")
+
+    delta_chi2_fixed = chi2_min_lcdm - chi2_min_tep_fixed
+    delta_chi2_joint = chi2_min_lcdm - best_chi2_joint
+
+    dist_planck_lcdm = abs(H0_best_lcdm - H0_PLANCK)
+    dist_sh0es_lcdm = abs(H0_best_lcdm - H0_SH0ES)
+    dist_planck_tep_fixed = abs(H0_best_tep_fixed - H0_PLANCK)
+    dist_sh0es_tep_fixed = abs(H0_best_tep_fixed - H0_SH0ES)
+    dist_planck_tep_joint = abs(best_H0_joint - H0_PLANCK)
+    dist_sh0es_tep_joint = abs(best_H0_joint - H0_SH0ES)
+
+    print_status(f"  [INFO] Events used (independent): {len(events)}", "INFO")
+    print_status(f"  [INFO] ΛCDM best-fit H0: {H0_best_lcdm:.2f} km/s/Mpc (chi2={chi2_min_lcdm:.2f})", "INFO")
+    print_status(f"  [INFO] TEP (lab-fixed)  H0: {H0_best_tep_fixed:.2f} km/s/Mpc (chi2={chi2_min_tep_fixed:.2f})", "INFO")
+    print_status(f"  [INFO] TEP (joint-fit)  H0: {best_H0_joint:.2f} +/- {H0_std:.2f}, phi0={best_phi0:.5f} +/- {phi0_std:.5f}, n={best_n:.2f} +/- {n_std:.2f}, beta={best_beta:.3f} +/- {beta_std:.3f}", "INFO")
+    print_status(f"  [INFO] phi0 68% CI: [{phi0_ci68[0]:.5f}, {phi0_ci68[1]:.5f}]", "INFO")
+    print_status(f"  [INFO] n 68% CI: [{n_ci68[0]:.2f}, {n_ci68[1]:.2f}]", "INFO")
+    print_status(f"  [INFO] beta 68% CI: [{beta_ci68[0]:.3f}, {beta_ci68[1]:.3f}]", "INFO")
+    print_status(f"  [INFO] Lab beta={tep_const.BETA_A}, GW posterior mean beta={best_beta:.3f}, diff={best_beta - tep_const.BETA_A:+.3f}", "INFO")
+    print_status(f"  [INFO] Δchi2 (ΛCDM - TEP fixed): {delta_chi2_fixed:+.3f}", "INFO")
+    print_status(f"  [INFO] Δchi2 (ΛCDM - TEP joint): {delta_chi2_joint:+.3f}", "INFO")
+    print_status(f"  [INFO] Lab phi0={0.013}, GW posterior mean phi0={best_phi0:.5f}, diff={best_phi0 - (0.013):+.5f}", "INFO")
+
+    result = {
+        "step": "06b",
+        "title": "TEP Distance-Redshift Test (Independent Redshifts Only)",
+        "status": "COMPLETE" if len(events) > 0 else "PARTIAL",
+        "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "sample": {
+            "description": "Primary analysis using only independent-quality redshifts",
+            "events_total": len(events_all),
+            "events_independent": len(events),
+            "events_fallback": len(events_all) - len(events),
+        },
+        "methodology": {
+            "description": "Fit ΛCDM and TEP distance-redshift relations to GW standard siren data with independent redshifts only",
+            "lcdm_model": "d_L^ΛCDM(z; H0) from numerical integral of 1/E(z)",
+            "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=0.013, n=1.0) * d_L^ΛCDM(z; H0)",
+            "tep_joint_model": "d_L^TEP(z; H0, phi_0, n, beta) = exp(beta*phi(z)) * d_L^ΛCDM(z; H0)",
+            "distance_uncertainty": "Per-event fractional uncertainty from GWOSC upper/lower bounds; 15% default if unavailable",
+            "H0_grid": {"min": 60.0, "max": 80.0, "n_points": 201},
+            "joint_fit_method": "emcee MCMC with 64 walkers x 10000 steps, burn-in=2000, thin=10",
+            "mcmc_diagnostics": {
+                "autocorr_time": tau,
+                "converged": converged,
+                "n_samples": len(flat_samples),
+            },
+            "note": (
+                "PRIMARY analysis: independent redshifts only (bright sirens + GLADE+/DESI). "
+                "GWOSC fallback redshifts excluded to avoid ΛCDM circularity. "
+                "Three models compared: (1) ΛCDM with H0 free; "
+                "(2) TEP with lab-calibrated phi_0 and n, H0 free; "
+                "(3) TEP with phi_0, n, H0, and beta all fitted jointly from GW data. "
+                "The joint fit leaves beta FREE with a flat prior (-5, 5)."
+            ),
+        },
+        "reference_values": {
+            "planck_cmb": {"h0_km_s_mpc": H0_PLANCK, "source": "Planck 2018/2025"},
+            "sh0es_local": {"h0_km_s_mpc": H0_SH0ES, "source": "Riess et al. SH0ES"},
+            "tension": {"sigma": TENSION_SIGMA, "note": "Unresolved within ΛCDM"},
+        },
+        "lcdm_fit": {
+            "best_fit_h0": H0_best_lcdm,
+            "chi2_min": chi2_min_lcdm,
+            "distance_to_planck": dist_planck_lcdm,
+            "distance_to_sh0es": dist_sh0es_lcdm,
+        },
+        "tep_lab_fixed_fit": {
+            "best_fit_h0": H0_best_tep_fixed,
+            "chi2_min": chi2_min_tep_fixed,
+            "distance_to_planck": dist_planck_tep_fixed,
+            "distance_to_sh0es": dist_sh0es_tep_fixed,
+            "fixed_parameters": {"phi_0": 0.013, "n": 1.0, "beta": tep_const.BETA_A},
+        },
+        "tep_joint_fit": {
+            "best_fit_h0": best_H0_joint,
+            "best_fit_phi0": best_phi0,
+            "best_fit_n": best_n,
+            "best_fit_beta": best_beta,
+            "chi2_min": best_chi2_joint,
+            "distance_to_planck": dist_planck_tep_joint,
+            "distance_to_sh0es": dist_sh0es_tep_joint,
+            "posterior_statistics": {
+                "H0_mean": H0_mean,
+                "H0_std": H0_std,
+                "H0_ci_68": H0_ci68,
+                "H0_ci_95": H0_ci95,
+                "phi0_mean": phi0_mean,
+                "phi0_std": phi0_std,
+                "phi0_ci_68": phi0_ci68,
+                "phi0_ci_95": phi0_ci95,
+                "n_mean": n_mean,
+                "n_std": n_std,
+                "n_ci_68": n_ci68,
+                "n_ci_95": n_ci95,
+                "beta_mean": beta_mean,
+                "beta_std": beta_std,
+                "beta_ci_68": beta_ci68,
+                "beta_ci_95": beta_ci95,
+            },
+            "flat_samples_file": "step_06b_joint_posterior_samples.npy",
+        },
+        "lab_vs_cosmo_crosscheck": {
+            "lab_phi0": 0.013,
+            "gw_fitted_phi0": best_phi0,
+            "lab_n": 1.0,
+            "gw_fitted_n": best_n,
+            "lab_beta": tep_const.BETA_A,
+            "gw_fitted_beta": best_beta,
+            "phi0_difference": best_phi0 - (0.013),
+            "n_difference": best_n - 1.0,
+            "beta_difference": best_beta - tep_const.BETA_A,
+            "interpretation": (
+                "If the GW-fitted phi_0, n, and beta agree with the lab-calibrated values, "
+                "this validates the TEP parameter consistency across scales. "
+                "If they differ significantly, it indicates either (a) scale-dependent "
+                "physics, (b) systematic effects in one dataset, or (c) a need to refine "
+                "the phi(z) functional form. A broad beta posterior means the GW data "
+                "do not yet independently bound the conformal coupling amplitude."
+            ),
+        },
+        "model_comparison": {
+            "delta_chi2_lab_fixed": delta_chi2_fixed,
+            "delta_chi2_joint": delta_chi2_joint,
+            "interpretation": (
+                "Δchi2 = chi2_ΛCDM - chi2_TEP (positive: TEP fits better). "
+                "|Δchi2| > 2.7 corresponds to ~90% confidence; |Δchi2| > 6.6 to ~99%."
+            ),
+        },
+        "implications": {
+            "if_tep_preferred": (
+                "A positive Δchi2 would indicate that GW standard sirens prefer "
+                "a distance-redshift relation with redshift-dependent conformal scaling, "
+                "consistent with TEP bi-metric propagation. This would not resolve the "
+                "Hubble tension by shifting H0, but by revealing that the underlying "
+                "distance-redshift relation itself is modified."
+            ),
+            "if_lcdm_preferred": (
+                "A negative Δchi2 would constrain the TEP cosmological coupling. "
+                "The magnitude of the constraint depends on |Δchi2|."
+            ),
+        },
+        "note": (
+            "This PRIMARY analysis tests the TEP prediction using only independent "
+            "redshifts (bright sirens + GLADE+/DESI host association), avoiding the "
+            "circularity of GWOSC fallback redshifts. The full-sample analysis in "
+            "step_06 provides a secondary robustness check."
+        ),
+    }
+
+    with open(OUTPUT, "w") as f:
+        json.dump(result, f, indent=2)
+
+    print_status(f"\n[STEP 06b] Complete. Output written to {OUTPUT}", "SUCCESS")
+
+if __name__ == "__main__":
+    log_dir = PROJECT_ROOT / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    logger = TEPLogger("step_06b_h0_reconciliation_independent", log_dir / "step_06b_h0_reconciliation_independent.log")
+    set_step_logger(logger)
+    main()

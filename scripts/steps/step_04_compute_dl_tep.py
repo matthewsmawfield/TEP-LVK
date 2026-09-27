@@ -2,7 +2,9 @@
 """
 TEP-LVK Step 04 — Compute d_L (TEP)
 
-Compute the locked TEP conformal scaling factor A(z) and the
+Historical phenomenological calculation; not the exact Rule 16 model.
+The canonical interface is in scripts.utils.canonical_radiation.
+Compute the legacy scaling factor A(z) and the
 matter-frame distance implied by a GW-inferred GR luminosity distance:
 
     d_L^GW(model) = A(z) * d_L^matter
@@ -36,30 +38,33 @@ def load_json_safe(filepath):
     with open(filepath) as f:
         return json.load(f)
 
-def phi_cosmological(z, phi_0=-0.013, n=1.0):
+def phi_cosmological(z, phi_0=0.013, n=1.0):
     """
     Cosmological scalar field profile φ(z).
 
     In the TEP framework, the background scalar field tracks the matter
-    density evolution. A simple model is:
+    density evolution in this historical phenomenological template:
 
-        φ(z) = φ_0 * (1 + z)^n
+        φ(z) = φ_0 * ((1 + z)^n - 1)
 
-    where φ_0 is the present-day value (calibrated from lab-scale
-    measurements, ~ -0.013) and n captures the density scaling.
-    For matter domination n ≈ 3/2 (since φ ∝ ρ_m^γ with γ ≈ 1/2).
+    where φ_0 > 0 is the deviation amplitude (~ 0.013, from the retired
+    lab-scale benchmark; see issue 22-3) and n captures the density
+    scaling. The (1+z)^n - 1 deviation form enforces φ(0) = 0 and
+    A(0) = 1 (the ambient present-day convention), while φ_0 > 0 gives
+    φ(z) > 0 in the past — required by the corpus sign convention
+    (A_em < A_0 under 1+z = A_0/A_em with beta_A = -1).
 
     The conformal factor is then:
         A(z) = exp(beta * phi(z))
 
-    For small |φ| this gives A(z) ≈ 1 + beta_A*phi_0*(1+z)^n,
-    which increases with redshift — the TEP signature is a
+    For small |φ| this gives A(z) ≈ 1 + beta_A*phi_0*((1+z)^n - 1),
+    which decreases with redshift — the TEP signature is a
     redshift-dependent distance bias, not a uniform rescaling.
     """
-    return phi_0 * np.power(1.0 + z, n)
+    return phi_0 * (np.power(1.0 + z, n) - 1.0)
 
 
-def phenomenological_redshift_factor(z, beta=tep_const.BETA_A, phi_0=-0.013, n=1.0):
+def phenomenological_redshift_factor(z, beta=tep_const.BETA_A, phi_0=0.013, n=1.0):
     """Compute redshift-dependent conformal factor A(z)."""
     phi_z = phi_cosmological(z, phi_0, n)
     return math.exp(beta * phi_z)
@@ -73,13 +78,13 @@ def main():
         print_status("  [FAIL] Step 03 output not found. Run step 03 first.", "ERROR")
         sys.exit(1)
 
-    # TEP cosmological parameters — lab-calibrated values
+    # Historical benchmark parameters, retained to reproduce the legacy branch.
     # These are FIXED inputs to this step, not fitted from GW data.
     # The independent GW constraint on the conformal coupling amplitude
     # is performed in step_06, where beta is left free in the MCMC.
-    PHI_0 = -0.013          # Lab-calibrated present-day scalar field
-    PHI_0_ERR = 0.003       # Lab calibration uncertainty (from NIST inter-site)
-    N_INDEX = 1.0           # Matter-density scaling exponent (lab convention)
+    PHI_0 = 0.013          # Historical phenomenological deviation amplitude
+    PHI_0_ERR = 0.003       # Historical benchmark uncertainty
+    N_INDEX = 1.0           # Historical template exponent
     N_INDEX_ERR = 0.3       # Prior uncertainty on redshift scaling
     BETA = tep_const.BETA_A  # Lab-scale conformal coupling convention (locked here)
 
@@ -106,6 +111,8 @@ def main():
             "event_name": evt.get("event_name"),
             "commonName": evt.get("commonName"),
             "redshift": z,
+            "redshift_err": evt.get("redshift_err"),
+            "redshift_source": evt.get("redshift_source"),
             "redshift_posterior": evt.get("redshift_posterior"),
             "d_L_GR_Mpc": dl_gr,
             "d_L_TEP_Mpc": dl_tep,
@@ -130,6 +137,7 @@ def main():
 
     result = {
         "step": "04",
+        "model_id": "LEGACY_PHI0_EXPONENTIAL_NOT_RULE16",
         "title": "Compute d_L (TEP)",
         "status": "COMPLETE" if scaled_count > 0 else "PARTIAL",
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -140,14 +148,14 @@ def main():
             "n": N_INDEX,
             "n_err": N_INDEX_ERR,
             "beta_A": BETA,
-            "phi_z_model": "phi(z) = phi_0 * (1+z)^n",
+            "phi_z_model": "phi(z) = phi_0 * ((1+z)^n - 1)",
             "A_z_model": "A(z) = exp(beta * phi(z))",
-            "parameter_status": "FIXED_LAB_CALIBRATED",
+            "parameter_status": "HISTORICAL_BENCHMARK_NOT_CANONICAL_RULE16",
             "note": (
-                "These parameters are FIXED lab-calibrated inputs, not fitted from GW data. "
-                "The independent GW constraint on the conformal coupling amplitude is performed "
-                "in step_06, where beta is left FREE with a flat prior. This step computes the "
-                "forward model; it does not independently constrain the parameters."
+                "These fixed historical inputs reproduce the legacy exponential template. "
+                "They are not the exact Rule 16 distance/mass map. The free-beta legacy "
+                "likelihood does not measure the universal canonical bare coupling. "
+                "Use step_09l for the canonical interface and redshift provenance audit."
             ),
         },
         "scaling_stats": {

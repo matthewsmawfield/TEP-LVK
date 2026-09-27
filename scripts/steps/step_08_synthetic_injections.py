@@ -88,22 +88,26 @@ def main():
     H0_true = float(h0_data.get("lcdm_fit", {}).get("best_fit_h0", 70.0))
 
     a_z = tep_cosmo.phenomenological_redshift_factor(
-        z_arr, phi0=-0.013, n=1.0, beta=tep_const.BETA_A
+        z_arr, phi0=0.013, n=1.0, beta_A=tep_const.BETA_A
     )
     a_prime = tep_cosmo.conformal_factor_derivative(
-        z_arr, phi0=-0.013, n=1.0, beta=tep_const.BETA_A
+        z_arr, phi0=0.013, n=1.0, beta_A=tep_const.BETA_A
     )
     c0_basis = tep_cosmo.luminosity_distance_tep_c0_jordan(
-        z_arr, H0=1.0, phi0=-0.013, n=1.0, beta=tep_const.BETA_A
+        z_arr, H0=1.0, phi0=0.013, n=1.0, beta_A=tep_const.BETA_A
     )
     c0_basis_prime = (
         tep_cosmo.luminosity_distance_tep_c0_jordan(
-            z_hi, H0=1.0, phi0=-0.013, n=1.0, beta=tep_const.BETA_A
+            z_hi, H0=1.0, phi0=0.013, n=1.0, beta_A=tep_const.BETA_A
         )
         - tep_cosmo.luminosity_distance_tep_c0_jordan(
-            z_lo, H0=1.0, phi0=-0.013, n=1.0, beta=tep_const.BETA_A
+            z_lo, H0=1.0, phi0=0.013, n=1.0, beta_A=tep_const.BETA_A
         )
     ) / (z_hi - z_lo)
+
+    # Injection amplitudes: zero (null), half-strength, full lab convention, 2x
+    phi0_injections = [0.0, -0.0065, 0.013, -0.026]
+    n_inject = 500
 
     def chi2_for_mock(mock_dl, model, model_prime):
         sigma_z = np.abs(model_prime) * zerr_arr
@@ -152,11 +156,11 @@ def main():
         rng = np.random.default_rng(seed)
         if model == "endpoint":
             true_dl = tep_cosmo.luminosity_distance_tep(
-                z_arr, H0=H0_true, phi0=injected_phi0, n=n, beta=tep_const.BETA_A
+                z_arr, H0=H0_true, phi0=injected_phi0, n=n, beta_A=tep_const.BETA_A
             )
         elif model == "tep_c0":
             true_dl = tep_cosmo.luminosity_distance_tep_c0_jordan(
-                z_arr, H0=H0_true, phi0=injected_phi0, n=n, beta=tep_const.BETA_A
+                z_arr, H0=H0_true, phi0=injected_phi0, n=n, beta_A=tep_const.BETA_A
             )
         else:
             raise ValueError(f"unknown injection model: {model}")
@@ -169,10 +173,6 @@ def main():
         )
         mock_dl = np.maximum(mock_dl, 1.0e-6)
         return mock_dl
-
-    # Injection amplitudes: zero (null), half-strength, full lab convention, 2x
-    phi0_injections = [0.0, -0.0065, -0.013, -0.026]
-    n_inject = 500
 
     def summarize_injection(phi0_inj, injection_model):
         deltas = []
@@ -261,9 +261,9 @@ def main():
         "INFO",
     )
     print_status(
-        f"  [INFO] Lab-convention (phi0=-0.013) TEP recovery rate (Δχ²>2): "
-        f"{injection_results['endpoint_injected']['-0.013']['fraction_tep_preferred_delta_chi2_gt_2']:.3f} endpoint, "
-        f"{injection_results['tep_c0_injected']['-0.013']['fraction_tep_c0_preferred_delta_chi2_gt_2']:.3f} C0",
+        f"  [INFO] Lab-convention (phi0=0.013) TEP recovery rate (Δχ²>2): "
+        f"{injection_results['endpoint_injected']['0.013']['fraction_tep_preferred_delta_chi2_gt_2']:.3f} endpoint, "
+        f"{injection_results['tep_c0_injected']['0.013']['fraction_tep_c0_preferred_delta_chi2_gt_2']:.3f} C0",
         "INFO",
     )
 

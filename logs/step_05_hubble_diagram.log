@@ -1,56 +1,6 @@
-19:40:56 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-19:40:56 [INFO] Events with GR d_L+z: 1
-19:40:56 [INFO] Events with TEP d_L+z: 1
-19:40:56 [SUCCESS] 
+19:28:56 [PROCESS] [STEP 05] Constructing Hubble diagram data...
+19:28:56 [INFO] Events with GR d_L+z: 107
+19:28:56 [INFO] Events with TEP d_L+z: 107
+19:28:56 [SUCCESS] 
 [STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
 results/outputs/step_05_hubble_diagram.json
-2026-06-05 02:22:57 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 02:22:57 [INFO] Events with GR d_L+z: 75
-2026-06-05 02:22:57 [INFO] Events with TEP d_L+z: 75
-2026-06-05 02:22:57 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 02:57:23 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 02:57:23 [INFO] Events with GR d_L+z: 69
-2026-06-05 02:57:23 [INFO] Events with TEP d_L+z: 69
-2026-06-05 02:57:23 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 03:10:39 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 03:10:39 [INFO] Events with GR d_L+z: 9
-2026-06-05 03:10:39 [INFO] Events with TEP d_L+z: 9
-2026-06-05 03:10:39 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 05:46:46 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 05:46:46 [INFO] Events with GR d_L+z: 21
-2026-06-05 05:46:46 [INFO] Events with TEP d_L+z: 21
-2026-06-05 05:46:46 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 06:32:34 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 06:32:34 [INFO] Events with GR d_L+z: 69
-2026-06-05 06:32:34 [INFO] Events with TEP d_L+z: 69
-2026-06-05 06:32:34 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 12:59:55 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 12:59:55 [INFO] Events with GR d_L+z: 75
-2026-06-05 12:59:55 [INFO] Events with TEP d_L+z: 75
-2026-06-05 12:59:55 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 13:14:02 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 13:14:02 [INFO] Events with GR d_L+z: 75
-2026-06-05 13:14:02 [INFO] Events with TEP d_L+z: 75
-2026-06-05 13:14:02 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 15:10:34 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 15:10:34 [INFO] Events with GR d_L+z: 75
-2026-06-05 15:10:34 [INFO] Events with TEP d_L+z: 75
-2026-06-05 15:10:34 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 15:22:27 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 15:22:27 [INFO] Events with GR d_L+z: 75
-2026-06-05 15:22:27 [INFO] Events with TEP d_L+z: 75
-2026-06-05 15:22:27 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
-2026-06-05 16:25:33 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-2026-06-05 16:25:33 [INFO] Events with GR d_L+z: 83
-2026-06-05 16:25:33 [INFO] Events with TEP d_L+z: 83
-2026-06-05 16:25:33 [SUCCESS] 
-[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json

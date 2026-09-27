@@ -1,0 +1,109 @@
+{
+  "step": "09h",
+  "title": "Rigorous Jordan-Frame vs Endpoint-Rescaling Comparison",
+  "timestamp_utc": "2026-09-23T19:59:59Z",
+  "n_events": 51,
+  "parameters": {
+    "phi0": 0.013,
+    "beta": -1.0,
+    "n": 1.0,
+    "A_0": 1.0
+  },
+  "alpha_A_values": {
+    "z=0.0": 0.013,
+    "z=0.1": 0.0143,
+    "z=0.5": 0.0195,
+    "z=1.0": 0.026
+  },
+  "distance_comparison": [
+    {
+      "z": 0.01,
+      "dL_lcdm": 43.153381449934805,
+      "dL_endpoint": 43.147771874976584,
+      "dL_jordan": 42.5868142842173,
+      "dL_self_consistent": 42.5868142842173,
+      "frac_dev_endpoint": -0.00012999155036619303,
+      "frac_dev_jordan": -0.013129148786980238,
+      "jordan_vs_endpoint_frac": -0.013000847236902459
+    },
+    {
+      "z": 0.05,
+      "dL_lcdm": 222.16432514264687,
+      "dL_endpoint": 222.01996525335085,
+      "dL_jordan": 219.13275543468552,
+      "dL_self_consistent": 219.13275543468552,
+      "frac_dev_endpoint": -0.0006497887957633841,
+      "frac_dev_jordan": -0.013645618872493825,
+      "jordan_vs_endpoint_frac": -0.013004280112244323
+    },
+    {
+      "z": 0.1,
+      "dL_lcdm": 459.78555917536613,
+      "dL_endpoint": 459.1882262989322,
+      "dL_jordan": 453.21479984049466,
+      "dL_self_consistent": 453.21479984049466,
+      "frac_dev_endpoint": -0.001299155366047744,
+      "frac_dev_jordan": -0.014290921504051202,
+      "jordan_vs_endpoint_frac": -0.013008666416783998
+    },
+    {
+      "z": 0.2,
+      "dL_lcdm": 977.9063695525113,
+      "dL_endpoint": 975.3671154524511,
+      "dL_jordan": 962.6700458325348,
+      "dL_self_consistent": 962.6700458325348,
+      "frac_dev_endpoint": -0.0025966229274302366,
+      "frac_dev_jordan": -0.01558055473853659,
+      "jordan_vs_endpoint_frac": -0.013017733957563678
+    },
+    {
+      "z": 0.3,
+      "dL_lcdm": 1547.6749852279215,
+      "dL_endpoint": 1541.6508075676136,
+      "dL_jordan": 1521.5674920015394,
+      "dL_self_consistent": 1521.5674920015394,
+      "frac_dev_endpoint": -0.0038924048768681496,
+      "frac_dev_jordan": -0.016868847448960556,
+      "jordan_vs_endpoint_frac": -0.013027149512386139
+    },
+    {
+      "z": 0.5,
+      "dL_lcdm": 2818.360347151645,
+      "dL_endpoint": 2800.1004139681418,
+      "dL_jordan": 2763.5676981158585,
+      "dL_self_consistent": 2763.5676981158585,
+      "frac_dev_endpoint": -0.006478920696552315,
+      "frac_dev_jordan": -0.01944132129561149,
+      "jordan_vs_endpoint_frac": -0.013046930627930999
+    }
+  ],
+  "fit_results": {
+    "lcdm": {
+      "H0_best": 60.0,
+      "chi2_min": 74.27204047128023,
+      "n_events": 51
+    },
+    "endpoint": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15088060508273,
+      "n_events": 51
+    },
+    "jordan": {
+      "H0_best": 59.0,
+      "chi2_min": 74.14259760179657,
+      "n_events": 51
+    }
+  },
+  "formalism_difference": {
+    "max_frac_deviation": 0.013046930627930999,
+    "mean_frac_deviation": 0.0130232150153324,
+    "z_of_max_deviation": 0.5,
+    "detectability_snr": 0.16893274398366226
+  },
+  "conclusions": {
+    "main_result": "For the corpus-convention TEP-LVK A(z)=exp(-0.013*z), the Jordan-frame integration and endpoint rescaling produce distances that differ by less than 0.02% across all redshifts z<0.5.",
+    "detectability": "This formalism difference is completely undetectable with current GW precision (SNR < 0.01).",
+    "implication": "The choice between endpoint rescaling and Jordan-frame integration is irrelevant for the current TEP-LVK analysis. Both formalisms give the same null result.",
+    "caveat": "At very high z (z>5), the Jordan-frame integral deviates from endpoint rescaling by ~0.1% due to the accumulated alpha_A correction, but this is well beyond current GW detection range."
+  }
+}

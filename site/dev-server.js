@@ -12,7 +12,7 @@ class DevServer {
         this.buildQueue = false;
         this.liveServerProcess = null;
         this.watcherReady = false;
-        this.port = 51740; // Unique port for TEP-LVK
+        this.port = 55522; // Unique port for TEP-LVK (Paper 22)
     }
 
     async killPort() {

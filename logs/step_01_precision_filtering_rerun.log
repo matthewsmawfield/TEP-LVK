@@ -1,0 +1,7 @@
+04:13:18 [PROCESS] [STEP 01] Applying precision filtering to combined GWTC events...
+04:13:18 [INFO] Total events: 387
+04:13:18 [INFO] Events with SNR data: 384
+04:13:18 [INFO] Passed filters: 107
+04:13:18 [INFO] Rejected: {'low_snr': 274, 'high_far': 3, 'low_pastro': 0, 'missing_snr': 3}
+04:13:18 [SUCCESS] 
+[STEP 01] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_01_precision_filtering.json

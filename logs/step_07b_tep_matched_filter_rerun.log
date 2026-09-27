@@ -1,0 +1,33 @@
+04:20:02 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+04:20:03 [INFO] --- PRIMARY (independent-only) (51 events) ---
+04:20:03 [INFO] H0_LCDM = 62.80
+04:20:03 [INFO] gamma_hat = -95.1080 +/- 36.7175
+04:20:03 [INFO] Z_gamma   = -2.590
+04:20:03 [INFO] chi2(gamma=0) = 103.624
+04:20:03 [INFO] chi2(gamma=1) = 103.766
+04:20:03 [INFO] ln BF(TEP vs LCDM) = -0.071
+04:20:03 [INFO] ln BF(TEP vs wrong) = -0.141
+04:20:03 [INFO] Spearman r=-0.218, p=0.1235
+04:20:03 [INFO] Shuffle p=0.1000
+04:20:05 [INFO] --- SECONDARY (full sample) (107 events) ---
+04:20:05 [INFO] H0_LCDM = 65.20
+04:20:05 [INFO] gamma_hat = -61.5412 +/- 18.0056
+04:20:05 [INFO] Z_gamma   = -3.418
+04:20:05 [INFO] chi2(gamma=0) = 132.550
+04:20:05 [INFO] chi2(gamma=1) = 132.932
+04:20:05 [INFO] ln BF(TEP vs LCDM) = -0.191
+04:20:05 [INFO] ln BF(TEP vs wrong) = -0.380
+04:20:05 [INFO] Spearman r=-0.294, p=0.0021
+04:20:05 [INFO] Shuffle p=0.0020
+04:20:06 [INFO] --- FALLBACK-ONLY control (56 events) ---
+04:20:06 [INFO] H0_LCDM = 67.40
+04:20:06 [INFO] gamma_hat = -2.1855 +/- 23.0639
+04:20:06 [INFO] Z_gamma   = -0.095
+04:20:06 [INFO] chi2(gamma=0) = 0.269
+04:20:06 [INFO] chi2(gamma=1) = 0.279
+04:20:06 [INFO] ln BF(TEP vs LCDM) = -0.005
+04:20:06 [INFO] ln BF(TEP vs wrong) = -0.008
+04:20:06 [INFO] Spearman r=-0.191, p=0.1576
+04:20:06 [INFO] Shuffle p=0.1260
+04:20:06 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: inconclusive. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json

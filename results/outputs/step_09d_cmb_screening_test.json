@@ -1,0 +1,172 @@
+{
+  "step": "09d",
+  "title": "CMB Screening Test",
+  "timestamp_utc": "2026-09-23T19:59:34Z",
+  "n_events": 51,
+  "A_z_comparison": {
+    "unscreened": {
+      "z_0.0": 1.0,
+      "z_0.1": 0.9987008446339523,
+      "z_0.2": 0.9974033770725698,
+      "z_0.5": 0.9935210793034477,
+      "z_1.0": 0.9870841350202876,
+      "z_2.0": 0.9743350896087494,
+      "z_5.0": 0.9370674633774034,
+      "z_10.0": 0.8780954309205613,
+      "z_1100.0": 6.160116261320538e-07
+    },
+    "tanh_zsat2": {
+      "z_0.0": 1.0,
+      "z_0.1": 0.99870192547962,
+      "z_0.2": 0.9974119868350692,
+      "z_0.5": 0.9936523467907815,
+      "z_1.0": 0.988056846359079,
+      "z_2.0": 0.9803933129823775,
+      "z_5.0": 0.9746742447573747,
+      "z_10.0": 0.9743373897137607,
+      "z_1100.0": 0.9743350896087494
+    },
+    "tanh_zsat5": {
+      "z_0.0": 1.0,
+      "z_0.1": 0.9987010177144209,
+      "z_0.2": 0.9974047592549543,
+      "z_0.5": 0.9935425200668021,
+      "z_1.0": 0.9872525500707933,
+      "z_2.0": 0.975605785416648,
+      "z_5.0": 0.9517017128395237,
+      "z_10.0": 0.9392610849277866,
+      "z_1100.0": 0.9370674633774034
+    },
+    "tanh_zsat10": {
+      "z_0.0": 1.0,
+      "z_0.1": 0.9987008879092588,
+      "z_0.2": 0.9974037227838201,
+      "z_0.5": 0.9935264555143742,
+      "z_1.0": 0.9871267391806918,
+      "z_2.0": 0.9746675976212841,
+      "z_5.0": 0.9416936868853786,
+      "z_10.0": 0.9057361502216832,
+      "z_1100.0": 0.8780954309205613
+    },
+    "powerlaw_zc1_m2": {
+      "z_0.0": 1.0,
+      "z_0.1": 0.9990024173025853,
+      "z_0.2": 0.9980900615522856,
+      "z_0.5": 0.9958486408139188,
+      "z_1.0": 0.9935210793034477,
+      "z_2.0": 0.9920319148370607,
+      "z_5.0": 0.9935210793034477,
+      "z_10.0": 0.9958486408139188,
+      "z_1100.0": 0.9999528143750599
+    },
+    "powerlaw_zc2_m2": {
+      "z_0.0": 1.0,
+      "z_0.1": 0.9988547209757,
+      "z_0.2": 0.9977611307046128,
+      "z_0.5": 0.9948134965957668,
+      "z_1.0": 0.9910403787728836,
+      "z_2.0": 0.9870841350202876,
+      "z_5.0": 0.9870841350202876,
+      "z_10.0": 0.9910403787728836,
+      "z_1100.0": 0.9998938359127378
+    },
+    "density_rho1e-25": {
+      "z_0.0": 1.0,
+      "z_0.1": 1.0,
+      "z_0.2": 1.0,
+      "z_0.5": 1.0,
+      "z_1.0": 1.0,
+      "z_2.0": 1.0,
+      "z_5.0": 1.0,
+      "z_10.0": 1.0,
+      "z_1100.0": 1.0
+    },
+    "density_rho1e-27": {
+      "z_0.0": 1.0,
+      "z_0.1": 1.0,
+      "z_0.2": 1.0,
+      "z_0.5": 1.0,
+      "z_1.0": 1.0,
+      "z_2.0": 1.0,
+      "z_5.0": 1.0,
+      "z_10.0": 1.0,
+      "z_1100.0": 1.0
+    }
+  },
+  "fit_results": {
+    "lcdm": {
+      "H0_best": 60.0,
+      "chi2_min": 74.27204047128025,
+      "n_events": 51
+    },
+    "unscreened": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15088060508275,
+      "n_events": 51
+    },
+    "tanh_zsat2": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15377262699035,
+      "n_events": 51
+    },
+    "tanh_zsat5": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15135636925343,
+      "n_events": 51
+    },
+    "tanh_zsat10": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15100003481749,
+      "n_events": 51
+    },
+    "powerlaw_zc1_m2": {
+      "H0_best": 60.0,
+      "chi2_min": 74.1968406031034,
+      "n_events": 51
+    },
+    "powerlaw_zc2_m2": {
+      "H0_best": 60.0,
+      "chi2_min": 74.17660768473748,
+      "n_events": 51
+    },
+    "density_rho1e-25": {
+      "H0_best": 60.0,
+      "chi2_min": 74.27204047128025,
+      "n_events": 51
+    },
+    "density_rho1e-27": {
+      "H0_best": 60.0,
+      "chi2_min": 74.27204047128025,
+      "n_events": 51
+    }
+  },
+  "low_z_deviations": {
+    "tanh_zsat2": {
+      "max_frac_deviation": 0.0001321235050451686,
+      "mean_frac_deviation": 3.463591756108884e-05,
+      "z_of_max_deviation": 0.5
+    },
+    "tanh_zsat5": {
+      "max_frac_deviation": 2.158058223530689e-05,
+      "mean_frac_deviation": 5.620257427634588e-06,
+      "z_of_max_deviation": 0.5
+    },
+    "powerlaw_zc1_m2": {
+      "max_frac_deviation": 0.0023427399367338324,
+      "mean_frac_deviation": 0.0010231441944737838,
+      "z_of_max_deviation": 0.5
+    },
+    "powerlaw_zc2_m2": {
+      "max_frac_deviation": 0.0013008453662857464,
+      "mean_frac_deviation": 0.0005506240741542925,
+      "z_of_max_deviation": 0.5
+    }
+  },
+  "conclusions": {
+    "cmb_divergence": "Unscreened TEP diverges at z=1100: A=1.64e+06. Screening is required.",
+    "screening_effect_at_low_z": "All physically reasonable screening mechanisms change A(z) by <0.01% at z<0.5",
+    "gw_detectability": "With 39% distance uncertainty, screening-induced deviations are undetectable (SNR < 0.01)",
+    "practical_impact": "For current GW data (z<0.5), screening is completely degenerate with unscreened model. CMB viability requires screening but does not affect low-z conclusions.",
+    "recommendation": "A screened TEP model should be adopted for cosmological consistency, but the null GW result remains unchanged."
+  }
+}

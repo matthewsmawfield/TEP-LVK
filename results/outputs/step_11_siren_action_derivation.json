@@ -1,0 +1,61 @@
+{
+  "step": "step_11_siren_action_derivation",
+  "map": "Xi = d_L^GW/d_L^EM = A_e = 1/(1+z)",
+  "rejected_map": "d_L^GW = A^{-1} d_L^EM",
+  "checks": {
+    "xi_equals_rule16": true,
+    "einstein_mass_matches_module": true,
+    "gr_source_mass_matches_module": true,
+    "round_trip": true,
+    "z0_is_identity": true,
+    "z1_xi_is_one_half": true,
+    "inverted_map_disagrees_at_z1": true
+  },
+  "examples": [
+    {
+      "z": 0.0,
+      "A_e": 1.0,
+      "M_tilde": 1.4,
+      "M_einstein": 1.4,
+      "M_detector": 1.4,
+      "M_source_GR_convention": 1.4,
+      "Xi": 1.0,
+      "Xi_inverted_rejected": 1.0,
+      "mass_map_ratio_correct_over_inverted": 1.0
+    },
+    {
+      "z": 0.5,
+      "A_e": 0.6666666666666666,
+      "M_tilde": 1.4,
+      "M_einstein": 0.9333333333333332,
+      "M_detector": 0.9333333333333332,
+      "M_source_GR_convention": 0.6222222222222221,
+      "Xi": 0.6666666666666666,
+      "Xi_inverted_rejected": 1.5,
+      "mass_map_ratio_correct_over_inverted": 0.19753086419753083
+    },
+    {
+      "z": 1.0,
+      "A_e": 0.5,
+      "M_tilde": 1.4,
+      "M_einstein": 0.7,
+      "M_detector": 0.7,
+      "M_source_GR_convention": 0.35,
+      "Xi": 0.5,
+      "Xi_inverted_rejected": 2.0,
+      "mass_map_ratio_correct_over_inverted": 0.0625
+    },
+    {
+      "z": 2.0,
+      "A_e": 0.3333333333333333,
+      "M_tilde": 1.4,
+      "M_einstein": 0.4666666666666666,
+      "M_detector": 0.4666666666666666,
+      "M_source_GR_convention": 0.15555555555555553,
+      "Xi": 0.3333333333333333,
+      "Xi_inverted_rejected": 3.0,
+      "mass_map_ratio_correct_over_inverted": 0.012345679012345677
+    }
+  ],
+  "statement": "The two-metric action with M_e = A_e M\u0303 and stationary transport produces Xi = 1/(1+z). The inverted map is not this action."
+}

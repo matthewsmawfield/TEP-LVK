@@ -2,8 +2,8 @@
   "step": "09",
   "title": "Generate Figures",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-06-05T13:29:40Z",
-  "note": "5 figures generated from real pipeline data using matplotlib.",
+  "timestamp_utc": "2026-09-23T20:08:15Z",
+  "note": "7 figures generated from real pipeline data using matplotlib.",
   "figures": [
     {
       "figure_number": 1,
@@ -33,6 +33,18 @@
       "figure_number": 5,
       "title": "MCMC Posterior Corner Plot",
       "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_05_corner_posterior.png",
+      "status": "PLOTTED"
+    },
+    {
+      "figure_number": 6,
+      "title": "Robustness Diagnostics",
+      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_06_tep_robustness.png",
+      "status": "PLOTTED"
+    },
+    {
+      "figure_number": 7,
+      "title": "Adversarial Controls",
+      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_07_adversarial_controls.png",
       "status": "PLOTTED"
     }
   ],

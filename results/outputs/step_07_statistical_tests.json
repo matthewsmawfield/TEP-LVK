@@ -2,56 +2,59 @@
   "step": "07",
   "title": "Statistical Tests \u2014 Model Comparison",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-06-05T13:28:36Z",
-  "events_used": 83,
-  "goodness_of_fit": {
+  "timestamp_utc": "2026-09-26T10:46:29Z",
+  "events_total": 107,
+  "events_independent": 51,
+  "primary_analysis": {
+    "events": 51,
     "lcdm": {
-      "chi2": 50.81379818384831,
-      "reduced_chi2": 0.6196804656566868,
-      "best_fit_h0": 63.2,
+      "h0": 59.8,
+      "chi2": 74.26927979980113,
       "k": 1
     },
     "tep_lab_fixed": {
-      "chi2": 50.95360172983974,
-      "reduced_chi2": 0.6213853869492652,
-      "best_fit_h0": 64.2,
+      "h0": 59.6,
+      "chi2": 74.14185285199736,
       "k": 1
     },
     "tep_joint": {
-      "chi2": 50.398354091668224,
-      "reduced_chi2": 0.6299794261458528,
-      "best_fit_h0": 61.123901754095705,
-      "best_fit_phi0": -0.025015479697107813,
-      "best_fit_n": 1.4952766168835792,
-      "k": 4
-    }
-  },
-  "model_comparison": {
-    "delta_chi2_lab_fixed": -0.13980354599142686,
-    "delta_chi2_joint": 0.4154440921800884,
-    "delta_bic_lab_fixed": -0.13980354599142686,
-    "delta_bic_joint": -12.841077731209715,
-    "evidence_lab_fixed": "Inconclusive (|\u0394BIC| < 2)",
-    "evidence_joint": "Very strong evidence for \u039bCDM",
-    "parameter_counts": {
-      "lcdm": 1,
-      "tep_lab_fixed": 1,
-      "tep_joint": 4
+      "h0": 58.53865840024299,
+      "chi2": 74.36381475292613,
+      "k": 4,
+      "phi0": 0.0007261172351001916,
+      "n": 1.7231294451291703
     },
-    "bic_penalty_note": "BIC penalty for extra parameters: TEP joint pays 3 extra parameters \u00d7 ln(N=83) = 13.26 chi2 units. A model must improve chi2 by more than this to be preferred."
+    "delta_chi2_lab_fixed": 0.1274269478037695,
+    "delta_chi2_joint": -0.09453495312500593,
+    "delta_bic_lab_fixed": 0.1274269478037695,
+    "delta_bic_joint": -11.890011851297984,
+    "bic_penalty": 11.795476898172977
   },
-  "lab_vs_cosmo_crosscheck": {
-    "lab_phi0": -0.013,
-    "gw_fitted_phi0": -0.025015479697107813,
-    "lab_n": 1.0,
-    "gw_fitted_n": 1.4952766168835792,
-    "phi0_difference": -0.012015479697107813,
-    "n_difference": 0.49527661688357916
+  "secondary_analysis": {
+    "events": 107,
+    "lcdm": {
+      "h0": 64.6,
+      "chi2": 76.44312510874525,
+      "k": 1
+    },
+    "tep_lab_fixed": {
+      "h0": 64.4,
+      "chi2": 76.28802071617778,
+      "k": 1
+    },
+    "tep_joint": {
+      "h0": 63.55505900308698,
+      "chi2": 76.62234828871387,
+      "k": 4,
+      "phi0": -0.0011966250862593623,
+      "n": 1.5183269063198894
+    },
+    "delta_chi2_lab_fixed": 0.15510439256746622,
+    "delta_chi2_joint": -0.17922317996861636,
+    "delta_bic_lab_fixed": 0.15510439256746622,
+    "delta_bic_joint": -14.197709683354333,
+    "bic_penalty": 14.018486503385716
   },
-  "implications": {
-    "if_tep_preferred": "Positive \u0394BIC would indicate that the GW data prefer a distance-redshift relation with redshift-dependent conformal scaling, as predicted by TEP. This would be evidence for bi-metric propagation, not merely a different H0.",
-    "if_lcdm_preferred": "Negative \u0394BIC would constrain the amplitude of TEP cosmological scaling. The magnitude of the constraint depends on |\u0394BIC|.",
-    "joint_fit_value": "The joint fit tests whether GW data independently reproduce the lab-calibrated TEP parameters. Agreement validates cross-scale consistency; disagreement reveals either scale-dependent physics or a need to refine the model form."
-  },
-  "note": "This is a frequentist model comparison (\u03c7\u00b2, AIC, BIC) with three models. The joint TEP fit has 3 free parameters (H0, phi_0, n) and incurs a BIC penalty of 2*ln(N) relative to \u039bCDM. A full Bayesian analysis with posterior samples would provide Bayes factors and credible intervals on (phi_0, n, H0)."
+  "delta_chi2_convention": "\u0394chi2 = chi2_\u039bCDM - chi2_TEP (positive favors TEP)",
+  "note": "Primary analysis uses independent redshifts only (step_06b) to avoid \u039bCDM circularity. Secondary analysis uses the full sample including GWOSC fallback redshifts (step_06). BIC penalty for TEP joint fit: \u0394k * ln(N) where \u0394k = 3 extra parameters."
 }

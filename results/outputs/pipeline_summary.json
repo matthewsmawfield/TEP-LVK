@@ -1,76 +1,118 @@
 {
   "project": "TEP-LVK",
   "paper": 22,
-  "codename": "Harare",
-  "timestamp": "2026-06-04T19:42:36.758488",
-  "total_steps": 11,
-  "completed": 11,
-  "executed_successfully": 11,
+  "codename": "Maputo",
+  "timestamp": "2026-09-23T20:41:08.128326",
+  "total_steps": 18,
+  "completed": 18,
+  "executed_successfully": 8,
   "results": [
     {
       "step": "step_00_download_gwtc5_catalog.py",
-      "status": "ok (12.3s)",
+      "status": "skipped (start)",
       "index": 0,
       "success": true
     },
     {
       "step": "step_01_precision_filtering.py",
-      "status": "ok (0.2s)",
+      "status": "skipped (start)",
       "index": 1,
       "success": true
     },
     {
-      "step": "step_02_independent_redshifts.py",
-      "status": "ok (285.9s)",
+      "step": "step_01b_download_desi.py",
+      "status": "skipped (start)",
       "index": 2,
       "success": true
     },
     {
-      "step": "step_03_compute_dl_gr.py",
-      "status": "ok (0.3s)",
+      "step": "step_02_independent_redshifts.py",
+      "status": "skipped (start)",
       "index": 3,
       "success": true
     },
     {
-      "step": "step_04_compute_dl_tep.py",
-      "status": "ok (0.4s)",
+      "step": "step_03_compute_dl_gr.py",
+      "status": "skipped (start)",
       "index": 4,
       "success": true
     },
     {
-      "step": "step_05_hubble_diagram.py",
-      "status": "ok (0.1s)",
+      "step": "step_04_compute_dl_tep.py",
+      "status": "skipped (start)",
       "index": 5,
       "success": true
     },
     {
-      "step": "step_06_h0_reconciliation.py",
-      "status": "ok (5.3s)",
+      "step": "step_04b_metric_direction_audit.py",
+      "status": "skipped (start)",
       "index": 6,
+      "success": true
+    },
+    {
+      "step": "step_05_hubble_diagram.py",
+      "status": "skipped (start)",
+      "index": 7,
+      "success": true
+    },
+    {
+      "step": "step_06_h0_reconciliation.py",
+      "status": "skipped (start)",
+      "index": 8,
+      "success": true
+    },
+    {
+      "step": "step_06b_h0_reconciliation_independent.py",
+      "status": "skipped (start)",
+      "index": 9,
       "success": true
     },
     {
       "step": "step_07_statistical_tests.py",
       "status": "ok (0.1s)",
-      "index": 7,
+      "index": 10,
+      "success": true
+    },
+    {
+      "step": "step_07b_tep_matched_filter.py",
+      "status": "ok (3.1s)",
+      "index": 11,
+      "success": true
+    },
+    {
+      "step": "step_07c_independent_only_mcmc.py",
+      "status": "ok (190.2s)",
+      "index": 12,
+      "success": true
+    },
+    {
+      "step": "step_07d_fallback_only_control.py",
+      "status": "ok (3.6s)",
+      "index": 13,
       "success": true
     },
     {
       "step": "step_08_synthetic_injections.py",
-      "status": "ok (80.2s)",
-      "index": 8,
+      "status": "ok (49.1s)",
+      "index": 14,
+      "success": true
+    },
+    {
+      "step": "step_08e_event_jackknife_influence.py",
+      "status": "ok (1.0s)",
+      "index": 15,
       "success": true
     },
     {
       "step": "step_09_generate_figures.py",
-      "status": "ok (13.8s)",
-      "index": 9,
+      "status": "ok (46.7s)",
+      "index": 16,
       "success": true
     },
     {
       "step": "step_10_pipeline_audit.py",
-      "status": "ok (0.5s)",
-      "index": 10,
+      "status": "ok (0.1s)",
+      "index": 17,
       "success": true
     }
   ]

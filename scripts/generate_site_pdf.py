@@ -30,7 +30,7 @@ except ImportError:
 
 PAPER_ID = '22'
 PROJECT_CODE = 'TEP-LVK'
-DEFAULT_CODENAME = 'Harare'
+DEFAULT_CODENAME = 'Maputo'
 
 
 def load_citation_metadata():

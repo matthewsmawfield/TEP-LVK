@@ -3,8 +3,9 @@
   "name": "TEP-LVK",
   "short_title": "TEP-LVK",
   "author": "Matthew Lukin Smawfield",
-  "version": "v0.1 (Harare)",
-  "date": "2026-06-06",
+  "version": "v0.1 (Maputo)",
+  "date": "2026-09-13",
+  "first_published": "7 June 2026",
   "doi": "10.5281/zenodo.20572696",
   "paper_series": "TEP Series: Paper 22 (Bi-Metric GW Propagation)",
   "series_code": "TEP-LVK",
@@ -70,5 +71,21 @@
       "file": "10_data_availability.html",
       "order": 10
     }
-  ]
+  ],
+  "icons": [
+    {
+      "src": "public/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "public/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#220126"
 }

@@ -33,21 +33,20 @@ def load_json_safe(filepath):
     with open(filepath) as f:
         return json.load(f)
 
+from core.cosmology import luminosity_distance_lcdm
+
+_DL_LUT = {}
+_H0_REF = 70.0
+
 def dL_LCDM(z, H0, OmegaM=0.315, OmegaL=0.685):
-    """
-    ΛCDM luminosity distance in Mpc using a simple numerical integral.
-    This is the proper cosmological distance, not the low-z approximation.
-    """
-    from scipy.integrate import quad
-    def E_inv(zp):
-        return 1.0 / math.sqrt(OmegaM * (1 + zp)**3 + OmegaL)
-    integral, _ = quad(E_inv, 0, z)
-    # d_L = c/H0 * (1+z) * integral [in Mpc when H0 in km/s/Mpc]
-    c_over_H0 = 299792.458 / H0  # Mpc
-    return c_over_H0 * (1 + z) * integral
+    """Fast ΛCDM luminosity distance via LUT + 1/H0 scaling (flat universe exact)."""
+    z = float(z)
+    if z not in _DL_LUT:
+        _DL_LUT[z] = float(luminosity_distance_lcdm(z, _H0_REF, OmegaM))
+    return _DL_LUT[z] * (_H0_REF / H0)
 
 
-def tep_distance_residual(z, dl_gr, H0, phi_0=-0.013, n=1.0, beta=tep_const.BETA_A):
+def tep_distance_residual(z, dl_gr, H0, phi_0=0.013, n=1.0, beta=tep_const.BETA_A):
     """
     Compute the residual between the observed GR distance and the
     TEP-predicted distance for a given H0.
@@ -55,13 +54,13 @@ def tep_distance_residual(z, dl_gr, H0, phi_0=-0.013, n=1.0, beta=tep_const.BETA
     The TEP prediction is:
         d_L^TEP(z) = A(z) * d_L^ΛCDM(z; H0)
 
-    where A(z) = exp(beta*phi(z)) and phi(z) = phi_0*(1+z)^n.
+    where A(z) = exp(beta*phi(z)) and phi(z) = phi_0*((1+z)^n - 1).
 
     The residual r = d_L^obs - d_L^TEP tells us how well the TEP model
     fits the data for a given H0.
     """
     dl_lcdm = dL_LCDM(z, H0)
-    phi_z = phi_0 * (1 + z)**n
+    phi_z = phi_0 * ((1 + z) ** n - 1.0)
     a_z = math.exp(beta * phi_z)
     dl_tep = a_z * dl_lcdm
     return dl_gr - dl_tep
@@ -83,6 +82,20 @@ def main():
     events = [e for e in tep_dl_data.get("events", [])
               if e.get("d_L_GR_Mpc") is not None and
                  (e.get("redshift") is not None or e.get("redshift_posterior") is not None)]
+
+    # Pre-build dL LUT for all unique redshifts to avoid repeated quad integrations
+    _zs = set()
+    for evt in events:
+        z_post = evt.get("redshift_posterior")
+        if z_post:
+            for sample in z_post:
+                _zs.add(float(sample["redshift"]))
+        elif evt.get("redshift") is not None:
+            _zs.add(float(evt["redshift"]))
+    for _z in _zs:
+        if _z not in _DL_LUT:
+            _DL_LUT[_z] = float(luminosity_distance_lcdm(_z, _H0_REF, 0.315))
+    print_status(f"  [INFO] dL LUT pre-built for {len(_DL_LUT)} unique redshifts", "INFO")
 
     # --- Per-event uncertainties ---
     # Use GWOSC upper/lower bounds when available; fall back to 15% literature default
@@ -130,9 +143,10 @@ def main():
     chi2_min_lcdm = float(min(chi2_lcdm_vals))
 
     # --- TEP model fit with LAB-FIXED parameters ---
-    # phi_0 = -0.013, n = 1.0 from NIST lab-scale calibration
+    # phi_0 = 0.013, n = 1.0: the retired Naivasha lab-sector benchmark
+    # (historical Paper 21 convention; see issue 22-3 and step_04 note)
     BETA_LAB = tep_const.BETA_A
-    PHI_0_LAB = -0.013
+    PHI_0_LAB = 0.013
     N_LAB = 1.0
 
     def chi2_tep_fixed(H0):
@@ -140,7 +154,7 @@ def main():
         for evt in events:
             def _dl_tep(z):
                 dl_lcdm = dL_LCDM(z, H0)
-                phi_z = PHI_0_LAB * (1.0 + z) ** N_LAB
+                phi_z = PHI_0_LAB * ((1.0 + z) ** N_LAB - 1.0)
                 a_z = math.exp(BETA_LAB * phi_z)
                 return a_z * dl_lcdm
             chi2 += _event_chi2(evt, _dl_tep)
@@ -159,7 +173,7 @@ def main():
 
     def log_prior(theta):
         H0, phi0, n, beta = theta
-        if (40.0 < H0 < 120.0 and -0.05 < phi0 < 0.0 and
+        if (40.0 < H0 < 120.0 and -0.05 < phi0 < 0.05 and
                 0.0 <= n <= 3.0 and -5.0 < beta < 5.0):
             return 0.0
         return -np.inf
@@ -179,7 +193,7 @@ def main():
                     if w <= 0:
                         continue
                     dl_lcdm = dL_LCDM(z, H0)
-                    phi_z = phi0 * (1.0 + z) ** n
+                    phi_z = phi0 * ((1.0 + z) ** n - 1.0)
                     a_z = math.exp(beta * phi_z)
                     dl_model = a_z * dl_lcdm
                     chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
@@ -190,7 +204,7 @@ def main():
             else:
                 z = evt["redshift"]
                 dl_lcdm = dL_LCDM(z, H0)
-                phi_z = phi0 * (1.0 + z) ** n
+                phi_z = phi0 * ((1.0 + z) ** n - 1.0)
                 a_z = math.exp(beta * phi_z)
                 dl_model = a_z * dl_lcdm
                 logL += -0.5 * ((dl_obs - dl_model) / sigma) ** 2
@@ -203,27 +217,29 @@ def main():
         return lp + log_likelihood(theta, events)
 
     n_dim = 4
-    n_walkers = 32
+    n_walkers = 64
+    n_steps = 10000
     rng = np.random.default_rng(42)
     # Initialize walkers near the grid-search best fit,
     # but with beta spread broadly to avoid anchoring to lab value.
     p0 = np.zeros((n_walkers, n_dim))
     p0[:, 0] = H0_best_lcdm + rng.normal(0, 1.0, size=n_walkers)
-    p0[:, 1] = -0.013 + rng.normal(0, 0.003, size=n_walkers)
+    p0[:, 1] = 0.013 + rng.normal(0, 0.003, size=n_walkers)
     p0[:, 2] = 1.0 + rng.normal(0, 0.3, size=n_walkers)
     p0[:, 3] = rng.normal(0, 1.5, size=n_walkers)  # beta: broad, centred at 0
     # Clip to prior bounds
     p0[:, 0] = np.clip(p0[:, 0], 40.1, 119.9)
-    p0[:, 1] = np.clip(p0[:, 1], -0.049, -0.001)
+    p0[:, 1] = np.clip(p0[:, 1], -0.049, 0.049)
     p0[:, 2] = np.clip(p0[:, 2], 0.01, 2.99)
     p0[:, 3] = np.clip(p0[:, 3], -4.9, 4.9)
 
+    # Single-process MCMC (macOS spawn issues with multiprocessing)
     sampler = emcee.EnsembleSampler(n_walkers, n_dim, log_prob, args=(events,))
-    print_status(f"  [INFO] Running MCMC: {n_walkers} walkers x 2000 steps...", "INFO")
-    sampler.run_mcmc(p0, 2000, progress=False)
+    print_status(f"  [INFO] Running MCMC: {n_walkers} walkers x {n_steps} steps...", "INFO")
+    sampler.run_mcmc(p0, n_steps, progress=False)
 
-    # Discard burn-in (first 1000 steps)
-    flat_samples = sampler.get_chain(discard=1000, thin=10, flat=True)
+    # Discard burn-in (first 2000 steps for longer run)
+    flat_samples = sampler.get_chain(discard=2000, thin=10, flat=True)
 
     # Posterior statistics
     H0_post = flat_samples[:, 0]
@@ -264,13 +280,22 @@ def main():
     # Save samples for corner-plot generation
     np.save(RESULTS_DIR / "step_06_joint_posterior_samples.npy", flat_samples)
 
-    # Autocorrelation check
+    # Autocorrelation check - compute per-parameter tau on NON-thinned chain
+    # so emcee has enough samples for reliable estimates
     try:
-        tau = float(sampler.get_autocorr_time()[0])
-        converged = tau * 10 < len(flat_samples) / n_walkers
-    except emcee.autocorr.AutocorrError:
+        tau_arr = sampler.get_autocorr_time(discard=2000, thin=1)
+        tau = float(np.mean(tau_arr))
+        tau_max = float(np.max(tau_arr))
+        # Convergence: standard emcee criterion tau * 10 < n_steps per walker
+        n_steps_after_burnin = n_steps - 2000
+        converged = tau_max * 10 < n_steps_after_burnin
+        print_status(f"  [INFO] MCMC autocorr times: H0={tau_arr[0]:.1f}, phi0={tau_arr[1]:.1f}, n={tau_arr[2]:.1f}, beta={tau_arr[3]:.1f}", "INFO")
+        n_eff_total = (n_walkers * n_steps_after_burnin) / tau_max if tau_max > 0 else 0
+        print_status(f"  [INFO] MCMC effective samples: {n_eff_total:.0f}, converged={converged}", "INFO")
+    except emcee.autocorr.AutocorrError as e:
         tau = None
         converged = False
+        print_status(f"  [WARN] Autocorrelation estimate failed: {e}", "WARN")
 
     # Delta chi2 comparisons
     delta_chi2_fixed = chi2_min_lcdm - chi2_min_tep_fixed
@@ -294,7 +319,7 @@ def main():
     print_status(f"  [INFO] Lab beta={tep_const.BETA_A}, GW posterior mean beta={best_beta:.3f}, diff={best_beta - tep_const.BETA_A:+.3f}", "INFO")
     print_status(f"  [INFO] Δchi2 (ΛCDM - TEP fixed): {delta_chi2_fixed:+.3f}", "INFO")
     print_status(f"  [INFO] Δchi2 (ΛCDM - TEP joint): {delta_chi2_joint:+.3f}", "INFO")
-    print_status(f"  [INFO] Lab phi0={-0.013}, GW posterior mean phi0={best_phi0:.5f}, diff={best_phi0 - (-0.013):+.5f}", "INFO")
+    print_status(f"  [INFO] Lab phi0={0.013}, GW posterior mean phi0={best_phi0:.5f}, diff={best_phi0 - (0.013):+.5f}", "INFO")
 
     result = {
         "step": "06",
@@ -304,11 +329,11 @@ def main():
         "methodology": {
             "description": "Fit ΛCDM and TEP distance-redshift relations to GW standard siren data",
             "lcdm_model": "d_L^ΛCDM(z; H0) from numerical integral of 1/E(z)",
-            "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=-0.013, n=1.0) * d_L^ΛCDM(z; H0)",
+            "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=0.013, n=1.0) * d_L^ΛCDM(z; H0)",
             "tep_joint_model": "d_L^TEP(z; H0, phi_0, n, beta) = exp(beta*phi(z)) * d_L^ΛCDM(z; H0)",
             "distance_uncertainty": "Per-event fractional uncertainty from GWOSC upper/lower bounds; 15% default if unavailable",
             "H0_grid": {"min": 60.0, "max": 80.0, "n_points": 201},
-            "joint_fit_method": "emcee MCMC with 32 walkers x 2000 steps, burn-in=1000, thin=10",
+            "joint_fit_method": "emcee MCMC with 64 walkers x 10000 steps, burn-in=2000, thin=10",
             "mcmc_diagnostics": {
                 "autocorr_time": tau,
                 "converged": converged,
@@ -340,7 +365,7 @@ def main():
             "chi2_min": chi2_min_tep_fixed,
             "distance_to_planck": dist_planck_tep_fixed,
             "distance_to_sh0es": dist_sh0es_tep_fixed,
-            "fixed_parameters": {"phi_0": -0.013, "n": 1.0, "beta": tep_const.BETA_A},
+            "fixed_parameters": {"phi_0": 0.013, "n": 1.0, "beta": tep_const.BETA_A},
         },
         "tep_joint_fit": {
             "best_fit_h0": best_H0_joint,
@@ -371,13 +396,13 @@ def main():
             "flat_samples_file": "step_06_joint_posterior_samples.npy",
         },
         "lab_vs_cosmo_crosscheck": {
-            "lab_phi0": -0.013,
+            "lab_phi0": 0.013,
             "gw_fitted_phi0": best_phi0,
             "lab_n": 1.0,
             "gw_fitted_n": best_n,
             "lab_beta": tep_const.BETA_A,
             "gw_fitted_beta": best_beta,
-            "phi0_difference": best_phi0 - (-0.013),
+            "phi0_difference": best_phi0 - (0.013),
             "n_difference": best_n - 1.0,
             "beta_difference": best_beta - tep_const.BETA_A,
             "interpretation": (

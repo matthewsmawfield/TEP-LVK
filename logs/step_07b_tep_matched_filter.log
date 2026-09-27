@@ -1,0 +1,38 @@
+20:36:14 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+20:36:15 [INFO] --- PRIMARY (independent-only) (51 events) ---
+20:36:15 [INFO] H0_LCDM = 62.80
+20:36:15 [INFO] gamma_hat = +95.1080 +/- 36.7175
+20:36:15 [INFO] Z_gamma   = +2.590
+20:36:15 [INFO] chi2(gamma=0) = 103.624
+20:36:15 [INFO] chi2(gamma=1) = 103.484
+20:36:15 [INFO] ln BF(TEP vs LCDM) = +0.070
+20:36:15 [INFO] ln BF(TEP vs sign-excluded) = +0.141
+20:36:15 [INFO] Spearman r=0.218, p=0.1235
+20:36:15 [INFO] Shuffle p=0.1000
+20:36:16 [INFO] --- SECONDARY (full sample) (107 events) ---
+20:36:16 [INFO] H0_LCDM = 65.20
+20:36:16 [INFO] gamma_hat = +61.5412 +/- 18.0056
+20:36:16 [INFO] Z_gamma   = +3.418
+20:36:16 [INFO] chi2(gamma=0) = 132.550
+20:36:16 [INFO] chi2(gamma=1) = 132.173
+20:36:16 [INFO] ln BF(TEP vs LCDM) = +0.188
+20:36:16 [INFO] ln BF(TEP vs sign-excluded) = +0.380
+20:36:16 [INFO] Spearman r=0.294, p=0.0021
+20:36:16 [INFO] Shuffle p=0.0020
+20:36:17 [INFO] --- FALLBACK-ONLY control (56 events) ---
+20:36:17 [INFO] H0_LCDM = 67.40
+20:36:17 [INFO] gamma_hat = +2.1855 +/- 23.0639
+20:36:17 [INFO] Z_gamma   = +0.095
+20:36:17 [INFO] chi2(gamma=0) = 0.269
+20:36:17 [INFO] chi2(gamma=1) = 0.262
+20:36:17 [INFO] ln BF(TEP vs LCDM) = +0.003
+20:36:17 [INFO] ln BF(TEP vs sign-excluded) = +0.008
+20:36:17 [INFO] Spearman r=0.191, p=0.1576
+20:36:17 [INFO] Shuffle p=0.1260
+20:36:17 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+ BF(TEP vs sign-excluded) = +0.008
+2026-09-23 20:36:17 [INFO] Spearman r=0.191, p=0.1576
+2026-09-23 20:36:17 [INFO] Shuffle p=0.1260
+2026-09-23 20:36:17 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json

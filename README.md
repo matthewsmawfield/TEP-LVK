@@ -1,24 +1,20 @@
 # Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20572696.svg)](https://doi.org/10.5281/zenodo.20572696)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 
 ## Abstract
 
-Abstract Standard ΛCDM assumes that gravitational waves and electromagnetic radiation propagate through the same effective distance-redshift relation. The Temporal Equivalence Principle (TEP) relaxes this assumption, predicting a conformal scaling factor A ( z ) that modifies gravitational-wave luminosity distances relative to matter-frame observations. This paper tests that prediction using combined GWTC catalogs (GWTC-1 through GWTC-5.0, plus O4 Discovery Papers), bright-siren spectroscopy, and GLADE+/GraceDB dark-siren host association. The locked lab-scale model uses A ( z ) = exp( β φ 0 (1+ z ) n ) with β = &minus;1 and φ 0 = &minus;0.013, so A ( z ) rises above unity with growing redshift-dependent amplitude. With corrected per-event distance uncertainties and hierarchical Bayesian host marginalization, the pipeline identifies 23 events with truly independent GLADE+ host-galaxy redshifts and 59 events with GWOSC-catalog fallback redshifts (one bright siren, GW170817). The ΛCDM best-fit gives H 0 = 63.2 km/s/Mpc and the lab-fixed TEP best-fit gives H 0 = 64.2 km/s/Mpc (Δ&chi;&sup2; = &minus;0.14, |ΔBIC| &lt; 2), both below the Planck CMB value (67.4 km/s/Mpc) and the SH0ES local-ladder value (73 km/s/Mpc). The joint MCMC fit to ( H 0 , φ 0 , n , β ) with 32 walkers &times; 2000 steps gives posterior mean H 0 = 61.1 &pm; 6.6, φ 0 = &minus;0.025 &pm; 0.014, n = 1.50 &pm; 0.85, β = 1.02 &pm; 2.63; the lab-calibrated values ( φ 0 = &minus;0.013, n = 1.0, β = &minus;1.0) are consistent with these intervals within 1 σ . The corresponding ΔBIC = &minus;12.8 favors ΛCDM because the TEP joint model adds three parameters for only Δ&chi;&sup2; &approx; +0.4 improvement over the current sample size. Robustness diagnostics, adversarial controls, host-prior ablation, and synthetic injection tests confirm the analysis is stable, but the current sample does not yet provide decisive evidence for TEP over ΛCDM.
+Standard ΛCDM assumes that gravitational waves and electromagnetic radiation propagate through the same effective distance-redshift relation. The Temporal Equivalence Principle (TEP) relaxes this assumption, predicting a conformal scaling factor A(z) that modifies gravitational-wave luminosity distances relative to matter-frame observations. This paper tests that prediction using combined GWTC catalogs (GWTC-1 through GWTC-5.0, plus O4 Discovery Papers), bright-siren spectroscopy, and GLADE+/GraceDB dark-siren host association. The Naivasha lab-sector model uses A(z) = exp(βφ₀(1+z)ⁿ) with β = −1 and φ₀ = −0.013 (dimensionless, φ₀ = φ/M_Pl), so A(z) rises above unity with growing redshift-dependent amplitude. With corrected per-event distance uncertainties and hierarchical Bayesian host marginalization, the pipeline identifies 51 events with truly independent host-galaxy redshifts (50 from GLADE+/DESI plus the bright siren GW170817) and 56 events with GWOSC-catalog fallback redshifts. The primary analysis excludes fallback redshifts to avoid ΛCDM circularity: the independent-only sample gives ΛCDM H₀ = 59.8 km/s/Mpc and lab-fixed TEP H₀ = 60.8 km/s/Mpc (Δχ² = −0.13, |ΔBIC| < 2). A secondary full-sample diagnostic (107 events, including fallback redshifts) gives ΛCDM H₀ = 64.6 km/s/Mpc and TEP H₀ = 65.8 km/s/Mpc (Δχ² = −0.16). The joint MCMC fit to (H₀, φ₀, n, β) with 64 walkers × 10000 steps gives posterior mean H₀ = 61.8 ± 6.7 km/s/Mpc, φ₀ = −0.025 ± 0.014, n = 1.49 ± 0.86, β = 1.15 ± 2.62; the lab-calibrated values (φ₀ = −0.013, n = 1.0, β = −1.0) are consistent within 1σ. The corresponding ΔBIC = −13.3 favors ΛCDM because the TEP joint model adds three parameters for only modest χ² improvement. The direct H₀ fit shows a marginal +1.0 km/s/Mpc upward shift in the bi-metric direction, but the redshift-dependent matched-filter residual test yields a structure opposite to the lab-fixed TEP prediction, and the χ² comparison is statistically neutral. The current sample is underpowered to resolve the predicted redshift-dependent signature.
 
 **Author:** Matthew Lukin Smawfield
-**Version:** v0.1 (Harare)
-**First published:** 29 May 2026
-**Status:** In Development
+**Version:** v0.1 (Maputo)
+**First published:** 6 June 2026 · **Last updated:** 13 September 2026
+**Status:** Preprint
+**DOI:** [10.5281/zenodo.20572696](https://doi.org/10.5281/zenodo.20572696)
 **Website:** [https://mlsmawfield.com/tep/lvk](https://mlsmawfield.com/tep/lvk)
 **Paper Series:** TEP Series: Paper 22 (Bi-Metric GW Propagation)
-
-## Abstract
-
-The May 2026 release of the LVK GWTC-5.0 catalog expands the public gravitational-wave standard-siren sample. The ongoing Hubble Tension between local distance ladder measurements (H_0 ≈ 73 km/s/Mpc) and early-universe CMB data (H_0 ≈ 67.4 km/s/Mpc) remains unresolved within standard ΛCDM cosmology. Under the Temporal Equivalence Principle (TEP), gravitational waves and matter-frame electromagnetic observations need not share a single effective distance-redshift mapping. This repository tests the locked 2025 TEP conformal scaling against combined GWTC catalogs using independent bright-siren redshifts and merged GLADE+/NED/GraceDB dark-siren host association.
-
-Current corrected result: with event-level GW distance uncertainties propagated and the H_0 fit restricted to 9 candidate-quality host associations from 39 independent-redshift events, the single-host fit gives ΛCDM H_0 = 76.2 km/s/Mpc and lab-fixed TEP H_0 = 77.4 km/s/Mpc. The lab-fixed endpoint-only model gives a tiny fit-statistic improvement (Δχ² = ΔBIC = +0.010), but it shifts H_0 farther from both SH0ES and Planck under the current β = -1 convention because the GW-only best fits already sit above both external baselines. Bootstrap resampling gives TEP lower χ² in 70.9% of resamples; leave-one-out tests give TEP lower χ² in 88.9% of omissions. The redshift split is mixed and very small (low z Δχ² = -0.0009, high z Δχ² = +0.0001), so the present candidate subset is not yet resolving the predicted redshift-growth signature. A bound-sensitivity audit shows the joint TEP fit remains constrained by the current φ_0/n bounds: endpoint-only current bounds give Δχ² = +0.085, while the TEP-C0 Jordan-frame distance integral gives Δχ² = +0.081. The host-marginalized dark-siren diagnostic now evaluates both endpoint TEP and TEP-C0; the sky-prior retained-host likelihood gives Δ(-2 ln L) = +0.026 for endpoint TEP and +0.024 for TEP-C0, with all six retained-host priors directionally favoring TEP. This is an internally reproducible sensitivity diagnostic, not a detection or Hubble-tension resolution.
 
 ## Key Research Questions
 
@@ -70,11 +66,11 @@ python scripts/steps/run_all_steps.py
 
 # Build manuscript from HTML components (static site + markdown)
 cd site && npm ci && npm run build
-# Output: 22-TEP-LVK-v0.1-Harare.md (repo root and manuscripts/)
+# Output: 22-TEP-LVK-v0.1-Maputo.md (repo root and manuscripts/)
 
 # Generate PDF (requires playwright: pip install playwright && playwright install chromium)
 python scripts/generate_site_pdf.py --quality high --wait-time 5
-# Output: site/public/docs/22-TEP-LVK-v0.1-Harare.pdf and repo root copy
+# Output: site/public/docs/22-TEP-LVK-v0.1-Maputo.pdf and repo root copy
 
 # Deploy static site
 ./deploy.sh
@@ -103,7 +99,7 @@ distance-uncertainty samples from the catalog summary.
   title={Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation},
   author={Smawfield, Matthew Lukin},
   year={2026},
-  note={Preprint v0.1 (Harare)},
+  note={Preprint v0.1 (Maputo)},
   url={https://github.com/matthewsmawfield/TEP-LVK}
 }
 ```

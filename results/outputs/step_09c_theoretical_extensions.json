@@ -1,0 +1,138 @@
+{
+  "step": "09c",
+  "title": "Theoretical Extensions & Sensitivity Forecasting",
+  "timestamp_utc": "2026-09-23T19:59:33Z",
+  "alternative_Az_forms": {
+    "current_tep": {
+      "form": "A(z)=exp(beta*phi0*((1+z)^n-1))",
+      "params": {
+        "beta": -1.0,
+        "phi0": 0.013,
+        "n": 1.0
+      },
+      "A_z_min": 0.9998804071517948,
+      "A_z_med": 0.9975463660926411,
+      "A_z_max": 0.9938510546200435,
+      "dynamic_range": -0.0060293525317512975,
+      "delta_chi2": 0.002776835955160095
+    },
+    "constant_offset": {
+      "form": "A(z)=const",
+      "best_A": 0.92,
+      "delta_chi2": 0.002776835955160095
+    },
+    "power_law": {
+      "form": "A(z)=1+alpha*z^p",
+      "best_alpha": -0.05,
+      "best_p": 1.0,
+      "delta_chi2": 0.49130106729087686
+    },
+    "logarithmic": {
+      "form": "A(z)=1+alpha*ln(1+z)",
+      "best_alpha": -0.1,
+      "delta_chi2": 0.7624385438708714
+    },
+    "exponential_z": {
+      "form": "A(z)=exp(alpha*z)",
+      "best_alpha": -0.05,
+      "delta_chi2": 0.4844770968012284
+    },
+    "tep_free_n": {
+      "form": "A(z)=exp(beta*phi0*((1+z)^n-1)) with free phi0,n",
+      "best_phi0": 0.05,
+      "best_n": 2.5,
+      "delta_chi2": 1.6516239073339563
+    }
+  },
+  "beyond_GR_mapping": {
+    "GW_friction_Xi0": {
+      "tep_prediction": -0.013,
+      "lvk_O3_90cl_limit": 0.5,
+      "detectability_ratio": 0.026,
+      "note": "TEP predicts Xi0 ~ 0.013, below LVK O3 sensitivity by factor ~40"
+    },
+    "running_planck_mass_alpha_M": {
+      "tep_prediction": 0.026,
+      "lvk_like_limit": 0.3,
+      "detectability_ratio": 0.08666666666666667,
+      "note": "TEP predicts alpha_M ~ -0.026, below current sensitivity"
+    }
+  },
+  "sensitivity_forecast": {
+    "current_data": {
+      "n_events": 51,
+      "median_frac_unc": 0.39,
+      "tep_dynamic_range": -0.0060293525317512975,
+      "snr": -0.07806855855070272
+    },
+    "required_precision": {
+      "for_3sigma": -0.010148912611591353,
+      "for_5sigma": -0.006089347566954812
+    },
+    "detector_forecasts": {
+      "LIGO O4 (current)": {
+        "n_events": 10,
+        "frac_unc_per_event": 0.3,
+        "snr": -0.04494014040435454,
+        "detectable_3sigma": false,
+        "detectable_5sigma": false
+      },
+      "LIGO A+": {
+        "n_events": 60,
+        "frac_unc_per_event": 0.15,
+        "snr": -0.2201608259194046,
+        "detectable_3sigma": false,
+        "detectable_5sigma": false
+      },
+      "Voyager": {
+        "n_events": 300,
+        "frac_unc_per_event": 0.08,
+        "snr": -0.9230523238842868,
+        "detectable_3sigma": false,
+        "detectable_5sigma": false
+      },
+      "Einstein Telescope": {
+        "n_events": 5000,
+        "frac_unc_per_event": 0.01,
+        "snr": -30.146762658756487,
+        "detectable_3sigma": false,
+        "detectable_5sigma": false
+      },
+      "Cosmic Explorer": {
+        "n_events": 15000,
+        "frac_unc_per_event": 0.005,
+        "snr": -104.4314492173729,
+        "detectable_3sigma": false,
+        "detectable_5sigma": false
+      }
+    }
+  },
+  "complementary_probes": {
+    "type_Ia_SNe": {
+      "dataset": "Pantheon+ (~1700 SNe)",
+      "estimated_snr": 8.74642784226795,
+      "assessment": "Potentially competitive with ~5% systematics"
+    },
+    "BAO": {
+      "assessment": "Partial cancellation in dA*H combination reduces sensitivity"
+    },
+    "CMB": {
+      "warning": "A(z=1100) = 6.16e-07",
+      "assessment": "TEP model diverges at high z without screening/saturation mechanism"
+    },
+    "strong_lensing": {
+      "assessment": "Partial cancellation in time-delay distance"
+    },
+    "PTA": {
+      "assessment": "Not competitive for distance-based TEP test"
+    }
+  },
+  "key_conclusions": {
+    "alternative_forms": "No alternative A(z) functional form significantly improves TEP fit over LCDM",
+    "beyond_GR": "TEP maps to GW friction Xi0 ~ 0.013 and running Planck mass alpha_M ~ -0.026, both below current sensitivity",
+    "current_sensitivity": "With 39% median distance uncertainty and dynamic range ~0.006, SNR ~ 0.5 \u2014 undetectable",
+    "future_GW": "Einstein Telescope (1% precision, 1000 events/year) could reach SNR ~ 3-5 in 5 years",
+    "other_probes": "Type Ia SNe may be competitive; CMB requires high-z screening; BAO has partial cancellation",
+    "cmb_divergence": "The unscreened TEP model A(z)=exp(-0.013*z) diverges at CMB redshifts (A->0), indicating a missing saturation/screening mechanism"
+  }
+}

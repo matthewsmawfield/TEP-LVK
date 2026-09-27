@@ -1,8 +1,15 @@
-02:07:20 [PROCESS] [STEP 01] Applying precision filtering to combined GWTC events...
-02:07:20 [INFO] Total events: 246
-02:07:20 [INFO] Events with SNR data: 246
-02:07:20 [INFO] Passed filters: 83
-02:07:20 [INFO] Rejected: {'low_snr': 163, 'high_far': 0, 'low_pastro': 0, 'missing_snr': 0}
-02:07:20 [SUCCESS] 
+16:59:30 [PROCESS] [STEP 01] Applying precision filtering to combined GWTC events...
+16:59:30 [INFO] Total events: 246
+16:59:30 [INFO] Events with SNR data: 246
+16:59:30 [INFO] Passed filters: 83
+16:59:30 [INFO] Rejected: {'low_snr': 163, 'high_far': 0, 'low_pastro': 0, 'missing_snr': 0}
+16:59:30 [SUCCESS] 
 [STEP 01] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_01_precision_filtering.json
 rinciple/TEP-LVK/results/outputs/step_01_precision_filtering.json
+2026-06-16 04:13:18 [PROCESS] [STEP 01] Applying precision filtering to combined GWTC events...
+2026-06-16 04:13:18 [INFO] Total events: 387
+2026-06-16 04:13:18 [INFO] Events with SNR data: 384
+2026-06-16 04:13:18 [INFO] Passed filters: 107
+2026-06-16 04:13:18 [INFO] Rejected: {'low_snr': 274, 'high_far': 3, 'low_pastro': 0, 'missing_snr': 3}
+2026-06-16 04:13:18 [SUCCESS] 
+[STEP 01] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_01_precision_filtering.json

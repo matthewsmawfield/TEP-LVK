@@ -1,0 +1,122 @@
+{
+  "step": "09b",
+  "title": "Data Quality & Systematics Audit + Parameter Search",
+  "timestamp_utc": "2026-09-23T19:41:14Z",
+  "sample_info": {
+    "total_events": 107,
+    "independent_events": 51,
+    "fallback_events": 56
+  },
+  "precision_cuts": {
+    "all_independent": {
+      "H0_lcdm": 60.0,
+      "chi2_lcdm": 74.27204047128025,
+      "H0_tep": 60.0,
+      "chi2_tep": 74.15088060508275,
+      "delta_chi2": 0.12115986619750174,
+      "n_events": 51
+    },
+    "frac_unc_lt_0.30": {
+      "H0_lcdm": 52.0,
+      "chi2_lcdm": 19.458450654423963,
+      "H0_tep": 52.0,
+      "chi2_tep": 19.453827156351988,
+      "delta_chi2": 0.004623498071975263,
+      "n_events": 9
+    },
+    "frac_unc_lt_0.25": {
+      "H0_lcdm": 50.0,
+      "chi2_lcdm": 12.480792242640348,
+      "H0_tep": 50.0,
+      "chi2_tep": 12.491237478261759,
+      "delta_chi2": -0.010445235621411086,
+      "n_events": 4
+    },
+    "frac_unc_lt_0.20": {
+      "H0_lcdm": 50.0,
+      "chi2_lcdm": 7.772568320213273,
+      "H0_tep": 50.0,
+      "chi2_tep": 7.784216104530392,
+      "delta_chi2": -0.01164778431711877,
+      "n_events": 2
+    },
+    "frac_unc_lt_0.15": {
+      "n_events": 0,
+      "status": "skipped"
+    }
+  },
+  "redshift_cuts": {
+    "z_lt_0.10": {
+      "H0_lcdm": 57.0,
+      "chi2_lcdm": 23.840031066886414,
+      "H0_tep": 57.0,
+      "chi2_tep": 23.83421854937143,
+      "delta_chi2": 0.005812517514986126,
+      "n_events": 10
+    },
+    "z_0.10_to_0.25": {
+      "H0_lcdm": 52.0,
+      "chi2_lcdm": 35.465694403433055,
+      "H0_tep": 52.0,
+      "chi2_tep": 35.44277367037271,
+      "delta_chi2": 0.02292073306034581,
+      "n_events": 29
+    },
+    "z_gt_0.25": {
+      "H0_lcdm": 78.0,
+      "chi2_lcdm": 9.077445488999492,
+      "H0_tep": 77.0,
+      "chi2_tep": 9.064115641264095,
+      "delta_chi2": 0.013329847735397138,
+      "n_events": 12
+    },
+    "z_lt_0.20": {
+      "H0_lcdm": 55.0,
+      "chi2_lcdm": 44.67560653693704,
+      "H0_tep": 54.0,
+      "chi2_tep": 44.666666135566146,
+      "delta_chi2": 0.008940401370892914,
+      "n_events": 29
+    },
+    "z_0.20_to_0.40": {
+      "H0_lcdm": 64.0,
+      "chi2_lcdm": 23.405370714956465,
+      "H0_tep": 63.0,
+      "chi2_tep": 23.380288753845424,
+      "delta_chi2": 0.02508196111104155,
+      "n_events": 19
+    }
+  },
+  "combined_best": {
+    "H0_lcdm": 50.0,
+    "chi2_lcdm": 12.480792242640348,
+    "H0_tep": 50.0,
+    "chi2_tep": 12.491237478261759,
+    "delta_chi2": -0.010445235621411086,
+    "n_events": 4
+  },
+  "full_sample_with_fallback": {
+    "H0_lcdm": 65.0,
+    "chi2_lcdm": 76.45972264284158,
+    "H0_tep": 64.0,
+    "chi2_tep": 76.31602054305279,
+    "delta_chi2": 0.143702099788797,
+    "n_events": 107
+  },
+  "mcmc_posterior_best": {
+    "H0": 50.28915977309508,
+    "phi0": 0.04809203622286669,
+    "n": 2.86420224709554,
+    "beta": -4.8474450761240035,
+    "gamma": -0.23312350418931235,
+    "chi2_min": 68.57677177590388,
+    "delta_chi2_vs_lcdm": 5.752577893131686
+  },
+  "conclusions": {
+    "precision": "Tighter distance-uncertainty cuts reduce sample size but do not reveal a TEP signal",
+    "redshift": "No redshift subsample shows convincing TEP preference",
+    "fallback": "Including fallback redshifts does not change the conclusion",
+    "mcmc": "Even the best posterior point from the full MCMC exploration does not significantly prefer TEP over LCDM",
+    "sensitivity": "With median ~40% distance uncertainties, a 1-2% TEP amplitude yields SNR ~0.4 for 53 events \u2014 undetectable"
+  }
+}

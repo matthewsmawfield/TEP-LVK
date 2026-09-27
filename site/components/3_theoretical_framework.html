@@ -1,25 +1,54 @@
 <h2>2. Theoretical Framework</h2>
 
-<h2>2.1 The Conformal Scaling Factor</h2>
+<h2>2.1 Canonical Radiation Contract and Historical Template</h2>
+
+<p>The canonical endpoint identities are $A_e=(1+z)^{-1}$, $M_e=A_e\widetilde M$, $M_{\rm det}^{\rm GR}=A_e\widetilde M$, $M_{\rm src}^{\rm GR}=A_e^2\widetilde M$, and $\Xi=A_e$. They contain no fitted coupling amplitude. The universal $\beta_A=-1$ remains fixed. These identities define the target for a joint source, waveform, distance and selection likelihood.</p>
+
+<p>The exponential function and density-tracking calculation retained below define the historical phenomenological benchmark, denoted $A_{\rm legacy}(z)$ here (written $A(z)$ in its numerical sections). Sharing the sign $A<1$ and normalization $A(0)=1$ does not make it identical to the exact endpoint contract: at $z=1$, the canonical ratio is $0.5$, while the historical template with $\phi_0=0.013$ gives approximately $0.987$. Its fitted exponent and amplitude therefore characterize that benchmark, not a derivation or fit of the canonical endpoint identity. A nonexpanding common-action background and the coupled radiation calculation must supply the canonical likelihood; no new screening switch or independently adjustable bare coupling is introduced.</p>
 
 <p>
-    Under TEP, the conformal factor A(φ) relates the effective metric to the background metric. For gravitational waves propagating through regions of varying scalar field strength, the effective luminosity distance is rescaled by A(φ) along the propagation path.
+    In this paper <em>A</em>(<em>z</em>) is not treated as an EM–GW arrival-time modification and does not evade GW170817 through a conformal propagation delay. It is used as a standard-siren distance-reconstruction projection: a matter-frame calibration factor relating the gravitational-wave inferred luminosity distance to the electromagnetic host-redshift frame under the TEP two-metric map. Differential propagation and cone-tilt constraints remain controlled by the disformal sector <em>B</em>(<em>ϕ</em>) ≥ 0, while the present test probes whether the standard-siren distance scale contains a conformal-frame residual. The Naivasha lab-sector convention gives the exponential form
 </p>
+
+<p><strong>Screening projection notice.</strong> Screening in TEP is represented at theory level by the environmental operator S_Σ(E). Quantities such as ρ_T, R_T(M), S_⊕(r), compactness Φ/c^2, local stellar density, thermal epoch, coherence length, proximity, and boundary geometry are domain-specific projections of E, not independent screening mechanisms and not interchangeable universal thresholds.</p>
+
 
 <div class="equation">
     \begin{equation}
-    A(\phi) = 1 + \alpha \phi + \mathcal{O}(\phi^2)
+    A(z) = \exp\!\bigl[\beta_A\,\phi_0\bigl((1+z)^n-1\bigr)\bigr]
     \end{equation}
 </div>
+
+<p>where $\phi_0 = +0.013$ is the cosmological field deviation amplitude (Paper 0 \S2). The deviation form $(1+z)^n-1$ enforces the ambient convention $\phi(0)=0$ and hence $A(0)=1$; it does not multiply the ambient value itself. With $\beta_A = -1$ (bare coupling, Paper 0 \S2.2), the positive $\phi_0$ gives $\phi(z)>0$ and $A(z)<1$ at cosmological distances — the direction required by the corpus endpoint identity $1+z = A_0/A_{\rm em}$, under which positive redshift corresponds to $A_{\rm em} < A_0$ (Paper 26). The same sign structure holds locally: near a mass concentration $\phi > 0$ and $A < 1$ (clocks slower), consistent with the sign convention of Paper 0, so the earlier universe and the denser environment are both deeper temporal wells. The cosmological background $A(z)$ and the spatial perturbation sector are distinct: $A(z)$ is the time-dependent homogeneous field, while the bidirectional spatial deviations ($A < 1$ in overdensities, $A > 1$ in underdensities; Paper 0, §2.2) are perturbations relative to this background that average to the smooth cosmological field along extended lines of sight.</p>
+
+<p>The index $n$ is not an independent assumption: it is fixed by the homogeneous dynamics of the same scalar sector. On the cosmological background the field sits in the density-dependent effective potential</p>
+
+<div class="equation">
+    \begin{equation} \label{eq:V_eff}
+        V_{\rm eff}(\phi) = V(\phi) + \bigl(A(\phi)-1\bigr)\,\bar\rho_m \, ,
+    \end{equation}
+</div>
+
+<p>the Einstein-frame form of the universal matter coupling for non-relativistic matter. For the corpus's confining quartic branch $V=\lambda\phi^4/4$ — the density-dependent-mass candidate identified in Paper 26, consistent with the Paper 0/28 quartic-Gaussian envelope near its minimum — the tracked minimum obeys</p>
+
+<div class="equation">
+    \begin{equation} \label{eq:phi_min}
+        \lambda\phi_{\rm min}^3 = -\beta_A\,A(\phi_{\rm min})\,\bar\rho_m \quad\Longrightarrow\quad \phi_{\rm min} = \left(\frac{A(\phi_{\rm min})\,\bar\rho_m}{\lambda}\right)^{1/3} \, ,
+    \end{equation}
+</div>
+
+<p>so that $\phi_{\rm min}\propto\bar\rho_m^{1/3}$ to leading order. With $\bar\rho_m\propto(1+z)^3$ this gives $\phi\propto(1+z)$, i.e. $n=1$ exactly in the $|\beta_A\phi|\ll1$ limit; the factor $A(\phi)^{1/3}=e^{\beta_A\phi/3}$ supplies an $\mathcal O(\phi/3)$ correction. Solving the implicit minimum condition \eqref{eq:phi_min} exactly over $z\in[0,3]$ and fitting the deviation form returns $n_{\rm eff}=0.982$ (pipeline step 09k), so $n\approx1$ is a quantified tracking statement rather than an ansatz. The tracking itself is maintained: the curvature about the minimum satisfies $m_\phi/H\gtrsim2.6$ throughout the tested range, placing the field in the quasi-adiabatic regime whose residual lag is of the same order as the fitted index departure. Matching the tracked amplitude to $\phi_0=+0.013$ fixes $\lambda\simeq2.3\times10^{-118}\,M_{\rm Pl}^4$ — a vacuum-scale coupling characteristic of the homogeneous branch, converted here from a free choice into a derived matching condition. The same $\rho^{1/3}$ response family underlies the $\rho_T$ saturation scaling of Paper 6, so the homogeneous and screened sectors share the quartic response family rather than requiring separate response relations; the effective quartic coefficient is branch-dependent within the master potential family (vacuum-scale on the homogeneous branch, matter-domain in the screening truncation — Paper 0 §8); the free-$n$ joint fit ($n=1.49\pm0.86$, step 07c) is retained as a consistency check and agrees with the derived index at the $0.6\sigma$ level.</p>
+
+<p>The conformal scaling factor $A(z)$ functions as the cosmological GW-domain projection of the abstract environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$ onto the standard-siren distance scale. In this weak-field/long-baseline regime, the global cosmological background acts as the empirical proxy for the continuous saturation of Temporal Topology, anchoring the distance-reconstruction residuals independently of local astrophysical screening. The present test is agnostic about the microscopic origin of the conformal amplitude; it asks only whether the standard-siren distance scale inferred from gravitational-wave events shows a redshift-dependent residual consistent with the lab-sector projection.</p>
 
 <h2>2.2 Bi-Metric Propagation</h2>
 
 <p>
-    The bi-metric framework distinguishes between the metric governing electromagnetic radiation (the observed metric) and the metric governing gravitational waves (the effective metric). This distinction arises naturally from the environment-dependent coupling of the scalar field, where the locally active response is governed by the environmental suppression operator $\mathcal S_\Sigma(\mathcal E)$ (Paper 0, §7).
+    The bi-metric framework distinguishes between the metric governing electromagnetic radiation (the observed matter metric) and the metric governing gravitational waves (the effective gravitational metric). This distinction arises naturally from the environment-dependent coupling of the scalar field, where the locally active response is governed by the environmental suppression operator <em>S</em><sub>&Sigma;</sub>(<em>&Escr;</em>).
 </p>
 
 <h2>2.3 Hubble Diagram Prediction</h2>
 
 <p>
-    The TEP-adjusted Hubble diagram overlays three curves: the standard ΛCDM prediction, the raw GWTC-5.0 data points, and the TEP-adjusted data points. The TEP curve should align the GW data with the Planck CMB baseline while maintaining consistency with the SH0ES local measurement.
+    The TEP-adjusted Hubble diagram overlays the standard &Lambda;CDM prediction and the TEP-scaled prediction on the GW standard-siren data points. The TEP curve predicts a redshift-dependent suppression of the GW distance scale relative to &Lambda;CDM, with amplitude growing as |<em>A</em>(<em>z</em>) &minus; 1| increases. This shift is tested directly against the data; it is an orthogonal probe of bi-metric propagation and is not expected to align the GW data with any particular external <em>H</em><sub>0</sub> measurement.
 </p>

@@ -31,7 +31,7 @@ abstract: 'The May 2026 release of the LVK GWTC-5.0 catalog introduces highly
   detection or a Hubble-tension resolution.
 
   '
-version: v0.1 (Harare)
+version: v0.1 (Maputo)
 date-released: 2026-06-06
 url: https://mlsmawfield.com/tep/lvk
 repository-code: https://github.com/matthewsmawfield/TEP-LVK
@@ -64,4 +64,4 @@ preferred-citation:
   year: 2026
   journal: Zenodo
   url: https://mlsmawfield.com/tep/lvk
-  notes: Preprint v0.1 (Harare)
+  notes: Preprint v0.1 (Maputo)

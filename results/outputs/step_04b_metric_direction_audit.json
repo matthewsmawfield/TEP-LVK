@@ -1,0 +1,50 @@
+{
+  "step": "04b",
+  "title": "Metric Direction Audit",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-09-23T18:28:56Z",
+  "events_used": 107,
+  "locked_parameters": {
+    "phi_0": 0.013,
+    "n": 1.0,
+    "beta": -1.0
+  },
+  "A_at_z0": 1.0,
+  "expected_h0_shift": "down",
+  "lcdm": {
+    "H0_best": 64.6,
+    "chi2_min": 76.44312511519611
+  },
+  "variant_1_model_A_times_lcdm": {
+    "H0_best": 64.4,
+    "chi2_min": 76.28802072197115,
+    "description": "Model: d_L^TEP = A(z) * d_L^LCDM(H0); data: d_L^obs uncorrected",
+    "h0_shift_direction": "down",
+    "manuscript_convention": true
+  },
+  "variant_2_model_lcdm_div_A": {
+    "H0_best": 64.8,
+    "chi2_min": 76.60403447661405,
+    "description": "Model: d_L^TEP = d_L^LCDM(H0) / A(z); data: d_L^obs uncorrected",
+    "h0_shift_direction": "up",
+    "manuscript_convention": false
+  },
+  "variant_3_data_corrected_div_A": {
+    "H0_best": 64.6,
+    "chi2_min": 76.15635074424526,
+    "description": "Data: d_L^corr = d_L^obs / A(z); model: d_L^LCDM(H0); sigma propagated as sigma/A(z)",
+    "h0_shift_direction": "down",
+    "manuscript_convention": false
+  },
+  "variant_4_data_corrected_times_A": {
+    "H0_best": 64.6,
+    "chi2_min": 76.73143070923794,
+    "description": "Data: d_L^corr = d_L^obs * A(z); model: d_L^LCDM(H0); sigma propagated as sigma*A(z)",
+    "h0_shift_direction": "down",
+    "manuscript_convention": false
+  },
+  "best_variant": "v3",
+  "manuscript_convention_agrees": true,
+  "audit_pass": true,
+  "note": "Variant 1 is the manuscript convention (model-side A(z) multiplication). If V1 reproduces the predicted H0 shift and is not drastically worse than the best variant, the pipeline direction is consistent. If another variant is strongly preferred, the manuscript convention may need revision."
+}

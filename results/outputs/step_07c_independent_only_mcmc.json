@@ -1,0 +1,96 @@
+{
+  "step": "07c",
+  "title": "Independent-Only Joint MCMC",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-09-23T20:05:24Z",
+  "sample": {
+    "events_total": 107,
+    "events_independent": 51,
+    "events_fallback": 56
+  },
+  "lcdm_fit": {
+    "best_fit_h0": 59.8,
+    "chi2_min": 74.26927979980113
+  },
+  "tep_lab_fixed_fit": {
+    "best_fit_h0": 59.6,
+    "chi2_min": 74.14185285199736,
+    "fixed_parameters": {
+      "phi_0": 0.013,
+      "n": 1.0,
+      "beta": -1.0
+    }
+  },
+  "tep_joint_fit": {
+    "best_fit_h0": 58.478723140109395,
+    "best_fit_phi0": 0.0008844344286621695,
+    "best_fit_n": 1.7288460170873214,
+    "best_fit_beta": -0.08217891119114369,
+    "chi2_min": 74.37211733105262,
+    "posterior_statistics": {
+      "H0_mean": 58.478723140109395,
+      "H0_std": 4.787497747790541,
+      "H0_ci_68": [
+        53.667926389518875,
+        63.23565587388614
+      ],
+      "H0_ci_95": [
+        49.43511716890449,
+        68.10067888913885
+      ],
+      "phi0_mean": 0.0008844344286621695,
+      "phi0_std": 0.031393088644015035,
+      "phi0_ci_68": [
+        -0.03735975161181686,
+        0.037989874720628404
+      ],
+      "phi0_ci_95": [
+        -0.04803423971572441,
+        0.048319111235620556
+      ],
+      "n_mean": 1.7288460170873214,
+      "n_std": 0.8793078695298044,
+      "n_ci_68": [
+        0.6411255915440405,
+        2.701828917324169
+      ],
+      "n_ci_95": [
+        0.09864621231783764,
+        2.9550591499160888
+      ],
+      "beta_mean": -0.08217891119114369,
+      "beta_std": 3.152252999261461,
+      "beta_ci_68": [
+        -3.8250398517436013,
+        3.746600338712528
+      ],
+      "beta_ci_95": [
+        -4.82875555376914,
+        4.828344241508535
+      ],
+      "gamma_mean": 4.406739361896169,
+      "gamma_std": 6.5419061589701375,
+      "gamma_ci_68": [
+        -1.4692787154081388,
+        11.650928317365262
+      ],
+      "gamma_ci_95": [
+        -8.891662308418836,
+        16.36935028550996
+      ],
+      "gamma_positive_fraction": 0.744140625,
+      "gamma_near_one_fraction": 0.06552734375
+    },
+    "flat_samples_file": "step_07c_joint_posterior_samples.npy"
+  },
+  "model_comparison": {
+    "delta_chi2_lab_fixed": 0.1274269478037695,
+    "delta_chi2_joint": -0.1028375312514953
+  },
+  "mcmc_diagnostics": {
+    "autocorr_time": 122.55361332606361,
+    "converged": true,
+    "n_samples": 51200
+  },
+  "note": "Primary independent-only joint MCMC. The posterior gamma projection tests whether the freely-fitted conformal amplitude (beta*phi0) is consistent with the locked lab-calibrated value. P(gamma>0) is the posterior probability for a TEP-like sign."
+}

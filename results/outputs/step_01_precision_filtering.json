@@ -2,7 +2,7 @@
   "step": "01",
   "title": "Precision Filtering",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-06-04T23:07:20Z",
+  "timestamp_utc": "2026-06-16T01:13:18Z",
   "filters": {
     "snr_min": 12.0,
     "far_max_per_yr": 1.0,
@@ -10,14 +10,14 @@
     "note": "Filtering thresholds for high-confidence events"
   },
   "events": {
-    "total": 246,
-    "with_snr": 246,
-    "passed_filters": 83,
+    "total": 387,
+    "with_snr": 384,
+    "passed_filters": 107,
     "rejected_breakdown": {
-      "low_snr": 163,
-      "high_far": 0,
+      "low_snr": 274,
+      "high_far": 3,
       "low_pastro": 0,
-      "missing_snr": 0
+      "missing_snr": 3
     },
     "filtered_events": [
       {
@@ -401,6 +401,256 @@
         "has_redshift": true
       },
       {
+        "event_name": "GW230518_125908-v2",
+        "commonName": "GW230518_125908",
+        "GPS": 1368449966.2,
+        "snr": 14.1,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230601_224134-v2",
+        "commonName": "GW230601_224134",
+        "GPS": 1369694512.1,
+        "snr": 13.4,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230627_015337-v2",
+        "commonName": "GW230627_015337",
+        "GPS": 1371866035.8,
+        "snr": 28.7,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230628_231200-v2",
+        "commonName": "GW230628_231200",
+        "GPS": 1372029138.4,
+        "snr": 16.4,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230731_215307-v2",
+        "commonName": "GW230731_215307",
+        "GPS": 1374875605.9,
+        "snr": 12.2,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230811_032116-v2",
+        "commonName": "GW230811_032116",
+        "GPS": 1375759294.3,
+        "snr": 13.6,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230814_230901-v2",
+        "commonName": "GW230814_230901",
+        "GPS": 1376089759.8,
+        "snr": 42.13,
+        "far": 1e-05,
+        "p_astro": null,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230914_111401-v2",
+        "commonName": "GW230914_111401",
+        "GPS": 1378725259.7,
+        "snr": 17.2,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230919_215712-v2",
+        "commonName": "GW230919_215712",
+        "GPS": 1379195850.0,
+        "snr": 16.8,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230922_020344-v2",
+        "commonName": "GW230922_020344",
+        "GPS": 1379383442.9,
+        "snr": 13.4,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230922_040658-v2",
+        "commonName": "GW230922_040658",
+        "GPS": 1379390836.1,
+        "snr": 12.5,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230924_124453-v2",
+        "commonName": "GW230924_124453",
+        "GPS": 1379594711.8,
+        "snr": 13.5,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230927_043729-v2",
+        "commonName": "GW230927_043729",
+        "GPS": 1379824667.1,
+        "snr": 12.1,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW230927_153832-v2",
+        "commonName": "GW230927_153832",
+        "GPS": 1379864330.9,
+        "snr": 20.3,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231020_142947-v2",
+        "commonName": "GW231020_142947",
+        "GPS": 1381847405.6,
+        "snr": 12.0,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231028_153006-v2",
+        "commonName": "GW231028_153006",
+        "GPS": 1382542224.3,
+        "snr": 22.4,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231102_071736-v2",
+        "commonName": "GW231102_071736",
+        "GPS": 1382944674.4,
+        "snr": 15.6,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231108_125142-v2",
+        "commonName": "GW231108_125142",
+        "GPS": 1383483120.5,
+        "snr": 12.6,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231123_135430-v1",
+        "commonName": "GW231123_135430",
+        "GPS": 1384782888.6,
+        "snr": 20.7,
+        "far": 0.0001,
+        "p_astro": null,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231206_233134-v2",
+        "commonName": "GW231206_233134",
+        "GPS": 1385940712.5,
+        "snr": 12.8,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231206_233901-v2",
+        "commonName": "GW231206_233901",
+        "GPS": 1385941159.5,
+        "snr": 21.9,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231224_024321-v2",
+        "commonName": "GW231224_024321",
+        "GPS": 1387421020.0,
+        "snr": 14.0,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231226_101520-v2",
+        "commonName": "GW231226_101520",
+        "GPS": 1387620938.3,
+        "snr": 34.7,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW231231_154016-v2",
+        "commonName": "GW231231_154016",
+        "GPS": 1388072434.7,
+        "snr": 13.4,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
+        "event_name": "GW240104_164932-v2",
+        "commonName": "GW240104_164932",
+        "GPS": 1388422190.6,
+        "snr": 14.8,
+        "far": 1e-05,
+        "p_astro": 0.99,
+        "has_dl": true,
+        "has_redshift": true
+      },
+      {
         "event_name": "GW240413_022019-v1",
         "commonName": "GW240413_022019",
         "GPS": 1397010037.8,
@@ -611,12 +861,12 @@
         "has_redshift": true
       },
       {
-        "event_name": "GW240925_005809-v2",
+        "event_name": "GW240925_005809-v1",
         "commonName": "GW240925_005809",
         "GPS": 1411261108.0,
-        "snr": 31.2,
+        "snr": 31.96,
         "far": 1e-05,
-        "p_astro": 0.99,
+        "p_astro": null,
         "has_dl": true,
         "has_redshift": true
       },
@@ -645,16 +895,6 @@
         "commonName": "GW241009_084816",
         "GPS": 1412498914.8,
         "snr": 12.1,
-        "far": 1e-05,
-        "p_astro": 0.99,
-        "has_dl": true,
-        "has_redshift": true
-      },
-      {
-        "event_name": "GW241011_233834-v2",
-        "commonName": "GW241011_233834",
-        "GPS": 1412725133.0,
-        "snr": 35.8,
         "far": 1e-05,
         "p_astro": 0.99,
         "has_dl": true,
@@ -811,16 +1051,6 @@
         "has_redshift": true
       },
       {
-        "event_name": "GW250114_082203-v2",
-        "commonName": "GW250114_082203",
-        "GPS": 1420878141.2,
-        "snr": 78.6,
-        "far": 1e-05,
-        "p_astro": 0.99,
-        "has_dl": true,
-        "has_redshift": true
-      },
-      {
         "event_name": "GW250118_170523-v1",
         "commonName": "GW250118_170523",
         "GPS": 1421255141.2,
@@ -849,8 +1079,18 @@
         "p_astro": 0.99,
         "has_dl": true,
         "has_redshift": true
+      },
+      {
+        "event_name": "GW250207_115645-v1",
+        "commonName": "GW250207_115645",
+        "GPS": 1422964623.3,
+        "snr": 68.91,
+        "far": 1e-05,
+        "p_astro": null,
+        "has_dl": true,
+        "has_redshift": true
       }
     ]
   },
-  "note": "Applied SNR > 12.0, FAR < 1.0/yr, p_astro > 0.9 to 246 combined GWTC events. 83 events passed."
+  "note": "Applied SNR > 12.0, FAR < 1.0/yr, p_astro > 0.9 to 387 combined GWTC events. 107 events passed."
 }

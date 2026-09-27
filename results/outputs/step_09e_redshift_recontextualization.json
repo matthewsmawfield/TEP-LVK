@@ -1,0 +1,128 @@
+{
+  "step": "09e",
+  "title": "Redshift Recontextualization Audit",
+  "timestamp_utc": "2026-09-23T19:59:43Z",
+  "n_events": 51,
+  "theoretical_consistency": {
+    "tep_c0_relation": "1+z = A_0/A_em",
+    "A_0": 1.0,
+    "consistency_check": [
+      {
+        "z": 0.0,
+        "A_tep_c0": 1.0,
+        "A_tep_lvk": 1.0,
+        "ratio_A_lvk_over_c0": 1.0
+      },
+      {
+        "z": 0.1,
+        "A_tep_c0": 0.9090909090909091,
+        "A_tep_lvk": 0.9987008446339523,
+        "ratio_A_lvk_over_c0": 1.0985709290973475
+      },
+      {
+        "z": 0.2,
+        "A_tep_c0": 0.8333333333333334,
+        "A_tep_lvk": 0.9974033770725698,
+        "ratio_A_lvk_over_c0": 1.1968840524870836
+      },
+      {
+        "z": 0.5,
+        "A_tep_c0": 0.6666666666666666,
+        "A_tep_lvk": 0.9935210793034477,
+        "ratio_A_lvk_over_c0": 1.4902816189551715
+      },
+      {
+        "z": 1.0,
+        "A_tep_c0": 0.5,
+        "A_tep_lvk": 0.9870841350202876,
+        "ratio_A_lvk_over_c0": 1.9741682700405752
+      },
+      {
+        "z": 2.0,
+        "A_tep_c0": 0.3333333333333333,
+        "A_tep_lvk": 0.9743350896087494,
+        "ratio_A_lvk_over_c0": 2.9230052688262482
+      }
+    ],
+    "key_finding": "TEP-C0 predicts A(z) decreases with z; the corpus-convention TEP-LVK template A(z)=exp(-0.013*z) also decreases with z \u2014 the sign conventions now agree"
+  },
+  "distance_comparison": [
+    {
+      "z": 0.01,
+      "dL_lcdm": 43.153381449934805,
+      "dL_endpoint": 43.147771874976584,
+      "dL_jordan": 42.58681427690321,
+      "frac_dev_endpoint": -0.00012999155036619303,
+      "frac_dev_jordan": -0.01312914895647066
+    },
+    {
+      "z": 0.05,
+      "dL_lcdm": 222.16432514264687,
+      "dL_endpoint": 222.01996525335085,
+      "dL_jordan": 219.1327545897253,
+      "frac_dev_endpoint": -0.0006497887957633841,
+      "frac_dev_jordan": -0.013645622675805713
+    },
+    {
+      "z": 0.1,
+      "dL_lcdm": 459.78555917536613,
+      "dL_endpoint": 459.1882262989322,
+      "dL_jordan": 453.2147938407316,
+      "frac_dev_endpoint": -0.001299155366047744,
+      "frac_dev_jordan": -0.0142909345530976
+    },
+    {
+      "z": 0.2,
+      "dL_lcdm": 977.9063695525113,
+      "dL_endpoint": 975.3671154524511,
+      "dL_jordan": 962.6700112777593,
+      "frac_dev_endpoint": -0.0025966229274302366,
+      "frac_dev_jordan": -0.01558059007400081
+    },
+    {
+      "z": 0.3,
+      "dL_lcdm": 1547.6749852279215,
+      "dL_endpoint": 1541.6508075676136,
+      "dL_jordan": 1521.5674619183433,
+      "frac_dev_endpoint": -0.0038924048768681496,
+      "frac_dev_jordan": -0.016868866886630918
+    },
+    {
+      "z": 0.5,
+      "dL_lcdm": 2818.360347151645,
+      "dL_endpoint": 2800.1004139681418,
+      "dL_jordan": 2763.567718081118,
+      "frac_dev_endpoint": -0.006478920696552315,
+      "frac_dev_jordan": -0.019441314211613325
+    }
+  ],
+  "fit_results": {
+    "lcdm": {
+      "H0_best": 60.0,
+      "chi2_min": 74.27204047128023,
+      "n_events": 51
+    },
+    "endpoint_rescaling": {
+      "H0_best": 60.0,
+      "chi2_min": 74.15088060508273,
+      "n_events": 51
+    },
+    "jordan_frame": {
+      "H0_best": 59.0,
+      "chi2_min": 74.14259802248266,
+      "n_events": 51
+    }
+  },
+  "endpoint_vs_jordan": {
+    "max_frac_deviation": 0.013046923497736873,
+    "mean_frac_deviation": 0.013023235508272904,
+    "z_of_max_deviation": 0.5,
+    "detectability_snr": 0.1689326516613151
+  },
+  "conclusions": {
+    "tension": "Resolved: the corpus-convention TEP-LVK template A(z)=exp(-0.013*((1+z)-1)) decreases with z, consistent with TEP-C0's 1+z=A_0/A_em (A_em < A_0 at z>0). The earlier inconsistency was the sign of the tested template, corrected under issues 22-1/22-2.",
+    "practical_impact": "For the GW redshift range z<0.5, the Jordan-frame and endpoint-rescaling distances differ by <1%, below current detection threshold.",
+    "recommendation": "The TEP-LVK primary model (endpoint rescaling) is a valid approximation for current GW data, but the Jordan-frame integration is theoretically preferred. Future high-precision GW data should adopt the full Jordan-frame formalism.",
+    "caveat": "The earlier sign inconsistency between TEP-C0 and TEP-LVK conventions for A(z) is resolved by the corpus template phi(z)=phi_0*((1+z)^n-1) with phi_0>0."
+  }
+}

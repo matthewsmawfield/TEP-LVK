@@ -74,9 +74,11 @@ def main():
 
     # When running as step_10, step_10.json hasn't been written yet and
     # step_09 hasn't run yet; exclude them from the missing check.
+    # Also exclude step_01b_download_desi.json as it's optional (skipped if all events are low-z).
     expected_outputs = canonical_outputs - {
         "step_10_pipeline_audit.json",
         "step_09_generate_figures.json",
+        "step_01b_download_desi.json",
     }
     missing_outputs = sorted(expected_outputs - {p.name for p in step_outputs})
 

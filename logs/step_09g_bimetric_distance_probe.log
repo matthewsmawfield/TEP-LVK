@@ -1,0 +1,164 @@
+18:06:10 [PROCESS] [STEP 09g] Bi-metric distance probe...
+18:06:10 [INFO] Using 107 events with known redshift
+18:06:10 [INFO] === Scenario: S1_GWonly ===
+18:06:10 [INFO] Current TEP-LVK: GW metric has A(z)=exp(0.013*(1+z)), matter metric is unmodified
+18:06:10 [INFO] z=0.00: A_gw=1.01308, A_matter=1.00000, dL_ratio=1.01308
+18:06:10 [INFO] z=0.01: A_gw=1.01322, A_matter=1.00000, dL_ratio=1.01322
+18:06:10 [INFO] z=0.05: A_gw=1.01374, A_matter=1.00000, dL_ratio=1.01374
+18:06:10 [INFO] z=0.10: A_gw=1.01440, A_matter=1.00000, dL_ratio=1.01440
+18:06:10 [INFO] z=0.20: A_gw=1.01572, A_matter=1.00000, dL_ratio=1.01572
+18:06:10 [INFO] z=0.30: A_gw=1.01704, A_matter=1.00000, dL_ratio=1.01704
+18:06:10 [INFO] z=0.50: A_gw=1.01969, A_matter=1.00000, dL_ratio=1.01969
+18:06:10 [INFO] z=1.00: A_gw=1.02634, A_matter=1.00000, dL_ratio=1.02634
+18:06:10 [INFO] z=2.00: A_gw=1.03977, A_matter=1.00000, dL_ratio=1.03977
+18:06:10 [INFO] Mean dL ratio deviation: 0.01653
+18:06:10 [INFO] Combined SNR (107 events): 0.4193
+18:06:10 [INFO] Max single-event SNR: 0.0762 (event unknown at z=0.078)
+18:06:10 [INFO] === Scenario: S2_C0_GWonly ===
+18:06:10 [INFO] TEP-C0 style: GW metric has A(z)=A_0/(1+z), matter metric is unmodified
+18:06:10 [INFO] z=0.00: A_gw=1.01308, A_matter=1.00000, dL_ratio=1.01308
+18:06:10 [INFO] z=0.01: A_gw=1.00305, A_matter=1.00000, dL_ratio=1.00305
+18:06:10 [INFO] z=0.05: A_gw=0.96484, A_matter=1.00000, dL_ratio=0.96484
+18:06:10 [INFO] z=0.10: A_gw=0.92099, A_matter=1.00000, dL_ratio=0.92099
+18:06:10 [INFO] z=0.20: A_gw=0.84424, A_matter=1.00000, dL_ratio=0.84424
+18:06:10 [INFO] z=0.30: A_gw=0.77930, A_matter=1.00000, dL_ratio=0.77930
+18:06:10 [INFO] z=0.50: A_gw=0.67539, A_matter=1.00000, dL_ratio=0.67539
+18:06:10 [INFO] z=1.00: A_gw=0.50654, A_matter=1.00000, dL_ratio=0.50654
+18:06:10 [INFO] z=2.00: A_gw=0.33769, A_matter=1.00000, dL_ratio=0.33769
+18:06:10 [INFO] Mean dL ratio deviation: 0.18265
+18:06:10 [INFO] Combined SNR (107 events): 4.6334
+18:06:10 [INFO] Max single-event SNR: 1.0421 (event unknown at z=0.680)
+18:06:10 [INFO] === Scenario: S3_opposite_sign ===
+18:06:10 [INFO] GW and matter have opposite-sign conformal factors (maximal bi-metric)
+18:06:10 [INFO] z=0.00: A_gw=1.01308, A_matter=0.98708, dL_ratio=1.02634
+18:06:10 [INFO] z=0.01: A_gw=1.01322, A_matter=0.98696, dL_ratio=1.02661
+18:06:10 [INFO] z=0.05: A_gw=1.01374, A_matter=0.98644, dL_ratio=1.02768
+18:06:10 [INFO] z=0.10: A_gw=1.01440, A_matter=0.98580, dL_ratio=1.02901
+18:06:10 [INFO] z=0.20: A_gw=1.01572, A_matter=0.98452, dL_ratio=1.03169
+18:06:10 [INFO] z=0.30: A_gw=1.01704, A_matter=0.98324, dL_ratio=1.03438
+18:06:10 [INFO] z=0.50: A_gw=1.01969, A_matter=0.98069, dL_ratio=1.03977
+18:06:10 [INFO] z=1.00: A_gw=1.02634, A_matter=0.97434, dL_ratio=1.05338
+18:06:10 [INFO] z=2.00: A_gw=1.03977, A_matter=0.96175, dL_ratio=1.08112
+18:06:10 [INFO] Mean dL ratio deviation: 0.03333
+18:06:10 [INFO] Combined SNR (107 events): 0.8456
+18:06:10 [INFO] Max single-event SNR: 0.1535 (event unknown at z=0.078)
+18:06:10 [INFO] === Scenario: S4_alt_decreasing_GWonly ===
+18:06:10 [INFO] Alternative decreasing A(z)=exp(0.013/(1+z)) for GW, matter unmodified
+18:06:10 [INFO] z=0.00: A_gw=1.01308, A_matter=1.00000, dL_ratio=1.01308
+18:06:10 [INFO] z=0.01: A_gw=1.01295, A_matter=1.00000, dL_ratio=1.01295
+18:06:10 [INFO] z=0.05: A_gw=1.01246, A_matter=1.00000, dL_ratio=1.01246
+18:06:10 [INFO] z=0.10: A_gw=1.01189, A_matter=1.00000, dL_ratio=1.01189
+18:06:10 [INFO] z=0.20: A_gw=1.01089, A_matter=1.00000, dL_ratio=1.01089
+18:06:10 [INFO] z=0.30: A_gw=1.01005, A_matter=1.00000, dL_ratio=1.01005
+18:06:10 [INFO] z=0.50: A_gw=1.00870, A_matter=1.00000, dL_ratio=1.00870
+18:06:10 [INFO] z=1.00: A_gw=1.00652, A_matter=1.00000, dL_ratio=1.00652
+18:06:10 [INFO] z=2.00: A_gw=1.00434, A_matter=1.00000, dL_ratio=1.00434
+18:06:10 [INFO] Mean dL ratio deviation: 0.01055
+18:06:10 [INFO] Combined SNR (107 events): 0.2675
+18:06:10 [INFO] Max single-event SNR: 0.0657 (event unknown at z=0.062)
+18:06:10 [INFO] === Scenario: S5_inverse_coupling ===
+18:06:10 [INFO] GW and matter have inverse conformal factors (strong bi-metric coupling)
+18:06:10 [INFO] z=0.00: A_gw=1.01308, A_matter=0.98708, dL_ratio=1.02634
+18:06:10 [INFO] z=0.01: A_gw=1.01322, A_matter=0.98696, dL_ratio=1.02661
+18:06:10 [INFO] z=0.05: A_gw=1.01374, A_matter=0.98644, dL_ratio=1.02768
+18:06:10 [INFO] z=0.10: A_gw=1.01440, A_matter=0.98580, dL_ratio=1.02901
+18:06:10 [INFO] z=0.20: A_gw=1.01572, A_matter=0.98452, dL_ratio=1.03169
+18:06:10 [INFO] z=0.30: A_gw=1.01704, A_matter=0.98324, dL_ratio=1.03438
+18:06:10 [INFO] z=0.50: A_gw=1.01969, A_matter=0.98069, dL_ratio=1.03977
+18:06:10 [INFO] z=1.00: A_gw=1.02634, A_matter=0.97434, dL_ratio=1.05338
+18:06:10 [INFO] z=2.00: A_gw=1.03977, A_matter=0.96175, dL_ratio=1.08112
+18:06:10 [INFO] Mean dL ratio deviation: 0.03333
+18:06:10 [INFO] Combined SNR (107 events): 0.8456
+18:06:10 [INFO] Max single-event SNR: 0.1535 (event unknown at z=0.078)
+18:06:10 [INFO] === Overall Summary ===
+18:06:10 [INFO] Highest combined SNR: S2_C0_GWonly with SNR=4.6334
+18:06:10 [SUCCESS] 
+[STEP 09g] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09g_bimetric_distance_probe.json
+dL_ratio=1.03169
+2026-06-16 18:06:10 [INFO] z=0.30: A_gw=1.01704, A_matter=0.98324, dL_ratio=1.03438
+2026-06-16 18:06:10 [INFO] z=0.50: A_gw=1.01969, A_matter=0.98069, dL_ratio=1.03977
+2026-06-16 18:06:10 [INFO] z=1.00: A_gw=1.02634, A_matter=0.97434, dL_ratio=1.05338
+2026-06-16 18:06:10 [INFO] z=2.00: A_gw=1.03977, A_matter=0.96175, dL_ratio=1.08112
+2026-06-16 18:06:10 [INFO] Mean dL ratio deviation: 0.03333
+2026-06-16 18:06:10 [INFO] Combined SNR (107 events): 0.8456
+2026-06-16 18:06:10 [INFO] Max single-event SNR: 0.1535 (event unknown at z=0.078)
+2026-06-16 18:06:10 [INFO] === Overall Summary ===
+2026-06-16 18:06:10 [INFO] Highest combined SNR: S2_C0_GWonly with SNR=4.6334
+2026-06-16 18:06:10 [SUCCESS] 
+[STEP 09g] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09g_bimetric_distance_probe.json
+2026-09-23 20:59:56 [PROCESS] [STEP 09g] Bi-metric distance probe...
+2026-09-23 20:59:56 [INFO] Using 107 events with known redshift
+2026-09-23 20:59:56 [INFO] === Scenario: S1_GWonly ===
+2026-09-23 20:59:56 [INFO] Corpus-convention TEP-LVK: GW metric has A(z)=exp(-0.013*z), matter metric is unmodified
+2026-09-23 20:59:56 [INFO] z=0.00: A_gw=1.00000, A_matter=1.00000, dL_ratio=1.00000
+2026-09-23 20:59:56 [INFO] z=0.01: A_gw=0.99987, A_matter=1.00000, dL_ratio=0.99987
+2026-09-23 20:59:56 [INFO] z=0.05: A_gw=0.99935, A_matter=1.00000, dL_ratio=0.99935
+2026-09-23 20:59:56 [INFO] z=0.10: A_gw=0.99870, A_matter=1.00000, dL_ratio=0.99870
+2026-09-23 20:59:56 [INFO] z=0.20: A_gw=0.99740, A_matter=1.00000, dL_ratio=0.99740
+2026-09-23 20:59:56 [INFO] z=0.30: A_gw=0.99611, A_matter=1.00000, dL_ratio=0.99611
+2026-09-23 20:59:56 [INFO] z=0.50: A_gw=0.99352, A_matter=1.00000, dL_ratio=0.99352
+2026-09-23 20:59:56 [INFO] z=1.00: A_gw=0.98708, A_matter=1.00000, dL_ratio=0.98708
+2026-09-23 20:59:56 [INFO] z=2.00: A_gw=0.97434, A_matter=1.00000, dL_ratio=0.97434
+2026-09-23 20:59:56 [INFO] Mean dL ratio deviation: 0.00338
+2026-09-23 20:59:56 [INFO] Combined SNR (107 events): 0.0858
+2026-09-23 20:59:56 [INFO] Max single-event SNR: 0.0231 (event unknown at z=0.680)
+2026-09-23 20:59:56 [INFO] === Scenario: S2_C0_GWonly ===
+2026-09-23 20:59:56 [INFO] TEP-C0 style: GW metric has A(z)=A_0/(1+z), matter metric is unmodified
+2026-09-23 20:59:56 [INFO] z=0.00: A_gw=1.00000, A_matter=1.00000, dL_ratio=1.00000
+2026-09-23 20:59:56 [INFO] z=0.01: A_gw=0.99010, A_matter=1.00000, dL_ratio=0.99010
+2026-09-23 20:59:56 [INFO] z=0.05: A_gw=0.95238, A_matter=1.00000, dL_ratio=0.95238
+2026-09-23 20:59:56 [INFO] z=0.10: A_gw=0.90909, A_matter=1.00000, dL_ratio=0.90909
+2026-09-23 20:59:56 [INFO] z=0.20: A_gw=0.83333, A_matter=1.00000, dL_ratio=0.83333
+2026-09-23 20:59:56 [INFO] z=0.30: A_gw=0.76923, A_matter=1.00000, dL_ratio=0.76923
+2026-09-23 20:59:56 [INFO] z=0.50: A_gw=0.66667, A_matter=1.00000, dL_ratio=0.66667
+2026-09-23 20:59:56 [INFO] z=1.00: A_gw=0.50000, A_matter=1.00000, dL_ratio=0.50000
+2026-09-23 20:59:56 [INFO] z=2.00: A_gw=0.33333, A_matter=1.00000, dL_ratio=0.33333
+2026-09-23 20:59:56 [INFO] Mean dL ratio deviation: 0.19314
+2026-09-23 20:59:56 [INFO] Combined SNR (107 events): 4.8994
+2026-09-23 20:59:56 [INFO] Max single-event SNR: 1.0625 (event unknown at z=0.680)
+2026-09-23 20:59:56 [INFO] === Scenario: S3_opposite_sign ===
+2026-09-23 20:59:56 [INFO] GW and matter have opposite-sign conformal factors (maximal bi-metric)
+2026-09-23 20:59:56 [INFO] z=0.00: A_gw=1.00000, A_matter=1.00000, dL_ratio=1.00000
+2026-09-23 20:59:56 [INFO] z=0.01: A_gw=0.99987, A_matter=1.00013, dL_ratio=0.99974
+2026-09-23 20:59:56 [INFO] z=0.05: A_gw=0.99935, A_matter=1.00065, dL_ratio=0.99870
+2026-09-23 20:59:56 [INFO] z=0.10: A_gw=0.99870, A_matter=1.00130, dL_ratio=0.99740
+2026-09-23 20:59:56 [INFO] z=0.20: A_gw=0.99740, A_matter=1.00260, dL_ratio=0.99481
+2026-09-23 20:59:56 [INFO] z=0.30: A_gw=0.99611, A_matter=1.00391, dL_ratio=0.99223
+2026-09-23 20:59:56 [INFO] z=0.50: A_gw=0.99352, A_matter=1.00652, dL_ratio=0.98708
+2026-09-23 20:59:56 [INFO] z=1.00: A_gw=0.98708, A_matter=1.01308, dL_ratio=0.97434
+2026-09-23 20:59:56 [INFO] z=2.00: A_gw=0.97434, A_matter=1.02634, dL_ratio=0.94933
+2026-09-23 20:59:56 [INFO] Mean dL ratio deviation: 0.00675
+2026-09-23 20:59:56 [INFO] Combined SNR (107 events): 0.1711
+2026-09-23 20:59:56 [INFO] Max single-event SNR: 0.0460 (event unknown at z=0.680)
+2026-09-23 20:59:56 [INFO] === Scenario: S4_alt_decreasing_GWonly ===
+2026-09-23 20:59:56 [INFO] Alternative decreasing A(z)=exp(0.013/(1+z)) for GW, matter unmodified
+2026-09-23 20:59:56 [INFO] z=0.00: A_gw=0.98708, A_matter=1.00000, dL_ratio=0.98708
+2026-09-23 20:59:56 [INFO] z=0.01: A_gw=0.98721, A_matter=1.00000, dL_ratio=0.98721
+2026-09-23 20:59:56 [INFO] z=0.05: A_gw=0.98770, A_matter=1.00000, dL_ratio=0.98770
+2026-09-23 20:59:56 [INFO] z=0.10: A_gw=0.98825, A_matter=1.00000, dL_ratio=0.98825
+2026-09-23 20:59:56 [INFO] z=0.20: A_gw=0.98923, A_matter=1.00000, dL_ratio=0.98923
+2026-09-23 20:59:56 [INFO] z=0.30: A_gw=0.99005, A_matter=1.00000, dL_ratio=0.99005
+2026-09-23 20:59:56 [INFO] z=0.50: A_gw=0.99137, A_matter=1.00000, dL_ratio=0.99137
+2026-09-23 20:59:56 [INFO] z=1.00: A_gw=0.99352, A_matter=1.00000, dL_ratio=0.99352
+2026-09-23 20:59:56 [INFO] z=2.00: A_gw=0.99568, A_matter=1.00000, dL_ratio=0.99568
+2026-09-23 20:59:56 [INFO] Mean dL ratio deviation: 0.01043
+2026-09-23 20:59:56 [INFO] Combined SNR (107 events): 0.2647
+2026-09-23 20:59:56 [INFO] Max single-event SNR: 0.0649 (event unknown at z=0.062)
+2026-09-23 20:59:56 [INFO] === Scenario: S5_inverse_coupling ===
+2026-09-23 20:59:56 [INFO] GW and matter have inverse conformal factors (strong bi-metric coupling)
+2026-09-23 20:59:56 [INFO] z=0.00: A_gw=1.00000, A_matter=1.00000, dL_ratio=1.00000
+2026-09-23 20:59:56 [INFO] z=0.01: A_gw=0.99987, A_matter=1.00013, dL_ratio=0.99974
+2026-09-23 20:59:56 [INFO] z=0.05: A_gw=0.99935, A_matter=1.00065, dL_ratio=0.99870
+2026-09-23 20:59:56 [INFO] z=0.10: A_gw=0.99870, A_matter=1.00130, dL_ratio=0.99740
+2026-09-23 20:59:56 [INFO] z=0.20: A_gw=0.99740, A_matter=1.00260, dL_ratio=0.99481
+2026-09-23 20:59:56 [INFO] z=0.30: A_gw=0.99611, A_matter=1.00391, dL_ratio=0.99223
+2026-09-23 20:59:56 [INFO] z=0.50: A_gw=0.99352, A_matter=1.00652, dL_ratio=0.98708
+2026-09-23 20:59:56 [INFO] z=1.00: A_gw=0.98708, A_matter=1.01308, dL_ratio=0.97434
+2026-09-23 20:59:56 [INFO] z=2.00: A_gw=0.97434, A_matter=1.02634, dL_ratio=0.94933
+2026-09-23 20:59:56 [INFO] Mean dL ratio deviation: 0.00675
+2026-09-23 20:59:56 [INFO] Combined SNR (107 events): 0.1711
+2026-09-23 20:59:56 [INFO] Max single-event SNR: 0.0460 (event unknown at z=0.680)
+2026-09-23 20:59:56 [INFO] === Overall Summary ===
+2026-09-23 20:59:56 [INFO] Highest combined SNR: S2_C0_GWonly with SNR=4.8994
+2026-09-23 20:59:56 [SUCCESS] 
+[STEP 09g] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09g_bimetric_distance_probe.json

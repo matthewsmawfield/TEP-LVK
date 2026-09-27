@@ -1,0 +1,97 @@
+{
+  "step": "09f",
+  "title": "TEP-C0 Consistent Model Test",
+  "timestamp_utc": "2026-09-27T04:13:35Z",
+  "n_events": 51,
+  "A_0": 1.0,
+  "fit_results": {
+    "lcdm": {
+      "H0_best": 60.0,
+      "chi2_min": 74.27204047128023,
+      "n_events": 51
+    },
+    "c0_endpoint": {
+      "H0_best": 50.0,
+      "chi2_min": 69.21004328926696,
+      "n_events": 51
+    },
+    "c0_jordan": {
+      "H0_best": 40.0,
+      "chi2_min": 411.5864172656569,
+      "n_events": 51
+    },
+    "alternative": {
+      "H0_best": 59.0,
+      "chi2_min": 74.3510659662999,
+      "n_events": 51
+    }
+  },
+  "distance_comparison": [
+    {
+      "z": 0.01,
+      "dL_lcdm": 43.153381449934805,
+      "dL_c0_endpoint": 42.7261202474602,
+      "dL_c0_jordan": 4.2939581721308104e-05,
+      "dL_alternative": 42.60150121037689,
+      "frac_dev_c0_endpoint": -0.00990099009900991,
+      "frac_dev_c0_jordan": -0.9999990049544143,
+      "frac_dev_alternative": -0.012788806369628092
+    },
+    {
+      "z": 0.05,
+      "dL_lcdm": 222.16432514264687,
+      "dL_c0_endpoint": 211.5850715644256,
+      "dL_c0_jordan": 0.0002168533357312936,
+      "dL_alternative": 219.43067671733104,
+      "frac_dev_c0_endpoint": -0.04761904761904767,
+      "frac_dev_c0_jordan": -0.9999990239056806,
+      "frac_dev_alternative": -0.012304623721925756
+    },
+    {
+      "z": 0.1,
+      "dL_lcdm": 459.78555917536613,
+      "dL_c0_endpoint": 417.9868719776056,
+      "dL_c0_jordan": 0.00043871345083051466,
+      "dL_alternative": 454.38371271405856,
+      "frac_dev_c0_endpoint": -0.09090909090909094,
+      "frac_dev_c0_jordan": -0.9999990458302962,
+      "frac_dev_alternative": -0.011748621402977277
+    },
+    {
+      "z": 0.2,
+      "dL_lcdm": 977.9063695525113,
+      "dL_c0_endpoint": 814.9219746270927,
+      "dL_c0_jordan": 0.0008950112934570719,
+      "dL_alternative": 967.3695613110921,
+      "frac_dev_c0_endpoint": -0.16666666666666663,
+      "frac_dev_c0_jordan": -0.9999990847679069,
+      "frac_dev_alternative": -0.010774864107123916
+    },
+    {
+      "z": 0.3,
+      "dL_lcdm": 1547.6749852279215,
+      "dL_c0_endpoint": 1190.5192194060933,
+      "dL_c0_jordan": 0.0013643301900268389,
+      "dL_alternative": 1532.27536182265,
+      "frac_dev_c0_endpoint": -0.23076923076923095,
+      "frac_dev_c0_jordan": -0.9999991184646627,
+      "frac_dev_alternative": -0.009950166250831893
+    },
+    {
+      "z": 0.5,
+      "dL_lcdm": 2818.360347151645,
+      "dL_c0_endpoint": 1878.9068981010964,
+      "dL_c0_jordan": 0.0023267036088378762,
+      "dL_alternative": 2794.0400974515883,
+      "frac_dev_c0_endpoint": -0.33333333333333337,
+      "frac_dev_c0_jordan": -0.9999991744477915,
+      "frac_dev_alternative": -0.008629219370275276
+    }
+  ],
+  "conclusions": {
+    "c0_endpoint": "A(z)=1/(1+z) with endpoint rescaling produces distances that are ~33% below \u039bCDM at z=0.5. The fit gives chi2=69.21 vs \u039bCDM 74.27 on the same 51-event independent sample (\u0394\u03c7\u00b2 = \u03c7\u00b2_\u039bCDM \u2212 \u03c7\u00b2_TEP = +5.06), with best-fit H0=50.0 vs 60.0 km/s/Mpc: the canonical map is mildly preferred, not ruled out.",
+    "c0_jordan": "The Jordan-frame formalism with A(z)=1/(1+z) is mathematically singular (alpha_A\u21921). Regularized it yields chi2=411.59 and is ruled out relative to the endpoint map.",
+    "alternative": "A(z)=exp(beta*phi0/(1+z)) is a well-behaved decreasing function that stays within 1.3% of \u039bCDM for z<0.5 (chi2=74.35, \u0394\u03c7\u00b2=-0.08): statistically indistinguishable from \u039bCDM.",
+    "key_insight": "The canonical siren map \u039e = d_L^GW/d_L^EM = 1/(1+z) \u2014 the step_11 derivation evaluated as a distance-level endpoint rescaling \u2014 mildly improves the fit on the independent host-associated sample (\u0394\u03c7\u00b2 = +5.06, same dof). The comparison is conditioned on \u039bCDM-referenced distance posteriors and dark-siren host-marginalized redshifts; the fully self-consistent test requires the mass and selection mappings of the canonical contract (step_09l)."
+  }
+}

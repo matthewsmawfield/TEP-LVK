@@ -1,0 +1,52 @@
+{
+  "step": "step_09k_density_scaling_index",
+  "derivation": {
+    "effective_potential": "V_eff(phi) = lambda phi^4/4 + (A(phi)-1) rho_m",
+    "minimum_condition": "lambda phi^3 = -beta_A A(phi) rho_m",
+    "leading_scaling": "phi_min \u221d rho_m^{1/3} \u221d (1+z) => n = 1",
+    "correction": "A(phi)^{1/3} = e^{beta_A phi/3} gives O(phi/3) departure"
+  },
+  "lambda_quartic_implied": 2.342e-118,
+  "phi_0_target": 0.013,
+  "fitted_deviation_index_n": 0.9817,
+  "fitted_amplitude_phi_fit": 0.01323,
+  "fit_chi2": 1.777e-09,
+  "z_range": [
+    0.0,
+    3.0
+  ],
+  "tracking_diagnostics": [
+    {
+      "z": 0.0,
+      "phi_min": 0.013,
+      "m_phi_sq_over_H_sq": 8.6
+    },
+    {
+      "z": 0.5,
+      "phi_min": 0.019458,
+      "m_phi_sq_over_H_sq": 11.05
+    },
+    {
+      "z": 1.0,
+      "phi_min": 0.025889,
+      "m_phi_sq_over_H_sq": 10.69
+    },
+    {
+      "z": 2.0,
+      "phi_min": 0.038668,
+      "m_phi_sq_over_H_sq": 8.35
+    },
+    {
+      "z": 3.0,
+      "phi_min": 0.05134,
+      "m_phi_sq_over_H_sq": 6.52
+    }
+  ],
+  "min_m_phi_over_H": 2.55,
+  "joint_fit_consistency": {
+    "n_joint": 1.49,
+    "n_joint_err": 0.86,
+    "within_1sigma": true
+  },
+  "interpretation": "Minimum-tracking of the quartic effective potential gives n = 0.982 (exact leading value 1; correction from the A(phi)^{1/3} factor). The tracking is adiabatic: m_phi/H >= 2.6 over z <= 3. The joint-fit posterior n = 1.49 +/- 0.86 is consistent with the derived index."
+}

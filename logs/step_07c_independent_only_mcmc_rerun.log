@@ -1,0 +1,15 @@
+04:20:16 [PROCESS] [STEP 07c] Independent-only joint MCMC...
+04:20:16 [INFO] Total events with redshift: 107
+04:20:16 [INFO] Independent-only events: 51
+04:20:16 [INFO] dL LUT built for 2395 unique redshifts
+04:20:17 [INFO] Running MCMC: 64 walkers x 3000 steps...
+04:24:34 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 40;
+tau: [67.37949653 72.18246069 75.55795006 76.37907801]
+04:24:34 [INFO] Independent-only MCMC complete
+04:24:34 [INFO] H0_LCDM=59.80, H0_TEP_fixed=60.80, H0_joint=56.21
+04:24:34 [INFO] Posterior gamma: -3.845 +/- 6.399 (68% CI: [-10.795, 1.814])
+04:24:34 [INFO] P(gamma > 0) = 0.278, P(0.5 < gamma < 1.5) = 0.056
+04:24:34 [INFO] Δchi2_fixed=-0.129, Δchi2_joint=+0.779
+04:24:34 [SUCCESS] 
+[STEP 07c] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07c_independent_only_mcmc.json

@@ -2,8 +2,8 @@
   "step": "00",
   "title": "Download Combined GWTC Catalogs",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-06-04T23:07:20Z",
-  "note": "Combined GWTC data available with 189 unique events having d_L measurements across 4 catalogs.",
+  "timestamp_utc": "2026-06-16T01:12:59Z",
+  "note": "Combined GWTC data available with 278 unique events having d_L measurements across 7 catalogs.",
   "data_sources": {
     "gwosc": "https://gwosc.org/",
     "gwtc1_api": "https://gwosc.org/eventapi/json/GWTC-1-confident/",
@@ -30,24 +30,42 @@
       "events_with_redshift": 35,
       "events_with_snr": 35
     },
+    "GWTC-4.0": {
+      "total_events": 129,
+      "events_with_dl": 86,
+      "events_with_redshift": 86,
+      "events_with_snr": 129
+    },
+    "GWTC-4.1": {
+      "total_events": 140,
+      "events_with_dl": 88,
+      "events_with_redshift": 88,
+      "events_with_snr": 140
+    },
     "GWTC-5.0": {
       "total_events": 161,
       "events_with_dl": 104,
       "events_with_redshift": 104,
       "events_with_snr": 161
+    },
+    "O4_Discovery_Papers": {
+      "total_events": 8,
+      "events_with_dl": 8,
+      "events_with_redshift": 6,
+      "events_with_snr": 5
     }
   },
   "combined_stats": {
-    "total_unique_events": 246,
-    "events_with_dl": 189,
-    "events_with_redshift": 189,
-    "events_with_snr": 246
+    "total_unique_events": 387,
+    "events_with_dl": 278,
+    "events_with_redshift": 276,
+    "events_with_snr": 384
   },
   "files_downloaded": [
     {
       "file": "data/raw/gwtc_combined/gwtc_combined_catalog.json",
-      "sha256": "3c35024a89095f8c97f522d8db48f6e331602878b17a5082bb62942af0d1b3a6",
-      "size_bytes": 177687
+      "sha256": "3855008ccc68dea30ffc6ba6cf7f5242fba776ab7574b6600196d18dfc791f15",
+      "size_bytes": 278951
     }
   ]
 }

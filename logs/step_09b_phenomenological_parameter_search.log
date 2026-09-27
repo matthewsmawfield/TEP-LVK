@@ -1,0 +1,52 @@
+01:08:09 [PROCESS] [STEP 09b] Broader phenomenological parameter search...
+01:08:09 [INFO] === INDEPENDENT sample: 53 events ===
+01:08:09 [INFO] dL LUT built for 2495 unique redshifts
+01:08:09 [INFO] Testing lab-locked parameters...
+01:08:10 [INFO] Lab-locked: H0=62.0, chi2=76.549
+01:08:12 [INFO] LCDM: H0=61.0, chi2=76.434
+01:08:12 [INFO] Running coarse 3D grid search...
+ H0=61.0, chi2=76.434
+2026-06-15 01:08:12 [INFO] Running coarse 3D grid search...
+2026-09-23 20:41:14 [PROCESS] [STEP 09b] Broader phenomenological parameter search...
+2026-09-23 20:41:14 [INFO] === INDEPENDENT sample: 51 events ===
+2026-09-23 20:41:14 [INFO] dL LUT built for 2395 unique redshifts
+2026-09-23 20:41:14 [INFO] Testing lab-locked parameters...
+2026-09-23 20:41:15 [INFO] Lab-locked: H0=59.5, chi2=74.143
+2026-09-23 20:41:15 [INFO] LCDM: H0=60.0, chi2=74.272
+2026-09-23 20:41:15 [INFO] Running coarse 3D grid search...
+2026-09-23 20:46:43 [INFO] Grid search complete: 2197 points
+2026-09-23 20:46:43 [INFO] Best: H0=51.5, phi0=-0.0600, n=3.000, beta=3.000
+2026-09-23 20:46:43 [INFO] Best chi2: 68.951
+2026-09-23 20:46:43 [INFO] Delta chi2 vs LCDM: 5.321
+2026-09-23 20:46:43 [INFO] Delta chi2 vs lab-locked: 5.191
+2026-09-23 20:46:43 [INFO] Best-fit gamma = beta*phi0 = -0.180000
+2026-09-23 20:46:43 [INFO] Fine grid around best point...
+2026-09-23 20:50:04 [INFO] Fine best: H0=48.5, phi0=-0.0700, n=3.300, beta=3.400
+2026-09-23 20:50:04 [INFO] Fine best chi2: 68.354
+2026-09-23 20:50:04 [INFO] === INDEPENDENT SUMMARY ===
+2026-09-23 20:50:04 [INFO] LCDM: chi2=74.272
+2026-09-23 20:50:04 [INFO] Lab-locked TEP: chi2=74.143 (Δ=+0.129)
+2026-09-23 20:50:04 [INFO] Best TEP: chi2=68.354 (Δ=+5.918)
+2026-09-23 20:50:04 [INFO] Result: Lab-locked TEP slightly better than LCDM, but not significant
+2026-09-23 20:50:04 [INFO] === FULL sample: 107 events ===
+2026-09-23 20:50:04 [INFO] dL LUT built for 2434 unique redshifts
+2026-09-23 20:50:04 [INFO] Testing lab-locked parameters...
+2026-09-23 20:50:04 [INFO] Lab-locked: H0=64.5, chi2=76.288
+2026-09-23 20:50:04 [INFO] LCDM: H0=64.5, chi2=76.446
+2026-09-23 20:50:04 [INFO] Running coarse 3D grid search...
+2026-09-23 20:55:36 [INFO] Grid search complete: 2197 points
+2026-09-23 20:55:36 [INFO] Best: H0=59.0, phi0=-0.0600, n=1.750, beta=3.000
+2026-09-23 20:55:36 [INFO] Best chi2: 74.243
+2026-09-23 20:55:36 [INFO] Delta chi2 vs LCDM: 2.203
+2026-09-23 20:55:36 [INFO] Delta chi2 vs lab-locked: 2.045
+2026-09-23 20:55:36 [INFO] Best-fit gamma = beta*phi0 = -0.180000
+2026-09-23 20:55:36 [INFO] Fine grid around best point...
+2026-09-23 20:59:02 [INFO] Fine best: H0=59.0, phi0=-0.0700, n=1.350, beta=3.500
+2026-09-23 20:59:02 [INFO] Fine best chi2: 74.171
+2026-09-23 20:59:02 [INFO] === FULL SUMMARY ===
+2026-09-23 20:59:02 [INFO] LCDM: chi2=76.446
+2026-09-23 20:59:02 [INFO] Lab-locked TEP: chi2=76.288 (Δ=+0.158)
+2026-09-23 20:59:02 [INFO] Best TEP: chi2=74.171 (Δ=+2.276)
+2026-09-23 20:59:02 [INFO] Result: Lab-locked TEP slightly better than LCDM, but not significant
+2026-09-23 20:59:02 [SUCCESS] 
+[STEP 09b] Complete.

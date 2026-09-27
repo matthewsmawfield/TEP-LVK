@@ -1,0 +1,13 @@
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/steps/step_04b_metric_direction_audit.py:7: SyntaxWarning: invalid escape sequence '\L'
+  d_L^{GW}(z) = A(z) d_L^{\Lambda CDM}(z)
+19:26:19 [PROCESS] [STEP 04b] Metric direction audit...
+19:28:56 [INFO] Events: 107
+19:28:56 [INFO] LCDM     H0=64.60, chi2=76.443
+19:28:56 [INFO] V1 (A*LCDM)   H0=64.40, chi2=76.288, shift=down
+19:28:56 [INFO] V2 (LCDM/A)   H0=64.80, chi2=76.604, shift=up
+19:28:56 [INFO] V3 (obs/A)    H0=64.60, chi2=76.156, shift=down
+19:28:56 [INFO] V4 (obs*A)    H0=64.60, chi2=76.731, shift=down
+19:28:56 [INFO] Best variant: v3 (chi2=76.156)
+19:28:56 [INFO] Manuscript convention (V1) agrees with predicted sign: True
+19:28:56 [SUCCESS] 
+[STEP 04b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04b_metric_direction_audit.json

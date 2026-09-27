@@ -1,0 +1,91 @@
+{
+  "step": "07d",
+  "title": "Fallback-Only Control MCMC",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-09-23T19:39:31Z",
+  "sample": {
+    "events_total": 107,
+    "events_fallback": 56,
+    "note": "GWOSC fallback redshifts are circular (derived from d_L under fiducial LCDM)."
+  },
+  "lcdm_fit": {
+    "best_fit_h0": 67.4,
+    "chi2_min": 0.2522805896617917
+  },
+  "tep_lab_fixed_fit": {
+    "best_fit_h0": 67.2,
+    "chi2_min": 0.2480848490790084,
+    "fixed_parameters": {
+      "phi_0": 0.013,
+      "n": 1.0,
+      "beta": -1.0
+    }
+  },
+  "tep_joint_fit": {
+    "best_fit_h0": 67.91439694105695,
+    "best_fit_phi0": -0.0009225479850660057,
+    "best_fit_n": 1.4109055186750479,
+    "best_fit_beta": -0.055505410629816135,
+    "chi2_min": 0.27416767756944543,
+    "posterior_statistics": {
+      "H0_mean": 67.91439694105695,
+      "H0_std": 4.201775387162267,
+      "H0_ci_68": [
+        63.905344841317266,
+        71.94792002098599
+      ],
+      "H0_ci_95": [
+        60.131190605465946,
+        76.8377161768638
+      ],
+      "phi0_mean": -0.0009225479850660057,
+      "phi0_std": 0.027312575069294017,
+      "phi0_ci_68": [
+        -0.03223881722581273,
+        0.03070736397277567
+      ],
+      "phi0_ci_95": [
+        -0.04692425417531056,
+        0.04686848861492598
+      ],
+      "n_mean": 1.4109055186750479,
+      "n_std": 0.8386300463692518,
+      "n_ci_68": [
+        0.4487728993028066,
+        2.396985966464318
+      ],
+      "n_ci_95": [
+        0.06576250308674031,
+        2.8989137719796956
+      ],
+      "beta_mean": -0.055505410629816135,
+      "beta_std": 2.7464693212941693,
+      "beta_ci_68": [
+        -3.2316881080754793,
+        3.1237295308641757
+      ],
+      "beta_ci_95": [
+        -4.702337405664686,
+        4.69312866005314
+      ],
+      "gamma_mean": 0.1206905880678621,
+      "gamma_std": 5.530005674496747,
+      "gamma_ci_68": [
+        -4.774086037053709,
+        5.116071022712687
+      ],
+      "gamma_positive_fraction": 0.507265625
+    },
+    "flat_samples_file": "step_07d_joint_posterior_samples.npy"
+  },
+  "model_comparison": {
+    "delta_chi2_lab_fixed": 0.0041957405827832694,
+    "delta_chi2_joint": -0.021887087907653757
+  },
+  "mcmc_diagnostics": {
+    "autocorr_time": null,
+    "converged": false,
+    "n_samples": 12800
+  },
+  "note": "Fallback-only control. If TEP is physical, the independent-only sample should show a stronger signal than this fallback control, because circular redshifts suppress the metric-sector divergence by construction."
+}

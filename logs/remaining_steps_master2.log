@@ -1,0 +1,266 @@
+=== Step 07c: Independent-Only MCMC ===
+00:16:48 [PROCESS] [STEP 07c] Independent-only joint MCMC...
+00:16:48 [INFO] Total events with redshift: 83
+00:16:48 [INFO] Independent-only events: 53
+00:16:48 [INFO] dL LUT built for 2495 unique redshifts
+00:16:49 [INFO] Running MCMC: 64 walkers x 3000 steps...
+00:21:28 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 40;
+tau: [71.88759628 69.67388261 72.16526151 74.46818561]
+00:21:28 [INFO] Independent-only MCMC complete
+00:21:28 [INFO] H0_LCDM=60.80, H0_TEP_fixed=61.80, H0_joint=58.37
+00:21:28 [INFO] Posterior gamma: -2.792 +/- 6.130 (68% CI: [-9.248, 2.438])
+00:21:28 [INFO] P(gamma > 0) = 0.326, P(0.5 < gamma < 1.5) = 0.070
+00:21:28 [INFO] Δchi2_fixed=-0.114, Δchi2_joint=+0.466
+00:21:28 [SUCCESS] 
+[STEP 07c] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07c_independent_only_mcmc.json
+
+=== Step 07d: Fallback-Only Control ===
+00:21:29 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+00:21:29 [INFO] Total events: 83
+00:21:29 [INFO] Fallback-only events (control): 30
+00:21:29 [INFO] dL LUT built for 22 unique redshifts
+00:21:29 [INFO] Running MCMC: 64 walkers x 3000 steps...
+00:21:32 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 40;
+tau: [64.85590157 72.7300213  68.93732697 60.35485795]
+00:21:32 [INFO] Fallback-only control complete
+00:21:32 [INFO] H0_LCDM=67.00, H0_TEP_fixed=68.20, H0_joint=69.03
+00:21:32 [INFO] Posterior gamma: 0.514 +/- 5.853
+00:21:32 [INFO] P(gamma > 0) = 0.531
+00:21:32 [INFO] Δchi2_fixed=-0.008, Δchi2_joint=-0.115
+00:21:32 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+
+=== Step 08e: Event Jackknife ===
+00:21:32 [PROCESS] [STEP 08e] Event jackknife influence...
+00:21:32 [INFO] dL LUT built for 2495 unique redshifts
+00:21:32 [INFO] Baseline: 53 events, gamma=-56.389428439800064, Z=-1.6051062319752394
+00:21:33 [INFO] Jackknife variants computed: 6
+00:21:33 [INFO] Gamma always positive: False
+00:21:33 [INFO] Sign changes: 6/6
+00:21:33 [SUCCESS] 
+[STEP 08e] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08e_event_jackknife_influence.json
+
+=== All remaining steps completed ===
+
+=== Result summaries ===
+--- step_07c_independent_only_mcmc.json ---
+{
+  "step": "07c",
+  "title": "Independent-Only Joint MCMC",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-06-14T21:21:28Z",
+  "sample": {
+    "events_total": 83,
+    "events_independent": 53,
+    "events_fallback": 30
+  },
+  "lcdm_fit": {
+    "best_fit_h0": 60.8,
+    "chi2_min": 76.4316477944671
+  },
+  "tep_lab_fixed_fit": {
+    "best_fit_h0": 61.8,
+    "chi2_min": 76.54562309924341,
+    "fixed_parameters": {
+      "phi_0": -0.013,
+      "n": 1.0,
+      "beta": -1.0
+    }
+  },
+  "tep_joint_fit": {
+    "best_fit_h0": 58.37307087013487,
+    "best_fit_phi0": -0.02533796286572899,
+    "best_fit_n": 1.6146195055202748,
+    "best_fit_beta": 1.1524212424638978,
+    "chi2_min": 75.96602202737496,
+    "posterior_statistics": {
+      "H0_mean": 58.37307087013487,
+      "H0_std": 7.490517253929958,
+      "H0_ci_68": [
+        50.677041936102306,
+        65.52374585881763
+      ],
+      "H0_ci_95": [
+        44.734800909045006,
+        74.03259198917992
+      ],
+      "phi0_mean": -0.02533796286572899,
+      "phi0_std": 0.01437395406769755,
+      "phi0_ci_68": [
+        -0.042104880303401405,
+        -0.00836587433374061
+      ],
+      "phi0_ci_95": [
+        -0.048692018116039716,
+        -0.0012504663173412878
+      ],
+      "n_mean": 1.6146195055202748,
+      "n_std": 0.877524031498983,
+      "n_ci_68": [
+        0.551643660241202,
+        2.627062578979271
+      ],
+      "n_ci_95": [
+        0.09769907160859853,
+        2.9417502066533214
+      ],
+      "beta_mean": 1.1524212424638978,
+      "beta_std": 2.7554119405603763,
+      "beta_ci_68": [
+        -2.1555679746437466,
+        4.070842663004514
+      ],
+      "beta_ci_95": [
+        -4.5287785394934605,
+        4.859599448567985
+      ],
+      "gamma_mean": -2.7915888636722106,
+      "gamma_std": 6.1299960127143684,
+      "gamma_ci_68": [
+        -9.248224033896289,
+        2.4378511362614836
+      ],
+      "gamma_ci_95": [
+        -14.818996711309952,
+        10.031963252746735
+      ],
+      "gamma_positive_fraction": 0.32578125,
+      "gamma_near_one_fraction": 0.069765625
+    },
+    "flat_samples_file": "step_07c_joint_posterior_samples.npy"
+  },
+  "model_comparison": {
+    "delta_chi2_lab_fixed": -0.1139753047763179,
+    "delta_chi2_joint": 0.4656257670921349
+  },
+  "mcmc_diagnostics": {
+    "autocorr_time": null,
+    "converged": false,
+    "n_samples": 12800
+  },
+  "note": "Primary independent-only joint MCMC. The posterior gamma projection tests whether the freely-fitted conformal amplitude (beta*phi0) is consistent with the locked lab-calibrated value. P(gamma>0) is the posterior probability for a TEP-like sign."
+}
+
+--- step_07d_fallback_only_control.json ---
+{
+  "step": "07d",
+  "title": "Fallback-Only Control MCMC",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-06-14T21:21:32Z",
+  "sample": {
+    "events_total": 83,
+    "events_fallback": 30,
+    "note": "GWOSC fallback redshifts are circular (derived from d_L under fiducial LCDM)."
+  },
+  "lcdm_fit": {
+    "best_fit_h0": 67.0,
+    "chi2_min": 0.17202088527874865
+  },
+  "tep_lab_fixed_fit": {
+    "best_fit_h0": 68.2,
+    "chi2_min": 0.17966682512168883,
+    "fixed_parameters": {
+      "phi_0": -0.013,
+      "n": 1.0,
+      "beta": -1.0
+    }
+  },
+  "tep_joint_fit": {
+    "best_fit_h0": 69.0337084353903,
+    "best_fit_phi0": -0.024085675952332117,
+    "best_fit_n": 1.3962972067923305,
+    "best_fit_beta": -0.18304446807778504,
+    "chi2_min": 0.2866206960899857,
+    "posterior_statistics": {
+      "H0_mean": 69.0337084353903,
+      "H0_std": 8.760265676060802,
+      "H0_ci_68": [
+        60.6509319308567,
+        77.45304633811966
+      ],
+      "H0_ci_95": [
+        53.121779863078025,
+        87.96712602281127
+      ],
+      "phi0_mean": -0.024085675952332117,
+      "phi0_std": 0.014270561402060657,
+      "phi0_ci_68": [
+        -0.04106416200441185,
+        -0.007718188247070413
+      ],
+      "phi0_ci_95": [
+        -0.048688317438165096,
+        -0.0012390767919710879
+      ],
+      "n_mean": 1.3962972067923305,
+      "n_std": 0.836893226591682,
+      "n_ci_68": [
+        0.4501100243990156,
+        2.3918061088179323
+      ],
+      "n_ci_95": [
+        0.07022764855146549,
+        2.896062929271169
+      ],
+      "beta_mean": -0.18304446807778504,
+      "beta_std": 2.7895282018664824,
+      "beta_ci_68": [
+        -3.399623469483363,
+        3.079755210463658
+      ],
+      "beta_ci_95": [
+        -4.758817104706803,
+        4.664969590393282
+      ],
+      "gamma_mean": 0.5142356415461995,
+      "gamma_std": 5.853108090801922,
+      "gamma_ci_68": [
+        -4.738680668852884,
+        5.948728565158571
+      ],
+      "gamma_positive_fraction": 0.531171875
+    },
+    "flat_samples_file": "step_07d_joint_posterior_samples.npy"
+  },
+  "model_comparison": {
+    "delta_chi2_lab_fixed": -0.00764593984294018,
+    "delta_chi2_joint": -0.11459981081123705
+  },
+  "mcmc_diagnostics": {
+    "autocorr_time": null,
+    "converged": false,
+    "n_samples": 12800
+  },
+  "note": "Fallback-only control. If TEP is physical, the independent-only sample should show a stronger signal than this fallback control, because circular redshifts suppress the metric-sector divergence by construction."
+}
+
+--- step_08e_event_jackknife_influence.json ---
+{
+  "step": "08e",
+  "title": "Event Jackknife Influence",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-06-14T21:21:33Z",
+  "baseline": {
+    "n_events": 53,
+    "H0_lcdm": 64.0,
+    "H0_tep_fixed": 65.0,
+    "chi2_lcdm": 73.98584003171166,
+    "chi2_tep_fixed": 74.07249586685899,
+    "delta_chi2": -0.08665583514732589,
+    "gamma_hat": -56.389428439800064,
+    "sigma_gamma": 35.131275000039956,
+    "Z_gamma": -1.6051062319752394,
+    "mean_z": 0.18913650943396224,
+    "max_z": 0.474456
+  },
+  "stability": {
+    "gamma_always_positive": false,
+    "sign_changes": 6,
+    "n_tests": 6,
+    "assessment": "Signal is fragile \u2014 driven by subset of events"
+  },
+  "note": "A discovery-candidate signal must survive leave-one-out removal, exclusion of the brightest/loudest event, and restriction to well-measured or intermediate-redshift subsamples."
+}
+
