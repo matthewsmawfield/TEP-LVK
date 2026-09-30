@@ -1,6 +1,6 @@
-v0.1 (Maputo) — 13 September 2026 — Initial release of TEP-LVK manuscript
+v0.1 (Maputo) — 30 September 2026 — Initial release of TEP-LVK manuscript
 
+- Canonical distance map Ξ(z) = d_L^GW/d_L^matter = 1/(1+z) registered and evaluated on the independent 51-event sample (Δχ² = +5.1 vs ΛCDM at equal d.o.f.); numerical likelihood results retained as historical-exponential-template diagnostics
 - 12-step gravitational-wave cosmology pipeline: bi-metric propagation via GWTC-5.0
-- Headline: TEP conformal scaling reconciles H_0 tension using locked 2025 equations
+- Headline: weak model-comparison diagnostic; current public dark-siren sample does not establish a detection or Hubble-tension resolution
 - Robustness: out-of-sample lock, precision filtering, GLADE+ cross-match, chronological audit
-

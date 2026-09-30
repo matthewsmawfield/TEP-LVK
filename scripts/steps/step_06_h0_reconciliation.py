@@ -144,7 +144,7 @@ def main():
 
     # --- TEP model fit with LAB-FIXED parameters ---
     # phi_0 = 0.013, n = 1.0: the retired Naivasha lab-sector benchmark
-    # (historical Paper 21 convention; see issue 22-3 and step_04 note)
+    # (see issue 22-3 and step_04 note)
     BETA_LAB = tep_const.BETA_A
     PHI_0_LAB = 0.013
     N_LAB = 1.0
