@@ -20,6 +20,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts.utils import error_budget as eb
 from core import cosmology as tep_cosmo
 
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
@@ -72,29 +73,32 @@ def fit_lcdm_and_tep(events):
     for evt in events:
         dl_obs = evt["d_L_GR_Mpc"]
         frac_unc = evt.get("d_L_frac_uncertainty", 0.15)
-        evt["sigma_dl"] = frac_unc * dl_obs
+        evt["sigma_dl"] = frac_unc * dl_obs  # legacy reference value only
 
     def _event_chi2(evt, dl_model_func):
         dl_obs = evt["d_L_GR_Mpc"]
-        sigma = evt["sigma_dl"]
         z_post = evt.get("redshift_posterior")
         if z_post:
             log_terms = []
+            wsum = 0.0
             for sample in z_post:
                 z = sample["redshift"]
                 w = sample["weight"]
                 if w <= 0:
                     continue
                 dl_model = dl_model_func(z)
-                chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                sigma = eb.event_sigmas(evt, z, dl_model)
+                chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2 - np.log(sigma)
+                wsum += w
                 log_terms.append(np.log(w) + chi2_term)
             if not log_terms:
                 return 1e6
-            return -2.0 * float(np.logaddexp.reduce(log_terms))
+            return -2.0 * float(np.logaddexp.reduce(log_terms) - np.log(wsum))
         else:
             z = evt["redshift"]
             dl_model = dl_model_func(z)
-            return ((dl_obs - dl_model) / sigma) ** 2
+            sigma = eb.event_sigmas(evt, z, dl_model)
+            return ((dl_obs - dl_model) / sigma) ** 2 + 2.0 * math.log(sigma)
 
     h0_grid = np.linspace(50.0, 80.0, 31)
 
@@ -258,6 +262,7 @@ def main():
             z_post = evt.get("redshift_posterior")
             if z_post:
                 log_terms = []
+                wsum = 0.0
                 for sample in z_post:
                     z = sample["redshift"]
                     w = sample["weight"]
@@ -265,10 +270,11 @@ def main():
                         continue
                     dl_model = dl_model_func(z)
                     chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                    wsum += w
                     log_terms.append(np.log(w) + chi2_term)
                 if not log_terms:
                     return 1e6
-                return -2.0 * float(np.logaddexp.reduce(log_terms))
+                return -2.0 * float(np.logaddexp.reduce(log_terms) - np.log(wsum))
             else:
                 z = evt["redshift"]
                 dl_model = dl_model_func(z)
@@ -326,7 +332,11 @@ def main():
             "precision": "Tighter distance-uncertainty cuts reduce sample size but do not reveal a TEP signal",
             "redshift": "No redshift subsample shows convincing TEP preference",
             "fallback": "Including fallback redshifts does not change the conclusion",
-            "mcmc": "Even the best posterior point from the full MCMC exploration does not significantly prefer TEP over LCDM",
+            "mcmc": ("The best posterior point improves on the LCDM reference at the "
+                     "legacy fixed H0=60.8 (with the legacy constant-frac sigma) by "
+                     "dchi2 = +12.1; with 3 extra parameters this is BIC-neutral "
+                     "(penalty ~12.9) but TEP-favouring in sign — the calibrated "
+                     "comparison is the main step_06b analysis, not this diagnostic"),
             "sensitivity": "With median ~40% distance uncertainties, a 1-2% TEP amplitude yields SNR ~0.4 for 53 events — undetectable",
         },
     }

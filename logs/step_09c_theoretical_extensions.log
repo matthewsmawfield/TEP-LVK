@@ -73,3 +73,38 @@ quires screening/saturation mechanism at z > 1 to be viable
 2026-09-23 20:59:33 [INFO] PTA: not competitive for TEP distance measurement
 2026-09-23 20:59:33 [SUCCESS] 
 [STEP 09c] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09c_theoretical_extensions.json
+2026-10-10 16:32:58 [PROCESS] [STEP 09c] Theoretical extensions & sensitivity forecasting...
+2026-10-10 16:32:58 [INFO] Using 73 independent events
+2026-10-10 16:32:58 [INFO] === 1. Alternative A(z) forms ===
+2026-10-10 16:32:58 [INFO] Current TEP: A(z_min=0.009)=0.99988, A(z_med=0.257)=0.99666, A(z_max=0.874)=0.98870
+2026-10-10 16:32:58 [INFO] Dynamic range of A(z): -0.01118
+2026-10-10 16:33:17 [INFO] Constant A: A=0.99500, Δχ²=+0.013
+2026-10-10 16:33:58 [INFO] Power law: A(z)=1+-0.0500*z^1.5, Δχ²=+0.627
+2026-10-10 16:34:22 [INFO] Logarithmic: A(z)=1+-0.1000*ln(1+z), Δχ²=+0.778
+2026-10-10 16:34:42 [INFO] Exponential z: A(z)=exp(-0.0500*z), Δχ²=+0.573
+2026-10-10 16:35:34 [INFO] TEP-like free n: phi0=0.0500, n=2.5, Δχ²=+2.046
+2026-10-10 16:35:34 [INFO] === 2. TEP ↔ beyond-GR parameter mapping ===
+2026-10-10 16:35:34 [INFO] GW friction parameter Xi0 = beta*phi0*n = -0.01300
+2026-10-10 16:35:34 [INFO] LVK O3 90%% C.L. limit on |Xi0|: 0.5
+2026-10-10 16:35:34 [INFO] TEP prediction |Xi0| = 0.01300 vs LVK sensitivity: 2.6e-02
+2026-10-10 16:35:34 [INFO] Running Planck mass alpha_M(0) = -2*beta*phi0 = 0.02600
+2026-10-10 16:35:34 [INFO] LVK-like sensitivity on alpha_M: ~0.3
+2026-10-10 16:35:34 [INFO] TEP prediction |alpha_M| = 0.02600 vs sensitivity: 8.7e-02
+2026-10-10 16:35:34 [INFO] === 3. Sensitivity forecasting ===
+2026-10-10 16:35:34 [INFO] Current SNR for TEP detection: -0.173
+2026-10-10 16:35:34 [INFO] Required per-event precision for 3-sigma: -2.3%
+2026-10-10 16:35:34 [INFO] Required per-event precision for 5-sigma: -1.4%
+2026-10-10 16:35:34 [INFO] LIGO O4 (current): N=10, frac_unc=30.0%, SNR=-0.08, 3σ=False, 5σ=False
+2026-10-10 16:35:34 [INFO] LIGO A+: N=60, frac_unc=15.0%, SNR=-0.41, 3σ=False, 5σ=False
+2026-10-10 16:35:34 [INFO] Voyager: N=300, frac_unc=8.0%, SNR=-1.71, 3σ=False, 5σ=False
+2026-10-10 16:35:34 [INFO] Einstein Telescope: N=5000, frac_unc=1.0%, SNR=-55.90, 3σ=False, 5σ=False
+2026-10-10 16:35:34 [INFO] Cosmic Explorer: N=15000, frac_unc=0.5%, SNR=-193.66, 3σ=False, 5σ=False
+2026-10-10 16:35:34 [INFO] === 4. Complementary observational probes ===
+2026-10-10 16:35:34 [INFO] Type Ia SNe (Pantheon+): SNR ~ 8.7 for TEP amplitude
+2026-10-10 16:35:34 [INFO] BAO: partial cancellation of TEP in dA*H combination
+2026-10-10 16:35:34 [INFO] CMB warning: A(z=1100) = 6.16e-07 — TEP model diverges at high z
+2026-10-10 16:35:34 [INFO] CMB: Requires screening/saturation mechanism at z > 1 to be viable
+2026-10-10 16:35:34 [INFO] Strong lensing: partial cancellation; limited sensitivity
+2026-10-10 16:35:34 [INFO] PTA: not competitive for TEP distance measurement
+2026-10-10 16:35:34 [SUCCESS] 
+[STEP 09c] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09c_theoretical_extensions.json

@@ -150,7 +150,7 @@ class HTMLToMarkdownConverter {
             // still contain citation files for sibling TEP papers.
             const citationPath = path.join(__dirname, '..', 'CITATION.cff');
             let author = manifest.author || 'Matthew Lukin Smawfield';
-            let version = manifest.version || 'v0.1 (Maputo)';
+            let version = manifest.version || 'v0.2 (Maputo)';
             let dateReleased = manifest.date || '2026-09-30';
             let doi = manifest.doi || '';
             
@@ -202,14 +202,14 @@ First published: ${dateReleased}\nLast updated: ${new Date(manifest.date).toLoca
             const paperMatch = (manifest.paper_series || '').match(/Paper\s+(\d+)/);
             const paperNumber = paperMatch ? paperMatch[1] : 'XX';
             
-            // Extract version and release name from version field (e.g., "v0.1 (Maputo)")
+            // Extract version and release name from version field (e.g., "v0.2 (Maputo)")
             const versionMatch = (manifest.version || '').match(/(v[\d.]+)\s*\(([^)]+)\)/);
             const versionClean = versionMatch ? versionMatch[1] : (manifest.version || 'v0.0');
             const releaseName = versionMatch ? versionMatch[2] : 'Unknown';
             
             const seriesCode = manifest.series_code || 'TEP-LVK';
             
-            const filename = `${paperNumber}-${seriesCode}-${versionClean}-${releaseName}.md`;
+            const filename = `F${paperNumber}-${seriesCode}-${versionClean}-${releaseName}.md`;
             const outputPath = path.join(__dirname, '..', filename);
             fs.writeFileSync(outputPath, finalMarkdown, 'utf8');
             console.log(`✅ Markdown saved to: ${outputPath} (${(finalMarkdown.length / 1024).toFixed(1)} KB)`);

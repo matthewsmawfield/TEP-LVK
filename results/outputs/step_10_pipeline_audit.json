@@ -2,104 +2,125 @@
   "step": "10",
   "title": "Pipeline Audit",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-09-26T10:46:24Z",
+  "timestamp_utc": "2026-10-17T19:30:26Z",
   "overall_status": "PASS",
-  "git_commit": "330e1e01192c10128982831c3f670f57638c74bf",
+  "git_commit": "dff399c463b76a30a10d027680ec0993df43b2b8",
   "system": "Darwin MacBook-Pro-2.local 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:12 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6050 arm64",
   "output_manifest": [
     {
       "file": "step_00_download_gwtc5_catalog.json",
-      "sha256": "c28e3c04a541e1835c902f74b8d4c857a368d05c4b304edda567b3c1779e9d59",
+      "sha256": "9e2b5576bc31bb85a5ed0f949fb7be3031c85e7737d36c8c185663753a772a76",
       "size_bytes": 1966
     },
     {
       "file": "step_01_precision_filtering.json",
-      "sha256": "f53dcd3eabe034060f1cd1b0441b485becd9431c61ace25aab2b12df75755679",
+      "sha256": "7c55f018b87768abbc5c35466d7fe6ec14cff4df7e379cf8670726898f9844d3",
       "size_bytes": 27802
     },
     {
       "file": "step_02_independent_redshifts.json",
-      "sha256": "45e9cb67691a0f9aaa1975bcaeee2a2fe025026110c887d6fb3de49291cd41c6",
-      "size_bytes": 8225998
+      "sha256": "5f3de6234e9fa70c4e78f33254a98167611438a8caaf24e7315ca81aa92d232a",
+      "size_bytes": 151800917
     },
     {
       "file": "step_02b_host_association_systematics.json",
-      "sha256": "c94c00dc4e00fa85e03959850175f69ca4ad41ed112680d83e6df2b3204ebec2",
-      "size_bytes": 563572
+      "sha256": "ed8815651e47d1ffeeeb62c313767660dccf80e2429f97a28a8ffcce4226d8f5",
+      "size_bytes": 758657
+    },
+    {
+      "file": "step_02c_desi_supplement.json",
+      "sha256": "1c336722bbb3d1994ee92e83b04017782a5afe33d237d2886cb8609513400880",
+      "size_bytes": 2206
     },
     {
       "file": "step_03_compute_dl_gr.json",
-      "sha256": "90323b7a552387fdbcf957c8869e6aba025e4b75e82f1bfa87c9682be2d84acc",
-      "size_bytes": 841437
+      "sha256": "8cb2c4a0f906551480a25d84411df3e66e21d776ab73058be72454fa0c39ed72",
+      "size_bytes": 10174733
     },
     {
       "file": "step_04_compute_dl_tep.json",
-      "sha256": "19d21ebc62f5a26bf1f505b1a17699877b5114a346f767a8ef8bf0f4f567ab34",
-      "size_bytes": 820108
+      "sha256": "c98db87c8c19b1bd5dc5f46df30339287916b75f993b1a90ec86888f8d51514b",
+      "size_bytes": 10161507
     },
     {
       "file": "step_04b_metric_direction_audit.json",
-      "sha256": "7c70b7de6d7d8ad652a66ca1cada518463b1bfbb6c83e08b5bfc3ee9f44817fe",
-      "size_bytes": 1787
+      "sha256": "b419beffd6a5969fa7663121fa246a8bfb7d04ef21b80684cd88f0f1c4d8e3db",
+      "size_bytes": 1791
     },
     {
       "file": "step_05_hubble_diagram.json",
-      "sha256": "fe90b7ae43cd361ae3dfcedbd334e6077f59985bba90ed8d44c1f89015cb1fe9",
-      "size_bytes": 17610
+      "sha256": "5157efa5ce333facb4dd36bf82e239f083777b6282d3e0137cb4891e52141fa6",
+      "size_bytes": 18898
     },
     {
       "file": "step_06_h0_reconciliation.json",
-      "sha256": "4837d7631245f031ecfbc9a283735451023a9b699faab8b6c3f6bd2d474b7aa0",
-      "size_bytes": 5534
+      "sha256": "56be575b47aa04ff135eb46982ab3e392eb81ef784a4cfc8ec8dc3f671121240",
+      "size_bytes": 5716
     },
     {
       "file": "step_06b_h0_reconciliation_independent.json",
-      "sha256": "6a712aabaa43ce94f286c34a2d75c610e89042e7d37a3e3138511b1431815ef9",
-      "size_bytes": 5586
+      "sha256": "280017c1fd3b16e077ae9bb33242d4a1b7be330d2eac36b366e4fe919fedc51c",
+      "size_bytes": 5865
     },
     {
       "file": "step_07_statistical_tests.json",
-      "sha256": "f3b6958c8db8b8bf038789c0f89b7d0451e0cba1b18b98f0e16536ad322e54b1",
-      "size_bytes": 1803
+      "sha256": "5dbe7ce2a505fcb74944db927127e20e9bd1b1ffb1922ef8a1aeb8c34a25bbd3",
+      "size_bytes": 1888
     },
     {
       "file": "step_07b_tep_matched_filter.json",
-      "sha256": "ac06d27caa1851700031291312501efa39cec45b0c0ebcdf7ea1642f64b0b76c",
-      "size_bytes": 25190
+      "sha256": "fc67ef09235f207638028872b1f1b01a66caef20c28a31979bafb23f3ede43ba",
+      "size_bytes": 62009
     },
     {
       "file": "step_07c_independent_only_mcmc.json",
-      "sha256": "9a4b102935a5c51dbbd6d9223ca112fcc635fca0995610bd595733cb2b317a2c",
-      "size_bytes": 2637
+      "sha256": "70d78c2614f79d95dfb951c44b74bb491806017c7f2428c99b4364a72950e543",
+      "size_bytes": 2830
     },
     {
       "file": "step_07d_fallback_only_control.json",
-      "sha256": "93e3c650420625dd8070b0b5c17c9ddb84d6a9bfe8e01d98b9a2a71429e5e654",
-      "size_bytes": 2527
+      "sha256": "018f4efcb089928f7f8eb8c082bcff3ec11aaa34a1b0e8b38d75cf1350adb517",
+      "size_bytes": 3070
+    },
+    {
+      "file": "step_07f_per_galaxy_likelihood.json",
+      "sha256": "9c2f5a56f2b80d3a06e95a9ad3560969d2d08302f06f620c194fdcf4d890ea59",
+      "size_bytes": 22105
     },
     {
       "file": "step_08_synthetic_injections.json",
-      "sha256": "250c78833645eee98935cdf4a880d19f4b554f9e1be54ec57ae4c2bdfbb6de88",
-      "size_bytes": 10145
+      "sha256": "0f784da40a3eb895dda55f097bed4a286e76f714a12630d7faf588e33a0eb87f",
+      "size_bytes": 10143
     },
     {
       "file": "step_08e_event_jackknife_influence.json",
-      "sha256": "6775c6a88dd0163a8611cb3abd697b36c18c4af8fc45fe1cc740022958c1cfeb",
-      "size_bytes": 25992
+      "sha256": "7c369468a63ea6fdd083c2c63c559637cfa053d62aef73a9d626ec257f92edaf",
+      "size_bytes": 37599
     },
     {
       "file": "step_09_generate_figures.json",
-      "sha256": "6a423965e67ce59484e0d8f9333842ce80cf366de118a61b6a80d21189f484bf",
+      "sha256": "87a9b8645cd905d4b4be73c318691b2edd1e6eb4106869a91bf8a6aed68742e6",
       "size_bytes": 1865
     },
     {
+      "file": "step_09m_mass_map.json",
+      "sha256": "fbe744f30325aab89497639ad8c882b088e4c33a09bc363c5599371e98a1a632",
+      "size_bytes": 33126
+    },
+    {
+      "file": "step_09n_mass_population.json",
+      "sha256": "0cce22bfd56d4b9f57ce5458ffe66377c557fad49e0869dd963fe863f32d4e83",
+      "size_bytes": 21431
+    },
+    {
       "file": "step_10_pipeline_audit.json",
-      "sha256": "ae962ebe9e1fe6e3344c9224678e94e51f8fc39578c4ea71223a069e48f02863",
-      "size_bytes": 8478
+      "sha256": "3b97096ecd151d8f10a30c8d75b649ac743638e07b1cfa7bde0b4b7129a8c67f",
+      "size_bytes": 10383
     }
   ],
   "missing_canonical_outputs": [],
   "extra_noncanonical_outputs": [
+    "step_07e_amplitude_scan.json",
     "step_09b_data_quality_and_systematics.json",
     "step_09c_theoretical_extensions.json",
     "step_09d_cmb_screening_test.json",
@@ -109,7 +130,9 @@
     "step_09h_jordan_vs_endpoint_rigor.json",
     "step_09i_gw_amplitude_phase_test.json",
     "step_09j_disformal_tep_model.json",
-    "step_09k_density_scaling_index.json"
+    "step_09k_density_scaling_index.json",
+    "step_09l_canonical_rule16_contract.json",
+    "step_11_siren_action_derivation.json"
   ],
   "script_hashes": [
     {
@@ -122,27 +145,31 @@
     },
     {
       "file": "step_01b_download_desi.py",
-      "sha256": "0d46896cde0c6e1ff3e540f44b31a3c7de8df38dbb2598f644648343e38b96ab"
+      "sha256": "05d6b55d5b5054c701e444030adf265c390d9d45d7ae872f62c1737146d41127"
     },
     {
       "file": "step_02_independent_redshifts.py",
-      "sha256": "62597e82496e2601d53f4aadc3e0201c96e1525a6cab0e64e6941fdb2cc03fc5"
+      "sha256": "ae466554233a1c85611affa9adc608fa0609028d09787ac80d921053205e96ec"
     },
     {
       "file": "step_02b_host_association_systematics.py",
-      "sha256": "f6634e4e0143ad932c1cda900b5fe4ae4a8f500b3e02c67382f02dd0509e4be7"
+      "sha256": "44baa1fa14851c1d3c9f062c17d407bc5614f91c8daf163af15007dbbf360671"
+    },
+    {
+      "file": "step_02c_desi_supplement.py",
+      "sha256": "cdf5e2cbffdb7f44e77a0d117a49c02a3e3dba5a6da603e92ad1982e062378d4"
     },
     {
       "file": "step_03_compute_dl_gr.py",
-      "sha256": "ee674725dcd93fad3fe5fdc4ce728f5a0aa4b99a7cba4f1df861bff4def2f327"
+      "sha256": "c00a2f127e072738b0ca20f3027fbcae22732a69f04f1ceb3245c43bc0c4a05f"
     },
     {
       "file": "step_04_compute_dl_tep.py",
-      "sha256": "cefcd085bcd8a7fbc8377882c59d4e80683fa55e23a8f7b1e85265681027d21d"
+      "sha256": "b778c21d64e75125212d0e10c09730624d8eac581b0c53e01f92effca13bf6d0"
     },
     {
       "file": "step_04b_metric_direction_audit.py",
-      "sha256": "a1d60a5264abf8c68921f6760a671ffe4c771f8faa691c3c96c793629ab1cdf4"
+      "sha256": "532a66535a9e84ab2aae78e39dab561a36664a7816c91df392f49030c545f876"
     },
     {
       "file": "step_05_hubble_diagram.py",
@@ -150,27 +177,35 @@
     },
     {
       "file": "step_06_h0_reconciliation.py",
-      "sha256": "3981359f08cabbaa9cf15b15a67c2432f47a678e828a027544ba839107f2a9e7"
+      "sha256": "62a17cd7becfaa3a15c1f0c413c345cd042c3555129dc457c3461f38a0dcfd96"
     },
     {
       "file": "step_06b_h0_reconciliation_independent.py",
-      "sha256": "688af3dffe0a95d7884e88fc1ca108b575e388f01fe17869cd830acd37f3c1f9"
+      "sha256": "04dca461de6ccfe00765ec19db5f43d8d9efc4a018b8c38055d793cb0454ac8a"
     },
     {
       "file": "step_07_statistical_tests.py",
-      "sha256": "b48a2e24060a0247a9beef7971698b86548d219e1663b0607f95517ad98cb4ed"
+      "sha256": "349093b9a81ac3ff667710f2a691fabd077092fb2c4bd098c5a9824e6904cb6c"
     },
     {
       "file": "step_07b_tep_matched_filter.py",
-      "sha256": "f659224b28baa7856bf8e756ae99b8d3e3b254c9b3811f66de402f36e838ff8f"
+      "sha256": "357101cd7169ab5a7fd5f9a6ccbbcecd706a6ff90babbf301812f1c0964fa347"
     },
     {
       "file": "step_07c_independent_only_mcmc.py",
-      "sha256": "571bfed07667fb45e73991f207dd9a1d597c91c2f4f93b9d06c9e438fd26ed78"
+      "sha256": "809d5c9aea6b221b67f005761988899445bfee0b505769cb5e9834d1a18f8da4"
     },
     {
       "file": "step_07d_fallback_only_control.py",
-      "sha256": "3257586bcf51a7412320244329be82ddfa7d45eab5a0c3bf350ff4def341a760"
+      "sha256": "e5ffcdd407b100efa005e85e4d89cb178e485cc5ca330591a9ec79ff83293b78"
+    },
+    {
+      "file": "step_07e_amplitude_scan.py",
+      "sha256": "f1a85114f8e30fc88acb0cfaa716c14a5975af72e34dffe9cc6447cffb6286dd"
+    },
+    {
+      "file": "step_07f_per_galaxy_likelihood.py",
+      "sha256": "7836fcb3c89f9011ba949531954f87f6857b37f5022a83f8769abe51b4d57c4c"
     },
     {
       "file": "step_08_synthetic_injections.py",
@@ -178,15 +213,15 @@
     },
     {
       "file": "step_08e_event_jackknife_influence.py",
-      "sha256": "b6fd2bde975dc4686e5f6bdb6d846b9ea0589a3895ee344c92f894ede494e5c5"
+      "sha256": "bdb65fb80fdb70c9b94c0a020e15453d6bed070406da080cf4f888f34fc7e285"
     },
     {
       "file": "step_09_generate_figures.py",
-      "sha256": "e796262dc410a57a62168309358213b47cf3f84c5d60ab1efa0a8f26fc3fbd11"
+      "sha256": "f54736a9901f30c74a0ec061165a8d3a85c81b9a20baddb44a487c4870ebc46f"
     },
     {
       "file": "step_09b_data_quality_and_systematics.py",
-      "sha256": "5778e0d44315a55656e6844d0847ef2e49e7dd7b31db23899703d3a99896e0be"
+      "sha256": "534123ace529c250bba86d7c5fbea466f5c2563e5c73a3fc40b378eabe0b7f1e"
     },
     {
       "file": "step_09b_phenomenological_parameter_search.py",
@@ -194,19 +229,19 @@
     },
     {
       "file": "step_09c_theoretical_extensions.py",
-      "sha256": "3ea066bdac5c21289b59048ab53ecbcfc0224787dba4207ab9597f61ac8caefb"
+      "sha256": "17b6db0c1a04a183da4bc247df898fc0d79b813a7633221e91b06d3279b5a5c7"
     },
     {
       "file": "step_09d_cmb_screening_test.py",
-      "sha256": "254df659ed9a70285121ddf0d1a7374fad656624f19d5909d9435a617d68c99d"
+      "sha256": "508421d84e969f7a8567b50a33dcd1cce5adbda298381e73dd06f38689b14dfe"
     },
     {
       "file": "step_09e_redshift_recontextualization.py",
-      "sha256": "1038e4c03b5ac7b57be99bbfe980cdcd5d45c22284682e844eb6e2400c081cde"
+      "sha256": "05f8f021421fa44c5f2e95f8c0aa0b0a2147dcead87c57fb7950a4d6cb2aed4b"
     },
     {
       "file": "step_09f_tep_c0_consistent_model.py",
-      "sha256": "89d339bc3f716a814142a75bd2faaace635f837d703760aa322e5bdf8384c24b"
+      "sha256": "9a77518cded91c713b8d7fd1ca867fb62a52e55c9975ec01aa2987f681ad0fbf"
     },
     {
       "file": "step_09g_bimetric_distance_probe.py",
@@ -214,23 +249,39 @@
     },
     {
       "file": "step_09h_jordan_vs_endpoint_rigor.py",
-      "sha256": "c38dba7d050d8de1dbe3193047e3db8609659ca0035c2bdfc51e05463c29f55e"
+      "sha256": "f7bdb5e1a89a94b4f8d572ac566048b39c2568eb4a7bcc72b7774ba0bf3ec28d"
     },
     {
       "file": "step_09i_gw_amplitude_phase_test.py",
-      "sha256": "cffd0c9af97bf2d5facac7ab4414005a18ccdfba1c005b029ac35b5cbdf0ae98"
+      "sha256": "6c13bca178864a88bde5cbf7bbc62488cf5d8c0c8a9bd20438372b02f5850d46"
     },
     {
       "file": "step_09j_disformal_tep_model.py",
-      "sha256": "f525137299474aa398b9e1c02ced4960550fce14c43a1adb5fdb373427966d39"
+      "sha256": "bdccbe0d367ae6059296d599cfa31bc8e1556ca8690bd578c072f5b391821ed8"
     },
     {
       "file": "step_09k_density_scaling_index.py",
       "sha256": "790c494ca0b15c0f73bc1822023b16bb64c8dece6a49c14646d6cecafb7f55ac"
     },
     {
+      "file": "step_09l_canonical_rule16_contract.py",
+      "sha256": "ba327b30a639b93c8b19317d7ebe105eb42573bb9efea1e445986ba30c8704c2"
+    },
+    {
+      "file": "step_09m_mass_map.py",
+      "sha256": "d242a911f8ad353b55c00e60888662f58e7b302bd9eccf0185bf9cec498e915d"
+    },
+    {
+      "file": "step_09n_mass_population.py",
+      "sha256": "0a3869c0fad25e7db134a46eed27c2c1bc41fa81ffde46fb56a8bca33be0d32c"
+    },
+    {
       "file": "step_10_pipeline_audit.py",
       "sha256": "91a5311074dc9561dc36fc92a5fcbd397bc2964463018efdab118f6196e6e763"
+    },
+    {
+      "file": "step_11_siren_action_derivation.py",
+      "sha256": "49e4eac2ef3ebac45a4c718a47a9833562f1000d11b7751f6f2a9e3c7268c3ac"
     }
   ],
   "note": "Research audit recording pipeline execution provenance for the canonical run_all_steps.py step list."

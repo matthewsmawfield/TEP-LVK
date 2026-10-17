@@ -1,0 +1,502 @@
+19:26:06 [PROCESS] ======================================================================
+19:26:06 [PROCESS] TEP-LVK PIPELINE INITIATED (Paper 22 — Maputo)
+19:26:06 [PROCESS] ======================================================================
+19:26:06 [INFO] Total steps: 19
+19:26:06 [INFO] Results dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+19:26:06 [INFO] Figures dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+19:26:06 [INFO] Logs dir:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs
+19:26:06 [INFO] [SKIP] step_00_download_gwtc5_catalog.py (before --start 3)
+19:26:06 [INFO] [SKIP] step_01_precision_filtering.py (before --start 3)
+19:26:06 [INFO] [SKIP] step_01b_download_desi.py (before --start 3)
+19:26:06 [INFO] ======================================================================
+19:26:06 [INFO] RUNNING: step_02_independent_redshifts.py
+19:26:06 [INFO] DESC:   Build independent-redshift dataset (bright sirens + GLADE+/DESI DR1 dark sirens)
+19:26:06 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_02_independent_redshifts.log
+19:26:06 [INFO] ======================================================================
+19:26:07 [PROCESS] [STEP 02] Building independent-redshift standard-siren dataset...
+19:26:07 [INFO] 107 events passed filtering
+19:26:07 [INFO] No local GLADE+ catalog found; will use VizieR queries
+19:26:07 [INFO] GW150914-v3: GWOSC fallback (no skymap) z=0.0900
+19:26:07 [INFO] GW151226-v2: GWOSC fallback (no skymap) z=0.0900
+19:26:07 [INFO] GW170104-v2: GWOSC fallback (no skymap) z=0.2000
+19:26:07 [INFO] GW170608-v3: GWOSC fallback (no skymap) z=0.0700
+19:26:07 [INFO] GW170809-v1: GWOSC fallback (no skymap) z=0.2000
+19:26:07 [INFO] GW170814-v3: GWOSC fallback (no skymap) z=0.1200
+19:26:07 [INFO] GW170817-v3: bright siren z=0.0092 (NGC 4993)
+19:26:12 [INFO] GW190408_181802-v1: skymap 90% region RA=305.11 Dec=25.04 r=11.09deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:26:13 [INFO] GW190408_181802-v1: 12 coverage discs, ~9% of 90% region tiled
+19:26:24 [INFO] GW190408_181802-v1: dark siren z=0.2641 (GLADE+ zcmb, 2301 galaxies, post_rank=1, dl_ratio=0.9948737610410034, posterior_n=200, quality=independent)
+19:26:27 [INFO] GW190412-v3: skymap 90% region RA=327.08 Dec=34.95 r=7.05deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:26:27 [INFO] GW190412-v3: 12 coverage discs, ~7% of 90% region tiled
+19:26:38 [INFO] GW190412-v3: dark siren z=0.1717 (GLADE+ zcmb, 3951 galaxies, post_rank=1, dl_ratio=1.036921375557939, posterior_n=200, quality=independent)
+19:26:38 [INFO] GW190425-v2: skymap 90% region RA=163.30 Dec=40.62 r=56.93deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:26:38 [INFO] GW190425-v2: 12 coverage discs, ~25% of 90% region tiled
+19:26:57 [INFO] GW190425-v2: dark siren z=0.0341 (GLADE+ zcmb, 3967 galaxies, post_rank=1, dl_ratio=0.943835430779635, posterior_n=200, quality=independent)
+19:26:58 [INFO] GW190503_185404-v1: skymap 90% region RA=228.08 Dec=-37.17 r=11.94deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:26:58 [INFO] GW190503_185404-v1: 12 coverage discs, ~16% of 90% region tiled
+19:27:08 [INFO] GW190503_185404-v1: dark siren z=0.0843 (GLADE+ zcmb, 3340 galaxies, post_rank=1, dl_ratio=1.030332816251707, posterior_n=200, quality=independent)
+19:27:11 [INFO] GW190512_180714-v1: skymap 90% region RA=94.30 Dec=-48.43 r=11.28deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:27:12 [INFO] GW190512_180714-v1: 12 coverage discs, ~10% of 90% region tiled
+19:27:23 [INFO] GW190512_180714-v1: dark siren z=0.2276 (GLADE+ zcmb, 4011 galaxies, post_rank=1, dl_ratio=0.9403427063723606, posterior_n=200, quality=independent)
+19:27:26 [INFO] GW190513_205428-v1: skymap 90% region RA=213.15 Dec=-72.76 r=14.83deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:27:26 [INFO] GW190513_205428-v1: 12 coverage discs, ~21% of 90% region tiled
+19:27:38 [INFO] GW190513_205428-v1: dark siren z=0.2094 (GLADE+ zcmb, 4329 galaxies, post_rank=1, dl_ratio=0.5599772693254216, posterior_n=200, quality=independent)
+19:27:39 [INFO] GW190519_153544-v1: skymap 90% region RA=186.33 Dec=26.36 r=17.54deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:27:39 [INFO] GW190519_153544-v1: 12 coverage discs, ~10% of 90% region tiled
+19:27:50 [INFO] GW190519_153544-v1: dark siren z=0.4100 (GLADE+ zcmb, 1677 galaxies, post_rank=1, dl_ratio=0.7934866245414312, posterior_n=200, quality=independent)
+19:27:51 [INFO] GW190521-v3: skymap 90% region RA=290.39 Dec=-21.14 r=19.24deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:27:51 [INFO] GW190521-v3: 12 coverage discs, ~7% of 90% region tiled
+19:28:03 [INFO] GW190521-v3: dark siren z=0.1159 (GLADE+ zcmb, 750 galaxies, post_rank=1, dl_ratio=0.9285758373638019, posterior_n=200, quality=independent)
+19:28:03 [INFO] GW190521_074359-v1: skymap 90% region RA=105.73 Dec=27.45 r=12.46deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:28:03 [INFO] GW190521_074359-v1: 12 coverage discs, ~4% of 90% region tiled
+19:28:14 [INFO] GW190521_074359-v1: dark siren z=0.2006 (GLADE+ zcmb, 4330 galaxies, post_rank=1, dl_ratio=0.9327178264973536, posterior_n=200, quality=independent)
+19:28:15 [INFO] GW190602_175927-v1: skymap 90% region RA=75.67 Dec=4.48 r=19.32deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:28:15 [INFO] GW190602_175927-v1: 12 coverage discs, ~9% of 90% region tiled
+19:28:28 [INFO] GW190602_175927-v1: dark siren z=0.1910 (GLADE+ zcmb, 2787 galaxies, post_rank=1, dl_ratio=1.132315999575358, posterior_n=200, quality=independent)
+19:28:28 [INFO] GW190630_185205-v1: skymap 90% region RA=82.04 Dec=-44.40 r=52.00deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:28:28 [INFO] GW190630_185205-v1: 12 coverage discs, ~14% of 90% region tiled
+19:28:44 [INFO] GW190630_185205-v1: dark siren z=0.1644 (GLADE+ zcmb, 5274 galaxies, post_rank=1, dl_ratio=1.0338798599555838, posterior_n=200, quality=independent)
+19:28:45 [INFO] GW190706_222641-v1: skymap 90% region RA=308.50 Dec=33.06 r=18.71deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:28:45 [INFO] GW190706_222641-v1: 12 coverage discs, ~5% of 90% region tiled
+19:28:55 [INFO] GW190706_222641-v1: dark siren GWOSC fallback z=0.7100 (GLADE+ best z=0.2053, dl_ratio=0.36529937389318695, quality=fallback)
+19:28:56 [INFO] GW190707_093326-v1: skymap 90% region RA=67.91 Dec=-49.31 r=20.92deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:28:56 [INFO] GW190707_093326-v1: 12 coverage discs, ~6% of 90% region tiled
+19:29:07 [INFO] GW190707_093326-v1: dark siren z=0.1428 (GLADE+ zcmb, 4487 galaxies, post_rank=1, dl_ratio=0.9377274477103419, posterior_n=200, quality=independent)
+19:29:07 [INFO] GW190708_232457-v1: GWOSC fallback (no skymap) z=0.1800
+19:29:10 [INFO] GW190727_060333-v1: skymap 90% region RA=46.41 Dec=-31.08 r=16.36deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:29:11 [INFO] GW190727_060333-v1: 12 coverage discs, ~9% of 90% region tiled
+19:29:22 [INFO] GW190727_060333-v1: dark siren z=0.1911 (GLADE+ zcmb, 2385 galaxies, post_rank=1, dl_ratio=0.5523684527339455, posterior_n=200, quality=independent)
+19:29:26 [INFO] GW190728_064510-v1: skymap 90% region RA=151.83 Dec=29.83 r=13.14deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:29:26 [INFO] GW190728_064510-v1: 12 coverage discs, ~13% of 90% region tiled
+19:29:38 [INFO] GW190728_064510-v1: dark siren z=0.1441 (GLADE+ zcmb, 4429 galaxies, post_rank=1, dl_ratio=0.9658227064798452, posterior_n=200, quality=independent)
+19:29:53 [INFO] GW190814-v2: skymap 90% region RA=223.55 Dec=18.78 r=3.46deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:29:57 [INFO] GW190814-v2: 12 coverage discs, ~17% of 90% region tiled
+19:30:09 [INFO] GW190814-v2: dark siren z=0.0552 (GLADE+ zcmb, 3592 galaxies, post_rank=1, dl_ratio=0.9521022791925021, posterior_n=200, quality=independent)
+19:30:10 [INFO] GW190828_063405-v1: skymap 90% region RA=313.59 Dec=-33.60 r=13.67deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:30:10 [INFO] GW190828_063405-v1: 12 coverage discs, ~11% of 90% region tiled
+19:30:21 [INFO] GW190828_063405-v1: dark siren z=0.2228 (GLADE+ zcmb, 3293 galaxies, post_rank=1, dl_ratio=0.6493464362199982, posterior_n=200, quality=independent)
+19:30:21 [INFO] GW190910_112807-v1: GWOSC fallback (no skymap) z=0.2800
+19:30:22 [INFO] GW190915_235702-v1: skymap 90% region RA=55.81 Dec=30.87 r=12.97deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:30:22 [INFO] GW190915_235702-v1: 12 coverage discs, ~5% of 90% region tiled
+19:30:34 [INFO] GW190915_235702-v1: dark siren z=0.2568 (GLADE+ zcmb, 3736 galaxies, post_rank=1, dl_ratio=0.8996876256576054, posterior_n=200, quality=independent)
+19:30:34 [INFO] GW190924_021846-v1: skymap 90% region RA=260.77 Dec=54.24 r=12.80deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:30:34 [INFO] GW190924_021846-v1: 12 coverage discs, ~18% of 90% region tiled
+19:30:47 [INFO] GW190924_021846-v1: dark siren z=0.0969 (GLADE+ zcmb, 4869 galaxies, post_rank=1, dl_ratio=1.0376397220855549, posterior_n=200, quality=independent)
+19:30:47 [INFO] GW191109_010717-v1: skymap 90% region RA=61.33 Dec=-49.90 r=21.76deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:30:47 [INFO] GW191109_010717-v1: 12 coverage discs, ~19% of 90% region tiled
+19:30:59 [INFO] GW191109_010717-v1: dark siren z=0.2372 (GLADE+ zcmb, 4758 galaxies, post_rank=1, dl_ratio=0.7852037016637635, posterior_n=200, quality=independent)
+19:31:00 [INFO] GW191129_134029-v1: skymap 90% region RA=200.68 Dec=-63.73 r=17.94deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:31:00 [INFO] GW191129_134029-v1: 12 coverage discs, ~14% of 90% region tiled
+19:31:12 [INFO] GW191129_134029-v1: dark siren z=0.1572 (GLADE+ zcmb, 4135 galaxies, post_rank=1, dl_ratio=1.0745008614382363, posterior_n=200, quality=independent)
+19:31:26 [INFO] GW191204_171526-v1: skymap 90% region RA=57.26 Dec=-23.26 r=5.73deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:31:29 [INFO] GW191204_171526-v1: 12 coverage discs, ~15% of 90% region tiled
+19:31:38 [INFO] GW191204_171526-v1: dark siren z=0.1282 (GLADE+ zcmb, 3717 galaxies, post_rank=1, dl_ratio=0.9589699132921696, posterior_n=200, quality=independent)
+19:31:39 [INFO] GW191216_213338-v1: skymap 90% region RA=286.35 Dec=27.70 r=9.78deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:31:39 [INFO] GW191216_213338-v1: 12 coverage discs, ~8% of 90% region tiled
+19:31:50 [INFO] GW191216_213338-v1: dark siren z=0.0748 (GLADE+ zcmb, 4488 galaxies, post_rank=1, dl_ratio=1.0490065895018303, posterior_n=200, quality=independent)
+19:31:50 [INFO] GW191222_033537-v1: skymap 90% region RA=80.12 Dec=-50.09 r=27.20deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:31:50 [INFO] GW191222_033537-v1: 12 coverage discs, ~13% of 90% region tiled
+19:32:02 [INFO] GW191222_033537-v1: dark siren z=0.1698 (GLADE+ zcmb, 972 galaxies, post_rank=1, dl_ratio=0.9641337730538213, posterior_n=200, quality=independent)
+19:32:02 [INFO] GW200112_155838-v1: skymap 90% region RA=338.55 Dec=-12.48 r=44.43deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:32:02 [INFO] GW200112_155838-v1: 12 coverage discs, ~13% of 90% region tiled
+19:32:19 [INFO] GW200112_155838-v1: dark siren z=0.1534 (GLADE+ zcmb, 5147 galaxies, post_rank=1, dl_ratio=0.9037907196882096, posterior_n=200, quality=independent)
+19:32:33 [INFO] GW200129_065458-v1: skymap 90% region RA=98.26 Dec=29.94 r=4.11deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:32:36 [INFO] GW200129_065458-v1: 12 coverage discs, ~11% of 90% region tiled
+19:32:46 [INFO] GW200129_065458-v1: dark siren z=0.1617 (GLADE+ zcmb, 4541 galaxies, post_rank=1, dl_ratio=0.8651862521749996, posterior_n=200, quality=independent)
+19:32:49 [INFO] GW200224_222234-v1: skymap 90% region RA=49.00 Dec=-2.16 r=4.76deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:32:50 [INFO] GW200224_222234-v1: 12 coverage discs, ~10% of 90% region tiled
+19:33:00 [INFO] GW200224_222234-v1: dark siren z=0.2888 (GLADE+ zcmb, 4085 galaxies, post_rank=1, dl_ratio=0.988744629623915, posterior_n=200, quality=independent)
+19:33:01 [INFO] GW200225_060421-v1: skymap 90% region RA=162.55 Dec=45.78 r=14.59deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:33:01 [INFO] GW200225_060421-v1: 12 coverage discs, ~13% of 90% region tiled
+19:33:12 [INFO] GW200225_060421-v1: dark siren z=0.2479 (GLADE+ zcmb, 4339 galaxies, post_rank=1, dl_ratio=1.0880865444544592, posterior_n=200, quality=independent)
+19:33:15 [INFO] GW200311_115853-v1: skymap 90% region RA=312.41 Dec=17.11 r=4.07deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:33:16 [INFO] GW200311_115853-v1: 12 coverage discs, ~12% of 90% region tiled
+19:33:26 [INFO] GW200311_115853-v1: dark siren z=0.1281 (GLADE+ zcmb, 4179 galaxies, post_rank=1, dl_ratio=0.6971124175691329, posterior_n=200, quality=independent)
+19:33:26 [INFO] GW230518_125908-v2: GWOSC fallback (no skymap) z=0.0500
+19:33:26 [INFO] GW230601_224134-v2: GWOSC fallback (no skymap) z=0.6000
+19:33:26 [INFO] GW230627_015337-v2: GWOSC fallback (no skymap) z=0.0700
+19:33:26 [INFO] GW230628_231200-v2: GWOSC fallback (no skymap) z=0.4000
+19:33:26 [INFO] GW230731_215307-v2: GWOSC fallback (no skymap) z=0.2200
+19:33:26 [INFO] GW230811_032116-v2: GWOSC fallback (no skymap) z=0.3800
+19:33:26 [INFO] GW230814_230901-v2: GWOSC fallback (no skymap) z=0.0600
+19:33:26 [INFO] GW230914_111401-v2: GWOSC fallback (no skymap) z=0.4700
+19:33:26 [INFO] GW230919_215712-v2: GWOSC fallback (no skymap) z=0.2500
+19:33:26 [INFO] GW230922_020344-v2: GWOSC fallback (no skymap) z=0.3100
+19:33:26 [INFO] GW230922_040658-v2: GWOSC fallback (no skymap) z=0.9600
+19:33:26 [INFO] GW230924_124453-v2: GWOSC fallback (no skymap) z=0.4200
+19:33:26 [INFO] GW230927_043729-v2: GWOSC fallback (no skymap) z=0.5500
+19:33:26 [INFO] GW230927_153832-v2: GWOSC fallback (no skymap) z=0.2300
+19:33:26 [INFO] GW231020_142947-v2: GWOSC fallback (no skymap) z=0.2400
+19:33:26 [INFO] GW231028_153006-v2: GWOSC fallback (no skymap) z=0.6800
+19:33:26 [INFO] GW231102_071736-v2: GWOSC fallback (no skymap) z=0.6300
+19:33:26 [INFO] GW231108_125142-v2: GWOSC fallback (no skymap) z=0.3700
+19:33:26 [INFO] GW231123_135430-v1: GWOSC fallback (no skymap) z=0.4000
+19:33:26 [INFO] GW231206_233134-v2: GWOSC fallback (no skymap) z=0.5400
+19:33:26 [INFO] GW231206_233901-v2: GWOSC fallback (no skymap) z=0.2800
+19:33:26 [INFO] GW231224_024321-v2: GWOSC fallback (no skymap) z=0.1900
+19:33:26 [INFO] GW231226_101520-v2: GWOSC fallback (no skymap) z=0.2300
+19:33:26 [INFO] GW231231_154016-v2: GWOSC fallback (no skymap) z=0.2100
+19:33:26 [INFO] GW240104_164932-v2: GWOSC fallback (no skymap) z=0.3500
+19:33:29 [INFO] GW240413_022019-v1: skymap 90% region RA=177.41 Dec=-6.80 r=3.48deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:33:30 [INFO] GW240413_022019-v1: 12 coverage discs, ~16% of 90% region tiled
+19:33:40 [INFO] GW240413_022019-v1: dark siren z=0.0998 (GLADE+ zcmb, 4010 galaxies, post_rank=1, dl_ratio=0.9787928185013415, posterior_n=200, quality=independent)
+19:33:43 [INFO] GW240428_225440-v1: skymap 90% region RA=228.82 Dec=42.36 r=9.54deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:33:45 [INFO] GW240428_225440-v1: 12 coverage discs, ~6% of 90% region tiled
+19:33:55 [INFO] GW240428_225440-v1: dark siren z=0.1361 (GLADE+ zcmb, 4501 galaxies, post_rank=1, dl_ratio=0.9044736811338655, posterior_n=200, quality=independent)
+19:33:59 [INFO] GW240511_031507-v1: skymap 90% region RA=216.78 Dec=-1.64 r=6.10deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:34:00 [INFO] GW240511_031507-v1: 12 coverage discs, ~11% of 90% region tiled
+19:34:11 [INFO] GW240511_031507-v1: dark siren z=0.2405 (GLADE+ zcmb, 3464 galaxies, post_rank=1, dl_ratio=0.7698300522697583, posterior_n=200, quality=independent)
+19:34:25 [INFO] GW240513_183302-v1: skymap 90% region RA=193.57 Dec=72.43 r=10.73deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:34:29 [INFO] GW240513_183302-v1: 12 coverage discs, ~24% of 90% region tiled
+19:34:40 [INFO] GW240513_183302-v1: dark siren z=0.3248 (GLADE+ zcmb, 3309 galaxies, post_rank=1, dl_ratio=0.8190004314941667, posterior_n=200, quality=independent)
+19:34:43 [INFO] GW240514_121713-v1: skymap 90% region RA=105.82 Dec=-20.62 r=9.28deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:34:44 [INFO] GW240514_121713-v1: 12 coverage discs, ~10% of 90% region tiled
+19:34:54 [INFO] GW240514_121713-v1: dark siren z=0.3271 (GLADE+ zcmb, 2984 galaxies, post_rank=1, dl_ratio=0.8301521826679777, posterior_n=200, quality=independent)
+19:34:55 [INFO] GW240515_005301-v1: skymap 90% region RA=338.10 Dec=55.11 r=17.65deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:34:55 [INFO] GW240515_005301-v1: 12 coverage discs, ~13% of 90% region tiled
+19:35:06 [INFO] GW240515_005301-v1: dark siren z=0.3384 (GLADE+ zcmb, 1497 galaxies, post_rank=1, dl_ratio=0.5791613077877954, posterior_n=200, quality=independent)
+19:35:19 [INFO] GW240615_113620-v1: skymap 90% region RA=348.00 Dec=62.58 r=1.60deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:35:21 [INFO] GW240615_113620-v1: 12 coverage discs, ~30% of 90% region tiled
+19:35:31 [INFO] GW240615_113620-v1: dark siren z=0.2981 (GLADE+ zcmb, 2917 galaxies, post_rank=1, dl_ratio=1.2205746488750953, posterior_n=200, quality=independent)
+19:35:32 [INFO] GW240615_160735-v1: skymap 90% region RA=158.29 Dec=-52.80 r=17.61deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:35:33 [INFO] GW240615_160735-v1: 12 coverage discs, ~6% of 90% region tiled
+19:35:43 [INFO] GW240615_160735-v1: dark siren GWOSC fallback z=0.6500 (GLADE+ best z=0.2136, dl_ratio=0.34010201447033617, quality=fallback)
+19:35:57 [INFO] GW240621_195059-v1: skymap 90% region RA=240.43 Dec=68.42 r=3.29deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:36:02 [INFO] GW240621_195059-v1: 12 coverage discs, ~18% of 90% region tiled
+19:36:12 [INFO] GW240621_195059-v1: dark siren z=0.2232 (GLADE+ zcmb, 2610 galaxies, post_rank=1, dl_ratio=1.0168719458462863, posterior_n=200, quality=independent)
+19:36:15 [INFO] GW240622_004008-v1: skymap 90% region RA=311.57 Dec=43.80 r=9.29deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:36:16 [INFO] GW240622_004008-v1: 12 coverage discs, ~11% of 90% region tiled
+19:36:26 [INFO] GW240622_004008-v1: dark siren z=0.2712 (GLADE+ zcmb, 2353 galaxies, post_rank=1, dl_ratio=0.9732317826614421, posterior_n=200, quality=independent)
+19:36:29 [INFO] GW240629_145256-v1: skymap 90% region RA=187.60 Dec=76.72 r=8.38deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:36:30 [INFO] GW240629_145256-v1: 12 coverage discs, ~31% of 90% region tiled
+19:36:40 [INFO] GW240629_145256-v1: dark siren z=0.2219 (GLADE+ zcmb, 4067 galaxies, post_rank=1, dl_ratio=1.0361437070356156, posterior_n=200, quality=independent)
+19:36:42 [INFO] GW240705_053215-v1: skymap 90% region RA=235.81 Dec=-19.00 r=15.18deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:36:42 [INFO] GW240705_053215-v1: 12 coverage discs, ~8% of 90% region tiled
+19:36:53 [INFO] GW240705_053215-v1: dark siren GWOSC fallback z=0.6100 (GLADE+ best z=0.2174, dl_ratio=0.32646798675597166, quality=fallback)
+19:36:53 [INFO] GW240716_034900-v1: skymap 90% region RA=48.69 Dec=4.48 r=53.14deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:36:53 [INFO] GW240716_034900-v1: 12 coverage discs, ~22% of 90% region tiled
+19:37:09 [INFO] GW240716_034900-v1: dark siren z=0.4175 (GLADE+ zcmb, 5001 galaxies, post_rank=1, dl_ratio=1.0071040485526948, posterior_n=200, quality=independent)
+19:37:10 [INFO] GW240910_103535-v1: skymap 90% region RA=18.79 Dec=-48.63 r=10.85deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:37:10 [INFO] GW240910_103535-v1: 12 coverage discs, ~8% of 90% region tiled
+19:37:20 [INFO] GW240910_103535-v1: dark siren z=0.1244 (GLADE+ zcmb, 3712 galaxies, post_rank=1, dl_ratio=0.9545999855239552, posterior_n=200, quality=independent)
+19:37:36 [INFO] GW240915_001357-v1: skymap 90% region RA=116.74 Dec=-36.05 r=4.76deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:37:40 [INFO] GW240915_001357-v1: 12 coverage discs, ~18% of 90% region tiled
+19:37:50 [INFO] GW240915_001357-v1: dark siren z=0.1794 (GLADE+ zcmb, 3321 galaxies, post_rank=1, dl_ratio=1.0972159727859143, posterior_n=200, quality=independent)
+19:37:50 [INFO] GW240915_105151-v1: skymap 90% region RA=332.56 Dec=82.50 r=40.35deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:37:51 [INFO] GW240915_105151-v1: 12 coverage discs, ~39% of 90% region tiled
+19:38:07 [INFO] GW240915_105151-v1: dark siren z=0.1222 (GLADE+ zcmb, 4824 galaxies, post_rank=1, dl_ratio=1.0301822484504857, posterior_n=200, quality=independent)
+19:38:22 [INFO] GW240919_061559-v1: skymap 90% region RA=56.75 Dec=69.33 r=2.60deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:38:27 [INFO] GW240919_061559-v1: 12 coverage discs, ~30% of 90% region tiled
+19:38:38 [INFO] GW240919_061559-v1: dark siren z=0.2563 (GLADE+ zcmb, 2629 galaxies, post_rank=1, dl_ratio=0.7783279213336104, posterior_n=200, quality=independent)
+19:38:39 [INFO] GW240920_073424-v1: skymap 90% region RA=236.58 Dec=61.28 r=13.17deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:38:39 [INFO] GW240920_073424-v1: 12 coverage discs, ~10% of 90% region tiled
+19:38:50 [INFO] GW240920_073424-v1: dark siren z=0.2932 (GLADE+ zcmb, 3710 galaxies, post_rank=1, dl_ratio=1.0092352705352603, posterior_n=200, quality=independent)
+19:38:53 [INFO] GW240920_124024-v1: skymap 90% region RA=28.14 Dec=48.09 r=7.76deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:38:54 [INFO] GW240920_124024-v1: 12 coverage discs, ~10% of 90% region tiled
+19:39:06 [INFO] GW240920_124024-v1: dark siren z=0.1763 (GLADE+ zcmb, 4196 galaxies, post_rank=1, dl_ratio=0.9515965215693521, posterior_n=200, quality=independent)
+19:39:07 [INFO] GW240922_142106-v1: skymap 90% region RA=324.43 Dec=-64.95 r=12.45deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:39:07 [INFO] GW240922_142106-v1: 12 coverage discs, ~11% of 90% region tiled
+19:39:18 [INFO] GW240922_142106-v1: dark siren z=0.2007 (GLADE+ zcmb, 4485 galaxies, post_rank=1, dl_ratio=0.9483214906003075, posterior_n=200, quality=independent)
+19:39:19 [INFO] GW240923_204006-v1: skymap 90% region RA=260.51 Dec=38.59 r=12.91deg
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: divide by zero encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: overflow encountered in matmul
+  dots = vecs @ cv
+/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/dark_siren.py:363: RuntimeWarning: invalid value encountered in matmul
+  dots = vecs @ cv
+19:39:19 [INFO] GW240923_204006-v1: 12 coverage discs, ~13% of 90% region tiled
+19:39:32 [INFO] GW240923_204006-v1: dark siren z=0.4750 (GLADE+ zcmb, 1995 galaxies, post_rank=1, dl_ratio=0.6341407262768637, posterior_n=200, quality=independent)

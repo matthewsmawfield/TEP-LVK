@@ -1,7 +1,7 @@
 {
   "step": "09c",
   "title": "Theoretical Extensions & Sensitivity Forecasting",
-  "timestamp_utc": "2026-09-23T19:59:33Z",
+  "timestamp_utc": "2026-10-10T15:35:34Z",
   "alternative_Az_forms": {
     "current_tep": {
       "form": "A(z)=exp(beta*phi0*((1+z)^n-1))",
@@ -11,37 +11,37 @@
         "n": 1.0
       },
       "A_z_min": 0.9998804071517948,
-      "A_z_med": 0.9975463660926411,
-      "A_z_max": 0.9938510546200435,
-      "dynamic_range": -0.0060293525317512975,
-      "delta_chi2": 0.002776835955160095
+      "A_z_med": 0.9966617042599459,
+      "A_z_max": 0.9886996080773092,
+      "dynamic_range": -0.011180799074485659,
+      "delta_chi2": 0.013179870247103764
     },
     "constant_offset": {
       "form": "A(z)=const",
-      "best_A": 0.92,
-      "delta_chi2": 0.002776835955160095
+      "best_A": 0.9950000000000001,
+      "delta_chi2": 0.013179870247103764
     },
     "power_law": {
       "form": "A(z)=1+alpha*z^p",
       "best_alpha": -0.05,
-      "best_p": 1.0,
-      "delta_chi2": 0.49130106729087686
+      "best_p": 1.5,
+      "delta_chi2": 0.6274623055959125
     },
     "logarithmic": {
       "form": "A(z)=1+alpha*ln(1+z)",
       "best_alpha": -0.1,
-      "delta_chi2": 0.7624385438708714
+      "delta_chi2": 0.7778806238607459
     },
     "exponential_z": {
       "form": "A(z)=exp(alpha*z)",
       "best_alpha": -0.05,
-      "delta_chi2": 0.4844770968012284
+      "delta_chi2": 0.5729504701918948
     },
     "tep_free_n": {
       "form": "A(z)=exp(beta*phi0*((1+z)^n-1)) with free phi0,n",
       "best_phi0": 0.05,
       "best_n": 2.5,
-      "delta_chi2": 1.6516239073339563
+      "delta_chi2": 2.0459153045567042
     }
   },
   "beyond_GR_mapping": {
@@ -60,48 +60,48 @@
   },
   "sensitivity_forecast": {
     "current_data": {
-      "n_events": 51,
+      "n_events": 73,
       "median_frac_unc": 0.39,
-      "tep_dynamic_range": -0.0060293525317512975,
-      "snr": -0.07806855855070272
+      "tep_dynamic_range": -0.011180799074485659,
+      "snr": -0.17320270415196648
     },
     "required_precision": {
-      "for_3sigma": -0.010148912611591353,
-      "for_5sigma": -0.006089347566954812
+      "for_3sigma": -0.022516351539755643,
+      "for_5sigma": -0.013509810923853385
     },
     "detector_forecasts": {
       "LIGO O4 (current)": {
         "n_events": 10,
         "frac_unc_per_event": 0.3,
-        "snr": -0.04494014040435454,
+        "snr": -0.08333675591105558,
         "detectable_3sigma": false,
         "detectable_5sigma": false
       },
       "LIGO A+": {
         "n_events": 60,
         "frac_unc_per_event": 0.15,
-        "snr": -0.2201608259194046,
+        "snr": -0.408265057601912,
         "detectable_3sigma": false,
         "detectable_5sigma": false
       },
       "Voyager": {
         "n_events": 300,
         "frac_unc_per_event": 0.08,
-        "snr": -0.9230523238842868,
+        "snr": -1.711703290567017,
         "detectable_3sigma": false,
         "detectable_5sigma": false
       },
       "Einstein Telescope": {
         "n_events": 5000,
         "frac_unc_per_event": 0.01,
-        "snr": -30.146762658756487,
+        "snr": -55.9039953724283,
         "detectable_3sigma": false,
         "detectable_5sigma": false
       },
       "Cosmic Explorer": {
         "n_events": 15000,
         "frac_unc_per_event": 0.005,
-        "snr": -104.4314492173729,
+        "snr": -193.6571206622824,
         "detectable_3sigma": false,
         "detectable_5sigma": false
       }

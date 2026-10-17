@@ -1,0 +1,2224 @@
+{
+  "summary": {
+    "n_events": 72,
+    "n_host_differs": 65,
+    "frac_host_differs": 0.9027777777777778,
+    "gr_gate_pass": 71,
+    "tep_gate_pass": 71,
+    "union_gate_pass": 71,
+    "canonical_injection_transmission": {
+      "gr_only": 0.08333333333333333,
+      "tep_only": 0.875,
+      "union": 0.875,
+      "n_injected": 72,
+      "note": "fiducial statistic: injected truth = GR top host on unshifted data; retained for comparability with step_02b but is bookkeeping-biased toward TEP"
+    },
+    "independent_host_injection": {
+      "tep_true_gr": 0.01904761904761905,
+      "tep_true_tep": 0.11428571428571428,
+      "tep_true_union": 0.11428571428571428,
+      "gr_true_gr": 0.20952380952380953,
+      "gr_true_tep": 0.009523809523809525,
+      "gr_true_union": 0.20952380952380953,
+      "n_events": 21
+    }
+  },
+  "per_event": [
+    {
+      "event_name": "GW190408_181802-v1",
+      "gr": {
+        "z_sel": 0.26548851457818307,
+        "name_top": "DESI_39628375848915974",
+        "w_top": 0.0013049893042418896,
+        "pred_ratio_top": 1.0027608143043363,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.34011681375705505,
+        "name_top": "DESI_39628375848914913",
+        "w_top": 0.0010838646392960817,
+        "pred_ratio_top": 0.9955176107603513,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628375832136954",
+        "tep_top": "DESI_39628375832137026",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW190412-v3",
+      "gr": {
+        "z_sel": 0.16648114203447653,
+        "name_top": "DESI_39632982033564604",
+        "w_top": 0.002120738828694577,
+        "pred_ratio_top": 1.0047389428988447,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.19446961731775134,
+        "name_top": "DESI_39632982029369959",
+        "w_top": 0.0015331354825244782,
+        "pred_ratio_top": 0.9988912862353645,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39632982041953505",
+        "tep_top": "DESI_39632982033564604",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190425-v2",
+      "gr": {
+        "z_sel": 0.035613922264589454,
+        "name_top": "DESI_39633085934862472",
+        "w_top": 0.008937389076278796,
+        "pred_ratio_top": 0.9743704316529899,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.038816520308708254,
+        "name_top": "DESI_39633085876142205",
+        "w_top": 0.007892482572776464,
+        "pred_ratio_top": 1.0249574805915607,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633090556987249",
+        "tep_top": "DESI_39633085934862472",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190503_185404-v1",
+      "gr": {
+        "z_sel": 0.083971,
+        "name_top": "1382463",
+        "w_top": 0.006093426460727092,
+        "pred_ratio_top": 1.0474992889786483,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.093174,
+        "name_top": "1222565",
+        "w_top": 0.005505415901921033,
+        "pred_ratio_top": 1.0368455294749104,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "1369726",
+        "tep_top": "1382463",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190512_180714-v1",
+      "gr": {
+        "z_sel": 0.19671,
+        "name_top": "22193976",
+        "w_top": 0.0038216342312743707,
+        "pred_ratio_top": 0.7916230856325812,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.19671,
+        "name_top": "22193976",
+        "w_top": 0.0018077895967437813,
+        "pred_ratio_top": 0.6614995158664849,
+        "gate_pass": true
+      },
+      "host_same": true,
+      "injection_canonical": {
+        "gr_top": "22193976",
+        "tep_top": "22193976",
+        "true_gr": true,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190513_205428-v1",
+      "gr": {
+        "z_sel": 0.314825,
+        "name_top": "8921897",
+        "w_top": 0.0006785411337044701,
+        "pred_ratio_top": 0.9130526603812594,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.38637,
+        "name_top": "8921980",
+        "w_top": 0.0007735124108399899,
+        "pred_ratio_top": 0.8345421998198492,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "8921979",
+        "tep_top": "8921980",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190519_153544-v1",
+      "gr": {
+        "z_sel": 0.476452827096737,
+        "name_top": "DESI_39628400956017104",
+        "w_top": 0.0011070179017360047,
+        "pred_ratio_top": 0.9467312504367459,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.8156654158204976,
+        "name_top": "DESI_39628401207674806",
+        "w_top": 0.0005704546767055548,
+        "pred_ratio_top": 1.0022034239813853,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628406375058781",
+        "tep_top": "DESI_39628400956017104",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190521-v3",
+      "gr": {
+        "z_sel": 0.122797,
+        "name_top": "1471329",
+        "w_top": 0.005911240425240327,
+        "pred_ratio_top": 0.9874760747834734,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.152191,
+        "name_top": "1699583",
+        "w_top": 0.00387040887740094,
+        "pred_ratio_top": 1.081772579065772,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "1383014",
+        "tep_top": "1471329",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW190521_074359-v1",
+      "gr": {
+        "z_sel": 0.2145732595477965,
+        "name_top": "DESI_39628430039320209",
+        "w_top": 0.0013224872155278796,
+        "pred_ratio_top": 1.0230844857941752,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.24983596335978184,
+        "name_top": "DESI_39628428986554809",
+        "w_top": 0.0009463883005885686,
+        "pred_ratio_top": 0.9828040719193761,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628430039320631",
+        "tep_top": "DESI_39628430039320209",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190602_175927-v1",
+      "gr": {
+        "z_sel": 0.1690743859197409,
+        "name_top": "DESI_39627894049214351",
+        "w_top": 0.0012296250120017267,
+        "pred_ratio_top": 0.9987727174110025,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.20016112628393787,
+        "name_top": "DESI_39627894057604734",
+        "w_top": 0.0008884357654462744,
+        "pred_ratio_top": 1.001575771554623,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627894124708766",
+        "tep_top": "DESI_39627894049214351",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190630_185205-v1",
+      "gr": {
+        "z_sel": 0.14742492942115254,
+        "name_top": "DESI_39628111905554527",
+        "w_top": 0.0014764494821467215,
+        "pred_ratio_top": 1.0135485862477847,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.16493005131623106,
+        "name_top": "DESI_39628111913948669",
+        "w_top": 0.0010576664906258315,
+        "pred_ratio_top": 0.9836243216792855,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628111918142270",
+        "tep_top": "DESI_39628111905554527",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190706_222641-v1",
+      "gr": {
+        "z_sel": 0.7898532329632714,
+        "name_top": "DESI_39628544933889922",
+        "w_top": 0.0017524789469758725,
+        "pred_ratio_top": 0.9819357931873373,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 1.996661,
+        "name_top": "23132937",
+        "w_top": 0.0023414439262028344,
+        "pred_ratio_top": 1.01835863191255,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628544875170406",
+        "tep_top": "DESI_39628544933889922",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190707_093326-v1",
+      "gr": {
+        "z_sel": 0.152329,
+        "name_top": "1515887",
+        "w_top": 0.0011309712799937328,
+        "pred_ratio_top": 1.0302676563839743,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.166345,
+        "name_top": "1512704",
+        "w_top": 0.0008535480161379307,
+        "pred_ratio_top": 0.9708456006105813,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627444528873701",
+        "tep_top": "1515887",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190727_060333-v1",
+      "gr": {
+        "z_sel": 0.3115324840170013,
+        "name_top": "DESI_39628381356032355",
+        "w_top": 0.0013374775027134738,
+        "pred_ratio_top": 0.989241897749632,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.43524504745920417,
+        "name_top": "DESI_39628381368619743",
+        "w_top": 0.0012116101783326396,
+        "pred_ratio_top": 1.0217524591441043,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628375886664499",
+        "tep_top": "DESI_39628381356032355",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190728_064510-v1",
+      "gr": {
+        "z_sel": 0.14681204302281092,
+        "name_top": "DESI_39628475035814892",
+        "w_top": 0.001605813437339516,
+        "pred_ratio_top": 0.985405701002278,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.16612312772165982,
+        "name_top": "DESI_39628475052592468",
+        "w_top": 0.0011701829064934683,
+        "pred_ratio_top": 0.9689127005515035,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628475115504309",
+        "tep_top": "DESI_39628475035814892",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190814-v2",
+      "gr": {
+        "z_sel": 0.05501884347778239,
+        "name_top": "DESI_39628234312127725",
+        "w_top": 0.015348748530068047,
+        "pred_ratio_top": 0.9483569150977863,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.06510063801001166,
+        "name_top": "DESI_39628233766865631",
+        "w_top": 0.012139658593015835,
+        "pred_ratio_top": 1.0582082255645517,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628234312127725",
+        "tep_top": "DESI_39628234312127725",
+        "true_gr": true,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW190828_063405-v1",
+      "gr": {
+        "z_sel": 0.228261,
+        "name_top": "2495577",
+        "w_top": 0.0009338462747598944,
+        "pred_ratio_top": 0.6679389149650113,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.34100060800252197,
+        "name_top": "DESI_39633401363303114",
+        "w_top": 0.0007845996204377877,
+        "pred_ratio_top": 0.8946837172158034,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "2495577",
+        "tep_top": "2495577",
+        "true_gr": true,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190915_235702-v1",
+      "gr": {
+        "z_sel": 0.2662267982760981,
+        "name_top": "DESI_39632960332235158",
+        "w_top": 0.000858455612087266,
+        "pred_ratio_top": 1.017104144245967,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.34556620079568034,
+        "name_top": "DESI_39632965340234236",
+        "w_top": 0.0007364843461000455,
+        "pred_ratio_top": 1.020672109491164,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39632965344430432",
+        "tep_top": "DESI_39632960332235158",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW190924_021846-v1",
+      "gr": {
+        "z_sel": 0.09463213726003976,
+        "name_top": "DESI_39633312200790177",
+        "w_top": 0.0019191929548207374,
+        "pred_ratio_top": 1.011462277700466,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.10377553145898664,
+        "name_top": "DESI_39633308052620444",
+        "w_top": 0.001502371935812547,
+        "pred_ratio_top": 1.0163963397408202,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633307842904779",
+        "tep_top": "DESI_39633312200790177",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW191109_010717-v1",
+      "gr": {
+        "z_sel": 0.266889,
+        "name_top": "1229066",
+        "w_top": 0.0018400665678645156,
+        "pred_ratio_top": 0.983035843839538,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.29543325906628826,
+        "name_top": "DESI_39627521431438299",
+        "w_top": 0.0013085058801784253,
+        "pred_ratio_top": 0.995655656475314,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "1557320",
+        "tep_top": "1229066",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW191129_134029-v1",
+      "gr": {
+        "z_sel": 0.157611,
+        "name_top": "1392061",
+        "w_top": 0.0019160149735487674,
+        "pred_ratio_top": 1.078909979080305,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.157611,
+        "name_top": "1392061",
+        "w_top": 0.0014888158879877806,
+        "pred_ratio_top": 0.9320142768860221,
+        "gate_pass": true
+      },
+      "host_same": true,
+      "injection_canonical": {
+        "gr_top": "1505618",
+        "tep_top": "1392061",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW191204_171526-v1",
+      "gr": {
+        "z_sel": 0.151494,
+        "name_top": "22193200",
+        "w_top": 0.053076906794418496,
+        "pred_ratio_top": 1.1533884227938385,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.151494,
+        "name_top": "22193200",
+        "w_top": 0.06451316869267906,
+        "pred_ratio_top": 1.0016451868562395,
+        "gate_pass": true
+      },
+      "host_same": true,
+      "injection_canonical": {
+        "gr_top": "1428545",
+        "tep_top": "22193200",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW191216_213338-v1",
+      "gr": {
+        "z_sel": 0.0711570386548192,
+        "name_top": "DESI_39628432597845167",
+        "w_top": 0.0036198688936122914,
+        "pred_ratio_top": 1.0173605988409322,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.07845275692725817,
+        "name_top": "DESI_39628428441291185",
+        "w_top": 0.002822187335267879,
+        "pred_ratio_top": 1.0009405871428472,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39637231618492243",
+        "tep_top": "DESI_39628432597845167",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW191222_033537-v1",
+      "gr": {
+        "z_sel": 0.175636,
+        "name_top": "2596749",
+        "w_top": 0.0014542366779454218,
+        "pred_ratio_top": 1.0030285112364952,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.222261,
+        "name_top": "2587575",
+        "w_top": 0.0011987511913936501,
+        "pred_ratio_top": 1.0660118786615136,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "2596719",
+        "tep_top": "2596749",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW200112_155838-v1",
+      "gr": {
+        "z_sel": 0.17822325640676098,
+        "name_top": "DESI_39627490695578799",
+        "w_top": 0.001673801826547076,
+        "pred_ratio_top": 1.014099942699392,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.20943989671801633,
+        "name_top": "DESI_39627490691384777",
+        "w_top": 0.0011945446656140026,
+        "pred_ratio_top": 1.0032993136312722,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627490561362201",
+        "tep_top": "DESI_39627490695578799",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW200129_065458-v1",
+      "gr": {
+        "z_sel": 0.1895101007648661,
+        "name_top": "DESI_39628479792152947",
+        "w_top": 0.002230620014794638,
+        "pred_ratio_top": 1.0198380030135068,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.22517622356371234,
+        "name_top": "DESI_39628479783768265",
+        "w_top": 0.001550599721031394,
+        "pred_ratio_top": 1.0085796258702384,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628479808930233",
+        "tep_top": "DESI_39628479792152947",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW200224_222234-v1",
+      "gr": {
+        "z_sel": 0.2947682857246738,
+        "name_top": "DESI_39627731209553419",
+        "w_top": 0.0013027114951184094,
+        "pred_ratio_top": 1.0101490591857578,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.38544885574177457,
+        "name_top": "DESI_39627731188585534",
+        "w_top": 0.001133867239839404,
+        "pred_ratio_top": 0.9944492071385194,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627731192779812",
+        "tep_top": "DESI_39627731209553419",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW200225_060421-v1",
+      "gr": {
+        "z_sel": 0.22667243037922297,
+        "name_top": "DESI_39633178805142592",
+        "w_top": 0.0006425060304390723,
+        "pred_ratio_top": 0.9777426395460233,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.2891169774235756,
+        "name_top": "DESI_39633178800950168",
+        "w_top": 0.000522518666755676,
+        "pred_ratio_top": 1.0010889271353414,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633179388150324",
+        "tep_top": "DESI_39633178805142592",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW200311_115853-v1",
+      "gr": {
+        "z_sel": 0.18137206017542093,
+        "name_top": "DESI_39628195384790930",
+        "w_top": 0.002749438923608179,
+        "pred_ratio_top": 1.0091421502148967,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.21471675095372186,
+        "name_top": "DESI_39628201412004448",
+        "w_top": 0.0018401521632940019,
+        "pred_ratio_top": 0.997906746666096,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628195531588653",
+        "tep_top": "DESI_39628195384790930",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240413_022019-v1",
+      "gr": {
+        "z_sel": 0.09963247518628304,
+        "name_top": "DESI_39627624829422663",
+        "w_top": 0.0031724195747940376,
+        "pred_ratio_top": 0.9787658615984576,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.1128056591728406,
+        "name_top": "DESI_39627624833614929",
+        "w_top": 0.00245892587504018,
+        "pred_ratio_top": 1.0045731889982663,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627624896533268",
+        "tep_top": "DESI_39627624829422663",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW240428_225440-v1",
+      "gr": {
+        "z_sel": 0.14999902593398357,
+        "name_top": "DESI_39633118570742918",
+        "w_top": 0.001579555655810342,
+        "pred_ratio_top": 1.0018950838930012,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.17675697295125464,
+        "name_top": "DESI_39633118184867362",
+        "w_top": 0.0011018043166376643,
+        "pred_ratio_top": 1.0180926305877258,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633118658826251",
+        "tep_top": "DESI_39633118570742918",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240511_031507-v1",
+      "gr": {
+        "z_sel": 0.3216439998149736,
+        "name_top": "DESI_39627757159714040",
+        "w_top": 0.00144645458328556,
+        "pred_ratio_top": 1.017479843470588,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.4361602339267799,
+        "name_top": "DESI_39627757151325270",
+        "w_top": 0.0013783220334574596,
+        "pred_ratio_top": 1.0128881391172384,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627745520519417",
+        "tep_top": "DESI_39627757159714040",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240513_183302-v1",
+      "gr": {
+        "z_sel": 0.3757245341972964,
+        "name_top": "DESI_39633509257578994",
+        "w_top": 0.0019219457742186757,
+        "pred_ratio_top": 0.9677874188729267,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.5450124545929012,
+        "name_top": "DESI_39633509274354423",
+        "w_top": 0.0025703987491561206,
+        "pred_ratio_top": 0.9751586964972945,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633509249188639",
+        "tep_top": "DESI_39633509257578994",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240514_121713-v1",
+      "gr": {
+        "z_sel": 0.213243,
+        "name_top": "2226924",
+        "w_top": 0.00714074528929801,
+        "pred_ratio_top": 0.4813276766648813,
+        "gate_pass": false
+      },
+      "tep": {
+        "z_sel": 0.213243,
+        "name_top": "2226924",
+        "w_top": 0.0030177806753329817,
+        "pred_ratio_top": 0.39672817124424475,
+        "gate_pass": false
+      },
+      "host_same": true,
+      "injection_canonical": {
+        "gr_top": "2226924",
+        "tep_top": "2226924",
+        "true_gr": true,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW240515_005301-v1",
+      "gr": {
+        "z_sel": 0.5461104393717183,
+        "name_top": "DESI_39633326046188177",
+        "w_top": 0.0010609993067046924,
+        "pred_ratio_top": 0.973042420042638,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.955312479643472,
+        "name_top": "DESI_39633326062961908",
+        "w_top": 0.0011934856174455155,
+        "pred_ratio_top": 0.9827959004742435,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633326075546385",
+        "tep_top": "DESI_39633322585885221",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240615_113620-v1",
+      "gr": {
+        "z_sel": 0.2508972199958701,
+        "name_top": "DESI_39633416404076420",
+        "w_top": 0.00615863978697708,
+        "pred_ratio_top": 1.0065683110710928,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.31448789698816804,
+        "name_top": "DESI_39633415607156943",
+        "w_top": 0.0050312562778184475,
+        "pred_ratio_top": 0.990273985204737,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633415611351275",
+        "tep_top": "DESI_39633416404076420",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.2,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.2,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW240615_160735-v1",
+      "gr": {
+        "z_sel": 0.5245215248812899,
+        "name_top": "DESI_39633383952748062",
+        "w_top": 0.0009443615473329162,
+        "pred_ratio_top": 1.0216973159312013,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 1.0216475916669665,
+        "name_top": "DESI_39633386993615507",
+        "w_top": 0.0010102319462031721,
+        "pred_ratio_top": 1.1389369935388172,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633387035560071",
+        "tep_top": "DESI_39633387006200415",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240621_195059-v1",
+      "gr": {
+        "z_sel": 0.21448987870012806,
+        "name_top": "DESI_39633477263426061",
+        "w_top": 0.0016012260898646536,
+        "pred_ratio_top": 0.9745840772178753,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.271233311048078,
+        "name_top": "DESI_39633399702359373",
+        "w_top": 0.0012783176080107407,
+        "pred_ratio_top": 0.9993119463505852,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633477276008527",
+        "tep_top": "DESI_39633477263426061",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240622_004008-v1",
+      "gr": {
+        "z_sel": 0.2731805974417626,
+        "name_top": "DESI_39633145728862298",
+        "w_top": 0.0011411236238305534,
+        "pred_ratio_top": 0.9827936312667418,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.35996158339740747,
+        "name_top": "DESI_39633145720472811",
+        "w_top": 0.0009867842100903053,
+        "pred_ratio_top": 0.99526786575395,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633145699503190",
+        "tep_top": "DESI_39633145728862298",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240629_145256-v1",
+      "gr": {
+        "z_sel": 0.21824092315776356,
+        "name_top": "DESI_39633536537332594",
+        "w_top": 0.00115773941063581,
+        "pred_ratio_top": 1.010519319210158,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.2644050585004633,
+        "name_top": "DESI_39633536533136392",
+        "w_top": 0.000916618522815598,
+        "pred_ratio_top": 0.993479397960834,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633536537330949",
+        "tep_top": "DESI_39633536537332594",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW240705_053215-v1",
+      "gr": {
+        "z_sel": 0.5630972778889061,
+        "name_top": "DESI_39628352469862527",
+        "w_top": 0.001471390891043311,
+        "pred_ratio_top": 0.998584814293717,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.9835470861177861,
+        "name_top": "DESI_39628352524387334",
+        "w_top": 0.0007193372643180973,
+        "pred_ratio_top": 0.9945390732842501,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628352465666337",
+        "tep_top": "DESI_39628352469862527",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240716_034900-v1",
+      "gr": {
+        "z_sel": 0.4363385619873568,
+        "name_top": "DESI_39627896213473699",
+        "w_top": 0.0012187013857240918,
+        "pred_ratio_top": 1.0146590309813774,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.6568164144385777,
+        "name_top": "DESI_39627902240691213",
+        "w_top": 0.0006254158374492903,
+        "pred_ratio_top": 1.0008742736326937,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627896217667361",
+        "tep_top": "DESI_39627896213473699",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240910_103535-v1",
+      "gr": {
+        "z_sel": 0.125787,
+        "name_top": "2585143",
+        "w_top": 0.005112804921085011,
+        "pred_ratio_top": 0.9649247527005493,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.130267,
+        "name_top": "2590201",
+        "w_top": 0.003759182691209077,
+        "pred_ratio_top": 0.894292378700143,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "2585143",
+        "tep_top": "2585143",
+        "true_gr": true,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.2,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW240915_001357-v1",
+      "gr": {
+        "z_sel": 0.179772,
+        "name_top": "1649289",
+        "w_top": 0.028937343173335937,
+        "pred_ratio_top": 1.0875464790796328,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.179772,
+        "name_top": "1649289",
+        "w_top": 0.021455599401699908,
+        "pred_ratio_top": 0.9218276743977927,
+        "gate_pass": true
+      },
+      "host_same": true,
+      "injection_canonical": {
+        "gr_top": "2297618",
+        "tep_top": "1649289",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240915_105151-v1",
+      "gr": {
+        "z_sel": 0.117948,
+        "name_top": "17964672",
+        "w_top": 0.0009551733551060359,
+        "pred_ratio_top": 0.9991737321092763,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.131783,
+        "name_top": "17964714",
+        "w_top": 0.0007288814087216357,
+        "pred_ratio_top": 0.9951107270098569,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "17964628",
+        "tep_top": "17964672",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240919_061559-v1",
+      "gr": {
+        "z_sel": 0.3364982331978524,
+        "name_top": "DESI_39633483030595946",
+        "w_top": 0.0017637028542251216,
+        "pred_ratio_top": 1.0319821908331963,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.4491974610107804,
+        "name_top": "DESI_39633483030593909",
+        "w_top": 0.002233489643700264,
+        "pred_ratio_top": 0.9970742160521645,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633483928175710",
+        "tep_top": "DESI_39633483030595946",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW240920_073424-v1",
+      "gr": {
+        "z_sel": 0.2791801010604313,
+        "name_top": "DESI_39633402797754477",
+        "w_top": 0.0014258487154486315,
+        "pred_ratio_top": 0.9613763132730931,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.38709034443822465,
+        "name_top": "DESI_39633402801949556",
+        "w_top": 0.001312177522869635,
+        "pred_ratio_top": 1.0140034881651119,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633402801950044",
+        "tep_top": "DESI_39633402797754477",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240920_124024-v1",
+      "gr": {
+        "z_sel": 0.18411586411675973,
+        "name_top": "DESI_39633215698240717",
+        "w_top": 0.001380566763865359,
+        "pred_ratio_top": 1.0004684768868572,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.211806,
+        "name_top": "2093440",
+        "w_top": 0.0010211457995654193,
+        "pred_ratio_top": 0.9636561387546734,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "249491",
+        "tep_top": "DESI_39633215698240717",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240922_142106-v1",
+      "gr": {
+        "z_sel": 0.200713,
+        "name_top": "1488850",
+        "w_top": 0.0014448366133454373,
+        "pred_ratio_top": 0.9483214906003075,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.267532,
+        "name_top": "1503189",
+        "w_top": 0.0011538449611130075,
+        "pred_ratio_top": 1.0439539810707714,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "1492663",
+        "tep_top": "1488850",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240923_204006-v1",
+      "gr": {
+        "z_sel": 0.6928141308064242,
+        "name_top": "DESI_39633049717050993",
+        "w_top": 0.0008912825686894909,
+        "pred_ratio_top": 0.9939936984472598,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 1.456449898076347,
+        "name_top": "DESI_39633049880627515",
+        "w_top": 0.0006836428932187375,
+        "pred_ratio_top": 1.0034082238050932,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633049880627621",
+        "tep_top": "DESI_39633049717050993",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW240925_005809-v1",
+      "gr": {
+        "z_sel": 0.07385100688934382,
+        "name_top": "DESI_39627450589650087",
+        "w_top": 0.05178277458986516,
+        "pred_ratio_top": 1.0513171012303524,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.07385100688934382,
+        "name_top": "DESI_39627450589650087",
+        "w_top": 0.042411800918483136,
+        "pred_ratio_top": 0.9790157987333216,
+        "gate_pass": true
+      },
+      "host_same": true,
+      "injection_canonical": {
+        "gr_top": "DESI_39627450619007679",
+        "tep_top": "DESI_39627450589650087",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.2,
+          "union": 0.2
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW240930_035959-v1",
+      "gr": {
+        "z_sel": 0.256586486524445,
+        "name_top": "DESI_39628379883832243",
+        "w_top": 0.0010175230995005363,
+        "pred_ratio_top": 1.0030145767150618,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.3240059550181036,
+        "name_top": "DESI_39628379879640595",
+        "w_top": 0.0008721490301087043,
+        "pred_ratio_top": 0.9897962927807261,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628380005467259",
+        "tep_top": "DESI_39628379883832243",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241006_015333-v1",
+      "gr": {
+        "z_sel": 0.32779959788912316,
+        "name_top": "DESI_39628272924889167",
+        "w_top": 0.002671087037284921,
+        "pred_ratio_top": 0.9753376350535177,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.4445964144857656,
+        "name_top": "DESI_39628272899721944",
+        "w_top": 0.0025351211069912956,
+        "pred_ratio_top": 0.9648191646788868,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628272899723775",
+        "tep_top": "DESI_39628272924889167",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241009_084816-v1",
+      "gr": {
+        "z_sel": 0.18779592016893715,
+        "name_top": "DESI_39627697059529052",
+        "w_top": 0.0013845072959022449,
+        "pred_ratio_top": 0.9903085253171613,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.2290833677022481,
+        "name_top": "DESI_39627696719792730",
+        "w_top": 0.0009732977724725111,
+        "pred_ratio_top": 1.0054111165501773,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627696635907389",
+        "tep_top": "DESI_39627696711405026",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW241102_124058-v1",
+      "gr": {
+        "z_sel": 0.07172164560716658,
+        "name_top": "DESI_39628400985375941",
+        "w_top": 0.008050153588110051,
+        "pred_ratio_top": 0.972900529526179,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.0769570507057753,
+        "name_top": "DESI_39628401505473319",
+        "w_top": 0.006334911393862104,
+        "pred_ratio_top": 0.967518827439478,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628401727768714",
+        "tep_top": "DESI_39628400985375941",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.4,
+          "union": 0.4
+        },
+        "gr_true": {
+          "gr": 0.4,
+          "tep": 0.0,
+          "union": 0.4
+        }
+      }
+    },
+    {
+      "event_name": "GW241102_144729-v1",
+      "gr": {
+        "z_sel": 0.371002,
+        "name_top": "16605499",
+        "w_top": 0.0012980335450257618,
+        "pred_ratio_top": 0.7804714466647052,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.661056,
+        "name_top": "1657782",
+        "w_top": 0.001052109827343327,
+        "pred_ratio_top": 1.0385323323435423,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "1536096",
+        "tep_top": "16605499",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW241111_111552-v1",
+      "gr": {
+        "z_sel": 0.253698,
+        "name_top": "16653718",
+        "w_top": 0.00048435509748355693,
+        "pred_ratio_top": 0.991503103006259,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.3308772902351243,
+        "name_top": "DESI_39633481206072087",
+        "w_top": 0.00044903950626877986,
+        "pred_ratio_top": 1.0027208724533745,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633481214463349",
+        "tep_top": "DESI_39633481117993661",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241113_163507-v1",
+      "gr": {
+        "z_sel": 0.231177,
+        "name_top": "1572357",
+        "w_top": 0.0013976303903008862,
+        "pred_ratio_top": 0.9427999424657609,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.323576,
+        "name_top": "22286023",
+        "w_top": 0.0010001452777955921,
+        "pred_ratio_top": 0.9739813101440674,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "1489960",
+        "tep_top": "1572357",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241114_235258-v1",
+      "gr": {
+        "z_sel": 0.1298595922213935,
+        "name_top": "DESI_39627991659057119",
+        "w_top": 0.0015775311032063934,
+        "pred_ratio_top": 0.9958335499378586,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.14718327975539017,
+        "name_top": "DESI_39627991671639483",
+        "w_top": 0.0010659986104299866,
+        "pred_ratio_top": 0.9973978853008496,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39627993299030525",
+        "tep_top": "DESI_39627991659057119",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW241127_061008-v1",
+      "gr": {
+        "z_sel": 0.132075,
+        "name_top": "2284869",
+        "w_top": 0.014084114983283878,
+        "pred_ratio_top": 0.9307640657424835,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.132075,
+        "name_top": "2284869",
+        "w_top": 0.00853150445545884,
+        "pred_ratio_top": 0.8221752673122218,
+        "gate_pass": true
+      },
+      "host_same": true,
+      "injection_canonical": {
+        "gr_top": "2284869",
+        "tep_top": "2284869",
+        "true_gr": true,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    },
+    {
+      "event_name": "GW241129_021832-v1",
+      "gr": {
+        "z_sel": 0.324783,
+        "name_top": "3410181",
+        "w_top": 0.004036748479619338,
+        "pred_ratio_top": 0.789513544180724,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.47378,
+        "name_top": "3410299",
+        "w_top": 0.004856211497806832,
+        "pred_ratio_top": 0.8326111935479505,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "3410275",
+        "tep_top": "3410299",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241130_034908-v1",
+      "gr": {
+        "z_sel": 0.3031166025346034,
+        "name_top": "DESI_39628488218512371",
+        "w_top": 0.0008575257525463351,
+        "pred_ratio_top": 1.0286922286540798,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.39883826500948333,
+        "name_top": "DESI_39628488222709254",
+        "w_top": 0.0007588616904059537,
+        "pred_ratio_top": 1.0118611718096049,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628488218510963",
+        "tep_top": "DESI_39628488218512371",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241210_060606-v1",
+      "gr": {
+        "z_sel": 0.3181691549360625,
+        "name_top": "DESI_39633345809747206",
+        "w_top": 0.0007513465428162314,
+        "pred_ratio_top": 1.0345713265047423,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.4224203194527096,
+        "name_top": "DESI_39633345822329763",
+        "w_top": 0.000752568527867796,
+        "pred_ratio_top": 1.0169035173760308,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633345813940501",
+        "tep_top": "DESI_39633345809747206",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241225_042553-v1",
+      "gr": {
+        "z_sel": 0.1344155149761847,
+        "name_top": "DESI_39633489502405138",
+        "w_top": 0.0014871242291234074,
+        "pred_ratio_top": 0.9783662298495464,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.15866830046827904,
+        "name_top": "DESI_39633489489824083",
+        "w_top": 0.001025716876382808,
+        "pred_ratio_top": 1.0103582488430976,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633487405253877",
+        "tep_top": "DESI_39633489502405138",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241225_082815-v1",
+      "gr": {
+        "z_sel": 0.39910717765620096,
+        "name_top": "DESI_39628481725727649",
+        "w_top": 0.0010999349951184352,
+        "pred_ratio_top": 1.0150890298746886,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.5764872707110654,
+        "name_top": "DESI_39628481411154778",
+        "w_top": 0.0009929882455511174,
+        "pred_ratio_top": 0.9952436635427647,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "1516665",
+        "tep_top": "DESI_39628093958130125",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241230_233618-v1",
+      "gr": {
+        "z_sel": 0.7816024507180718,
+        "name_top": "DESI_39633537925646703",
+        "w_top": 0.0013254277520977395,
+        "pred_ratio_top": 1.0016168511803625,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 1.6661046867933589,
+        "name_top": "DESI_39633537866925867",
+        "w_top": 0.0017955896180584117,
+        "pred_ratio_top": 0.9522199107853638,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633537866924811",
+        "tep_top": "DESI_39633537896284574",
+        "true_gr": false,
+        "true_tep": false,
+        "true_union": false,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW241231_054133-v1",
+      "gr": {
+        "z_sel": 0.14718113870616817,
+        "name_top": "DESI_39633524461930472",
+        "w_top": 0.0011060817898174684,
+        "pred_ratio_top": 0.9691734460666023,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.1728819523253579,
+        "name_top": "DESI_39633524570983802",
+        "w_top": 0.0008115145532872364,
+        "pred_ratio_top": 0.9847848688668507,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633524512263399",
+        "tep_top": "DESI_39633524461930472",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW250104_015122-v1",
+      "gr": {
+        "z_sel": 0.7665332530813448,
+        "name_top": "DESI_39633471697584194",
+        "w_top": 0.0019835312248533718,
+        "pred_ratio_top": 1.0005144290029455,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 1.6441198627981284,
+        "name_top": "DESI_39633471680808752",
+        "w_top": 0.0027411446998427736,
+        "pred_ratio_top": 0.965816416139095,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633469499769497",
+        "tep_top": "DESI_39633471697584194",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW250109_010541-v1",
+      "gr": {
+        "z_sel": 0.5302986884793892,
+        "name_top": "DESI_39633480677593078",
+        "w_top": 0.0012538327536951953,
+        "pred_ratio_top": 1.0182449008746781,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.8330258552128064,
+        "name_top": "DESI_39633480677589085",
+        "w_top": 0.0016552164997560776,
+        "pred_ratio_top": 0.96330288336649,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633480681785499",
+        "tep_top": "DESI_39633480677593078",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW250118_170523-v1",
+      "gr": {
+        "z_sel": 0.3366952306431792,
+        "name_top": "DESI_39628069203350330",
+        "w_top": 0.001752156339599131,
+        "pred_ratio_top": 0.9791311365213565,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.47714527279904817,
+        "name_top": "DESI_39628069186569354",
+        "w_top": 0.0012939764588092365,
+        "pred_ratio_top": 0.9986354527616343,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39628069274651770",
+        "tep_top": "DESI_39628069203350330",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW250119_025138-v1",
+      "gr": {
+        "z_sel": 0.45550746866941516,
+        "name_top": "DESI_39633190851186085",
+        "w_top": 0.0019779289142379474,
+        "pred_ratio_top": 1.1570951852779712,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.5845541291693614,
+        "name_top": "DESI_39633190851183202",
+        "w_top": 0.001686541571704594,
+        "pred_ratio_top": 0.9869257288122034,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633190842797262",
+        "tep_top": "DESI_39633190851186085",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      }
+    },
+    {
+      "event_name": "GW250119_190238-v1",
+      "gr": {
+        "z_sel": 0.09174543137959033,
+        "name_top": "DESI_39633448968654559",
+        "w_top": 0.009348030989613555,
+        "pred_ratio_top": 0.9566499452223245,
+        "gate_pass": true
+      },
+      "tep": {
+        "z_sel": 0.10652558810674041,
+        "name_top": "DESI_39633448998012602",
+        "w_top": 0.007384082558725337,
+        "pred_ratio_top": 1.0007790339053422,
+        "gate_pass": true
+      },
+      "host_same": false,
+      "injection_canonical": {
+        "gr_top": "DESI_39633448968654523",
+        "tep_top": "DESI_39633448968654559",
+        "true_gr": false,
+        "true_tep": true,
+        "true_union": true,
+        "gr_gate": true,
+        "tep_gate": true
+      },
+      "injection_independent": {
+        "tep_true": {
+          "gr": 0.0,
+          "tep": 0.0,
+          "union": 0.0
+        },
+        "gr_true": {
+          "gr": 0.2,
+          "tep": 0.0,
+          "union": 0.2
+        }
+      }
+    }
+  ]
+}

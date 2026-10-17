@@ -78,3 +78,40 @@
 2026-09-23 20:59:59 [INFO] - The formalism choice is irrelevant at current precision
 2026-09-23 20:59:59 [SUCCESS] 
 [STEP 09h] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09h_jordan_vs_endpoint_rigor.json
+2026-10-10 16:36:29 [PROCESS] [STEP 09h] Rigorous Jordan vs Endpoint comparison...
+2026-10-10 16:36:29 [INFO] Using 73 independent events
+2026-10-10 16:36:31 [INFO] Jordan LUT built for 14406 unique redshifts
+2026-10-10 16:36:31 [INFO] === 1. Analytic properties ===
+2026-10-10 16:36:31 [INFO] z=0.0: A(z)=1.00000, alpha_A=0.013000
+2026-10-10 16:36:31 [INFO] z=0.1: A(z)=0.99870, alpha_A=0.014300
+2026-10-10 16:36:31 [INFO] z=0.5: A(z)=0.99352, alpha_A=0.019500
+2026-10-10 16:36:31 [INFO] z=1.0: A(z)=0.98708, alpha_A=0.026000
+2026-10-10 16:36:31 [INFO] === 2. Distance comparison (H0=70) ===
+2026-10-10 16:36:32 [INFO] z=0.01: LCDM=43.2, Endpoint=43.1 (-0.013%), Jordan=42.6 (-1.313%), J-vs-E=-1.3001%
+2026-10-10 16:36:32 [INFO] z=0.05: LCDM=222.2, Endpoint=222.0 (-0.065%), Jordan=219.1 (-1.365%), J-vs-E=-1.3004%
+2026-10-10 16:36:32 [INFO] z=0.10: LCDM=459.8, Endpoint=459.2 (-0.130%), Jordan=453.2 (-1.429%), J-vs-E=-1.3009%
+2026-10-10 16:36:32 [INFO] z=0.20: LCDM=977.9, Endpoint=975.4 (-0.260%), Jordan=962.7 (-1.558%), J-vs-E=-1.3018%
+2026-10-10 16:36:32 [INFO] z=0.30: LCDM=1547.7, Endpoint=1541.7 (-0.389%), Jordan=1521.6 (-1.687%), J-vs-E=-1.3027%
+2026-10-10 16:36:32 [INFO] z=0.50: LCDM=2818.4, Endpoint=2800.1 (-0.648%), Jordan=2763.6 (-1.944%), J-vs-E=-1.3047%
+2026-10-10 16:36:32 [INFO] === 3. Fit comparison ===
+2026-10-10 16:36:37 [INFO] LCDM: H0=69.0, chi2=29.022
+2026-10-10 16:36:43 [INFO] Endpoint: H0=69.0, chi2=28.850, Δχ²=+0.171
+2026-10-10 16:36:43 [INFO] Jordan: H0=68.0, chi2=28.853, Δχ²=+0.169
+2026-10-10 16:36:43 [INFO] === 4. Detectability of formalism difference ===
+2026-10-10 16:36:43 [INFO] Max |Jordan - Endpoint|/Endpoint: 0.013047 at z=0.500
+2026-10-10 16:36:43 [INFO] Mean difference: 0.013023
+2026-10-10 16:36:43 [INFO] Detectability SNR: 0.2021
+2026-10-10 16:36:43 [INFO] === 5. High-z extrapolation ===
+2026-10-10 16:36:43 [INFO] z=1.0: LCDM=6549.9, Endpoint=6465.3, Jordan=6380.6, J-vs-E=-1.3101%
+2026-10-10 16:36:43 [INFO] z=2.0: LCDM=15344.3, Endpoint=14950.5, Jordan=14752.8, J-vs-E=-1.3222%
+2026-10-10 16:36:43 [INFO] z=5.0: LCDM=45905.2, Endpoint=43016.3, Jordan=42428.6, J-vs-E=-1.3661%
+2026-10-10 16:36:43 [INFO] z=10.0: LCDM=102035.0, Endpoint=89596.5, Jordan=88288.1, J-vs-E=-1.4603%
+2026-10-10 16:36:43 [INFO] z=50.0: LCDM=598732.6, Endpoint=312565.8, Jordan=303119.7, J-vs-E=-3.0221%
+2026-10-10 16:36:43 [INFO] z=100.0: LCDM=1248189.7, Endpoint=340171.4, Jordan=314767.5, J-vs-E=-7.4680%
+2026-10-10 16:36:43 [INFO] === 6. Summary ===
+2026-10-10 16:36:43 [INFO] For the corpus-convention TEP-LVK A(z)=exp(-0.013*z):
+2026-10-10 16:36:43 [INFO] - Endpoint and Jordan-frame distances differ by <1.3047%
+2026-10-10 16:36:43 [INFO] - Both give Δχ²≈−0.1 vs ΛCDM (no signal)
+2026-10-10 16:36:43 [INFO] - The formalism choice is irrelevant at current precision
+2026-10-10 16:36:43 [SUCCESS] 
+[STEP 09h] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09h_jordan_vs_endpoint_rigor.json

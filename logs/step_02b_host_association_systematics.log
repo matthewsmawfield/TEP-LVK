@@ -1,0 +1,92 @@
+20:39:55 [PROCESS] [STEP 02b] Host-association systematics: concordance-bias injection...
+20:39:59 [INFO] GW190408_181802-v1: p_cone=0.058 w_top=0.014 P_mis>=0.988 (independent)
+20:40:01 [INFO] GW190412-v3: p_cone=0.034 w_top=0.083 P_mis>=0.928 (independent)
+20:40:03 [INFO] GW190425-v2: p_cone=0.188 w_top=0.003 P_mis>=0.997 (independent)
+20:40:04 [INFO] GW190503_185404-v1: p_cone=0.073 w_top=0.008 P_mis>=0.993 (independent)
+20:40:06 [INFO] GW190512_180714-v1: p_cone=0.078 w_top=0.026 P_mis>=0.978 (independent)
+20:40:08 [INFO] GW190513_205428-v1: p_cone=0.092 w_top=0.007 P_mis>=0.994 (independent)
+20:40:09 [INFO] GW190519_153544-v1: p_cone=0.057 w_top=0.009 P_mis>=0.993 (independent)
+20:40:09 [INFO] GW190521-v3: p_cone=0.053 w_top=0.012 P_mis>=0.990 (independent)
+20:40:09 [INFO] GW190521_074359-v1: p_cone=0.035 w_top=0.008 P_mis>=0.993 (independent)
+20:40:10 [INFO] GW190602_175927-v1: p_cone=0.064 w_top=0.004 P_mis>=0.996 (independent)
+20:40:11 [INFO] GW190630_185205-v1: p_cone=0.270 w_top=0.004 P_mis>=0.998 (independent)
+20:40:12 [INFO] GW190706_222641-v1: p_cone=0.033 w_top=0.019 P_mis>=0.984 (independent)
+20:40:12 [INFO] GW190707_093326-v1: p_cone=0.073 w_top=0.004 P_mis>=0.998 (independent)
+20:40:15 [INFO] GW190727_060333-v1: p_cone=0.057 w_top=0.023 P_mis>=0.980 (independent)
+20:40:17 [INFO] GW190728_064510-v1: p_cone=0.064 w_top=0.022 P_mis>=0.981 (independent)
+20:40:25 [INFO] GW190814-v2: p_cone=0.026 w_top=0.115 P_mis>=0.900 (independent)
+20:40:25 [INFO] GW190828_063405-v1: p_cone=0.069 w_top=0.018 P_mis>=0.985 (independent)
+20:40:26 [INFO] GW190915_235702-v1: p_cone=0.060 w_top=0.007 P_mis>=0.994 (independent)
+20:40:27 [INFO] GW190924_021846-v1: p_cone=0.101 w_top=0.005 P_mis>=0.996 (independent)
+20:40:27 [INFO] GW191109_010717-v1: p_cone=0.122 w_top=0.006 P_mis>=0.995 (independent)
+20:40:28 [INFO] GW191129_134029-v1: p_cone=0.107 w_top=0.004 P_mis>=0.997 (independent)
+20:40:36 [INFO] GW191204_171526-v1: p_cone=0.042 w_top=0.063 P_mis>=0.944 (independent)
+20:40:37 [INFO] GW191216_213338-v1: p_cone=0.042 w_top=0.013 P_mis>=0.988 (independent)
+20:40:38 [INFO] GW191222_033537-v1: p_cone=0.124 w_top=0.001 P_mis>=0.999 (independent)
+20:40:38 [INFO] GW200112_155838-v1: p_cone=0.170 w_top=0.002 P_mis>=0.998 (independent)
+20:40:46 [INFO] GW200129_065458-v1: p_cone=0.025 w_top=0.170 P_mis>=0.854 (independent)
+20:40:48 [INFO] GW200224_222234-v1: p_cone=0.026 w_top=0.018 P_mis>=0.984 (independent)
+20:40:49 [INFO] GW200225_060421-v1: p_cone=0.070 w_top=0.009 P_mis>=0.992 (independent)
+20:40:50 [INFO] GW200311_115853-v1: p_cone=0.024 w_top=0.087 P_mis>=0.922 (independent)
+20:40:52 [INFO] GW240413_022019-v1: p_cone=0.033 w_top=0.078 P_mis>=0.933 (independent)
+20:40:54 [INFO] GW240428_225440-v1: p_cone=0.033 w_top=0.015 P_mis>=0.987 (independent)
+20:40:55 [INFO] GW240511_031507-v1: p_cone=0.032 w_top=0.037 P_mis>=0.967 (independent)
+20:41:04 [INFO] GW240513_183302-v1: p_cone=0.107 w_top=0.008 P_mis>=0.993 (independent)
+20:41:06 [INFO] GW240514_121713-v1: p_cone=0.055 w_top=0.102 P_mis>=0.994 (fallback)
+20:41:06 [INFO] GW240515_005301-v1: p_cone=0.063 w_top=0.020 P_mis>=0.987 (independent)
+20:41:14 [INFO] GW240615_113620-v1: p_cone=0.025 w_top=0.250 P_mis>=0.785 (independent)
+20:41:15 [INFO] GW240615_160735-v1: p_cone=0.066 w_top=0.012 P_mis>=0.989 (independent)
+20:41:23 [INFO] GW240621_195059-v1: p_cone=0.039 w_top=0.216 P_mis>=0.812 (independent)
+20:41:24 [INFO] GW240622_004008-v1: p_cone=0.062 w_top=0.014 P_mis>=0.988 (independent)
+20:41:26 [INFO] GW240629_145256-v1: p_cone=0.125 w_top=0.072 P_mis>=0.938 (independent)
+20:41:27 [INFO] GW240705_053215-v1: p_cone=0.052 w_top=0.012 P_mis>=0.990 (independent)
+20:41:28 [INFO] GW240716_034900-v1: p_cone=0.266 w_top=0.002 P_mis>=0.998 (independent)
+20:41:29 [INFO] GW240910_103535-v1: p_cone=0.047 w_top=0.017 P_mis>=0.987 (independent)
+20:41:37 [INFO] GW240915_001357-v1: p_cone=0.044 w_top=0.256 P_mis>=0.779 (independent)
+20:41:39 [INFO] GW240915_105151-v1: p_cone=0.537 w_top=0.001 P_mis>=0.999 (independent)
+20:41:48 [INFO] GW240919_061559-v1: p_cone=0.040 w_top=0.540 P_mis>=0.514 (independent)
+20:41:49 [INFO] GW240920_073424-v1: p_cone=0.054 w_top=0.006 P_mis>=0.995 (independent)
+20:41:51 [INFO] GW240920_124024-v1: p_cone=0.048 w_top=0.010 P_mis>=0.991 (independent)
+20:41:51 [INFO] GW240922_142106-v1: p_cone=0.063 w_top=0.008 P_mis>=0.993 (independent)
+20:41:52 [INFO] GW240923_204006-v1: p_cone=0.084 w_top=0.019 P_mis>=0.984 (independent)
+20:42:01 [INFO] GW240925_005809-v1: p_cone=0.028 w_top=0.177 P_mis>=0.849 (independent)
+20:42:03 [INFO] GW240930_035959-v1: p_cone=0.060 w_top=0.008 P_mis>=0.993 (independent)
+20:42:05 [INFO] GW241006_015333-v1: p_cone=0.055 w_top=0.028 P_mis>=0.976 (independent)
+20:42:06 [INFO] GW241009_084816-v1: p_cone=0.038 w_top=0.006 P_mis>=0.995 (independent)
+20:42:14 [INFO] GW241102_124058-v1: p_cone=0.026 w_top=0.134 P_mis>=0.884 (independent)
+20:42:15 [INFO] GW241102_144729-v1: p_cone=0.168 w_top=0.003 P_mis>=0.997 (independent)
+20:42:16 [INFO] GW241111_111552-v1: p_cone=0.161 w_top=0.006 P_mis>=0.995 (independent)
+20:42:17 [INFO] GW241113_163507-v1: p_cone=0.242 w_top=0.001 P_mis>=1.000 (independent)
+20:42:19 [INFO] GW241114_235258-v1: p_cone=0.262 w_top=0.001 P_mis>=0.999 (independent)
+20:42:27 [INFO] GW241127_061008-v1: p_cone=0.039 w_top=0.098 P_mis>=0.916 (independent)
+20:42:28 [INFO] GW241129_021832-v1: p_cone=0.073 w_top=0.010 P_mis>=0.991 (independent)
+20:42:29 [INFO] GW241130_034908-v1: p_cone=0.071 w_top=0.016 P_mis>=0.986 (independent)
+20:42:30 [INFO] GW241210_060606-v1: p_cone=0.076 w_top=0.006 P_mis>=0.996 (independent)
+20:42:31 [INFO] GW241225_042553-v1: p_cone=0.353 w_top=0.003 P_mis>=0.997 (independent)
+20:42:32 [INFO] GW241225_082815-v1: p_cone=0.246 w_top=0.005 P_mis>=0.996 (independent)
+20:42:33 [INFO] GW241230_233618-v1: p_cone=0.480 w_top=0.002 P_mis>=0.998 (independent)
+20:42:34 [INFO] GW241231_054133-v1: p_cone=0.111 w_top=0.035 P_mis>=0.970 (independent)
+20:42:35 [INFO] GW250104_015122-v1: p_cone=0.179 w_top=0.003 P_mis>=0.998 (independent)
+20:42:35 [INFO] GW250109_010541-v1: p_cone=0.181 w_top=0.008 P_mis>=0.993 (independent)
+20:42:36 [INFO] GW250118_170523-v1: p_cone=0.072 w_top=0.039 P_mis>=0.972 (independent)
+20:42:36 [INFO] GW250119_025138-v1: p_cone=0.015 w_top=0.010 P_mis>=0.991 (independent)
+20:42:45 [INFO] GW250119_190238-v1: p_cone=0.019 w_top=0.221 P_mis>=0.806 (independent)
+20:42:45 [SUCCESS]   [DONE] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_02b_host_association_systematics.json
+20:42:45 [INFO] Events simulated: 72 (independent: 71)
+20:42:45 [INFO] Fidelity: max |dw| vs stored posterior = 1.50e-06 over 71 events
+20:42:45 [INFO] Cone coverage: median 0.063, <10%: 0.71 of events
+20:42:45 [INFO] Misassoc lower bound: median 0.991 (independent 0.990)
+20:42:45 [INFO] phi0_inj=-1.300: retention_point med=0.359 absorbed_point=0.577 absorbed_post=0.607 host_change=0.76 gate_survival=0.90
+20:42:45 [INFO] phi0_inj=-0.650: retention_point med=0.739 absorbed_point=0.463 absorbed_post=0.572 host_change=0.58 gate_survival=0.94
+20:42:45 [INFO] phi0_inj=-0.260: retention_point med=1.000 absorbed_point=0.563 absorbed_post=0.555 host_change=0.32 gate_survival=0.96
+20:42:45 [INFO] phi0_inj=-0.130: retention_point med=1.000 absorbed_point=0.653 absorbed_post=0.556 host_change=0.19 gate_survival=0.97
+20:42:45 [INFO] phi0_inj=-0.065: retention_point med=1.000 absorbed_point=0.937 absorbed_post=0.555 host_change=0.10 gate_survival=0.97
+20:42:45 [INFO] phi0_inj=-0.013: retention_point med=1.000 absorbed_point=0.804 absorbed_post=0.557 host_change=0.01 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+0.000: retention_point med=n/a absorbed_point=None absorbed_post=None host_change=0.00 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+0.013: retention_point med=1.000 absorbed_point=-0.0 absorbed_post=0.478 host_change=0.00 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+0.026: retention_point med=1.000 absorbed_point=1.172 absorbed_post=0.479 host_change=0.04 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+0.065: retention_point med=1.000 absorbed_point=1.036 absorbed_post=0.482 host_change=0.11 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+0.130: retention_point med=1.000 absorbed_point=1.101 absorbed_post=0.487 host_change=0.17 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+0.260: retention_point med=1.000 absorbed_point=0.681 absorbed_post=0.496 host_change=0.25 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+0.650: retention_point med=0.517 absorbed_point=0.818 absorbed_post=0.52 host_change=0.62 gate_survival=0.99
+20:42:45 [INFO] phi0_inj=+1.300: retention_point med=0.214 absorbed_point=0.777 absorbed_post=0.578 host_change=0.85 gate_survival=1.00

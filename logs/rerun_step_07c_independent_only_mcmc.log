@@ -1,0 +1,14 @@
+08:21:39 [PROCESS] [STEP 07c] Independent-only joint MCMC...
+08:21:39 [INFO] Total events with redshift: 107
+08:21:39 [INFO] Independent-only events: 73
+08:21:40 [INFO] dL LUT built for 14394 unique redshifts
+08:21:49 [INFO] Running MCMC: 64 walkers x 40000 steps...
+08:57:07 [INFO] MCMC autocorr: H0=89.6, phi0=122.9, n=109.1, beta=126.8
+08:57:07 [INFO] MCMC effective samples: 19176, converged=True
+08:57:08 [INFO] Independent-only MCMC complete
+08:57:08 [INFO] H0_LCDM=72.00, H0_TEP_fixed=72.20, H0_joint=71.21
+08:57:08 [INFO] Posterior gamma: 2.620 +/- 5.227 (68% CI: [-1.510, 7.672])
+08:57:08 [INFO] P(gamma > 0) = 0.714, P(0.5 < gamma < 1.5) = 0.096
+08:57:08 [INFO] Δchi2_fixed=+0.197, Δchi2_joint=+2.821
+08:57:08 [SUCCESS] 
+[STEP 07c] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07c_independent_only_mcmc.json

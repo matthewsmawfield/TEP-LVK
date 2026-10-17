@@ -1,21 +1,154 @@
-19:39:44 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
-19:39:44 [INFO] Total events with redshift: 107
-19:39:44 [INFO] Independent-quality events used (PRIMARY): 51
-19:39:44 [INFO] dL LUT pre-built for 2395 unique redshifts
-19:39:45 [INFO] Running MCMC: 64 walkers x 10000 steps...
-39:45 [INFO] Running MCMC: 64 walkers x 10000 steps...
-2026-09-23 19:50:15 [INFO] MCMC autocorr times: H0=102.0, phi0=141.3, n=112.6, beta=139.2
-2026-09-23 19:50:15 [INFO] MCMC effective samples: 3623, converged=True
-2026-09-23 19:50:15 [INFO] Events used (independent): 51
-2026-09-23 19:50:15 [INFO] ΛCDM best-fit H0: 59.80 km/s/Mpc (chi2=74.27)
-2026-09-23 19:50:15 [INFO] TEP (lab-fixed)  H0: 59.60 km/s/Mpc (chi2=74.14)
-2026-09-23 19:50:15 [INFO] TEP (joint-fit)  H0: 58.54 +/- 4.79, phi0=0.00073 +/- 0.03135, n=1.72 +/- 0.87, beta=-0.031 +/- 3.135
-2026-09-23 19:50:15 [INFO] phi0 68% CI: [-0.03716, 0.03799]
-2026-09-23 19:50:15 [INFO] n 68% CI: [0.64, 2.68]
-2026-09-23 19:50:15 [INFO] beta 68% CI: [-3.762, 3.740]
-2026-09-23 19:50:15 [INFO] Lab beta=-1.0, GW posterior mean beta=-0.031, diff=+0.969
-2026-09-23 19:50:15 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.127
-2026-09-23 19:50:15 [INFO] Δchi2 (ΛCDM - TEP joint): -0.095
-2026-09-23 19:50:15 [INFO] Lab phi0=0.013, GW posterior mean phi0=0.00073, diff=-0.01227
-2026-09-23 19:50:15 [SUCCESS] 
-[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation.json
+21:51:18 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+21:51:18 [INFO] Total events with redshift: 107
+21:51:18 [INFO] Independent-quality events used (PRIMARY): 72
+21:51:19 [INFO] dL LUT pre-built for 12910 unique redshifts
+21:51:54 [INFO] Running MCMC: 64 walkers x 10000 steps...
+22:09:49 [INFO] MCMC autocorr times: H0=77.0, phi0=102.2, n=101.0, beta=94.0
+22:09:49 [INFO] MCMC effective samples: 5011, converged=True
+22:09:49 [INFO] Events used (independent): 72
+22:09:49 [INFO] ΛCDM best-fit H0: 56.00 km/s/Mpc (chi2=136.85)
+22:09:49 [INFO] TEP (lab-fixed)  H0: 55.80 km/s/Mpc (chi2=136.78)
+22:09:49 [INFO] TEP (joint-fit)  H0: 55.63 +/- 3.48, phi0=-0.00107 +/- 0.02875, n=1.52 +/- 0.87, beta=0.048 +/- 2.887
+22:09:49 [INFO] phi0 68% CI: [-0.03474, 0.03296]
+22:09:49 [INFO] n 68% CI: [0.50, 2.54]
+22:09:49 [INFO] beta 68% CI: [-3.371, 3.432]
+22:09:49 [INFO] Lab beta=-1.0, GW posterior mean beta=0.048, diff=+1.048
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.067
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP joint): +82.090
+22:09:49 [INFO] Lab phi0=0.013, GW posterior mean phi0=-0.00107, diff=-0.01407
+22:09:49 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+ff=-0.01407
+2026-10-09 22:09:49 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+2026-10-10 10:56:14 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-10 10:56:14 [INFO] Total events with redshift: 107
+2026-10-10 10:56:14 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-10 10:56:14 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-10 10:56:25 [INFO] Running MCMC: 64 walkers x 10000 steps...
+2026-10-10 11:03:21 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 2 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 160;
+tau: [103.27583714 167.3255781  114.00131525 166.73854018]
+2026-10-10 11:03:21 [INFO] Events used (independent): 73
+2026-10-10 11:03:21 [INFO] ΛCDM best-fit H0: 69.60 km/s/Mpc (chi2=511.38)
+2026-10-10 11:03:21 [INFO] TEP (lab-fixed)  H0: 69.40 km/s/Mpc (chi2=511.16)
+2026-10-10 11:03:21 [INFO] TEP (joint-fit)  H0: 67.15 +/- 4.05, phi0=0.00194 +/- 0.03077, n=1.74 +/- 0.84, beta=-0.162 +/- 3.057
+2026-10-10 11:03:21 [INFO] phi0 68% CI: [-0.03513, 0.03732]
+2026-10-10 11:03:21 [INFO] n 68% CI: [0.73, 2.66]
+2026-10-10 11:03:21 [INFO] beta 68% CI: [-3.690, 3.531]
+2026-10-10 11:03:21 [INFO] Lab beta=-1.0, GW posterior mean beta=-0.162, diff=+0.838
+2026-10-10 11:03:21 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.219
+2026-10-10 11:03:21 [INFO] Δchi2 (ΛCDM - TEP joint): +474.895
+2026-10-10 11:03:21 [INFO] Lab phi0=0.013, GW posterior mean phi0=0.00194, diff=-0.01106
+2026-10-10 11:03:21 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+2026-10-10 16:32:43 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-10 16:32:43 [INFO] Total events with redshift: 107
+2026-10-10 16:32:43 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-10 16:32:43 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-10 16:32:46 [INFO] Running MCMC: 64 walkers x 10000 steps...
+2026-10-10 16:39:30 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 2 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 160;
+tau: [103.31530148 164.31005955 112.61710664 177.22205842]
+2026-10-10 16:39:30 [INFO] Events used (independent): 73
+2026-10-10 16:39:30 [INFO] ΛCDM best-fit H0: 69.60 km/s/Mpc (chi2=35.71)
+2026-10-10 16:39:30 [INFO] TEP (lab-fixed)  H0: 69.40 km/s/Mpc (chi2=35.49)
+2026-10-10 16:39:30 [INFO] TEP (joint-fit)  H0: 67.04 +/- 4.03, phi0=-0.00016 +/- 0.03072, n=1.75 +/- 0.84, beta=-0.003 +/- 3.089
+2026-10-10 16:39:30 [INFO] phi0 68% CI: [-0.03630, 0.03603]
+2026-10-10 16:39:30 [INFO] n 68% CI: [0.72, 2.66]
+2026-10-10 16:39:30 [INFO] beta 68% CI: [-3.645, 3.656]
+2026-10-10 16:39:30 [INFO] Lab beta=-1.0, GW posterior mean beta=-0.003, diff=+0.997
+2026-10-10 16:39:30 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.219
+2026-10-10 16:39:30 [INFO] Δchi2 (ΛCDM - TEP joint): -0.863
+2026-10-10 16:39:30 [INFO] Lab phi0=0.013, GW posterior mean phi0=-0.00016, diff=-0.01316
+2026-10-10 16:39:30 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+2026-10-10 21:09:04 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-10 21:09:05 [INFO] Total events with redshift: 107
+2026-10-10 21:09:05 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-10 21:09:06 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-10 21:09:24 [INFO] Running MCMC: 64 walkers x 10000 steps...
+2026-10-13 00:11:04 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-13 00:11:04 [INFO] Total events with redshift: 107
+2026-10-13 00:11:04 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-13 00:11:04 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-13 00:11:07 [INFO] Running MCMC: 64 walkers x 40000 steps...
+2026-10-13 00:41:49 [INFO] MCMC autocorr times: H0=118.1, phi0=217.7, n=130.4, beta=207.0
+2026-10-13 00:41:49 [INFO] MCMC effective samples: 11171, converged=True
+2026-10-13 00:41:49 [INFO] Events used (independent): 73
+2026-10-13 00:41:49 [INFO] ΛCDM best-fit H0: 69.60 km/s/Mpc (chi2=35.71)
+2026-10-13 00:41:49 [INFO] TEP (lab-fixed)  H0: 69.40 km/s/Mpc (chi2=35.49)
+2026-10-13 00:41:49 [INFO] TEP (joint-fit)  H0: 67.16 +/- 4.03, phi0=-0.00009 +/- 0.03064, n=1.74 +/- 0.85, beta=0.005 +/- 3.059
+2026-10-13 00:41:49 [INFO] phi0 68% CI: [-0.03632, 0.03605]
+2026-10-13 00:41:49 [INFO] n 68% CI: [0.71, 2.66]
+2026-10-13 00:41:49 [INFO] beta 68% CI: [-3.613, 3.609]
+2026-10-13 00:41:49 [INFO] Lab beta=-1.0, GW posterior mean beta=0.005, diff=+1.005
+2026-10-13 00:41:49 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.219
+2026-10-13 00:41:49 [INFO] Δchi2 (ΛCDM - TEP joint): -0.784
+2026-10-13 00:41:49 [INFO] Lab phi0=0.013, GW posterior mean phi0=-0.00009, diff=-0.01309
+2026-10-13 00:41:49 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+2026-10-13 08:21:39 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-13 08:21:39 [INFO] Total events with redshift: 107
+2026-10-13 08:21:39 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-13 08:21:40 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-13 08:21:48 [INFO] Running MCMC: 64 walkers x 40000 steps...
+2026-10-13 08:57:16 [INFO] MCMC autocorr times: H0=86.0, phi0=134.2, n=106.8, beta=127.1
+2026-10-13 08:57:16 [INFO] MCMC effective samples: 18122, converged=True
+2026-10-13 08:57:16 [INFO] Events used (independent): 73
+2026-10-13 08:57:16 [INFO] ΛCDM best-fit H0: 72.00 km/s/Mpc (chi2=931.83)
+2026-10-13 08:57:16 [INFO] TEP (lab-fixed)  H0: 72.20 km/s/Mpc (chi2=931.63)
+2026-10-13 08:57:16 [INFO] TEP (joint-fit)  H0: 71.24 +/- 3.29, phi0=-0.00021 +/- 0.02817, n=1.46 +/- 0.86, beta=0.034 +/- 2.809
+2026-10-13 08:57:16 [INFO] phi0 68% CI: [-0.03303, 0.03265]
+2026-10-13 08:57:16 [INFO] n 68% CI: [0.46, 2.47]
+2026-10-13 08:57:16 [INFO] beta 68% CI: [-3.241, 3.301]
+2026-10-13 08:57:16 [INFO] Lab beta=-1.0, GW posterior mean beta=0.034, diff=+1.034
+2026-10-13 08:57:16 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.197
+2026-10-13 08:57:16 [INFO] Δchi2 (ΛCDM - TEP joint): +2.807
+2026-10-13 08:57:16 [INFO] Lab phi0=0.013, GW posterior mean phi0=-0.00021, diff=-0.01321
+2026-10-13 08:57:16 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+2026-10-13 10:37:39 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-13 10:37:39 [INFO] Total events with redshift: 107
+2026-10-13 10:37:39 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-13 10:37:39 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-13 10:37:42 [INFO] Running MCMC: 64 walkers x 40000 steps...
+2026-10-13 11:10:11 [INFO] MCMC autocorr times: H0=87.3, phi0=119.0, n=107.6, beta=125.5
+2026-10-13 11:10:11 [INFO] MCMC effective samples: 19377, converged=True
+2026-10-13 11:10:11 [INFO] Events used (independent): 73
+2026-10-13 11:10:11 [INFO] ΛCDM best-fit H0: 72.00 km/s/Mpc (chi2=931.83)
+2026-10-13 11:10:11 [INFO] TEP (lab-fixed)  H0: 72.20 km/s/Mpc (chi2=931.63)
+2026-10-13 11:10:11 [INFO] TEP (joint-fit)  H0: 71.21 +/- 3.30, phi0=-0.00006 +/- 0.02807, n=1.48 +/- 0.86, beta=-0.028 +/- 2.803
+2026-10-13 11:10:11 [INFO] phi0 68% CI: [-0.03271, 0.03258]
+2026-10-13 11:10:11 [INFO] n 68% CI: [0.47, 2.49]
+2026-10-13 11:10:11 [INFO] beta 68% CI: [-3.283, 3.231]
+2026-10-13 11:10:11 [INFO] Lab beta=-1.0, GW posterior mean beta=-0.028, diff=+0.972
+2026-10-13 11:10:11 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.197
+2026-10-13 11:10:11 [INFO] Δchi2 (ΛCDM - TEP joint): +2.438
+2026-10-13 11:10:11 [INFO] Lab phi0=0.013, GW posterior mean phi0=-0.00006, diff=-0.01306
+2026-10-13 11:10:11 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+2026-10-13 12:29:49 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-13 12:29:49 [INFO] Total events with redshift: 107
+2026-10-13 12:29:49 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-13 12:29:49 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-13 12:29:52 [INFO] Re-polish mode: loading saved posterior chain
+2026-10-13 12:32:21 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+2026-10-13 12:32:22 [INFO] Total events with redshift: 107
+2026-10-13 12:32:22 [INFO] Independent-quality events used (PRIMARY): 73
+2026-10-13 12:32:22 [INFO] dL LUT pre-built for 14394 unique redshifts
+2026-10-13 12:32:25 [INFO] Re-polish mode: loading saved posterior chain
+2026-10-13 12:32:31 [INFO] Autocorrelation check skipped in re-polish mode (chain reused from converged run)
+2026-10-13 12:32:31 [INFO] Events used (independent): 73
+2026-10-13 12:32:31 [INFO] ΛCDM best-fit H0: 72.00 km/s/Mpc (chi2=931.83)
+2026-10-13 12:32:31 [INFO] TEP (lab-fixed)  H0: 72.20 km/s/Mpc (chi2=931.63)
+2026-10-13 12:32:31 [INFO] TEP (joint-fit)  H0: 71.21 +/- 3.30, phi0=-0.00006 +/- 0.02807, n=1.48 +/- 0.86, beta=-0.028 +/- 2.803
+2026-10-13 12:32:31 [INFO] phi0 68% CI: [-0.03271, 0.03258]
+2026-10-13 12:32:31 [INFO] n 68% CI: [0.47, 2.49]
+2026-10-13 12:32:31 [INFO] beta 68% CI: [-3.283, 3.231]
+2026-10-13 12:32:31 [INFO] Lab beta=-1.0, GW posterior mean beta=-0.028, diff=+0.972
+2026-10-13 12:32:31 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.197
+2026-10-13 12:32:31 [INFO] Δchi2 (ΛCDM - TEP joint): +2.438
+2026-10-13 12:32:31 [INFO] Lab phi0=0.013, GW posterior mean phi0=-0.00006, diff=-0.01306
+2026-10-13 12:32:31 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json

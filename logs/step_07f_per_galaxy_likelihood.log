@@ -1,0 +1,86 @@
+2026-10-09 23:24:29 [PROCESS] [STEP 07f] Per-galaxy hypothesis-consistent likelihood...
+2026-10-09 23:24:29 [INFO] 71 independent events with host posteriors
+2026-10-09 23:24:31 [INFO] GW190408_181802-v1: pool=326 Δχ²(a=1−a=0)=+0.26
+2026-10-09 23:24:32 [INFO] GW190412-v3: pool=302 Δχ²(a=1−a=0)=+0.07
+2026-10-09 23:24:32 [INFO] GW190425-v2: pool=395 Δχ²(a=1−a=0)=+0.03
+2026-10-09 23:24:32 [INFO] GW190503_185404-v1: pool=277 Δχ²(a=1−a=0)=+0.09
+2026-10-09 23:24:33 [INFO] GW190512_180714-v1: pool=335 Δχ²(a=1−a=0)=+0.17
+2026-10-09 23:24:39 [INFO] GW190728_064510-v1: pool=316 Δχ²(a=1−a=0)=+0.34
+2026-10-09 23:24:53 [INFO] GW240413_022019-v1: pool=123 Δχ²(a=1−a=0)=+0.10
+2026-10-09 23:25:11 [INFO] GW240919_061559-v1: pool=26 Δχ²(a=1−a=0)=-0.52
+2026-10-09 23:25:28 [INFO] GW241129_021832-v1: pool=353 Δχ²(a=1−a=0)=+0.07
+2026-10-09 23:25:35 [INFO] events used: 71, skipped: 0
+2026-10-09 23:25:35 [INFO] a_hat=+1.550 ± nan (a=0 LCDM, a=1 canonical)
+2026-10-09 23:25:35 [INFO] Δχ²(a=1 vs a=0) = +5.73; Δχ²(a_hat vs a=0) = +7.52
+2026-10-09 23:25:35 [SUCCESS] 
+[STEP 07f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07f_per_galaxy_likelihood.json
+2026-10-09 23:49:44 [PROCESS] [STEP 07f] Per-galaxy hypothesis-consistent likelihood...
+2026-10-09 23:49:44 [INFO] 71 independent events with host posteriors
+2026-10-09 23:50:34 [INFO] usable pools: 71; skipped: 0
+2026-10-09 23:50:35 [INFO] Null calibration: 50 within-event redshift permutations...
+2026-10-09 23:50:40 [INFO]     shuffle 10/50 done
+2026-10-09 23:50:44 [INFO]     shuffle 20/50 done
+2026-10-09 23:50:50 [INFO]     shuffle 30/50 done
+2026-10-09 23:50:55 [INFO]     shuffle 40/50 done
+2026-10-09 23:51:00 [INFO]     shuffle 50/50 done
+2026-10-09 23:51:01 [INFO] a_hat=+1.55; Delta chi2(a=1 vs a=0)=+5.73; Delta chi2(a_hat vs a=0)=+7.52
+2026-10-09 23:51:01 [INFO] null depth exceedance p=0.020; null a_hat median=+1.15 (catalog-density bias); rho_obs=+0.285 vs null median +0.272 (p=0.260)
+2026-10-09 23:51:01 [SUCCESS] 
+[STEP 07f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07f_per_galaxy_likelihood.json
+2026-10-10 10:32:11 [PROCESS] [STEP 07f] Per-galaxy hypothesis-consistent likelihood...
+2026-10-10 10:32:12 [INFO] 72 independent events with host posteriors
+2026-10-10 10:33:09 [INFO] usable pools: 72; skipped: 0
+2026-10-10 10:33:35 [INFO] Null calibration: 50 within-event redshift permutations...
+2026-10-10 10:34:59 [INFO]     shuffle 10/50 done
+2026-10-10 10:36:22 [INFO]     shuffle 20/50 done
+2026-10-10 10:37:48 [INFO]     shuffle 30/50 done
+2026-10-10 10:39:07 [INFO]     shuffle 40/50 done
+2026-10-10 10:40:19 [INFO]     shuffle 50/50 done
+2026-10-10 10:40:26 [INFO] a_hat=+2.00; Delta chi2(a=1 vs a=0)=+21.48; Delta chi2(a_hat vs a=0)=+32.55
+2026-10-10 10:40:26 [INFO] null depth exceedance p=0.980; null a_hat median=+1.95 (catalog-density bias); rho_obs=+0.303 vs null median +0.312 (p=0.620)
+2026-10-10 10:40:26 [SUCCESS] 
+[STEP 07f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07f_per_galaxy_likelihood.json
+2026-10-10 13:28:58 [PROCESS] [STEP 07f] Per-galaxy hypothesis-consistent likelihood...
+2026-10-10 13:28:59 [INFO] 72 independent events with host posteriors
+2026-10-10 13:30:03 [INFO] usable pools: 72; skipped: 0
+2026-10-10 13:30:34 [INFO] Decoy control: off-region (RA+90) pools...
+2026-10-10 13:30:44 [INFO] Null calibration: 50 within-event redshift permutations...
+2026-10-10 13:32:28 [INFO]     shuffle 10/50 done
+2026-10-10 13:33:53 [INFO]     shuffle 20/50 done
+2026-10-10 13:35:32 [INFO]     shuffle 30/50 done
+2026-10-10 13:36:50 [INFO]     shuffle 40/50 done
+2026-10-10 13:38:06 [INFO]     shuffle 50/50 done
+2026-10-10 13:38:13 [INFO] a_hat=+2.00; Delta chi2(a=1 vs a=0)=+21.48; Delta chi2(a_hat vs a=0)=+32.55
+2026-10-10 13:38:13 [INFO] null depth exceedance p=0.980; null a_hat median=+1.95 (catalog-density bias); rho_obs=+0.303 vs null median +0.312 (p=0.620)
+2026-10-10 13:38:13 [SUCCESS] 
+[STEP 07f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07f_per_galaxy_likelihood.json
+2026-10-10 14:51:36 [PROCESS] [STEP 07f] Per-galaxy hypothesis-consistent likelihood...
+2026-10-10 14:51:36 [INFO] 72 independent events with host posteriors
+2026-10-10 14:52:28 [INFO] usable pools: 72; skipped: 0
+2026-10-10 14:52:50 [INFO] Decoy control: off-region rotated pools...
+2026-10-10 14:53:24 [INFO] Null calibration: 50 within-event redshift permutations...
+2026-10-10 14:54:33 [INFO]     shuffle 10/50 done
+2026-10-10 14:55:44 [INFO]     shuffle 20/50 done
+2026-10-10 14:56:56 [INFO]     shuffle 30/50 done
+2026-10-10 14:58:08 [INFO]     shuffle 40/50 done
+2026-10-10 14:59:17 [INFO]     shuffle 50/50 done
+2026-10-10 14:59:17 [INFO] Discriminating-candidate subset...
+2026-10-10 15:01:18 [INFO] a_hat=+2.00; Delta chi2(a=1 vs a=0)=+21.48; Delta chi2(a_hat vs a=0)=+32.55
+2026-10-10 15:01:18 [INFO] null depth exceedance p=0.980; null a_hat median=+1.95 (catalog-density bias); rho_obs=+0.303 vs null median +0.312 (p=0.620)
+2026-10-10 15:01:18 [SUCCESS] 
+[STEP 07f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07f_per_galaxy_likelihood.json
+2026-10-13 10:02:16 [PROCESS] [STEP 07f] Per-galaxy hypothesis-consistent likelihood...
+2026-10-13 10:02:17 [INFO] 72 independent events with host posteriors
+2026-10-13 10:03:13 [INFO] usable pools: 72; skipped: 0
+2026-10-13 10:03:38 [INFO] Decoy control: off-region rotated pools...
+2026-10-13 10:04:14 [INFO] Null calibration: 50 within-event redshift permutations...
+2026-10-13 10:05:29 [INFO]     shuffle 10/50 done
+2026-10-13 10:06:47 [INFO]     shuffle 20/50 done
+2026-10-13 10:08:05 [INFO]     shuffle 30/50 done
+2026-10-13 10:09:23 [INFO]     shuffle 40/50 done
+2026-10-13 10:10:40 [INFO]     shuffle 50/50 done
+2026-10-13 10:10:40 [INFO] Discriminating-candidate subset...
+2026-10-13 10:13:03 [INFO] a_hat=+2.00; Delta chi2(a=1 vs a=0)=+21.48; Delta chi2(a_hat vs a=0)=+32.55
+2026-10-13 10:13:03 [INFO] null depth exceedance p=0.980; null a_hat median=+1.95 (catalog-density bias); rho_obs=+0.303 vs null median +0.312 (p=0.620)
+2026-10-13 10:13:03 [SUCCESS] 
+[STEP 07f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07f_per_galaxy_likelihood.json

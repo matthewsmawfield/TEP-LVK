@@ -1,0 +1,6 @@
+10:13:04 [PROCESS] [STEP 08] Running synthetic injection tests...
+10:13:58 [INFO] Synthetic injection tests complete for 4 amplitudes
+10:13:58 [INFO] Null (phi0=0) false-positive rate (Δχ²>2): 0.000 endpoint, 0.000 C0
+10:13:58 [INFO] Lab-convention (phi0=0.013) TEP recovery rate (Δχ²>2): 0.000 endpoint, 0.000 C0
+10:13:58 [SUCCESS] 
+[STEP 08] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08_synthetic_injections.json

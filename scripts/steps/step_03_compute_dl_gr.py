@@ -18,6 +18,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts.utils import error_budget as eb
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -111,12 +112,12 @@ def main():
             quality = None
             host_galaxy = None
 
-        # Per-event fractional distance uncertainty from GWOSC bounds
-        # GWOSC returns lower/upper as deviations from the median (can be negative)
-        if dl is not None and dl > 0:
-            frac_lower = abs(dl_lower) / dl if dl_lower is not None else 0.15
-            frac_upper = abs(dl_upper) / dl if dl_upper is not None else 0.15
-            frac_uncertainty = (frac_lower + frac_upper) / 2.0
+        # Per-event fractional distance uncertainty from GWOSC bounds.
+        # GWOSC returns lower/upper as SIGNED deviations from the median
+        # (lower is negative). Store the asymmetry for split-normal use.
+        frac_lo, frac_hi = eb.asymmetric_fracs(dl, dl_lower, dl_upper)
+        if frac_lo is not None and frac_hi is not None:
+            frac_uncertainty = (frac_lo + frac_hi) / 2.0
         else:
             frac_uncertainty = 0.15  # literature default
 
@@ -129,10 +130,13 @@ def main():
             "d_L_lower_Mpc": dl_lower,
             "d_L_upper_Mpc": dl_upper,
             "d_L_frac_uncertainty": frac_uncertainty,
+            "d_L_frac_lower": frac_lo,
+            "d_L_frac_upper": frac_hi,
             "redshift": z,
             "redshift_err": z_err,
             "redshift_source": z_source,
             "redshift_posterior": ind.get("redshift_posterior") if ind else None,
+            "redshift_posterior_sky": ind.get("redshift_posterior_sky") if ind else None,
             "method": method,
             "quality": quality,
             "host_galaxy": host_galaxy,
@@ -152,10 +156,9 @@ def main():
         dl = ind.get("d_L_Mpc")
         dl_lower = ind.get("d_L_lower_Mpc")
         dl_upper = ind.get("d_L_upper_Mpc")
-        if dl is not None and dl > 0:
-            frac_lower = abs(dl_lower) / dl if dl_lower is not None else 0.15
-            frac_upper = abs(dl_upper) / dl if dl_upper is not None else 0.15
-            frac_uncertainty = (frac_lower + frac_upper) / 2.0
+        frac_lo, frac_hi = eb.asymmetric_fracs(dl, dl_lower, dl_upper)
+        if frac_lo is not None and frac_hi is not None:
+            frac_uncertainty = (frac_lo + frac_hi) / 2.0
         else:
             frac_uncertainty = 0.15
 
@@ -168,9 +171,13 @@ def main():
             "d_L_lower_Mpc": dl_lower,
             "d_L_upper_Mpc": dl_upper,
             "d_L_frac_uncertainty": frac_uncertainty,
+            "d_L_frac_lower": frac_lo,
+            "d_L_frac_upper": frac_hi,
             "redshift": ind.get("redshift"),
             "redshift_err": ind.get("redshift_err"),
             "redshift_source": ind.get("redshift_source"),
+            "redshift_posterior": ind.get("redshift_posterior"),
+            "redshift_posterior_sky": ind.get("redshift_posterior_sky"),
             "method": ind.get("method"),
             "quality": ind.get("quality"),
             "host_galaxy": ind.get("host_galaxy"),

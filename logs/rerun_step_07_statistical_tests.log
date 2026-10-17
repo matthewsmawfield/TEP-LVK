@@ -1,0 +1,19 @@
+10:02:16 [PROCESS] [STEP 07] Computing statistical tests...
+10:02:16 [INFO] --- PRIMARY (independent-only) (73 events) ---
+10:02:16 [INFO] ΛCDM:          H0=72.00, chi2=931.830
+10:02:16 [INFO] TEP lab-fixed:  H0=72.20, chi2=931.633
+10:02:16 [INFO] TEP joint:      H0=71.24, chi2=931.898
+10:02:16 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.197
+10:02:16 [INFO] Δchi2 (ΛCDM - TEP joint): +2.429
+10:02:16 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.197  (Inconclusive (|ΔBIC| < 2))
+10:02:16 [INFO] ΔBIC  (ΛCDM - TEP joint): -12.939  (Very strong evidence for ΛCDM)
+10:02:16 [INFO] --- SECONDARY (full sample) (107 events) ---
+10:02:16 [INFO] ΛCDM:          H0=72.40, chi2=1359.234
+10:02:16 [INFO] TEP lab-fixed:  H0=72.40, chi2=1359.172
+10:02:16 [INFO] TEP joint:      H0=71.18, chi2=1360.371
+10:02:16 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.062
+10:02:16 [INFO] Δchi2 (ΛCDM - TEP joint): +0.823
+10:02:16 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.062  (Inconclusive (|ΔBIC| < 2))
+10:02:16 [INFO] ΔBIC  (ΛCDM - TEP joint): -15.155  (Very strong evidence for ΛCDM)
+10:02:16 [SUCCESS] 
+[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json

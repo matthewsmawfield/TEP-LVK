@@ -5,7 +5,7 @@ and Misassociation Quantification
 
 The dark-siren host association of step_02 (i) cone-searches a disc of the
 90%-CR equivalent area around the skymap peak, (ii) pre-filters candidates by
-a broad GW-distance compatibility window (0.25 <= d_L^LCDM(z_gal)/d_L^GW <= 4.0),
+a broad GW-distance compatibility window (0.1 <= d_L^LCDM(z_gal)/d_L^GW <= 10.0),
 (iii) ranks survivors by the 3D skymap posterior, which evaluates each galaxy's
 LCDM luminosity distance against the pixel-level Gaussian distance posterior,
 and (iv) quality-gates the top candidate on 0.5 <= d_L ratio <= 2.0. Stages
@@ -74,7 +74,7 @@ SKYMAP_DIR = DATA_DIR / "skymaps"
 SKYMAP_MAPPING = DATA_DIR / "skymap_event_mapping.json"
 
 H0_FID = 70.0          # step_02 window/ranking cosmology
-WINDOW_LO, WINDOW_HI = 0.25, 4.0    # step_02 distance-compatibility window
+WINDOW_LO, WINDOW_HI = 0.1, 10.0    # step_02 distance-compatibility window
 GATE_LO, GATE_HI = 0.5, 2.0         # step_02 "independent" quality gate
 BETA_A = tep_const.BETA_A           # -1.0
 N_INDEX = 1.0                       # derived density-scaling index (issue 22-7)
@@ -84,6 +84,7 @@ N_INDEX = 1.0                       # derived density-scaling index (issue 22-7)
 PHI0_GRID = [-1.30, -0.65, -0.26, -0.13, -0.065, -0.013,
              0.0,
              0.013, 0.026, 0.065, 0.13, 0.26, 0.65, 1.30]
+INJECTION_GRID = PHI0_GRID + ["canonical"]
 
 
 def load_json_safe(filepath):
@@ -109,7 +110,9 @@ def z_of_d(d):
 
 
 def A_inj(z, phi0):
-    """Corpus endpoint template A(z) = exp(beta_A * phi0 * ((1+z)^n - 1))."""
+    """Inject the template or the exact canonical endpoint ratio."""
+    if phi0 == "canonical":
+        return 1.0 / (1.0 + np.asarray(z))
     return np.exp(BETA_A * phi0 * (np.power(1.0 + z, N_INDEX) - 1.0))
 
 
@@ -142,14 +145,17 @@ def event_galaxy_arrays(galaxies, sm):
     return dict(gals=gals, z=z_g, pix=pix_g, psky=psky, mu=mu, sig=sig, ok=ok, d=d_g)
 
 
-def select_host(arr, mu_obs, sig_obs, dl_win):
+def select_host(arr, mu_obs, sig_obs, dl_win, d_g_override=None):
     """
     Re-run the step-02 selection machinery on a (possibly shifted) distance
     posterior described per-galaxy by mu_obs/sig_obs:
       window on d_gal/dl_win, then weight = p_sky * N(d_gal | mu_obs, sig_obs).
-    Returns dict with selection result, or None if no valid candidate.
+    d_g_override replaces the per-galaxy LCDM distances (used for the
+    dual-frame consistency diagnostic: TEP-referenced kernel). Returns dict
+    with selection result, or None if no valid candidate.
     """
-    d_g, psky, ok = arr["d"], arr["psky"], arr["ok"].copy()
+    d_g = arr["d"] if d_g_override is None else np.asarray(d_g_override)
+    psky, ok = arr["psky"], arr["ok"].copy()
     if dl_win is not None and dl_win > 0:
         ratio = d_g / dl_win
         ok &= (ratio >= WINDOW_LO) & (ratio <= WINDOW_HI)
@@ -210,6 +216,11 @@ def main():
         phi_c = np.radians(ra_c)
         pix_cone = hp.query_disc(sm["nside"], hp.ang2vec(theta_c, phi_c), np.radians(rad), inclusive=True)
         p_cone = float(sm["prob"][pix_cone].sum())
+        # Queried probability mass: with multi-disc coverage the catalog
+        # search enclosed ~skymap_prob_covered of the 90% region, not just
+        # the peak-centred reference disc.
+        cov_frac = e.get("skymap_prob_covered")
+        p_query = 0.90 * cov_frac if cov_frac else p_cone
 
         arr = event_galaxy_arrays(e["dark_galaxies"], sm)
         if arr is None or not np.any(arr["ok"]):
@@ -241,6 +252,28 @@ def main():
         d_anchor = dl_gw if dl_gw else fid["d_sel"]
         z_anchor = float(z_of_d(d_anchor))
 
+        # ---- Dual-frame counterfactual (unshifted data) ----
+        # If association had been TEP-referenced at the corpus template
+        # (each galaxy's predicted observed distance is A(z)*d_LCDM(z)),
+        # which host is selected and how far does its redshift move?  This
+        # measures the frame-dependence of the redshift assignment itself.
+        d_g_tep = arr["d"] * A_inj(arr["z"], 0.013)
+        sel_tep = select_host(arr, arr["mu"], arr["sig"], dl_gw,
+                              d_g_override=d_g_tep)
+        frame_diag = None
+        if sel_tep is not None:
+            w_tep = sel_tep["w"]
+            lnd_post_tep = float(np.sum(w_tep * np.log(arr["d"])))
+            frame_diag = {
+                "phi0_ref": 0.013,
+                "z_sel_tep_frame": sel_tep["z_sel"],
+                "host_tep_frame": sel_tep["name_top"],
+                "w_top_tep_frame": sel_tep["w_top"],
+                "host_changed": bool(sel_tep["name_top"] != name_fid),
+                "delta_z_sel": float(sel_tep["z_sel"] - z_fid_sel),
+                "delta_lnd_post": float(lnd_post_tep - lnd_post_fid),
+            }
+
         ev = {
             "event_name": name,
             "quality": e.get("quality"),
@@ -252,11 +285,12 @@ def main():
             "host_fid": name_fid,
             "host_posterior_ratio": e.get("host_posterior_ratio"),
             "p_misassoc_inlist": 1.0 - fid["w_top"],
-            "p_misassoc_lower_bound": 1.0 - p_cone * fid["w_top"],
+            "p_misassoc_lower_bound": 1.0 - p_query * fid["w_top"],
+            "tep_frame_counterfactual": frame_diag,
             "injections": [],
         }
 
-        for phi0 in PHI0_GRID:
+        for phi0 in INJECTION_GRID:
             # Shift the distance posterior per galaxy pixel: the observed GW
             # distance of a source at z becomes A(z) * d_LCDM(z) under the
             # corpus endpoint map, so each pixel's posterior moves by the
@@ -326,7 +360,7 @@ def main():
                 "min": float(v.min()), "max": float(v.max()), "n": len(v)}
 
     by_phi = {}
-    for phi0 in PHI0_GRID:
+    for phi0 in INJECTION_GRID:
         rows = []
         for ev in per_event:
             inj = next((i for i in ev["injections"] if i["phi0_inj"] == phi0 and not i.get("no_candidate")), None)
@@ -376,6 +410,28 @@ def main():
         by_phi[str(phi0)]["absorbed_fraction_postmean_independent"] = (
             float(num_post_i / den_post_i) if abs(den_post_i) > 1e-12 else None
         )
+        # Bounded variants: per-event absorbed fraction clipped to [0, 1]
+        # then averaged. The unbounded ensemble sum lets a single
+        # host-switch overshoot (delta_sel up to ~47x delta_inj) dominate
+        # the numerator; the bounded statistic caps each event at full
+        # absorption. Both are reported.
+        def _bounded(rows_, num_key, den_key):
+            vals = [
+                r[num_key] / r[den_key]
+                for r in rows_
+                if abs(r[den_key]) > 1e-12
+            ]
+            if not vals:
+                return None
+            return float(np.mean(np.clip(vals, 0.0, 1.0)))
+        by_phi[str(phi0)]["absorbed_fraction_point_bounded"] = _bounded(
+            rows, "delta_lnd_sel", "delta_inj_lnd")
+        by_phi[str(phi0)]["absorbed_fraction_postmean_bounded"] = _bounded(
+            rows, "delta_lnd_postmean", "delta_inj_post")
+        by_phi[str(phi0)]["absorbed_fraction_point_bounded_independent"] = _bounded(
+            indep_rows, "delta_lnd_sel", "delta_inj_lnd")
+        by_phi[str(phi0)]["absorbed_fraction_postmean_bounded_independent"] = _bounded(
+            indep_rows, "delta_lnd_postmean", "delta_inj_post")
         by_phi[str(phi0)]["median_z_sel_shift"] = float(
             np.median([r["z_sel"] - r["z_sel_fid"] for r in rows])
         )
@@ -384,6 +440,26 @@ def main():
     p_mis_indep = [ev["p_misassoc_lower_bound"] for ev in per_event if ev["quality"] == "independent"]
     p_cone_all = [ev["p_cone"] for ev in per_event]
     w_top_all = [ev["w_top"] for ev in per_event]
+
+    def _frame_summary(evs):
+        rows = [e["tep_frame_counterfactual"] for e in evs
+                if e.get("tep_frame_counterfactual")]
+        if not rows:
+            return None
+        dz = np.array([r["delta_z_sel"] for r in rows])
+        return {
+            "n": len(rows),
+            "frac_host_changed": float(np.mean(
+                [r["host_changed"] for r in rows])),
+            "median_abs_delta_z_sel": float(np.median(np.abs(dz))),
+            "median_delta_lnd_post": float(np.median(
+                [r["delta_lnd_post"] for r in rows])),
+            "note": ("Selection re-run on the unshifted data with galaxy "
+                     "distances referenced through the corpus template "
+                     "A(z) (phi0=0.013) instead of LCDM: measures how the "
+                     "redshift assignment itself responds to the frame "
+                     "choice, on the real candidate lists."),
+        }
 
     summary = {
         "n_events_simulated": len(per_event),
@@ -413,7 +489,10 @@ def main():
             "frac_above_90pct_independent": float(np.mean([p > 0.9 for p in p_mis_indep])) if p_mis_indep else None,
         },
         "injection_grid_phi0": PHI0_GRID,
-        "by_phi0": by_phi,
+        "by_phi0": {str(phi0): by_phi[str(phi0)] for phi0 in PHI0_GRID
+                    if str(phi0) in by_phi},
+        "canonical_contract": by_phi.get("canonical"),
+        "tep_frame_counterfactual": _frame_summary(per_event),
     }
 
     result = {
@@ -435,13 +514,13 @@ def main():
                 "signal survives); retention=0 means the selection fully absorbs the "
                 "distortion into a concordant host."
             ),
-            "template": "A(z) = exp(beta_A * phi0 * ((1+z)^n - 1)), beta_A=-1, n=1",
+            "template": "A(z) = exp(beta_A * phi0 * ((1+z)^n - 1)), beta_A=-1, n=1; canonical_contract uses A(z)=1/(1+z)",
             "window": [WINDOW_LO, WINDOW_HI],
             "gate": [GATE_LO, GATE_HI],
             "note": (
                 "Misassociation bound ignores catalog incompleteness inside the cone "
                 "(can only degrade further). Galaxy lists are the stored step-02 "
-                "post-window candidates (fiducial window [0.25,4] x d_L^GW); "
+                "post-window candidates (fiducial window [0.1,10] x d_L^GW); "
                 "injections re-apply the window to the stored list, so for extreme "
                 "amplitudes the injected window can request candidates absent from "
                 "the stored list (low-distance side for A<1, high-distance side for "
@@ -469,7 +548,7 @@ def main():
     ma = summary["misassociation_lower_bound"]
     print_status(f"  [INFO] Misassoc lower bound: median {ma['median_all']:.3f} "
                  f"(independent {ma['median_independent']:.3f})", "INFO")
-    for phi0 in PHI0_GRID:
+    for phi0 in INJECTION_GRID:
         row = by_phi.get(str(phi0))
         if not row:
             continue
@@ -478,7 +557,7 @@ def main():
         abs_p = row.get("absorbed_fraction_point_ensemble")
         abs_m = row.get("absorbed_fraction_postmean_ensemble")
         print_status(
-            f"  [INFO] phi0_inj={phi0:+.3f}: retention_point med={rp_s} "
+            f"  [INFO] injection={phi0}: retention_point med={rp_s} "
             f"absorbed_point={abs_p if abs_p is None else round(abs_p,3)} "
             f"absorbed_post={abs_m if abs_m is None else round(abs_m,3)} "
             f"host_change={row['host_change_fraction']:.2f} "

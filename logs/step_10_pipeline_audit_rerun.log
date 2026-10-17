@@ -1,0 +1,5 @@
+00:52:28 [PROCESS] [STEP 10] Running pipeline audit...
+00:52:28 [SUCCESS] 
+[STEP 10] Audit complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_pipeline_audit.json
+00:52:28 [INFO]            22 step outputs verified.
+00:52:28 [INFO]            37 script hashes recorded.

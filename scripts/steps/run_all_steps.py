@@ -33,9 +33,10 @@ from scripts.utils.logger import TEPLogger, set_step_logger
 STEPS = [
     ("step_00_download_gwtc5_catalog.py", "Download combined GWTC catalogs (GWTC-1 through GWTC-5.0 + GWTC-4.0/4.1 + O4 Discovery Papers) from GWOSC"),
     ("step_01_precision_filtering.py", "Filter combined GWTC events by SNR > 12 and high confidence"),
-    ("step_01b_download_desi.py", "Download DESI DR1 fastspec HEALPix tiles for deep galaxy redshifts (optional, large download)"),
+    ("step_01b_download_desi.py", "Download DESI DR1 zcatalog monoliths and build the nside=64-indexed galaxy cache (optional, ~20 GB download)"),
     ("step_02_independent_redshifts.py", "Build independent-redshift dataset (bright sirens + GLADE+/DESI DR1 dark sirens)"),
     ("step_02b_host_association_systematics.py", "Quantify dark-siren host-association systematics: cone coverage, misassociation bound, and A(z) concordance-bias injection"),
+    ("step_02c_desi_supplement.py", "Merge DESI DR1 spectroscopic candidates into stored dark-siren host pools and rebuild posteriors (requires step_01b cache)"),
     ("step_03_compute_dl_gr.py", "Extract GR luminosity distances from LVK posteriors"),
     ("step_04_compute_dl_tep.py", "Compute locked TEP conformal scaling and matter-frame corrected distances"),
     ("step_04b_metric_direction_audit.py", "Audit A(z) vs 1/A(z), model-side vs data-side transformation conventions"),
@@ -46,9 +47,12 @@ STEPS = [
     ("step_07b_tep_matched_filter.py", "Primary discovery statistic: TEP-template residual projection and wrong-sign test"),
     ("step_07c_independent_only_mcmc.py", "Primary independent-only joint MCMC with posterior gamma projection"),
     ("step_07d_fallback_only_control.py", "Fallback-only control MCMC (circular redshifts should suppress signal)"),
+    ("step_07f_per_galaxy_likelihood.py", "Per-galaxy hypothesis-consistent siren likelihood: amplitude scan + shuffle calibration, no circular host selection"),
     ("step_08_synthetic_injections.py", "Synthetic injection test: recovery and false-positive calibration"),
     ("step_08e_event_jackknife_influence.py", "Event jackknife: leave-one-out, redshift cuts, and precision cuts"),
     ("step_09_generate_figures.py", "Generate manuscript figures from real pipeline outputs"),
+    ("step_09m_mass_map.py", "Canonical Rule-16 mass-map population consistency diagnostic (catalog-free)"),
+    ("step_09n_mass_population.py", "Two-sided mass-population likelihood test: GR vs TEP bookkeeping with empirical selection envelope"),
     ("step_10_pipeline_audit.py", "Pipeline audit: verify execution integrity and output consistency"),
 ]
 

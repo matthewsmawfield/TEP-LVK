@@ -1,8 +1,8 @@
 {
   "step": "09h",
   "title": "Rigorous Jordan-Frame vs Endpoint-Rescaling Comparison",
-  "timestamp_utc": "2026-09-23T19:59:59Z",
-  "n_events": 51,
+  "timestamp_utc": "2026-10-10T15:36:43Z",
+  "n_events": 73,
   "parameters": {
     "phi0": 0.013,
     "beta": -1.0,
@@ -79,26 +79,26 @@
   ],
   "fit_results": {
     "lcdm": {
-      "H0_best": 60.0,
-      "chi2_min": 74.27204047128023,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 29.021739009435052,
+      "n_events": 73
     },
     "endpoint": {
-      "H0_best": 60.0,
-      "chi2_min": 74.15088060508273,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.850418294632096,
+      "n_events": 73
     },
     "jordan": {
-      "H0_best": 59.0,
-      "chi2_min": 74.14259760179657,
-      "n_events": 51
+      "H0_best": 68.0,
+      "chi2_min": 28.852525226760168,
+      "n_events": 73
     }
   },
   "formalism_difference": {
     "max_frac_deviation": 0.013046930627930999,
     "mean_frac_deviation": 0.0130232150153324,
     "z_of_max_deviation": 0.5,
-    "detectability_snr": 0.16893274398366226
+    "detectability_snr": 0.20211110588665304
   },
   "conclusions": {
     "main_result": "For the corpus-convention TEP-LVK A(z)=exp(-0.013*z), the Jordan-frame integration and endpoint rescaling produce distances that differ by less than 0.02% across all redshifts z<0.5.",

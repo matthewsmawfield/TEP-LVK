@@ -67,3 +67,35 @@
 2026-09-23 21:00:03 [INFO] Disformal detectability at z~0.3: SNR=0.55
 2026-09-23 21:00:03 [SUCCESS] 
 [STEP 09j] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09j_disformal_tep_model.json
+2026-10-10 16:36:43 [PROCESS] [STEP 09j] Disformal TEP model test...
+2026-10-10 16:36:44 [INFO] Using 73 independent events
+2026-10-10 16:36:44 [INFO] === 1. Distance-redshift fits ===
+2026-10-10 16:36:44 [INFO] Note: conformal and disformal give IDENTICAL distances.
+2026-10-10 16:36:49 [INFO] LCDM: H0=69.0, chi2=29.022
+2026-10-10 16:36:55 [INFO] Conformal: H0=69.0, chi2=28.850, Δχ²=+0.171
+2026-10-10 16:37:01 [INFO] Disformal: H0=69.0, chi2=28.850, Δχ²=+0.171
+2026-10-10 16:37:01 [INFO] === 2. Multi-messenger amplitude-phase test ===
+2026-10-10 16:37:01 [INFO] z=0.01: Conformal M/dL consistency=1.00000, Disformal M/dL consistency=1.00013 (deviation from 1: 0.00013)
+2026-10-10 16:37:01 [INFO] z=0.05: Conformal M/dL consistency=1.00000, Disformal M/dL consistency=1.00065 (deviation from 1: 0.00065)
+2026-10-10 16:37:01 [INFO] z=0.10: Conformal M/dL consistency=1.00000, Disformal M/dL consistency=1.00130 (deviation from 1: 0.00130)
+2026-10-10 16:37:01 [INFO] z=0.20: Conformal M/dL consistency=1.00000, Disformal M/dL consistency=1.00260 (deviation from 1: 0.00260)
+2026-10-10 16:37:01 [INFO] z=0.30: Conformal M/dL consistency=1.00000, Disformal M/dL consistency=1.00391 (deviation from 1: 0.00391)
+2026-10-10 16:37:01 [INFO] z=0.50: Conformal M/dL consistency=1.00000, Disformal M/dL consistency=1.00652 (deviation from 1: 0.00652)
+2026-10-10 16:37:01 [INFO] === 3. Detectability of disformal effect ===
+2026-10-10 16:37:01 [INFO] Current: GW 15%, EM 5%, 1 event: SNR=0.025
+2026-10-10 16:37:01 [INFO] Current: GW 15%, EM 5%, 10 events: SNR=0.078
+2026-10-10 16:37:01 [INFO] A+: GW 10%, EM 5%, 50 events: SNR=0.247
+2026-10-10 16:37:01 [INFO] ET/CE: GW 5%, EM 5%, 100 events: SNR=0.553
+2026-10-10 16:37:01 [INFO] ET/CE: GW 3%, EM 3%, 200 events: SNR=1.303
+2026-10-10 16:37:01 [INFO] === 4. GW170817 specific analysis ===
+2026-10-10 16:37:01 [INFO] GW170817 not found in independent sample
+2026-10-10 16:37:01 [INFO] === 5. Summary ===
+2026-10-10 16:37:01 [INFO] Disformal and conformal TEP give identical distance-redshift
+2026-10-10 16:37:01 [INFO] relations, so current dark-siren analysis cannot distinguish them.
+2026-10-10 16:37:01 [INFO] The key discriminator is multi-messenger amplitude-phase consistency:
+2026-10-10 16:37:01 [INFO] - Conformal: M_GW/M_EM = dL_GW/dL_EM (both scale by A(z))
+2026-10-10 16:37:01 [INFO] - Disformal: M_GW/M_EM = 1, dL_GW/dL_EM = A(z)
+2026-10-10 16:37:01 [INFO] Future ET/CE with 5% precision and 100 bright sirens:
+2026-10-10 16:37:01 [INFO] Disformal detectability at z~0.3: SNR=0.55
+2026-10-10 16:37:01 [SUCCESS] 
+[STEP 09j] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09j_disformal_tep_model.json

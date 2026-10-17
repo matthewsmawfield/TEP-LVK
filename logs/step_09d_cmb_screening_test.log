@@ -68,3 +68,36 @@
 2026-09-23 20:59:34 [INFO] powerlaw_zc2_m2: max dev=0.13008%, SNR for detecting screening=0.0168
 2026-09-23 20:59:34 [SUCCESS] 
 [STEP 09d] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09d_cmb_screening_test.json
+2026-10-10 16:35:34 [PROCESS] [STEP 09d] CMB screening test...
+2026-10-10 16:35:34 [INFO] Using 73 independent events
+2026-10-10 16:35:34 [INFO] === A(z) comparison at key redshifts ===
+2026-10-10 16:35:34 [INFO] unscreened: A(0)=1.00000, A(0.5)=0.99352, A(1100)=6.160e-07
+2026-10-10 16:35:34 [INFO] tanh_zsat2: A(0)=1.00000, A(0.5)=0.99365, A(1100)=9.743e-01
+2026-10-10 16:35:34 [INFO] tanh_zsat5: A(0)=1.00000, A(0.5)=0.99354, A(1100)=9.371e-01
+2026-10-10 16:35:34 [INFO] tanh_zsat10: A(0)=1.00000, A(0.5)=0.99353, A(1100)=8.781e-01
+2026-10-10 16:35:34 [INFO] powerlaw_zc1_m2: A(0)=1.00000, A(0.5)=0.99585, A(1100)=1.000e+00
+2026-10-10 16:35:34 [INFO] powerlaw_zc2_m2: A(0)=1.00000, A(0.5)=0.99481, A(1100)=9.999e-01
+2026-10-10 16:35:34 [INFO] density_rho1e-25: A(0)=1.00000, A(0.5)=1.00000, A(1100)=1.000e+00
+2026-10-10 16:35:34 [INFO] density_rho1e-27: A(0)=1.00000, A(0.5)=1.00000, A(1100)=1.000e+00
+2026-10-10 16:35:34 [INFO] === Fit quality on GW data ===
+2026-10-10 16:35:34 [INFO] LCDM: H0=69.0, chi2=29.022
+2026-10-10 16:35:35 [INFO] unscreened: H0=69.0, chi2=28.850, Δχ²=+0.171
+2026-10-10 16:35:35 [INFO] tanh_zsat2: H0=69.0, chi2=28.861, Δχ²=+0.160
+2026-10-10 16:35:35 [INFO] tanh_zsat5: H0=69.0, chi2=28.852, Δχ²=+0.169
+2026-10-10 16:35:36 [INFO] tanh_zsat10: H0=69.0, chi2=28.851, Δχ²=+0.171
+2026-10-10 16:35:36 [INFO] powerlaw_zc1_m2: H0=69.0, chi2=28.933, Δχ²=+0.088
+2026-10-10 16:35:36 [INFO] powerlaw_zc2_m2: H0=69.0, chi2=28.900, Δχ²=+0.121
+2026-10-10 16:35:37 [INFO] density_rho1e-25: H0=69.0, chi2=29.022, Δχ²=+0.000
+2026-10-10 16:35:37 [INFO] density_rho1e-27: H0=69.0, chi2=29.022, Δχ²=+0.000
+2026-10-10 16:35:37 [INFO] === Low-z deviation from unscreened ===
+2026-10-10 16:35:37 [INFO] tanh_zsat2: max dev = 0.01321% at z=0.500, mean dev = 0.00346%
+2026-10-10 16:35:37 [INFO] tanh_zsat5: max dev = 0.00216% at z=0.500, mean dev = 0.00056%
+2026-10-10 16:35:37 [INFO] powerlaw_zc1_m2: max dev = 0.23427% at z=0.500, mean dev = 0.10231%
+2026-10-10 16:35:37 [INFO] powerlaw_zc2_m2: max dev = 0.13008% at z=0.500, mean dev = 0.05506%
+2026-10-10 16:35:37 [INFO] === Detectability of screening ===
+2026-10-10 16:35:37 [INFO] tanh_zsat2: max dev=0.01321%, SNR for detecting screening=0.0020
+2026-10-10 16:35:37 [INFO] tanh_zsat5: max dev=0.00216%, SNR for detecting screening=0.0003
+2026-10-10 16:35:37 [INFO] powerlaw_zc1_m2: max dev=0.23427%, SNR for detecting screening=0.0363
+2026-10-10 16:35:37 [INFO] powerlaw_zc2_m2: max dev=0.13008%, SNR for detecting screening=0.0202
+2026-10-10 16:35:37 [SUCCESS] 
+[STEP 09d] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09d_cmb_screening_test.json

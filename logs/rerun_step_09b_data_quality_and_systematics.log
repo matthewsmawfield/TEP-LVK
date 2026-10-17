@@ -1,0 +1,25 @@
+10:18:52 [PROCESS] [STEP 09b] Data quality & systematics audit...
+10:18:52 [INFO] Total events: 107
+10:18:52 [INFO] Independent: 73, Fallback: 34
+10:18:52 [INFO] === B1: Precision-based subsamples ===
+10:18:54 [INFO] all_independent: n=73, H0_lcdm=72.0, H0_tep=72.0, Δχ²=+0.151
+10:18:54 [INFO] frac_unc_lt_0.30: n=13, H0_lcdm=70.0, H0_tep=70.0, Δχ²=-0.027
+10:18:54 [INFO] frac_unc_lt_0.25: n=6, H0_lcdm=68.0, H0_tep=68.0, Δχ²=-0.016
+10:18:54 [INFO] frac_unc_lt_0.20: n=2, H0_lcdm=62.0, H0_tep=62.0, Δχ²=-0.011
+10:18:54 [INFO] === B2: Redshift-based subsamples ===
+10:18:54 [INFO] z_lt_0.10: n=7, H0_lcdm=74.0, H0_tep=74.0, Δχ²=-0.011
+10:18:55 [INFO] z_0.10_to_0.25: n=29, H0_lcdm=69.0, H0_tep=70.0, Δχ²=+0.012
+10:18:55 [INFO] z_gt_0.25: n=37, H0_lcdm=75.0, H0_tep=74.0, Δχ²=+0.114
+10:18:56 [INFO] z_lt_0.20: n=31, H0_lcdm=70.0, H0_tep=70.0, Δχ²=+0.007
+10:18:56 [INFO] z_0.20_to_0.40: n=27, H0_lcdm=72.0, H0_tep=71.0, Δχ²=-0.018
+10:18:56 [INFO] === B3: Combined precision + redshift ===
+10:18:56 [INFO] Best-measured (frac_unc<0.25 & z<0.30): n=6, H0_lcdm=68.0, H0_tep=68.0, Δχ²=-0.016
+10:18:56 [INFO] === B4: Include fallback events ===
+10:18:58 [INFO] Full sample (indep+fallback): n=107, H0_lcdm=73.0, H0_tep=73.0, Δχ²=-0.051
+10:18:58 [INFO] === C: MCMC posterior best-fit region ===
+10:19:09 [INFO] Best posterior point: H0=64.72, phi0=0.02575, n=2.975, beta=-2.245
+10:19:09 [INFO] Best posterior chi2: 26.424
+10:19:09 [INFO] LCDM chi2 at H0=60.8: 38.583
+10:19:09 [INFO] Delta chi2 (LCDM - best TEP): 12.159
+10:19:09 [SUCCESS] 
+[STEP 09b] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09b_data_quality_and_systematics.json

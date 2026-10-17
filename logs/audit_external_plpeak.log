@@ -1,0 +1,45 @@
+2026-10-11 16:16:28 [PROCESS] [AUDIT] External GWTC-3 PP scoring...
+2026-10-11 16:16:28 [INFO]   95 events with mass_1_source
+2026-10-11 16:16:28 [INFO]   pinned: TEP-GR high-z = -8862.49
+2026-10-11 16:16:28 [INFO] {
+  "n_events": 95,
+  "n_low": 45,
+  "n_high": 50,
+  "external_model": {
+    "alpha": 3.78,
+    "m_min": 4.59,
+    "m_max": 86.22,
+    "delta_m": 4.82,
+    "lam": 0.1,
+    "m_peak": 33.07,
+    "sig_peak": 5.69
+  },
+  "envelope_A": 0.0022222780167084496,
+  "endpoint_pinned": {
+    "gr": {
+      "ll_high": -257.620870308082,
+      "ll_low": -255.42362300968617
+    },
+    "tep": {
+      "ll_high": -9120.109774042621,
+      "ll_low": -642.8521137842055
+    },
+    "dll_tep_minus_gr_high": -8862.488903734538
+  },
+  "eps_best": {
+    "eps": 0.6000000000000001,
+    "ll_high": -222.0189127312976
+  },
+  "dll_epsbest_vs_gr_high": 35.60195757678437,
+  "k_best_gr": {
+    "k": 0.5,
+    "ll_high": -220.33605288851612
+  },
+  "dll_kbest_vs_gr_high": 37.284817419565854,
+  "symmetric_best_vs_best": {
+    "tep_eps_best_ll": -222.0189127312976,
+    "gr_k_best_ll": -220.33605288851612,
+    "dll_tep_minus_gr": -1.6828598427814825
+  }
+}
+2026-10-11 16:16:28 [SUCCESS] Saved /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/audit_external_plpeak.json

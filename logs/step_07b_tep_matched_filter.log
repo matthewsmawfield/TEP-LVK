@@ -1,38 +1,1227 @@
-20:36:14 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
-20:36:15 [INFO] --- PRIMARY (independent-only) (51 events) ---
-20:36:15 [INFO] H0_LCDM = 62.80
-20:36:15 [INFO] gamma_hat = +95.1080 +/- 36.7175
-20:36:15 [INFO] Z_gamma   = +2.590
-20:36:15 [INFO] chi2(gamma=0) = 103.624
-20:36:15 [INFO] chi2(gamma=1) = 103.484
-20:36:15 [INFO] ln BF(TEP vs LCDM) = +0.070
-20:36:15 [INFO] ln BF(TEP vs sign-excluded) = +0.141
-20:36:15 [INFO] Spearman r=0.218, p=0.1235
-20:36:15 [INFO] Shuffle p=0.1000
-20:36:16 [INFO] --- SECONDARY (full sample) (107 events) ---
-20:36:16 [INFO] H0_LCDM = 65.20
-20:36:16 [INFO] gamma_hat = +61.5412 +/- 18.0056
-20:36:16 [INFO] Z_gamma   = +3.418
-20:36:16 [INFO] chi2(gamma=0) = 132.550
-20:36:16 [INFO] chi2(gamma=1) = 132.173
-20:36:16 [INFO] ln BF(TEP vs LCDM) = +0.188
-20:36:16 [INFO] ln BF(TEP vs sign-excluded) = +0.380
-20:36:16 [INFO] Spearman r=0.294, p=0.0021
-20:36:16 [INFO] Shuffle p=0.0020
-20:36:17 [INFO] --- FALLBACK-ONLY control (56 events) ---
-20:36:17 [INFO] H0_LCDM = 67.40
-20:36:17 [INFO] gamma_hat = +2.1855 +/- 23.0639
-20:36:17 [INFO] Z_gamma   = +0.095
-20:36:17 [INFO] chi2(gamma=0) = 0.269
-20:36:17 [INFO] chi2(gamma=1) = 0.262
-20:36:17 [INFO] ln BF(TEP vs LCDM) = +0.003
-20:36:17 [INFO] ln BF(TEP vs sign-excluded) = +0.008
-20:36:17 [INFO] Spearman r=0.191, p=0.1576
-20:36:17 [INFO] Shuffle p=0.1260
-20:36:17 [SUCCESS] 
+22:09:50 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+22:09:53 [INFO] --- PRIMARY (independent-only) (72 events) ---
+22:09:53 [INFO] H0_LCDM = 61.80
+22:09:53 [INFO] gamma_hat = -17.0896 +/- 37.8335
+22:09:53 [INFO] Z_gamma   = -0.452
+22:09:53 [INFO] chi2(gamma=0) = 41.823
+22:09:53 [INFO] chi2(gamma=1) = 41.848
+22:09:53 [INFO] ln BF(TEP vs LCDM) = -0.012
+22:09:53 [INFO] ln BF(TEP vs sign-excluded) = -0.024
+22:09:53 [INFO] Spearman r=-0.076, p=0.5279
+22:09:53 [INFO] Shuffle p=0.4870
+22:09:56 [INFO] --- PRIMARY sky-only association control (72 events) ---
+22:09:56 [INFO] H0_LCDM = 61.80
+22:09:56 [INFO] gamma_hat = +61.6507 +/- 68.0870
+22:09:56 [INFO] Z_gamma   = +0.905
+22:09:56 [INFO] chi2(gamma=0) = 68.754
+22:09:56 [INFO] chi2(gamma=1) = 68.728
+22:09:56 [INFO] ln BF(TEP vs LCDM) = +0.013
+22:09:56 [INFO] ln BF(TEP vs sign-excluded) = +0.027
+22:09:56 [INFO] Spearman r=0.387, p=0.0008
+22:09:56 [INFO] Shuffle p=0.2860
+22:09:57 [INFO] --- PRIMARY point-redshift legacy (72 events) ---
+22:09:57 [INFO] H0_LCDM = 61.80
+22:09:57 [INFO] gamma_hat = +12.5512 +/- 24.5369
+22:09:57 [INFO] Z_gamma   = +0.512
+22:09:57 [INFO] chi2(gamma=0) = 52.247
+22:09:57 [INFO] chi2(gamma=1) = 52.207
+22:09:57 [INFO] ln BF(TEP vs LCDM) = +0.020
+22:09:57 [INFO] ln BF(TEP vs sign-excluded) = +0.042
+22:09:57 [INFO] Spearman r=0.037, p=0.7551
+22:09:57 [INFO] Shuffle p=0.4810
+22:10:01 [INFO] --- SECONDARY (full sample) (107 events) ---
+22:10:01 [INFO] H0_LCDM = 63.60
+22:10:01 [INFO] gamma_hat = +16.2042 +/- 22.3390
+22:10:01 [INFO] Z_gamma   = +0.725
+22:10:01 [INFO] chi2(gamma=0) = 55.604
+22:10:01 [INFO] chi2(gamma=1) = 55.541
+22:10:01 [INFO] ln BF(TEP vs LCDM) = +0.031
+22:10:01 [INFO] ln BF(TEP vs sign-excluded) = +0.065
+22:10:01 [INFO] Spearman r=0.152, p=0.1187
+22:10:01 [INFO] Shuffle p=0.2360
+22:10:02 [INFO] --- FALLBACK-ONLY control (35 events) ---
+22:10:02 [INFO] H0_LCDM = 67.60
+22:10:02 [INFO] gamma_hat = +0.8194 +/- 29.2726
+22:10:02 [INFO] Z_gamma   = +0.028
+22:10:02 [INFO] chi2(gamma=0) = 0.120
+22:10:02 [INFO] chi2(gamma=1) = 0.120
+22:10:02 [INFO] ln BF(TEP vs LCDM) = +0.000
+22:10:02 [INFO] ln BF(TEP vs sign-excluded) = +0.002
+22:10:02 [INFO] Spearman r=0.184, p=0.2893
+22:10:02 [INFO] Shuffle p=0.6460
+22:10:02 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: inconclusive. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+-10-09 22:10:02 [INFO] Z_gamma   = +0.028
+2026-10-09 22:10:02 [INFO] chi2(gamma=0) = 0.120
+2026-10-09 22:10:02 [INFO] chi2(gamma=1) = 0.120
+2026-10-09 22:10:02 [INFO] ln BF(TEP vs LCDM) = +0.000
+2026-10-09 22:10:02 [INFO] ln BF(TEP vs sign-excluded) = +0.002
+2026-10-09 22:10:02 [INFO] Spearman r=0.184, p=0.2893
+2026-10-09 22:10:02 [INFO] Shuffle p=0.6460
+2026-10-09 22:10:02 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: inconclusive. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-09 23:51:53 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-09 23:51:54 [INFO] --- PRIMARY (independent-only) (72 events) ---
+2026-10-09 23:51:54 [INFO] H0_LCDM = 61.80
+2026-10-09 23:51:54 [INFO] gamma_hat = -9.9993 +/- 37.2131
+2026-10-09 23:51:54 [INFO] Z_gamma   = -0.269
+2026-10-09 23:51:54 [INFO] chi2(gamma=0) = 40.990
+2026-10-09 23:51:54 [INFO] chi2(gamma=1) = 41.005
+2026-10-09 23:51:54 [INFO] ln BF(TEP vs LCDM) = -0.008
+2026-10-09 23:51:54 [INFO] ln BF(TEP vs sign-excluded) = -0.014
+2026-10-09 23:51:54 [INFO] Spearman r=-0.076, p=0.5279
+2026-10-09 23:51:54 [INFO] Shuffle p=0.6500
+2026-10-09 23:51:56 [INFO] --- PRIMARY sky-only association control (72 events) ---
+2026-10-09 23:51:56 [INFO] H0_LCDM = 61.80
+2026-10-09 23:51:56 [INFO] gamma_hat = +105.8529 +/- 70.4927
+2026-10-09 23:51:56 [INFO] Z_gamma   = +1.502
+2026-10-09 23:51:56 [INFO] chi2(gamma=0) = 64.492
+2026-10-09 23:51:56 [INFO] chi2(gamma=1) = 64.449
+2026-10-09 23:51:56 [INFO] ln BF(TEP vs LCDM) = +0.021
+2026-10-09 23:51:56 [INFO] ln BF(TEP vs sign-excluded) = +0.043
+2026-10-09 23:51:56 [INFO] Spearman r=0.387, p=0.0008
+2026-10-09 23:51:56 [INFO] Shuffle p=0.0540
+2026-10-09 23:51:57 [INFO] --- PRIMARY point-redshift legacy (72 events) ---
+2026-10-09 23:51:57 [INFO] H0_LCDM = 61.80
+2026-10-09 23:51:57 [INFO] gamma_hat = +17.2806 +/- 23.5115
+2026-10-09 23:51:57 [INFO] Z_gamma   = +0.735
+2026-10-09 23:51:57 [INFO] chi2(gamma=0) = 51.476
+2026-10-09 23:51:57 [INFO] chi2(gamma=1) = 51.416
+2026-10-09 23:51:57 [INFO] ln BF(TEP vs LCDM) = +0.030
+2026-10-09 23:51:57 [INFO] ln BF(TEP vs sign-excluded) = +0.063
+2026-10-09 23:51:57 [INFO] Spearman r=0.037, p=0.7551
+2026-10-09 23:51:57 [INFO] Shuffle p=0.2710
+2026-10-09 23:51:58 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-09 23:51:58 [INFO] H0_LCDM = 63.60
+2026-10-09 23:51:58 [INFO] gamma_hat = +16.8709 +/- 21.9825
+2026-10-09 23:51:58 [INFO] Z_gamma   = +0.767
+2026-10-09 23:51:58 [INFO] chi2(gamma=0) = 53.795
+2026-10-09 23:51:58 [INFO] chi2(gamma=1) = 53.728
+2026-10-09 23:51:58 [INFO] ln BF(TEP vs LCDM) = +0.034
+2026-10-09 23:51:58 [INFO] ln BF(TEP vs sign-excluded) = +0.070
+2026-10-09 23:51:58 [INFO] Spearman r=0.152, p=0.1187
+2026-10-09 23:51:58 [INFO] Shuffle p=0.1990
+2026-10-09 23:51:59 [INFO] --- FALLBACK-ONLY control (35 events) ---
+2026-10-09 23:51:59 [INFO] H0_LCDM = 67.60
+2026-10-09 23:51:59 [INFO] gamma_hat = +1.8872 +/- 30.3277
+2026-10-09 23:51:59 [INFO] Z_gamma   = +0.062
+2026-10-09 23:51:59 [INFO] chi2(gamma=0) = 0.105
+2026-10-09 23:51:59 [INFO] chi2(gamma=1) = 0.102
+2026-10-09 23:51:59 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-09 23:51:59 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-09 23:51:59 [INFO] Spearman r=0.184, p=0.2893
+2026-10-09 23:51:59 [INFO] Shuffle p=0.2740
+2026-10-09 23:51:59 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: inconclusive. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 10:31:50 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 10:31:52 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 10:31:52 [INFO] H0_LCDM = 70.40
+2026-10-10 10:31:52 [INFO] gamma_hat = +25.2247 +/- 18.5004
+2026-10-10 10:31:52 [INFO] Z_gamma   = +1.363
+2026-10-10 10:31:52 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 10:31:52 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 10:31:52 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 10:31:52 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 10:31:52 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 10:31:52 [INFO] Shuffle p=0.0110
+2026-10-10 10:31:53 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 10:31:53 [INFO] H0_LCDM = 70.40
+2026-10-10 10:31:53 [INFO] gamma_hat = +111.5514 +/- 37.7541
+2026-10-10 10:31:53 [INFO] Z_gamma   = +2.955
+2026-10-10 10:31:53 [INFO] chi2(gamma=0) = 88.407
+2026-10-10 10:31:53 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 10:31:53 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 10:31:53 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 10:31:53 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 10:31:53 [INFO] Shuffle p=0.0490
+2026-10-10 10:31:54 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 10:31:54 [INFO] H0_LCDM = 70.40
+2026-10-10 10:31:54 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 10:31:54 [INFO] Z_gamma   = +1.374
+2026-10-10 10:31:54 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 10:31:54 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 10:31:54 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 10:31:54 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 10:31:54 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 10:31:54 [INFO] Shuffle p=0.0440
+2026-10-10 10:31:56 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 10:31:56 [INFO] H0_LCDM = 69.60
+2026-10-10 10:31:56 [INFO] gamma_hat = +19.0041 +/- 15.6416
+2026-10-10 10:31:56 [INFO] Z_gamma   = +1.215
+2026-10-10 10:31:56 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 10:31:56 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 10:31:56 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 10:31:56 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 10:31:56 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 10:31:56 [INFO] Shuffle p=0.0140
+2026-10-10 10:31:57 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 10:31:57 [INFO] H0_LCDM = 67.60
+2026-10-10 10:31:57 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 10:31:57 [INFO] Z_gamma   = +0.066
+2026-10-10 10:31:57 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 10:31:57 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 10:31:57 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 10:31:57 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 10:31:57 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 10:31:57 [INFO] Shuffle p=0.1920
+2026-10-10 10:31:57 [SUCCESS] 
 [STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
- BF(TEP vs sign-excluded) = +0.008
-2026-09-23 20:36:17 [INFO] Spearman r=0.191, p=0.1576
-2026-09-23 20:36:17 [INFO] Shuffle p=0.1260
-2026-09-23 20:36:17 [SUCCESS] 
+2026-10-10 14:50:42 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 14:50:45 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 14:50:45 [INFO] H0_LCDM = 70.40
+2026-10-10 14:50:45 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 14:50:45 [INFO] Z_gamma   = +1.363
+2026-10-10 14:50:45 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 14:50:45 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 14:50:45 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 14:50:45 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 14:50:45 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 14:50:45 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 14:50:45 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 14:50:45 [INFO] Shuffle p=0.0110
+2026-10-10 14:50:45 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 14:50:47 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 14:50:47 [INFO] H0_LCDM = 70.40
+2026-10-10 14:50:47 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 14:50:47 [INFO] Z_gamma   = +2.955
+2026-10-10 14:50:47 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 14:50:47 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 14:50:47 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 14:50:47 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 14:50:47 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 14:50:47 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 14:50:47 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 14:50:47 [INFO] Shuffle p=0.0490
+2026-10-10 14:50:47 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 14:50:48 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 14:50:48 [INFO] H0_LCDM = 70.40
+2026-10-10 14:50:48 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 14:50:48 [INFO] Z_gamma   = +1.374
+2026-10-10 14:50:48 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 14:50:48 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 14:50:48 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 14:50:48 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 14:50:48 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 14:50:48 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 14:50:48 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 14:50:48 [INFO] Shuffle p=0.0440
+2026-10-10 14:50:51 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 14:50:51 [INFO] H0_LCDM = 69.60
+2026-10-10 14:50:51 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 14:50:51 [INFO] Z_gamma   = +1.215
+2026-10-10 14:50:51 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 14:50:51 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 14:50:51 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 14:50:51 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 14:50:51 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 14:50:51 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 14:50:51 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 14:50:51 [INFO] Shuffle p=0.0140
+2026-10-10 14:50:51 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 14:50:52 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 14:50:52 [INFO] H0_LCDM = 67.60
+2026-10-10 14:50:52 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 14:50:52 [INFO] Z_gamma   = +0.066
+2026-10-10 14:50:52 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 14:50:52 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 14:50:52 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 14:50:52 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 14:50:52 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 14:50:52 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 14:50:52 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 14:50:52 [INFO] Shuffle p=0.1920
+2026-10-10 14:50:52 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 14:50:52 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 16:06:57 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 16:07:00 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 16:07:00 [INFO] H0_LCDM = 70.40
+2026-10-10 16:07:00 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 16:07:00 [INFO] Z_gamma   = +1.363
+2026-10-10 16:07:00 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 16:07:00 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 16:07:00 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 16:07:00 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 16:07:00 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 16:07:00 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 16:07:00 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 16:07:00 [INFO] Shuffle p=0.0110
+2026-10-10 16:07:00 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 16:07:00 [INFO] Injection: gamma*=+57.0 rec=+83.1+/-18.3 power(Z>2)=0.99 p_obs=0.001
+2026-10-10 16:07:02 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 16:07:02 [INFO] H0_LCDM = 70.40
+2026-10-10 16:07:02 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 16:07:02 [INFO] Z_gamma   = +2.955
+2026-10-10 16:07:02 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 16:07:02 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 16:07:02 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 16:07:02 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 16:07:02 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 16:07:02 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 16:07:02 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 16:07:02 [INFO] Shuffle p=0.0490
+2026-10-10 16:07:02 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 16:07:02 [INFO] Injection: gamma*=+55.9 rec=+169.3+/-38.8 power(Z>2)=0.99 p_obs=0.076
+2026-10-10 16:07:03 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 16:07:03 [INFO] H0_LCDM = 70.40
+2026-10-10 16:07:03 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 16:07:03 [INFO] Z_gamma   = +1.374
+2026-10-10 16:07:03 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 16:07:03 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 16:07:03 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 16:07:03 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 16:07:03 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 16:07:03 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 16:07:03 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 16:07:03 [INFO] Shuffle p=0.0440
+2026-10-10 16:07:03 [INFO] Injection: gamma*=+57.5 rec=+82.2+/-17.2 power(Z>2)=1.00 p_obs=0.001
+2026-10-10 16:07:07 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 16:07:07 [INFO] H0_LCDM = 69.60
+2026-10-10 16:07:07 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 16:07:07 [INFO] Z_gamma   = +1.215
+2026-10-10 16:07:07 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 16:07:07 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 16:07:07 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 16:07:07 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 16:07:07 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 16:07:07 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 16:07:07 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 16:07:07 [INFO] Shuffle p=0.0140
+2026-10-10 16:07:07 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 16:07:07 [INFO] Injection: gamma*=+56.8 rec=+75.9+/-15.4 power(Z>2)=1.00 p_obs=0.000
+2026-10-10 16:07:08 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 16:07:08 [INFO] H0_LCDM = 67.60
+2026-10-10 16:07:08 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 16:07:08 [INFO] Z_gamma   = +0.066
+2026-10-10 16:07:08 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 16:07:08 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 16:07:08 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 16:07:08 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 16:07:08 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 16:07:08 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 16:07:08 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 16:07:08 [INFO] Shuffle p=0.1920
+2026-10-10 16:07:08 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 16:07:08 [INFO] Injection: gamma*=+56.8 rec=+57.8+/-31.2 power(Z>2)=0.44 p_obs=0.038
+2026-10-10 16:07:08 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 16:08:00 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 16:08:03 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 16:08:03 [INFO] H0_LCDM = 70.40
+2026-10-10 16:08:03 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 16:08:03 [INFO] Z_gamma   = +1.363
+2026-10-10 16:08:03 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 16:08:03 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 16:08:03 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 16:08:03 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 16:08:03 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 16:08:03 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 16:08:03 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 16:08:03 [INFO] Shuffle p=0.0110
+2026-10-10 16:08:03 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 16:08:03 [INFO] Injection: gamma*=+57.0 rec=+57.9+/-18.3 power(Z>2)=0.86 p_obs=0.045
+2026-10-10 16:08:05 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 16:08:05 [INFO] H0_LCDM = 70.40
+2026-10-10 16:08:05 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 16:08:05 [INFO] Z_gamma   = +2.955
+2026-10-10 16:08:05 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 16:08:05 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 16:08:05 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 16:08:05 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 16:08:05 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 16:08:05 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 16:08:05 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 16:08:05 [INFO] Shuffle p=0.0490
+2026-10-10 16:08:05 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 16:08:05 [INFO] Injection: gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 16:08:06 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 16:08:06 [INFO] H0_LCDM = 70.40
+2026-10-10 16:08:06 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 16:08:06 [INFO] Z_gamma   = +1.374
+2026-10-10 16:08:06 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 16:08:06 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 16:08:06 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 16:08:06 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 16:08:06 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 16:08:06 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 16:08:06 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 16:08:06 [INFO] Shuffle p=0.0440
+2026-10-10 16:08:06 [INFO] Injection: gamma*=+57.5 rec=+58.3+/-17.2 power(Z>2)=0.91 p_obs=0.028
+2026-10-10 16:08:09 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 16:08:09 [INFO] H0_LCDM = 69.60
+2026-10-10 16:08:09 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 16:08:09 [INFO] Z_gamma   = +1.215
+2026-10-10 16:08:09 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 16:08:09 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 16:08:09 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 16:08:09 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 16:08:09 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 16:08:09 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 16:08:09 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 16:08:09 [INFO] Shuffle p=0.0140
+2026-10-10 16:08:09 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 16:08:09 [INFO] Injection: gamma*=+56.8 rec=+56.9+/-15.4 power(Z>2)=0.95 p_obs=0.004
+2026-10-10 16:08:10 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 16:08:10 [INFO] H0_LCDM = 67.60
+2026-10-10 16:08:10 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 16:08:10 [INFO] Z_gamma   = +0.066
+2026-10-10 16:08:10 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 16:08:10 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 16:08:10 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 16:08:10 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 16:08:10 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 16:08:10 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 16:08:10 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 16:08:10 [INFO] Shuffle p=0.1920
+2026-10-10 16:08:10 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 16:08:10 [INFO] Injection: gamma*=+56.8 rec=+55.7+/-31.2 power(Z>2)=0.41 p_obs=0.046
+2026-10-10 16:08:10 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 16:08:51 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 16:08:54 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 16:08:54 [INFO] H0_LCDM = 70.40
+2026-10-10 16:08:54 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 16:08:54 [INFO] Z_gamma   = +1.363
+2026-10-10 16:08:54 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 16:08:54 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 16:08:54 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 16:08:54 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 16:08:54 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 16:08:54 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 16:08:54 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 16:08:54 [INFO] Shuffle p=0.0110
+2026-10-10 16:08:54 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 16:08:54 [INFO] Injection: gamma*=+57.0 rec=+57.9+/-18.3 power(Z>2)=0.86 p_obs=0.045
+2026-10-10 16:08:57 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 16:08:57 [INFO] H0_LCDM = 70.40
+2026-10-10 16:08:57 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 16:08:57 [INFO] Z_gamma   = +2.955
+2026-10-10 16:08:57 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 16:08:57 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 16:08:57 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 16:08:57 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 16:08:57 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 16:08:57 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 16:08:57 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 16:08:57 [INFO] Shuffle p=0.0490
+2026-10-10 16:08:57 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 16:08:57 [INFO] Injection: gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 16:08:58 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 16:08:58 [INFO] H0_LCDM = 70.40
+2026-10-10 16:08:58 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 16:08:58 [INFO] Z_gamma   = +1.374
+2026-10-10 16:08:58 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 16:08:58 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 16:08:58 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 16:08:58 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 16:08:58 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 16:08:58 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 16:08:58 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 16:08:58 [INFO] Shuffle p=0.0440
+2026-10-10 16:08:58 [INFO] Injection: gamma*=+57.5 rec=+58.3+/-17.2 power(Z>2)=0.91 p_obs=0.028
+2026-10-10 16:09:01 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 16:09:01 [INFO] H0_LCDM = 69.60
+2026-10-10 16:09:01 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 16:09:01 [INFO] Z_gamma   = +1.215
+2026-10-10 16:09:01 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 16:09:01 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 16:09:01 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 16:09:01 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 16:09:01 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 16:09:01 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 16:09:01 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 16:09:01 [INFO] Shuffle p=0.0140
+2026-10-10 16:09:01 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 16:09:01 [INFO] Injection: gamma*=+56.8 rec=+56.9+/-15.4 power(Z>2)=0.95 p_obs=0.004
+2026-10-10 16:09:02 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 16:09:02 [INFO] H0_LCDM = 67.60
+2026-10-10 16:09:02 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 16:09:02 [INFO] Z_gamma   = +0.066
+2026-10-10 16:09:02 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 16:09:02 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 16:09:02 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 16:09:02 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 16:09:02 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 16:09:02 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 16:09:02 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 16:09:02 [INFO] Shuffle p=0.1920
+2026-10-10 16:09:02 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 16:09:02 [INFO] Injection: gamma*=+56.8 rec=+55.7+/-31.2 power(Z>2)=0.41 p_obs=0.046
+2026-10-10 16:09:02 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 17:09:58 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 17:10:00 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 17:10:00 [INFO] H0_LCDM = 70.40
+2026-10-10 17:10:00 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 17:10:00 [INFO] Z_gamma   = +1.363
+2026-10-10 17:10:00 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 17:10:00 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 17:10:00 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 17:10:00 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 17:10:00 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 17:10:00 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 17:10:00 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 17:10:00 [INFO] Shuffle p=0.0110
+2026-10-10 17:10:00 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 17:10:00 [INFO] Injection: gamma*=+57.0 rec=+57.9+/-18.3 power(Z>2)=0.86 p_obs=0.045
+2026-10-10 17:10:03 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 17:10:03 [INFO] H0_LCDM = 70.40
+2026-10-10 17:10:03 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 17:10:03 [INFO] Z_gamma   = +2.955
+2026-10-10 17:10:03 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 17:10:03 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 17:10:03 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 17:10:03 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 17:10:03 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 17:10:03 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 17:10:03 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 17:10:03 [INFO] Shuffle p=0.0490
+2026-10-10 17:10:03 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 17:10:03 [INFO] Injection: gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 17:10:04 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 17:10:04 [INFO] H0_LCDM = 70.40
+2026-10-10 17:10:04 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 17:10:04 [INFO] Z_gamma   = +1.374
+2026-10-10 17:10:04 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 17:10:04 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 17:10:04 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 17:10:04 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 17:10:04 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 17:10:04 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 17:10:04 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 17:10:04 [INFO] Shuffle p=0.0440
+2026-10-10 17:10:04 [INFO] Injection: gamma*=+57.5 rec=+58.3+/-17.2 power(Z>2)=0.91 p_obs=0.028
+2026-10-10 17:10:07 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 17:10:07 [INFO] H0_LCDM = 69.60
+2026-10-10 17:10:07 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 17:10:07 [INFO] Z_gamma   = +1.215
+2026-10-10 17:10:07 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 17:10:07 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 17:10:07 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 17:10:07 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 17:10:07 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 17:10:07 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 17:10:07 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 17:10:07 [INFO] Shuffle p=0.0140
+2026-10-10 17:10:07 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 17:10:07 [INFO] Injection: gamma*=+56.8 rec=+56.9+/-15.4 power(Z>2)=0.95 p_obs=0.004
+2026-10-10 17:10:08 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 17:10:08 [INFO] H0_LCDM = 67.60
+2026-10-10 17:10:08 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 17:10:08 [INFO] Z_gamma   = +0.066
+2026-10-10 17:10:08 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 17:10:08 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 17:10:08 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 17:10:08 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 17:10:08 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 17:10:08 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 17:10:08 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 17:10:08 [INFO] Shuffle p=0.1920
+2026-10-10 17:10:08 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 17:10:08 [INFO] Injection: gamma*=+56.8 rec=+55.7+/-31.2 power(Z>2)=0.41 p_obs=0.046
+2026-10-10 17:10:08 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 17:10:26 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 17:10:28 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 17:10:28 [INFO] H0_LCDM = 70.40
+2026-10-10 17:10:28 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 17:10:28 [INFO] Z_gamma   = +1.363
+2026-10-10 17:10:28 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 17:10:28 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 17:10:28 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 17:10:28 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 17:10:28 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 17:10:28 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 17:10:28 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 17:10:28 [INFO] Shuffle p=0.0110
+2026-10-10 17:10:28 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 17:10:28 [INFO] Injection: gamma*=+57.0 rec=+57.9+/-18.3 power(Z>2)=0.86 p_obs=0.045
+2026-10-10 17:10:31 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 17:10:31 [INFO] H0_LCDM = 70.40
+2026-10-10 17:10:31 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 17:10:31 [INFO] Z_gamma   = +2.955
+2026-10-10 17:10:31 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 17:10:31 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 17:10:31 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 17:10:31 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 17:10:31 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 17:10:31 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 17:10:31 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 17:10:31 [INFO] Shuffle p=0.0490
+2026-10-10 17:10:31 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 17:10:31 [INFO] Injection: gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 17:10:31 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 17:10:31 [INFO] H0_LCDM = 70.40
+2026-10-10 17:10:31 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 17:10:31 [INFO] Z_gamma   = +1.374
+2026-10-10 17:10:31 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 17:10:31 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 17:10:31 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 17:10:31 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 17:10:31 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 17:10:31 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 17:10:31 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 17:10:31 [INFO] Shuffle p=0.0440
+2026-10-10 17:10:31 [INFO] Injection: gamma*=+57.5 rec=+58.3+/-17.2 power(Z>2)=0.91 p_obs=0.028
+2026-10-10 17:10:35 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 17:10:35 [INFO] H0_LCDM = 69.60
+2026-10-10 17:10:35 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 17:10:35 [INFO] Z_gamma   = +1.215
+2026-10-10 17:10:35 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 17:10:35 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 17:10:35 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 17:10:35 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 17:10:35 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 17:10:35 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 17:10:35 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 17:10:35 [INFO] Shuffle p=0.0140
+2026-10-10 17:10:35 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 17:10:35 [INFO] Injection: gamma*=+56.8 rec=+56.9+/-15.4 power(Z>2)=0.95 p_obs=0.004
+2026-10-10 17:10:36 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 17:10:36 [INFO] H0_LCDM = 67.60
+2026-10-10 17:10:36 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 17:10:36 [INFO] Z_gamma   = +0.066
+2026-10-10 17:10:36 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 17:10:36 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 17:10:36 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 17:10:36 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 17:10:36 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 17:10:36 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 17:10:36 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 17:10:36 [INFO] Shuffle p=0.1920
+2026-10-10 17:10:36 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 17:10:36 [INFO] Injection: gamma*=+56.8 rec=+55.7+/-31.2 power(Z>2)=0.41 p_obs=0.046
+2026-10-10 17:10:36 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 17:12:42 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 17:12:45 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 17:12:45 [INFO] H0_LCDM = 70.40
+2026-10-10 17:12:45 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 17:12:45 [INFO] Z_gamma   = +1.363
+2026-10-10 17:12:45 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 17:12:45 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 17:12:45 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 17:12:45 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 17:12:45 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 17:12:45 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 17:12:45 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 17:12:45 [INFO] Shuffle p=0.0110
+2026-10-10 17:12:45 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 17:12:45 [INFO] Injection: gamma*=+57.0 rec=+57.9+/-18.3 power(Z>2)=0.86 p_obs=0.045
+2026-10-10 17:12:47 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 17:12:47 [INFO] H0_LCDM = 70.40
+2026-10-10 17:12:47 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 17:12:47 [INFO] Z_gamma   = +2.955
+2026-10-10 17:12:47 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 17:12:47 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 17:12:47 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 17:12:47 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 17:12:47 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 17:12:47 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 17:12:47 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 17:12:47 [INFO] Shuffle p=0.0490
+2026-10-10 17:12:47 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 17:12:47 [INFO] Injection: gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 17:12:48 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 17:12:48 [INFO] H0_LCDM = 70.40
+2026-10-10 17:12:48 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 17:12:48 [INFO] Z_gamma   = +1.374
+2026-10-10 17:12:48 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 17:12:48 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 17:12:48 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 17:12:48 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 17:12:48 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 17:12:48 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 17:12:48 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 17:12:48 [INFO] Shuffle p=0.0440
+2026-10-10 17:12:48 [INFO] Injection: gamma*=+57.5 rec=+58.3+/-17.2 power(Z>2)=0.91 p_obs=0.028
+2026-10-10 17:12:51 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 17:12:51 [INFO] H0_LCDM = 69.60
+2026-10-10 17:12:51 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 17:12:51 [INFO] Z_gamma   = +1.215
+2026-10-10 17:12:51 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 17:12:51 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 17:12:51 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 17:12:51 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 17:12:51 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 17:12:51 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 17:12:51 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 17:12:51 [INFO] Shuffle p=0.0140
+2026-10-10 17:12:51 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 17:12:51 [INFO] Injection: gamma*=+37.7 rec=+37.7+/-15.4 power(Z>2)=0.66 p_obs=0.119
+2026-10-10 17:12:52 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 17:12:52 [INFO] H0_LCDM = 67.60
+2026-10-10 17:12:52 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 17:12:52 [INFO] Z_gamma   = +0.066
+2026-10-10 17:12:52 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 17:12:52 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 17:12:52 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 17:12:52 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 17:12:52 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 17:12:52 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 17:12:52 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 17:12:52 [INFO] Shuffle p=0.1920
+2026-10-10 17:12:52 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 17:12:52 [INFO] Injection: gamma*=+0.0 rec=-1.1+/-31.2 power(Z>2)=0.04 p_obs=0.543
+2026-10-10 17:12:52 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 19:49:31 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 19:49:33 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 19:49:33 [INFO] H0_LCDM = 70.40
+2026-10-10 19:49:33 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 19:49:33 [INFO] Z_gamma   = +1.363
+2026-10-10 19:49:33 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 19:49:33 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 19:49:33 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 19:49:33 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 19:49:33 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 19:49:33 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 19:49:33 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 19:49:33 [INFO] Shuffle p=0.0110
+2026-10-10 19:49:33 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 19:49:33 [INFO] Injection (T=0.16): gamma*=+9.4 rec=+10.3+/-18.3 power(Z>2)=0.07 p_obs=0.807
+2026-10-10 19:49:36 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 19:49:36 [INFO] H0_LCDM = 70.40
+2026-10-10 19:49:36 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 19:49:36 [INFO] Z_gamma   = +2.955
+2026-10-10 19:49:36 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 19:49:36 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 19:49:36 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 19:49:36 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 19:49:36 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 19:49:36 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 19:49:36 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 19:49:36 [INFO] Shuffle p=0.0490
+2026-10-10 19:49:36 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 19:49:36 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 19:49:37 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 19:49:37 [INFO] H0_LCDM = 70.40
+2026-10-10 19:49:37 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 19:49:37 [INFO] Z_gamma   = +1.374
+2026-10-10 19:49:37 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 19:49:37 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 19:49:37 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 19:49:37 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 19:49:37 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 19:49:37 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 19:49:37 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 19:49:37 [INFO] Shuffle p=0.0440
+2026-10-10 19:49:37 [INFO] Injection (T=0.19): gamma*=+10.7 rec=+11.5+/-17.2 power(Z>2)=0.08 p_obs=0.774
+2026-10-10 19:49:40 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 19:49:40 [INFO] H0_LCDM = 69.60
+2026-10-10 19:49:40 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 19:49:40 [INFO] Z_gamma   = +1.215
+2026-10-10 19:49:40 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 19:49:40 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 19:49:40 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 19:49:40 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 19:49:40 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 19:49:40 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 19:49:40 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 19:49:40 [INFO] Shuffle p=0.0140
+2026-10-10 19:49:40 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 19:49:40 [INFO] Injection (T=0.16): gamma*=+6.2 rec=+6.2+/-15.4 power(Z>2)=0.06 p_obs=0.793
+2026-10-10 19:49:41 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 19:49:41 [INFO] H0_LCDM = 67.60
+2026-10-10 19:49:41 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 19:49:41 [INFO] Z_gamma   = +0.066
+2026-10-10 19:49:41 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 19:49:41 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 19:49:41 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 19:49:41 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 19:49:41 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 19:49:41 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 19:49:41 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 19:49:41 [INFO] Shuffle p=0.1920
+2026-10-10 19:49:41 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 19:49:41 [INFO] Injection: undefined — zero canonical transmission (cosmology-blind channel)
+2026-10-10 19:49:41 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 19:49:49 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 19:49:52 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 19:49:52 [INFO] H0_LCDM = 70.40
+2026-10-10 19:49:52 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 19:49:52 [INFO] Z_gamma   = +1.363
+2026-10-10 19:49:52 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 19:49:52 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 19:49:52 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 19:49:52 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 19:49:52 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 19:49:52 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 19:49:52 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 19:49:52 [INFO] Shuffle p=0.0110
+2026-10-10 19:49:52 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 19:49:52 [INFO] Injection (T=0.16): gamma*=+9.4 rec=+10.3+/-18.3 power(Z>2)=0.07 p_obs=0.807
+2026-10-10 19:49:54 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 19:49:54 [INFO] H0_LCDM = 70.40
+2026-10-10 19:49:54 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 19:49:54 [INFO] Z_gamma   = +2.955
+2026-10-10 19:49:54 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 19:49:54 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 19:49:54 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 19:49:54 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 19:49:54 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 19:49:54 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 19:49:54 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 19:49:54 [INFO] Shuffle p=0.0490
+2026-10-10 19:49:54 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 19:49:54 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 19:49:55 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 19:49:55 [INFO] H0_LCDM = 70.40
+2026-10-10 19:49:55 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 19:49:55 [INFO] Z_gamma   = +1.374
+2026-10-10 19:49:55 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 19:49:55 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 19:49:55 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 19:49:55 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 19:49:55 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 19:49:55 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 19:49:55 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 19:49:55 [INFO] Shuffle p=0.0440
+2026-10-10 19:49:55 [INFO] Injection (T=0.19): gamma*=+10.7 rec=+11.5+/-17.2 power(Z>2)=0.08 p_obs=0.774
+2026-10-10 19:49:58 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 19:49:58 [INFO] H0_LCDM = 69.60
+2026-10-10 19:49:58 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 19:49:58 [INFO] Z_gamma   = +1.215
+2026-10-10 19:49:58 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 19:49:58 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 19:49:58 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 19:49:58 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 19:49:58 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 19:49:58 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 19:49:58 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 19:49:58 [INFO] Shuffle p=0.0140
+2026-10-10 19:49:58 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 19:49:58 [INFO] Injection (T=0.16): gamma*=+6.2 rec=+6.2+/-15.4 power(Z>2)=0.06 p_obs=0.793
+2026-10-10 19:50:10 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 19:50:12 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 19:50:12 [INFO] H0_LCDM = 70.40
+2026-10-10 19:50:12 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 19:50:12 [INFO] Z_gamma   = +1.363
+2026-10-10 19:50:12 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 19:50:12 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 19:50:12 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 19:50:12 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 19:50:12 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 19:50:12 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 19:50:12 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 19:50:12 [INFO] Shuffle p=0.0110
+2026-10-10 19:50:12 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 19:50:12 [INFO] Injection (T=0.16): gamma*=+9.4 rec=+10.3+/-18.3 power(Z>2)=0.07 p_obs=0.807
+2026-10-10 19:50:14 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 19:50:14 [INFO] H0_LCDM = 70.40
+2026-10-10 19:50:14 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 19:50:14 [INFO] Z_gamma   = +2.955
+2026-10-10 19:50:14 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 19:50:14 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 19:50:14 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 19:50:14 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 19:50:14 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 19:50:14 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 19:50:14 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 19:50:14 [INFO] Shuffle p=0.0490
+2026-10-10 19:50:14 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 19:50:14 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 19:50:15 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 19:50:15 [INFO] H0_LCDM = 70.40
+2026-10-10 19:50:15 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 19:50:15 [INFO] Z_gamma   = +1.374
+2026-10-10 19:50:15 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 19:50:15 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 19:50:15 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 19:50:15 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 19:50:15 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 19:50:15 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 19:50:15 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 19:50:15 [INFO] Shuffle p=0.0440
+2026-10-10 19:50:15 [INFO] Injection (T=0.19): gamma*=+10.7 rec=+11.5+/-17.2 power(Z>2)=0.08 p_obs=0.774
+2026-10-10 19:50:18 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 19:50:18 [INFO] H0_LCDM = 69.60
+2026-10-10 19:50:18 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 19:50:18 [INFO] Z_gamma   = +1.215
+2026-10-10 19:50:18 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 19:50:18 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 19:50:18 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 19:50:18 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 19:50:18 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 19:50:18 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 19:50:18 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 19:50:18 [INFO] Shuffle p=0.0140
+2026-10-10 19:50:18 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 19:50:18 [INFO] Injection (T=0.16): gamma*=+6.2 rec=+6.2+/-15.4 power(Z>2)=0.06 p_obs=0.793
+2026-10-10 19:50:19 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 19:50:19 [INFO] H0_LCDM = 67.60
+2026-10-10 19:50:19 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 19:50:19 [INFO] Z_gamma   = +0.066
+2026-10-10 19:50:19 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 19:50:19 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 19:50:19 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 19:50:19 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 19:50:19 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 19:50:19 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 19:50:19 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 19:50:19 [INFO] Shuffle p=0.1920
+2026-10-10 19:50:19 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 19:50:19 [INFO] Injection: undefined — zero canonical transmission (cosmology-blind channel)
+2026-10-10 19:50:19 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 20:37:46 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 20:38:01 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 20:38:01 [INFO] H0_LCDM = 70.40
+2026-10-10 20:38:01 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 20:38:01 [INFO] Z_gamma   = +1.363
+2026-10-10 20:38:01 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 20:38:01 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 20:38:01 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 20:38:01 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 20:38:01 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 20:38:01 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 20:38:01 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 20:38:01 [INFO] Shuffle p=0.0110
+2026-10-10 20:38:01 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 20:38:01 [INFO] Injection (T=0.16): gamma*=+9.4 rec=+10.3+/-18.3 power(Z>2)=0.07 p_obs=0.807
+2026-10-10 20:38:18 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 20:38:18 [INFO] H0_LCDM = 70.40
+2026-10-10 20:38:18 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 20:38:18 [INFO] Z_gamma   = +2.955
+2026-10-10 20:38:18 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 20:38:18 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 20:38:18 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 20:38:18 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 20:38:18 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 20:38:18 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 20:38:18 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 20:38:18 [INFO] Shuffle p=0.0490
+2026-10-10 20:38:18 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 20:38:18 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 20:38:25 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 20:38:25 [INFO] H0_LCDM = 70.40
+2026-10-10 20:38:25 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 20:38:25 [INFO] Z_gamma   = +1.374
+2026-10-10 20:38:25 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 20:38:25 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 20:38:25 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 20:38:25 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 20:38:25 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 20:38:25 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 20:38:25 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 20:38:25 [INFO] Shuffle p=0.0440
+2026-10-10 20:38:25 [INFO] Injection (T=0.19): gamma*=+10.7 rec=+11.5+/-17.2 power(Z>2)=0.08 p_obs=0.774
+2026-10-10 20:38:48 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 20:38:48 [INFO] H0_LCDM = 69.60
+2026-10-10 20:38:48 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 20:38:48 [INFO] Z_gamma   = +1.215
+2026-10-10 20:38:48 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 20:38:48 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 20:38:48 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 20:38:48 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 20:38:48 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 20:38:48 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 20:38:48 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 20:38:48 [INFO] Shuffle p=0.0140
+2026-10-10 20:38:48 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 20:38:48 [INFO] Injection (T=0.16): gamma*=+6.2 rec=+6.2+/-15.4 power(Z>2)=0.06 p_obs=0.793
+2026-10-10 20:38:55 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 20:38:55 [INFO] H0_LCDM = 67.60
+2026-10-10 20:38:55 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 20:38:55 [INFO] Z_gamma   = +0.066
+2026-10-10 20:38:55 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 20:38:55 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 20:38:55 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 20:38:55 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 20:38:55 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 20:38:55 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 20:38:55 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 20:38:55 [INFO] Shuffle p=0.1920
+2026-10-10 20:38:55 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 20:38:55 [INFO] Injection: undefined — zero canonical transmission (cosmology-blind channel)
+2026-10-10 20:38:55 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 21:02:27 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 21:02:45 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 21:02:45 [INFO] H0_LCDM = 70.40
+2026-10-10 21:02:45 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 21:02:45 [INFO] Z_gamma   = +1.363
+2026-10-10 21:02:45 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 21:02:45 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 21:02:45 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 21:02:45 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 21:02:45 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 21:02:45 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 21:02:45 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 21:02:45 [INFO] Shuffle p=0.0110
+2026-10-10 21:02:45 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 21:02:45 [INFO] Injection (T=0.15): gamma*=+8.6 rec=+9.4+/-18.3 power(Z>2)=0.06 p_obs=0.824
+2026-10-10 21:03:01 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 21:03:01 [INFO] H0_LCDM = 70.40
+2026-10-10 21:03:01 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 21:03:01 [INFO] Z_gamma   = +2.955
+2026-10-10 21:03:01 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 21:03:01 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 21:03:01 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 21:03:01 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 21:03:01 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 21:03:01 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 21:03:01 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 21:03:01 [INFO] Shuffle p=0.0490
+2026-10-10 21:03:01 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 21:03:01 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 21:03:04 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 21:03:08 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 21:03:08 [INFO] H0_LCDM = 70.40
+2026-10-10 21:03:08 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 21:03:08 [INFO] Z_gamma   = +1.374
+2026-10-10 21:03:08 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 21:03:08 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 21:03:08 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 21:03:08 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 21:03:08 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 21:03:08 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 21:03:08 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 21:03:08 [INFO] Shuffle p=0.0440
+2026-10-10 21:03:08 [INFO] Injection (T=0.17): gamma*=+9.6 rec=+10.5+/-17.2 power(Z>2)=0.08 p_obs=0.793
+2026-10-10 21:03:21 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 21:03:21 [INFO] H0_LCDM = 70.40
+2026-10-10 21:03:21 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 21:03:21 [INFO] Z_gamma   = +1.363
+2026-10-10 21:03:21 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 21:03:21 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 21:03:21 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 21:03:21 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 21:03:21 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 21:03:21 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 21:03:21 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 21:03:21 [INFO] Shuffle p=0.0110
+2026-10-10 21:03:21 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 21:03:21 [INFO] Injection (T=0.15): gamma*=+8.6 rec=+9.4+/-18.3 power(Z>2)=0.06 p_obs=0.824
+2026-10-10 21:03:31 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 21:03:31 [INFO] H0_LCDM = 69.60
+2026-10-10 21:03:31 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 21:03:31 [INFO] Z_gamma   = +1.215
+2026-10-10 21:03:31 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 21:03:31 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 21:03:31 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 21:03:31 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 21:03:31 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 21:03:31 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 21:03:31 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 21:03:31 [INFO] Shuffle p=0.0140
+2026-10-10 21:03:31 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 21:03:31 [INFO] Injection (T=0.15): gamma*=+5.7 rec=+5.7+/-15.4 power(Z>2)=0.05 p_obs=0.800
+2026-10-10 21:03:37 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 21:03:37 [INFO] H0_LCDM = 67.60
+2026-10-10 21:03:37 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 21:03:37 [INFO] Z_gamma   = +0.066
+2026-10-10 21:03:37 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 21:03:37 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 21:03:37 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 21:03:37 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 21:03:37 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 21:03:37 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 21:03:37 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 21:03:37 [INFO] Shuffle p=0.1920
+2026-10-10 21:03:37 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 21:03:37 [INFO] Injection: undefined — zero canonical transmission (cosmology-blind channel)
+2026-10-10 21:03:37 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 21:03:37 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 21:03:37 [INFO] H0_LCDM = 70.40
+2026-10-10 21:03:37 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 21:03:37 [INFO] Z_gamma   = +2.955
+2026-10-10 21:03:37 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 21:03:37 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 21:03:37 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 21:03:37 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 21:03:37 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 21:03:37 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 21:03:37 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 21:03:37 [INFO] Shuffle p=0.0490
+2026-10-10 21:03:37 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 21:03:37 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 21:03:43 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 21:03:43 [INFO] H0_LCDM = 70.40
+2026-10-10 21:03:43 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 21:03:43 [INFO] Z_gamma   = +1.374
+2026-10-10 21:03:43 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 21:03:43 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 21:03:43 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 21:03:43 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 21:03:43 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 21:03:43 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 21:03:43 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 21:03:43 [INFO] Shuffle p=0.0440
+2026-10-10 21:03:43 [INFO] Injection (T=0.17): gamma*=+9.6 rec=+10.5+/-17.2 power(Z>2)=0.08 p_obs=0.793
+2026-10-10 21:04:04 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 21:04:04 [INFO] H0_LCDM = 69.60
+2026-10-10 21:04:04 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 21:04:04 [INFO] Z_gamma   = +1.215
+2026-10-10 21:04:04 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 21:04:04 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 21:04:04 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 21:04:04 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 21:04:04 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 21:04:04 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 21:04:04 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 21:04:04 [INFO] Shuffle p=0.0140
+2026-10-10 21:04:04 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 21:04:04 [INFO] Injection (T=0.15): gamma*=+5.7 rec=+5.7+/-15.4 power(Z>2)=0.05 p_obs=0.800
+2026-10-10 21:04:08 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 21:04:08 [INFO] H0_LCDM = 67.60
+2026-10-10 21:04:08 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 21:04:08 [INFO] Z_gamma   = +0.066
+2026-10-10 21:04:08 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 21:04:08 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 21:04:08 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 21:04:08 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 21:04:08 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 21:04:08 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 21:04:08 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 21:04:08 [INFO] Shuffle p=0.1920
+2026-10-10 21:04:08 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 21:04:08 [INFO] Injection: undefined — zero canonical transmission (cosmology-blind channel)
+2026-10-10 21:04:08 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 21:06:14 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 21:06:22 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+2026-10-10 21:06:26 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 21:06:26 [INFO] H0_LCDM = 70.40
+2026-10-10 21:06:26 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 21:06:26 [INFO] Z_gamma   = +1.363
+2026-10-10 21:06:26 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 21:06:26 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 21:06:26 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 21:06:26 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 21:06:26 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 21:06:26 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 21:06:26 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 21:06:26 [INFO] Shuffle p=0.0110
+2026-10-10 21:06:26 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 21:06:26 [INFO] Injection (T=0.15): gamma*=+8.6 rec=+9.4+/-18.3 power(Z>2)=0.06 p_obs=0.824
+2026-10-10 21:06:36 [INFO] --- PRIMARY (independent-only) (73 events) ---
+2026-10-10 21:06:36 [INFO] H0_LCDM = 70.40
+2026-10-10 21:06:36 [INFO] gamma_hat = +25.2248 +/- 18.5004
+2026-10-10 21:06:36 [INFO] Z_gamma   = +1.363
+2026-10-10 21:06:36 [INFO] chi2(gamma=0) = 41.251
+2026-10-10 21:06:36 [INFO] chi2(gamma=1) = 41.107
+2026-10-10 21:06:36 [INFO] chi2(canonical -ln(1+z)) = 43.161
+2026-10-10 21:06:36 [INFO] ln BF(TEP vs LCDM) = +0.072
+2026-10-10 21:06:36 [INFO] ln BF(canonical vs LCDM) = -0.955
+2026-10-10 21:06:36 [INFO] ln BF(TEP vs sign-excluded) = +0.147
+2026-10-10 21:06:36 [INFO] Spearman r=0.170, p=0.1505
+2026-10-10 21:06:36 [INFO] Shuffle p=0.0110
+2026-10-10 21:06:36 [INFO] Weight-shuffle gamma med=+26.92 p=1.0000
+2026-10-10 21:06:36 [INFO] Injection (T=0.15): gamma*=+8.6 rec=+9.4+/-18.3 power(Z>2)=0.06 p_obs=0.824
+2026-10-10 21:06:40 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 21:06:40 [INFO] H0_LCDM = 70.40
+2026-10-10 21:06:40 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 21:06:40 [INFO] Z_gamma   = +2.955
+2026-10-10 21:06:40 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 21:06:40 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 21:06:40 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 21:06:40 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 21:06:40 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 21:06:40 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 21:06:40 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 21:06:40 [INFO] Shuffle p=0.0490
+2026-10-10 21:06:40 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 21:06:40 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 21:06:46 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 21:06:46 [INFO] H0_LCDM = 70.40
+2026-10-10 21:06:46 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 21:06:46 [INFO] Z_gamma   = +1.374
+2026-10-10 21:06:46 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 21:06:46 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 21:06:46 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 21:06:46 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 21:06:46 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 21:06:46 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 21:06:46 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 21:06:46 [INFO] Shuffle p=0.0440
+2026-10-10 21:06:46 [INFO] Injection (T=0.17): gamma*=+9.6 rec=+10.5+/-17.2 power(Z>2)=0.08 p_obs=0.793
+2026-10-10 21:06:50 [INFO] --- PRIMARY sky-only association control (73 events) ---
+2026-10-10 21:06:50 [INFO] H0_LCDM = 70.40
+2026-10-10 21:06:50 [INFO] gamma_hat = +111.5511 +/- 37.7542
+2026-10-10 21:06:50 [INFO] Z_gamma   = +2.955
+2026-10-10 21:06:50 [INFO] chi2(gamma=0) = 88.406
+2026-10-10 21:06:50 [INFO] chi2(gamma=1) = 88.251
+2026-10-10 21:06:50 [INFO] chi2(canonical -ln(1+z)) = 82.051
+2026-10-10 21:06:50 [INFO] ln BF(TEP vs LCDM) = +0.078
+2026-10-10 21:06:50 [INFO] ln BF(canonical vs LCDM) = +3.178
+2026-10-10 21:06:50 [INFO] ln BF(TEP vs sign-excluded) = +0.157
+2026-10-10 21:06:50 [INFO] Spearman r=0.426, p=0.0002
+2026-10-10 21:06:50 [INFO] Shuffle p=0.0490
+2026-10-10 21:06:50 [INFO] Weight-shuffle gamma med=+111.48 p=0.4850
+2026-10-10 21:06:50 [INFO] Injection (T=1.00): gamma*=+55.9 rec=+57.8+/-38.8 power(Z>2)=0.31 p_obs=0.927
+2026-10-10 21:06:55 [INFO] --- PRIMARY point-redshift legacy (73 events) ---
+2026-10-10 21:06:55 [INFO] H0_LCDM = 70.40
+2026-10-10 21:06:55 [INFO] gamma_hat = +23.8856 +/- 17.3871
+2026-10-10 21:06:55 [INFO] Z_gamma   = +1.374
+2026-10-10 21:06:55 [INFO] chi2(gamma=0) = 51.818
+2026-10-10 21:06:55 [INFO] chi2(gamma=1) = 51.663
+2026-10-10 21:06:55 [INFO] chi2(canonical -ln(1+z)) = 54.583
+2026-10-10 21:06:55 [INFO] ln BF(TEP vs LCDM) = +0.077
+2026-10-10 21:06:55 [INFO] ln BF(canonical vs LCDM) = -1.383
+2026-10-10 21:06:55 [INFO] ln BF(TEP vs sign-excluded) = +0.158
+2026-10-10 21:06:55 [INFO] Spearman r=0.232, p=0.0487
+2026-10-10 21:06:55 [INFO] Shuffle p=0.0440
+2026-10-10 21:06:55 [INFO] Injection (T=0.17): gamma*=+9.6 rec=+10.5+/-17.2 power(Z>2)=0.08 p_obs=0.793
+2026-10-10 21:07:05 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 21:07:05 [INFO] H0_LCDM = 69.60
+2026-10-10 21:07:05 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 21:07:05 [INFO] Z_gamma   = +1.215
+2026-10-10 21:07:05 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 21:07:05 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 21:07:05 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 21:07:05 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 21:07:05 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 21:07:05 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 21:07:05 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 21:07:05 [INFO] Shuffle p=0.0140
+2026-10-10 21:07:05 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 21:07:05 [INFO] Injection (T=0.15): gamma*=+5.7 rec=+5.7+/-15.4 power(Z>2)=0.05 p_obs=0.800
+2026-10-10 21:07:09 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 21:07:09 [INFO] H0_LCDM = 67.60
+2026-10-10 21:07:09 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 21:07:09 [INFO] Z_gamma   = +0.066
+2026-10-10 21:07:09 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 21:07:09 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 21:07:09 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 21:07:09 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 21:07:09 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 21:07:09 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 21:07:09 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 21:07:09 [INFO] Shuffle p=0.1920
+2026-10-10 21:07:09 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 21:07:09 [INFO] Injection: undefined — zero canonical transmission (cosmology-blind channel)
+2026-10-10 21:07:09 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+2026-10-10 21:07:14 [INFO] --- SECONDARY (full sample) (107 events) ---
+2026-10-10 21:07:14 [INFO] H0_LCDM = 69.60
+2026-10-10 21:07:14 [INFO] gamma_hat = +19.0042 +/- 15.6416
+2026-10-10 21:07:14 [INFO] Z_gamma   = +1.215
+2026-10-10 21:07:14 [INFO] chi2(gamma=0) = 41.535
+2026-10-10 21:07:14 [INFO] chi2(gamma=1) = 41.383
+2026-10-10 21:07:14 [INFO] chi2(canonical -ln(1+z)) = 46.698
+2026-10-10 21:07:14 [INFO] ln BF(TEP vs LCDM) = +0.076
+2026-10-10 21:07:14 [INFO] ln BF(canonical vs LCDM) = -2.582
+2026-10-10 21:07:14 [INFO] ln BF(TEP vs sign-excluded) = +0.155
+2026-10-10 21:07:14 [INFO] Spearman r=0.159, p=0.1029
+2026-10-10 21:07:14 [INFO] Shuffle p=0.0140
+2026-10-10 21:07:14 [INFO] Weight-shuffle gamma med=+20.18 p=1.0000
+2026-10-10 21:07:14 [INFO] Injection (T=0.15): gamma*=+5.7 rec=+5.7+/-15.4 power(Z>2)=0.05 p_obs=0.800
+2026-10-10 21:07:19 [INFO] --- FALLBACK-ONLY control (34 events) ---
+2026-10-10 21:07:19 [INFO] H0_LCDM = 67.60
+2026-10-10 21:07:19 [INFO] gamma_hat = +2.0378 +/- 31.0779
+2026-10-10 21:07:19 [INFO] Z_gamma   = +0.066
+2026-10-10 21:07:19 [INFO] chi2(gamma=0) = 0.105
+2026-10-10 21:07:19 [INFO] chi2(gamma=1) = 0.101
+2026-10-10 21:07:19 [INFO] chi2(canonical -ln(1+z)) = 3.220
+2026-10-10 21:07:19 [INFO] ln BF(TEP vs LCDM) = +0.002
+2026-10-10 21:07:19 [INFO] ln BF(canonical vs LCDM) = -1.558
+2026-10-10 21:07:19 [INFO] ln BF(TEP vs sign-excluded) = +0.004
+2026-10-10 21:07:19 [INFO] Spearman r=0.199, p=0.2595
+2026-10-10 21:07:19 [INFO] Shuffle p=0.1920
+2026-10-10 21:07:19 [INFO] Weight-shuffle gamma med=+2.04 p=1.0000
+2026-10-10 21:07:19 [INFO] Injection: undefined — zero canonical transmission (cosmology-blind channel)
+2026-10-10 21:07:19 [SUCCESS] 
 [STEP 07b] Complete. Evidence tier: directional_hint. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json

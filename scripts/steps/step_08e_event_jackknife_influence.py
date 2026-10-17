@@ -30,6 +30,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts.utils import error_budget as eb
 from core import constants as tep_const
 from core import cosmology as tep_cosmo
 
@@ -81,18 +82,18 @@ def fit_lcdm_and_tep(events):
     if len(events) < 2:
         return None
 
-    # Per-event uncertainties
+    # Per-event uncertainties (split-normal GW + peculiar velocity + lensing)
     for evt in events:
         dl_obs = evt["d_L_GR_Mpc"]
         frac_unc = evt.get("d_L_frac_uncertainty", 0.15)
-        evt["sigma_dl"] = frac_unc * dl_obs
+        evt["sigma_dl"] = frac_unc * dl_obs  # legacy reference value only
 
     def _event_chi2(evt, dl_model_func):
         dl_obs = evt["d_L_GR_Mpc"]
-        sigma = evt["sigma_dl"]
         z = evt["redshift"]
         dl_model = dl_model_func(z)
-        return ((dl_obs - dl_model) / sigma) ** 2
+        sigma = eb.event_sigmas(evt, z, dl_model)
+        return ((dl_obs - dl_model) / sigma) ** 2 + 2.0 * math.log(sigma)
 
     def chi2_lcdm(H0):
         return sum(_event_chi2(evt, lambda z: dL_LCDM(z, H0)) for evt in events)
@@ -128,12 +129,12 @@ def fit_lcdm_and_tep(events):
     t_list = []
     for evt in events:
         dl_obs = evt["d_L_GR_Mpc"]
-        sigma_dl = evt["sigma_dl"]
         z = evt["redshift"]
         dl_lcdm = dL_LCDM(z, H0_best_lcdm)
         if dl_obs <= 0 or dl_lcdm <= 0:
             continue
         r = math.log(dl_obs) - math.log(dl_lcdm)
+        sigma_dl = eb.event_sigmas(evt, z, dl_lcdm)
         sigma_r = sigma_dl / dl_obs
         t = float(math.log(tep_cosmo.phenomenological_redshift_factor(z, PHI_0_LAB, N_LAB, BETA_LAB)))
         z_list.append(z)

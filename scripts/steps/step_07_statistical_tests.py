@@ -52,7 +52,10 @@ def main():
 
         chi2_lcdm = lcdm_fit.get("chi2_min")
         chi2_tep_fixed = tep_lab_fixed.get("chi2_min")
-        chi2_tep_joint = tep_joint.get("chi2_min")
+        # Use the MAP minimum for the joint fit so BIC is evaluated at the
+        # same best-fit point as delta_chi2_joint (the skewed posterior's
+        # posterior-mean chi2 is not the best fit).
+        chi2_tep_joint = tep_joint.get("map_chi2_min") or tep_joint.get("chi2_min")
         h0_lcdm = lcdm_fit.get("best_fit_h0")
         h0_tep_fixed = tep_lab_fixed.get("best_fit_h0")
         h0_tep_joint = tep_joint.get("best_fit_h0")
@@ -62,7 +65,11 @@ def main():
 
         k_lcdm = 1
         k_tep_fixed = 1
-        k_tep_joint = 4
+        # Joint fit has 3 effective parameters: H0, n, and the product
+        # C = beta*phi0. beta and phi0 are individually unconstrained in
+        # the likelihood (they appear only as beta*phi0), so the effective
+        # parameter count is 3, not 4.
+        k_tep_joint = 3
         lnN = np.log(max(n_ev, 1))
 
         bic_lcdm = chi2_lcdm + k_lcdm * lnN if chi2_lcdm else None
@@ -128,7 +135,8 @@ def main():
         "note": (
             "Primary analysis uses independent redshifts only (step_06b) to avoid ΛCDM circularity. "
             "Secondary analysis uses the full sample including GWOSC fallback redshifts (step_06). "
-            "BIC penalty for TEP joint fit: Δk * ln(N) where Δk = 3 extra parameters."
+            "BIC penalty for TEP joint fit: Δk * ln(N) where Δk = 2 effective extra parameters "
+            "(n and the product beta*phi0; beta and phi0 are degenerate in the likelihood)."
         ),
     }
 

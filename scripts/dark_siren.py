@@ -91,54 +91,232 @@ def query_local_desi_cone(
     return galaxies[:max_galaxies]
 
 
-def query_desi_cached_cone(cache_path, ra_deg, dec_deg, radius_deg, max_galaxies=200):
-    """
-    Query the DESI DR1 JSON cache produced by step_01b_download_desi.py.
+_DESI_CACHE_MEMO = {}
 
-    The cache is a JSON file with a 'galaxies' list, each item having:
-    ra_deg, dec_deg, redshift, redshift_err, targetid, gmag, rmag, zmag.
-    """
-    if not cache_path:
-        return []
+
+def _load_desi_cache(cache_path):
+    """Load the DESI npz cache once per process (healpix nside=64 indexed)."""
+    key = str(cache_path)
+    if key in _DESI_CACHE_MEMO:
+        return _DESI_CACHE_MEMO[key]
     path = Path(cache_path)
     if not path.exists():
+        _DESI_CACHE_MEMO[key] = None
+        return None
+    if path.suffix == ".npz":
+        try:
+            arr = np.load(path, allow_pickle=False)
+            cat = {k: arr[k] for k in arr.files}
+        except Exception:
+            _DESI_CACHE_MEMO[key] = None
+            return None
+        if "_hpix" not in cat and "healpix" in cat:
+            order = np.argsort(cat["healpix"], kind="stable")
+            for k in list(cat):
+                cat[k] = cat[k][order]
+            uniq, starts, counts = np.unique(
+                cat["healpix"], return_index=True, return_counts=True)
+            cat["_hpix"], cat["_hpix_start"], cat["_hpix_count"] = uniq, starts, counts
+    else:
+        try:
+            data = json.loads(path.read_text())
+            rows = data.get("galaxies", [])
+        except Exception:
+            _DESI_CACHE_MEMO[key] = None
+            return None
+        if not rows:
+            _DESI_CACHE_MEMO[key] = None
+            return None
+        cat = {
+            "ra_deg": np.array([r["ra_deg"] for r in rows], dtype=float),
+            "dec_deg": np.array([r["dec_deg"] for r in rows], dtype=float),
+            "redshift": np.array([r["redshift"] for r in rows], dtype=float),
+            "redshift_err": np.array([r.get("redshift_err", 0.0005) for r in rows], dtype=float),
+            "targetid": np.array([r.get("targetid", i) for i, r in enumerate(rows)], dtype=np.int64),
+            "rmag": np.array([r.get("rmag", 99.0) for r in rows], dtype=float),
+        }
+        import healpy as hp
+        theta = np.radians(90.0 - cat["dec_deg"])
+        phi = np.radians(cat["ra_deg"])
+        cat["healpix"] = hp.ang2pix(64, theta, phi)
+        order = np.argsort(cat["healpix"], kind="stable")
+        for k in list(cat):
+            cat[k] = cat[k][order]
+        uniq, starts, counts = np.unique(
+            cat["healpix"], return_index=True, return_counts=True)
+        cat["_hpix"], cat["_hpix_start"], cat["_hpix_count"] = uniq, starts, counts
+    _DESI_CACHE_MEMO[key] = cat
+    return cat
+
+
+def query_desi_cached_cone(cache_path, ra_deg, dec_deg, radius_deg, max_galaxies=200):
+    """
+    Query the DESI DR1 cache produced by step_01b_download_desi.py.
+
+    Uses the nside=64 healpix index for a disc prefilter, then applies the
+    exact angular-separation cut.  Supports the compact .npz columnar
+    cache (preferred) or a legacy JSON 'galaxies' list.
+    """
+    import healpy as hp
+
+    cat = _load_desi_cache(cache_path)
+    if cat is None:
         return []
 
-    try:
-        data = json.loads(path.read_text())
-        rows = data.get("galaxies", [])
-    except Exception:
+    nside = 64
+    vec = hp.ang2vec(np.radians(90.0 - dec_deg), np.radians(ra_deg))
+    # pixels fully + partially covered by the cone
+    pixset = hp.query_disc(
+        nside, vec, np.radians(radius_deg), inclusive=True, nest=False)
+    hpix = cat["_hpix"]
+    pos = np.searchsorted(hpix, pixset)
+    row_idx = []
+    for p, i0 in zip(pixset, pos):
+        if i0 < len(hpix) and hpix[i0] == p:
+            s, c = cat["_hpix_start"][i0], cat["_hpix_count"][i0]
+            row_idx.append(np.arange(s, s + c))
+    if not row_idx:
         return []
+    rows = np.concatenate(row_idx)
 
-    galaxies = []
-    for row in rows:
-        ra_g = row.get("ra_deg")
-        dec_g = row.get("dec_deg")
-        z = row.get("redshift")
-        if ra_g is None or dec_g is None or z is None or z <= 0.0:
-            continue
-        sep = angular_separation_deg(ra_deg, dec_deg, ra_g, dec_g)
-        if sep > radius_deg:
-            continue
+    ra_all = cat["ra_deg"][rows]
+    dec_all = cat["dec_deg"][rows]
+    # great-circle separation
+    cdec = np.cos(np.radians(dec_all))
+    sdec = np.sin(np.radians(dec_all))
+    cd0, sd0 = np.cos(np.radians(dec_deg)), np.sin(np.radians(dec_deg))
+    dra = np.radians(ra_all - ra_deg)
+    cos_sep = np.clip(sd0 * sdec + cd0 * cdec * np.cos(dra), -1, 1)
+    sep = np.degrees(np.arccos(cos_sep))
+    keep = sep <= radius_deg
+    rows = rows[keep]
+    sep = sep[keep]
+    if len(rows) > max_galaxies:
+        sel = np.argsort(sep)[:max_galaxies]
+        rows = rows[sel]
+        sep = sep[sel]
 
-        galaxies.append({
-            "name": f"DESI_{row.get('targetid', len(galaxies) + 1)}",
+    z = cat["redshift"][rows]
+    ze = cat["redshift_err"][rows]
+    tid = cat["targetid"][rows]
+    rmag = cat["rmag"][rows] if "rmag" in cat else np.full(len(rows), 99.0)
+    hp64 = cat["healpix"][rows] if "healpix" in cat else np.full(len(rows), -1)
+    ra_f = cat["ra_deg"][rows]
+    dec_f = cat["dec_deg"][rows]
+
+    return [
+        {
+            "name": f"DESI_{int(t)}",
             "catalog": "DESI_DR1",
-            "ra_deg": float(ra_g),
-            "dec_deg": float(dec_g),
-            "redshift": float(z),
-            "redshift_err": row.get("redshift_err", 0.0005),
+            "ra_deg": float(a),
+            "dec_deg": float(dd),
+            "redshift": float(zz),
+            "redshift_err": float(e),
             "redshift_source": "DESI_DR1_Z",
             "redshift_kind": "desi_spectroscopic",
-            "bmag": row.get("gmag", 99.0),
-            "rmag": row.get("rmag", 99.0),
-            "zmag": row.get("zmag", 99.0),
-            "angular_sep_deg": sep,
+            "bmag": 99.0,
+            "rmag": float(r),
+            "zmag": 99.0,
+            "angular_sep_deg": float(s),
+            "healpix64": int(h),
             "dist_mpc": None,
-        })
+        }
+        for t, a, dd, zz, e, r, s, h in zip(tid, ra_f, dec_f, z, ze, rmag, sep, hp64)
+    ]
 
-    galaxies.sort(key=lambda gal: gal["angular_sep_deg"])
-    return galaxies[:max_galaxies]
+
+def query_desi_region(cache_path, region_pixset, max_galaxies=None,
+                      skymap_dict=None, region_thr=None):
+    """
+    Return all DESI galaxies whose nside=64 healpix lies in `region_pixset`
+    (an iterable of pixel indices).  This gives exact region coverage with
+    no cone overshoot or nearest-to-centre cap bias.
+
+    If `skymap_dict` + `region_thr` are given, rows outside the exact
+    skymap region are dropped on the array side before dict
+    materialisation (the nside=64 pixels tile the region coarsely, so the
+    exact mask removes edge overshoot for free).
+    """
+    cat = _load_desi_cache(cache_path)
+    if cat is None:
+        return []
+    hpix = cat["_hpix"]
+    pixset = np.unique(np.asarray(list(region_pixset), dtype=np.int64))
+    pos = np.searchsorted(hpix, pixset)
+    row_idx = []
+    for p, i0 in zip(pixset, pos):
+        if i0 < len(hpix) and hpix[i0] == p:
+            s, c = cat["_hpix_start"][i0], cat["_hpix_count"][i0]
+            row_idx.append(np.arange(s, s + c))
+    if not row_idx:
+        return []
+    rows = np.concatenate(row_idx)
+
+    if skymap_dict is not None and region_thr is not None:
+        keep = mask_in_region(
+            cat["ra_deg"][rows], cat["dec_deg"][rows],
+            skymap_dict, region_thr)
+        rows = rows[keep]
+    if max_galaxies is not None and len(rows) > max_galaxies:
+        rows = rows[:max_galaxies]
+
+    z = cat["redshift"][rows]
+    ze = cat["redshift_err"][rows]
+    tid = cat["targetid"][rows]
+    rmag = cat["rmag"][rows] if "rmag" in cat else np.full(len(rows), 99.0)
+    hp64 = cat["healpix"][rows]
+    ra_f = cat["ra_deg"][rows]
+    dec_f = cat["dec_deg"][rows]
+
+    return [
+        {
+            "name": f"DESI_{int(t)}",
+            "catalog": "DESI_DR1",
+            "ra_deg": float(a),
+            "dec_deg": float(dd),
+            "redshift": float(zz),
+            "redshift_err": float(e),
+            "redshift_source": "DESI_DR1_Z",
+            "redshift_kind": "desi_spectroscopic",
+            "bmag": 99.0,
+            "rmag": float(r),
+            "zmag": 99.0,
+            "angular_sep_deg": None,
+            "healpix64": int(h),
+            "dist_mpc": None,
+        }
+        for t, a, dd, zz, e, r, h in zip(tid, ra_f, dec_f, z, ze, rmag, hp64)
+    ]
+
+
+def region_pixels_nside64(skymap_dict, target_prob=0.95):
+    """nside=64 pixel indices overlapping the skymap target-prob region."""
+    import healpy as hp
+    thr = region_prob_threshold(skymap_dict, target_prob=target_prob)
+    nside = skymap_dict["nside"]
+    region = np.where(skymap_dict["prob"] >= thr)[0]
+    th, ph = hp.pix2ang(nside, region)
+    return np.unique(hp.ang2pix(64, th, ph))
+
+
+def cap_galaxies_by_sky(galaxies, skymap_dict, cap):
+    """
+    Keep the `cap` candidates with the largest sky-probability weight
+    (model-independent) for storage.  Deep catalogs can return ~1e5-1e6
+    candidates per region; the stored pool only needs to cover the
+    candidates any downstream statistic could plausibly use.
+    """
+    import healpy as hp
+    if not galaxies or len(galaxies) <= cap:
+        return galaxies
+    nside = skymap_dict["nside"]
+    prob = skymap_dict["prob"]
+    ra = np.array([g.get("ra_deg", 0.0) for g in galaxies])
+    dec = np.array([g.get("dec_deg", 0.0) for g in galaxies])
+    pix = hp.ang2pix(nside, np.radians(90.0 - dec), np.radians(ra))
+    w = prob[pix]
+    keep = np.argsort(w)[::-1][:cap]
+    return [galaxies[int(i)] for i in keep]
 
 
 def _read_local_catalog_rows(path):
@@ -303,12 +481,150 @@ def compute_90cr_radius(skymap_dict):
     return float(radius)
 
 
-def galaxy_posterior_logprob(ra_deg, dec_deg, dl_gal_mpc, skymap_dict):
+def coverage_disc_centers(skymap_dict, target_prob=0.90, max_centers=24,
+                          disc_radius_deg=20.0, stop_frac=0.95):
+    """
+    Greedy disc cover of the target-probability skymap region.
+
+    LVK two-detector localizations are predominantly full great-circle
+    rings spanning most of the sky; a single cone centred on the
+    highest-probability pixel covers only a few percent of the probability
+    mass.  This returns a list of (ra_deg, dec_deg, radius_deg) cones whose
+    union encloses most of the target region, plus the covered probability
+    fraction actually achieved.
+
+    A fixed large disc radius (default 20 deg) is used: tiling a
+    sky-spanning ring needs a disc diameter comparable to the ring width
+    times the number of available centres, and empirically 20-deg cones
+    reach ~95% region mass in ~10-24 cones on O3/O4-style maps.  Each
+    iteration places the next centre on the highest-probability still-
+    uncovered in-region pixel and stops early once `stop_frac` of the
+    region mass is enclosed.  Galaxy-level overshoot is harmless because
+    candidates are re-filtered to region membership downstream.
+    """
+    import healpy as hp
+
+    prob = skymap_dict["prob"]
+    nside = skymap_dict["nside"]
+
+    sorted_prob = np.sort(prob)[::-1]
+    cumsum = np.cumsum(sorted_prob)
+    idx = np.searchsorted(cumsum, target_prob, side="right")
+    if idx >= len(sorted_prob):
+        idx = len(sorted_prob) - 1
+    threshold = sorted_prob[idx]
+    mask = np.where(prob >= threshold)[0]
+    if len(mask) == 0:
+        return [], 0.0
+
+    # Unit vectors of in-region pixels
+    theta, phi = hp.pix2ang(nside, mask)
+    px = np.sin(theta) * np.cos(phi)
+    py = np.sin(theta) * np.sin(phi)
+    pz = np.cos(theta)
+    vecs = np.vstack([px, py, pz]).T  # (N,3)
+
+    uncovered = np.ones(len(mask), dtype=bool)
+    prob_mask = prob[mask]
+    total_prob = float(prob_mask.sum())
+    covered_prob = 0.0
+    centers = []
+
+    cos_r = np.cos(np.radians(disc_radius_deg))
+    while (uncovered.any() and len(centers) < max_centers
+           and covered_prob / total_prob < stop_frac):
+        # highest-probability uncovered pixel becomes the next centre
+        idx_c = int(np.argmax(np.where(uncovered, prob_mask, -np.inf)))
+        cv = vecs[idx_c]
+        # angular distances to all uncovered pixels via dot product
+        # (einsum avoids spurious Accelerate BLAS FP warnings from matmul)
+        dots = np.einsum("ij,j->i", vecs, cv)
+        inside = uncovered & (dots >= cos_r)
+        centers.append((cv, disc_radius_deg))
+        covered_prob += float(prob_mask[inside].sum())
+        uncovered[inside] = False
+
+    # Convert unit vectors back to ra/dec
+    out = []
+    for cv, r in centers:
+        theta_c = np.arccos(np.clip(cv[2], -1.0, 1.0))
+        phi_c = np.arctan2(cv[1], cv[0]) % (2.0 * np.pi)
+        out.append((float(np.degrees(phi_c)),
+                    float(90.0 - np.degrees(theta_c)),
+                    float(r)))
+
+    # Fraction of the target-region probability mass enclosed by the disc
+    # union (conservative: disc overshoot outside the mask is not counted).
+    region_covered = covered_prob / total_prob if total_prob > 0 else 0.0
+    return out, float(min(region_covered, 1.0))
+
+
+def region_prob_threshold(skymap_dict, target_prob=0.95):
+    """
+    Pixel-probability threshold enclosing `target_prob` of the skymap mass.
+    Galaxies whose sky pixel meets this threshold lie inside the region.
+    """
+    prob = skymap_dict["prob"]
+    sorted_prob = np.sort(prob)[::-1]
+    cumsum = np.cumsum(sorted_prob)
+    idx = np.searchsorted(cumsum, target_prob, side="right")
+    if idx >= len(sorted_prob):
+        idx = len(sorted_prob) - 1
+    return float(sorted_prob[idx])
+
+
+def pixel_in_region(ra_deg, dec_deg, skymap_dict, threshold):
+    """True if (ra, dec) falls on a skymap pixel with prob >= threshold."""
+    import healpy as hp
+
+    theta = np.radians(90.0 - dec_deg)
+    phi = np.radians(ra_deg)
+    pix = hp.ang2pix(skymap_dict["nside"], theta, phi)
+    return bool(skymap_dict["prob"][pix] >= threshold)
+
+
+def mask_in_region(ras, decs, skymap_dict, threshold):
+    """Vectorised pixel_in_region for large candidate pools."""
+    import healpy as hp
+    ras = np.asarray(ras, dtype=float)
+    decs = np.asarray(decs, dtype=float)
+    theta = np.radians(90.0 - decs)
+    phi = np.radians(ras)
+    pix = hp.ang2pix(skymap_dict["nside"], theta, phi)
+    return skymap_dict["prob"][pix] >= threshold
+
+
+def galaxy_sky_logprob(ra_deg, dec_deg, skymap_dict):
+    """
+    log P(galaxy | sky position only) — no distance term.
+
+    Control channel: removes the ΛCDM distance prior entirely so a
+    downstream fit can test how much of the ranked posterior is driven by
+    the fiducial-cosmology distance gate versus pure sky position.
+    """
+    import healpy as hp
+
+    nside = skymap_dict["nside"]
+    prob = skymap_dict["prob"]
+    theta = np.radians(90.0 - dec_deg)
+    phi = np.radians(ra_deg)
+    pix = hp.ang2pix(nside, theta, phi)
+    if prob[pix] <= 0:
+        return -np.inf
+    return float(np.log(prob[pix]))
+
+
+def galaxy_posterior_logprob(ra_deg, dec_deg, dl_gal_mpc, skymap_dict,
+                             dl_gal_sigma=None):
     """
     Compute log P(galaxy | data) for a single galaxy.
 
     Returns the unnormalized log-posterior probability:
         log P(sky position) + log P(distance | sky position)
+
+    dl_gal_sigma optionally convolves the galaxy-side distance
+    uncertainty (from a photometric/estimated redshift) into the pixel
+    distance kernel; spectroscopic candidates should pass None.
     """
     import healpy as hp
     from scipy.stats import norm
@@ -326,12 +642,25 @@ def galaxy_posterior_logprob(ra_deg, dec_deg, dl_gal_mpc, skymap_dict):
     if not valid[pix] or prob[pix] <= 0:
         return -np.inf
 
+    dn = skymap_dict["distnorm"][pix]
+    if not np.isfinite(dn) or dn <= 0:
+        return -np.inf
+
     log_p_sky = np.log(prob[pix])
     mu = distmu[pix]
     sigma = distsigma[pix]
+    if dl_gal_sigma and dl_gal_sigma > 0:
+        sigma = float(np.sqrt(sigma * sigma + dl_gal_sigma * dl_gal_sigma))
 
-    # Gaussian distance log-likelihood
-    log_p_dist = norm.logpdf(dl_gal_mpc, loc=mu, scale=sigma)
+    # BAYESTAR distance posterior ansatz per pixel:
+    #   p(d|pix,data) ∝ DISTNORM * d^2 * exp(-(d-mu)^2/2 sigma^2)
+    # The d^2 factor is the uniform-volume PE prior, already folded into
+    # the returned Gaussian ansatz; omitting it would leave the prior
+    # divided out and bias the association.
+    x = (dl_gal_mpc - mu) / sigma
+    log_p_dist = (np.log(dn)
+                  + 2.0 * np.log(max(dl_gal_mpc, 1e-10))
+                  - 0.5 * x * x)
 
     return float(log_p_sky + log_p_dist)
 
@@ -344,9 +673,43 @@ def galaxy_posterior_prob(ra_deg, dec_deg, dl_gal_mpc, skymap_dict):
     return float(np.exp(log_p)) if np.isfinite(log_p) else 0.0
 
 
-def rank_host_candidates(galaxies, skymap_dict, dl_lcdm_func):
+def dl_lut(zs, dl_lcdm_func, n_points=2049, pad_lo=0.5, pad_hi=1.2,
+           return_grid=False):
+    """
+    Fast d_L lookup table for a list/array of redshifts.
+
+    `luminosity_distance_lcdm` costs ~10 ms per scalar call (numerical
+    quadrature); a smooth log-spaced LUT + linear interpolation is
+    accurate to ~1e-4 and vectorises candidate-pool gates.
+    """
+    zs = np.asarray(zs, dtype=float)
+    ok = np.isfinite(zs) & (zs > 0)
+    out = np.full(zs.shape, np.nan)
+    if not ok.any():
+        return (out, (np.array([]), np.array([]))) if return_grid else out
+    zlo, zhi = float(np.nanmin(zs[ok])), float(np.nanmax(zs[ok]))
+    lut_z = np.linspace(max(zlo * pad_lo, 1e-4), zhi * pad_hi, n_points)
+    try:
+        lut_dl = np.asarray(dl_lcdm_func(lut_z), dtype=float)
+    except Exception:
+        lut_dl = np.array([dl_lcdm_func(z) for z in lut_z], dtype=float)
+    out[ok] = np.interp(zs[ok], lut_z, lut_dl)
+    if return_grid:
+        return out, (lut_z, lut_dl)
+    return out
+
+
+def rank_host_candidates(galaxies, skymap_dict, dl_lcdm_func,
+                         use_distance=True):
     """
     Rank host-galaxy candidates with the 3D GW skymap posterior.
+
+    With use_distance=True (default) candidates are scored by
+    log P(sky) + log P(distance | sky), where the galaxy's spectroscopic
+    redshift is converted to distance through `dl_lcdm_func` — this is the
+    standard dark-siren association but injects the fiducial ΛCDM map into
+    the weights. With use_distance=False the score is sky-probability only:
+    kept as a bias control posterior.
 
     Returns candidates sorted by decreasing posterior, with posterior fields
     added to every valid candidate. This is used downstream for transparent
@@ -355,63 +718,94 @@ def rank_host_candidates(galaxies, skymap_dict, dl_lcdm_func):
     if not galaxies or skymap_dict is None:
         return []
 
-    log_probs = []
-    valid_gals = []
-
-    for gal in galaxies:
-        z = gal.get("redshift")
-        if z is None or z <= 0:
-            continue
-        try:
-            dl_gal = dl_lcdm_func(z)
-        except Exception:
-            continue
-
-        log_p = galaxy_posterior_logprob(
-            gal.get("ra_deg", 0.0),
-            gal.get("dec_deg", 0.0),
-            dl_gal,
-            skymap_dict,
-        )
-        if np.isfinite(log_p):
-            valid_gals.append({**gal, "dl_lcdm": dl_gal})
-            log_probs.append(log_p)
-
-    if not valid_gals:
-        return []
-
-    log_probs = np.asarray(log_probs, dtype=float)
-    sorted_idx = np.argsort(log_probs)[::-1]
-    log_norm = np.logaddexp.reduce(log_probs)
-
     import healpy as hp
     nside = skymap_dict["nside"]
+    prob = skymap_dict["prob"]
+    distmu = skymap_dict["distmu"]
+    distsigma = skymap_dict["distsigma"]
+    distnorm = skymap_dict["distnorm"]
+    valid = skymap_dict["valid"]
+
+    zs = np.array([g.get("redshift") or np.nan for g in galaxies], dtype=float)
+    ras = np.array([g.get("ra_deg", 0.0) for g in galaxies], dtype=float)
+    decs = np.array([g.get("dec_deg", 0.0) for g in galaxies], dtype=float)
+    ok = np.isfinite(zs) & (zs > 0)
+    if not ok.any():
+        return []
+
+    theta = np.radians(90.0 - decs)
+    phi = np.radians(ras)
+    pix = hp.ang2pix(nside, theta, phi)
+
+    log_probs = np.full(len(galaxies), -np.inf)
+    dl_gals = np.full(len(galaxies), np.nan)
+
+    if use_distance:
+        # z -> d_L lookup table (smooth; avoids per-galaxy quad calls)
+        dl_gals, (lut_z, lut_dl) = dl_lut(
+            zs, dl_lcdm_func, return_grid=True)
+        # per-galaxy distance sigma from redshift_err (photo-z only)
+        dl_sig = np.zeros(len(galaxies))
+        zerr = np.array([g.get("redshift_err") or 0.0 for g in galaxies],
+                        dtype=float)
+        mask_pz = ok & (zerr > 0.01)
+        if mask_pz.any():
+            dddl = np.gradient(lut_dl, lut_z)
+            dl_sig[mask_pz] = np.abs(
+                np.interp(zs[mask_pz], lut_z, dddl)) * zerr[mask_pz]
+
+        valid_pix = valid[pix] & (prob[pix] > 0) & np.isfinite(
+            distnorm[pix]) & (distnorm[pix] > 0)
+        sel = ok & valid_pix
+        mu = distmu[pix[sel]]
+        sig = distsigma[pix[sel]]
+        sig = np.sqrt(sig * sig + dl_sig[sel] * dl_sig[sel])
+        x = (dl_gals[sel] - mu) / sig
+        log_probs[sel] = (np.log(prob[pix[sel]])
+                          + np.log(distnorm[pix[sel]])
+                          + 2.0 * np.log(np.maximum(dl_gals[sel], 1e-10))
+                          - 0.5 * x * x)
+    else:
+        sel = ok & (prob[pix] > 0)
+        log_probs[sel] = np.log(prob[pix[sel]])
+
+    idx_ok = np.where(np.isfinite(log_probs))[0]
+    if len(idx_ok) == 0:
+        return []
+
+    lp = log_probs[idx_ok]
+    order = np.argsort(lp)[::-1]
+    sorted_idx = idx_ok[order]
+    log_norm = np.logaddexp.reduce(lp)
+
+    # Callers consume at most the top few hundred candidates; with
+    # million-galaxy DESI pools, materializing dicts for the whole tail
+    # is wasted work.  Normalization already used the full logsumexp.
+    MAX_RANKED = 2000
+    sorted_idx = sorted_idx[:MAX_RANKED]
 
     ranked = []
     for rank, idx in enumerate(sorted_idx, start=1):
-        gal = valid_gals[idx]
-        theta = np.radians(90.0 - gal["dec_deg"])
-        phi = np.radians(gal["ra_deg"])
-        pix = hp.ang2pix(nside, theta, phi)
-        gw_dist = skymap_dict["distmu"][pix]
-        gw_sigma = skymap_dict["distsigma"][pix]
+        gal = dict(galaxies[idx])
+        gal["dl_lcdm"] = float(dl_gals[idx]) if np.isfinite(dl_gals[idx]) else None
+        gw_dist = distmu[pix[idx]]
+        gw_sigma = distsigma[pix[idx]]
 
-        augmented = dict(gal)
-        augmented["posterior_logprob"] = float(log_probs[idx])
-        augmented["posterior_weight"] = float(np.exp(log_probs[idx] - log_norm))
-        augmented["posterior_prob"] = float(np.exp(log_probs[idx]))
-        augmented["posterior_rank"] = rank
+        gal["posterior_logprob"] = float(log_probs[idx])
+        gal["posterior_weight"] = float(np.exp(log_probs[idx] - log_norm))
+        gal["posterior_prob"] = float(np.exp(log_probs[idx]))
+        gal["posterior_rank"] = rank
 
-        if gw_dist > 0 and gal["dl_lcdm"] > 0:
-            augmented["dl_consistency_ratio"] = float(gal["dl_lcdm"] / gw_dist)
-            augmented["dl_consistency_sigma"] = float(
+        if gw_dist > 0 and gal["dl_lcdm"] is not None and gal["dl_lcdm"] > 0:
+            gal["dl_consistency_ratio"] = float(gal["dl_lcdm"] / gw_dist)
+            gal["dl_consistency_sigma"] = float(
                 abs(gal["dl_lcdm"] - gw_dist) / gw_sigma
             )
         else:
-            augmented["dl_consistency_ratio"] = None
-            augmented["dl_consistency_sigma"] = None
+            gal["dl_consistency_ratio"] = None
+            gal["dl_consistency_sigma"] = None
 
-        ranked.append(augmented)
+        ranked.append(gal)
 
     if len(ranked) > 1:
         ranked[0]["posterior_ratio"] = float(

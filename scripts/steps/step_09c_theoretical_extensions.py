@@ -72,6 +72,7 @@ def _event_chi2(evt, dl_model_func):
     z_post = evt.get("redshift_posterior")
     if z_post:
         log_terms = []
+        wsum = 0.0
         for sample in z_post:
             z = sample["redshift"]
             w = sample["weight"]
@@ -79,10 +80,11 @@ def _event_chi2(evt, dl_model_func):
                 continue
             dl_model = dl_model_func(z)
             chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+            wsum += w
             log_terms.append(np.log(w) + chi2_term)
         if not log_terms:
             return 1e6
-        return -2.0 * float(np.logaddexp.reduce(log_terms))
+        return -2.0 * float(np.logaddexp.reduce(log_terms) - np.log(wsum))
     else:
         z = evt["redshift"]
         dl_model = dl_model_func(z)

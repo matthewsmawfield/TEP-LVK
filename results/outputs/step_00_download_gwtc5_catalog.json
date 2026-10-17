@@ -2,7 +2,7 @@
   "step": "00",
   "title": "Download Combined GWTC Catalogs",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-06-16T01:12:59Z",
+  "timestamp_utc": "2026-10-11T07:16:06Z",
   "note": "Combined GWTC data available with 278 unique events having d_L measurements across 7 catalogs.",
   "data_sources": {
     "gwosc": "https://gwosc.org/",
@@ -64,7 +64,7 @@
   "files_downloaded": [
     {
       "file": "data/raw/gwtc_combined/gwtc_combined_catalog.json",
-      "sha256": "3855008ccc68dea30ffc6ba6cf7f5242fba776ab7574b6600196d18dfc791f15",
+      "sha256": "b874616dad2efa066e3b2400b8c308d6eaf1d65eb5f9072fc435305dac1a946c",
       "size_bytes": 278951
     }
   ]

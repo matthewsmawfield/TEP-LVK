@@ -1,0 +1,34 @@
+00:00:04 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+00:00:39 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+00:00:41 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+00:00:42 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+00:00:44 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+00:00:45 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+00:00:46 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+00:00:48 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+00:00:49 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+00:00:50 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+00:00:52 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+00:00:53 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+00:00:55 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+00:00:56 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+00:00:57 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+00:00:59 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+00:01:00 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+00:01:01 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+00:01:03 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+00:01:04 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+00:01:25 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+00:01:27 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+00:01:28 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+00:01:29 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+00:01:31 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+00:01:32 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+00:01:33 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+00:01:35 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+00:01:59 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+00:01:59 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+00:01:59 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+00:01:59 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+00:01:59 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json

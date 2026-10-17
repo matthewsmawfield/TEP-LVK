@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK"
+cd "$(dirname "$0")/../.."
 mkdir -p logs
 
 echo "=== Step 07c: Independent-Only MCMC ==="

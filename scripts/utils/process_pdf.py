@@ -10,7 +10,7 @@ Usage:
     python process_pdf.py <input_pdf> [--quality ebook|printer|prepress|default]
 
 Example:
-    python process_pdf.py site/public/docs/26-TEP-C0-v0.1-Athens.pdf --quality ebook
+    python process_pdf.py site/public/docs/F26-TEP-C0-v0.4-Athens.pdf --quality ebook
 """
 
 import subprocess
@@ -41,8 +41,10 @@ def _extract_yaml_value(content, key):
 
 def parse_citation_cff():
     """Parse CITATION.cff for PDF metadata."""
-    base_dir = Path(__file__).parent.parent
+    base_dir = Path(__file__).parent.parent.parent
     citation_file = base_dir / 'CITATION.cff'
+    if not citation_file.exists():
+        citation_file = Path(__file__).parent.parent / 'CITATION.cff'
 
     if not citation_file.exists():
         return None
@@ -115,7 +117,7 @@ def build_metadata(cff_data):
         version_num = str(version).lstrip('v')
         codename = ''
 
-    date = cff_data.get('date-released', '')
+    date = str(cff_data.get('date-released', ''))
     if date:
         date_pdf = date.replace('-', ':')
     else:

@@ -1,29 +1,112 @@
 {
   "step": "09f",
   "title": "TEP-C0 Consistent Model Test",
-  "timestamp_utc": "2026-09-27T04:13:35Z",
-  "n_events": 51,
+  "timestamp_utc": "2026-10-17T15:32:57Z",
+  "n_events": 73,
   "A_0": 1.0,
   "fit_results": {
     "lcdm": {
-      "H0_best": 60.0,
-      "chi2_min": 74.27204047128023,
-      "n_events": 51
+      "H0_best": 70.0,
+      "chi2_min": 944.3052132049952,
+      "n_events": 73
     },
     "c0_endpoint": {
-      "H0_best": 50.0,
-      "chi2_min": 69.21004328926696,
-      "n_events": 51
+      "H0_best": 56.0,
+      "chi2_min": 943.1424814031805,
+      "n_events": 73
     },
     "c0_jordan": {
       "H0_best": 40.0,
-      "chi2_min": 411.5864172656569,
-      "n_events": 51
+      "chi2_min": 1676.0158552675612,
+      "n_events": 73
     },
     "alternative": {
-      "H0_best": 59.0,
-      "chi2_min": 74.3510659662999,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 944.4014091531595,
+      "n_events": 73
+    },
+    "fixed_H0_68p18_analysis": {
+      "H0_fixed_TEP_canonical_km_s_Mpc": 68.18,
+      "sample_mean_1_over_1pz": 0.7878271979362607,
+      "predicted_LCDM_prior_dragged_H0_km_s_Mpc": 55.147903855538246,
+      "observed_free_fit_H0_km_s_Mpc": 56.0,
+      "explanation_of_H0_56_artifact": "The 72 dark-siren candidate hosts were pre-selected by a LCDM distance kernel d_L^LCDM(z_cat; H0~70) ~= d_L^GW. Fitting d_L^GW = d_L^EM(z_cat; H0_fit)/(1+z_cat) to LCDM-selected redshifts mechanically scales H0_fit by <1/(1+z_cat)> = 0.7878, predicting H0_fit = 70.0 * 0.7878 = 55.1 km/s/Mpc, within 0.9 km/s/Mpc of the observed best fit 56.0 km/s/Mpc. Remapping each event's redshift posterior onto the self-consistent TEP kernel at fixed canonical H0 = 68.18 km/s/Mpc returns -2 ln L = 944.31, identical to the LCDM host-kernel baseline at H0 = 70: the TEP kernel at canonical H0 reproduces the LCDM association quality exactly while recovering the canonical Hubble scale, i.e. the H0 -> 56 shift is an LCDM-conditioned prior-drag artifact, not a likelihood requirement. Evaluating the same fixed H0 = 68.18 on the LCDM-selected (unremapped) redshifts costs -2 ln L = 962.04, quantifying the prior-drag penalty. On the spectroscopic bright siren GW170817 (z = 0.0098), fixed H0 = 68.18 gives -2 ln L = 4.94 (TEP) vs 4.95 (LCDM), essentially degenerate at z << 1.",
+      "chi2_fixed68_on_lcdm_selected_hosts": 962.0386468600016,
+      "chi2_fixed68_on_tep_kernel_hosts": 944.3052132050118,
+      "gw170817_bright_siren_chi2_fixed68_tep": 4.9441673597463724,
+      "gw170817_bright_siren_chi2_fixed68_lcdm": 4.948375430954768,
+      "bright_siren_forecast_fixed_H0_68p18": [
+        {
+          "z": 0.05,
+          "H0_fixed_km_s_Mpc": 68.18,
+          "dL_EM_GR_Mpc": 228.09478967417542,
+          "dL_GW_TEP_Mpc": 217.23313302302418,
+          "Xi_TEP_pred": 0.9523809523809523,
+          "fractional_deficit_vs_GR": 0.04761904761904767,
+          "single_siren_snr_at_10pct_dL_unc_sigma": 0.5000000000000006,
+          "N_bright_sirens_for_5sigma_discrimination": 100
+        },
+        {
+          "z": 0.1,
+          "H0_fixed_km_s_Mpc": 68.18,
+          "dL_EM_GR_Mpc": 472.0590956625935,
+          "dL_GW_TEP_Mpc": 429.14463242053955,
+          "Xi_TEP_pred": 0.9090909090909091,
+          "fractional_deficit_vs_GR": 0.09090909090909094,
+          "single_siren_snr_at_10pct_dL_unc_sigma": 1.0000000000000002,
+          "N_bright_sirens_for_5sigma_discrimination": 25
+        },
+        {
+          "z": 0.2,
+          "H0_fixed_km_s_Mpc": 68.18,
+          "dL_EM_GR_Mpc": 1004.0106463578143,
+          "dL_GW_TEP_Mpc": 836.6755386315119,
+          "Xi_TEP_pred": 0.8333333333333334,
+          "fractional_deficit_vs_GR": 0.16666666666666663,
+          "single_siren_snr_at_10pct_dL_unc_sigma": 1.9999999999999993,
+          "N_bright_sirens_for_5sigma_discrimination": 7
+        },
+        {
+          "z": 0.3,
+          "H0_fixed_km_s_Mpc": 68.18,
+          "dL_EM_GR_Mpc": 1588.9886911990977,
+          "dL_GW_TEP_Mpc": 1222.298993230075,
+          "Xi_TEP_pred": 0.7692307692307692,
+          "fractional_deficit_vs_GR": 0.23076923076923084,
+          "single_siren_snr_at_10pct_dL_unc_sigma": 3.000000000000001,
+          "N_bright_sirens_for_5sigma_discrimination": 3
+        },
+        {
+          "z": 0.5,
+          "H0_fixed_km_s_Mpc": 68.18,
+          "dL_EM_GR_Mpc": 2893.593785576637,
+          "dL_GW_TEP_Mpc": 1929.0625237177578,
+          "Xi_TEP_pred": 0.6666666666666666,
+          "fractional_deficit_vs_GR": 0.33333333333333337,
+          "single_siren_snr_at_10pct_dL_unc_sigma": 5.000000000000001,
+          "N_bright_sirens_for_5sigma_discrimination": 1
+        },
+        {
+          "z": 0.75,
+          "H0_fixed_km_s_Mpc": 68.18,
+          "dL_EM_GR_Mpc": 4725.132787534681,
+          "dL_GW_TEP_Mpc": 2700.075878591246,
+          "Xi_TEP_pred": 0.5714285714285714,
+          "fractional_deficit_vs_GR": 0.4285714285714286,
+          "single_siren_snr_at_10pct_dL_unc_sigma": 7.500000000000001,
+          "N_bright_sirens_for_5sigma_discrimination": 1
+        },
+        {
+          "z": 1.0,
+          "H0_fixed_km_s_Mpc": 68.18,
+          "dL_EM_GR_Mpc": 6724.702863865681,
+          "dL_GW_TEP_Mpc": 3362.3514319328406,
+          "Xi_TEP_pred": 0.5,
+          "fractional_deficit_vs_GR": 0.5,
+          "single_siren_snr_at_10pct_dL_unc_sigma": 10.0,
+          "N_bright_sirens_for_5sigma_discrimination": 1
+        }
+      ]
     }
   },
   "distance_comparison": [
@@ -89,9 +172,9 @@
     }
   ],
   "conclusions": {
-    "c0_endpoint": "A(z)=1/(1+z) with endpoint rescaling produces distances that are ~33% below \u039bCDM at z=0.5. The fit gives chi2=69.21 vs \u039bCDM 74.27 on the same 51-event independent sample (\u0394\u03c7\u00b2 = \u03c7\u00b2_\u039bCDM \u2212 \u03c7\u00b2_TEP = +5.06), with best-fit H0=50.0 vs 60.0 km/s/Mpc: the canonical map is mildly preferred, not ruled out.",
-    "c0_jordan": "The Jordan-frame formalism with A(z)=1/(1+z) is mathematically singular (alpha_A\u21921). Regularized it yields chi2=411.59 and is ruled out relative to the endpoint map.",
-    "alternative": "A(z)=exp(beta*phi0/(1+z)) is a well-behaved decreasing function that stays within 1.3% of \u039bCDM for z<0.5 (chi2=74.35, \u0394\u03c7\u00b2=-0.08): statistically indistinguishable from \u039bCDM.",
-    "key_insight": "The canonical siren map \u039e = d_L^GW/d_L^EM = 1/(1+z) \u2014 the step_11 derivation evaluated as a distance-level endpoint rescaling \u2014 mildly improves the fit on the independent host-associated sample (\u0394\u03c7\u00b2 = +5.06, same dof). The comparison is conditioned on \u039bCDM-referenced distance posteriors and dark-siren host-marginalized redshifts; the fully self-consistent test requires the mass and selection mappings of the canonical contract (step_09l)."
+    "c0_endpoint": "A(z)=1/(1+z) with endpoint rescaling produces distances that are ~33% below \u039bCDM at z=0.5. The fit gives chi2=943.14 vs \u039bCDM 944.31 on the same 73-event independent sample (\u0394\u03c7\u00b2 = \u03c7\u00b2_\u039bCDM \u2212 \u03c7\u00b2_TEP = +1.16), with best-fit H0=56.0 vs 70.0 km/s/Mpc: the canonical map is mildly preferred over \u039bCDM (|\u0394\u03c7\u00b2| = 1.16), not ruled out.",
+    "c0_jordan": "The Jordan-frame formalism with A(z)=1/(1+z) is singular by construction: the canonical map has alpha_A = d ln A / d ln a \u2261 1 identically, so the mapping H_J = A\u00b7H/(1-alpha_A) has a pole that no regularization can repair. The regularized evaluation (chi2=1676.02) tests the regulator, not physics; this branch is not an admissible model comparison and says nothing for or against TEP.",
+    "alternative": "A(z)=exp(beta*phi0/(1+z)) is a well-behaved decreasing function that stays within 1.3% of \u039bCDM for z<0.5 (chi2=944.40, \u0394\u03c7\u00b2=-0.10): statistically indistinguishable from \u039bCDM.",
+    "key_insight": "The canonical siren map \u039e = d_L^GW/d_L^EM = 1/(1+z) \u2014 the step_11 derivation evaluated as a distance-level endpoint rescaling \u2014 mildly improves the fit on the independent host-associated sample (\u0394\u03c7\u00b2 = \u03c7\u00b2_\u039bCDM \u2212 \u03c7\u00b2_TEP = +1.16, same dof). The comparison is conditioned on \u039bCDM-referenced distance posteriors and dark-siren host-marginalized redshifts; the fully self-consistent test requires the mass and selection mappings of the canonical contract (step_09l)."
   }
 }

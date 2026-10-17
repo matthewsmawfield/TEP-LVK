@@ -2,26 +2,30 @@
 """
 TEP-LVK Step 01b — Download DESI DR1 Deep Galaxy Catalog
 
-DESI DR1 (Data Release 1) provides ~40 million spectroscopic redshifts
-with much deeper coverage than GLADE+.  This step downloads only the
-HEALPix pixels that overlap GW events in our sample, extracts the
-redshift-bearing galaxies, and caches a lightweight JSON catalog for
-fast cone searches in Step 02.
+DESI DR1 (Data Release 1) provides ~25 million spectroscopic redshifts
+with much deeper coverage than GLADE+ at z > 0.3.  Rather than the
+per-HEALPix fastspec tiles (~68 GB for the full sky, which is what the
+event union covers), this step downloads the two zcatalog monoliths
+(one at a time), extracts the redshift-bearing galaxies, and caches a
+compact columnar catalog for fast cone searches in Step 02.
 
 DESI data source:
-  https://data.desi.lbl.gov/public/dr1/vac/dr1/fastspecfit/iron/v3.0/catalogs/
+  https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/zcatalog/v1/
+  zpix-main-dark.fits   (~11 GB, 12.8M rows)
+  zpix-main-bright.fits (~9 GB)
 
 Output:
-  data/raw/desi/desi_dr1_galaxies.json   (lightweight cache)
+  data/raw/desi/desi_dr1_galaxies.npz    (columnar cache, nside=64 indexed)
+  data/raw/desi/desi_dr1_galaxies.json   (metadata + provenance)
 """
 
 import json
 import math
+import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
-from urllib.request import urlopen, Request
 
 import numpy as np
 
@@ -34,245 +38,264 @@ DATA_DIR = PROJECT_ROOT / "data" / "raw"
 DESI_DIR = DATA_DIR / "desi"
 DESI_DIR.mkdir(parents=True, exist_ok=True)
 
-STEP01_OUTPUT = RESULTS_DIR / "step_01_precision_filtering.json"
-
-# DESI DR1 fastspec HEALPix file template
-DESI_BASE_URL = (
-    "https://data.desi.lbl.gov/public/dr1/vac/dr1/fastspecfit/iron/v3.0/catalogs/"
+ZCAT_BASE_URL = (
+    "https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/zcatalog/v1/"
 )
 
-# Programs to fetch for each pixel.  Dark is deeper; bright supplements
-# low-z galaxies that may be missing from dark-target selection.
+# zcatalog monoliths per program.  Downloaded and deleted one at a time
+# so peak disk usage stays at a single file (~9-11 GB).
 PROGRAMS = ["main-dark", "main-bright"]
 
-# Columns we need from the FITS files (DESI fastspec column names)
-DESI_COLUMNS = [
-    "TARGET_RA",
-    "TARGET_DEC",
-    "Z",
-    "ZERR",
-    "ZWARN",
-    "SPECTYPE",
-    "TARGETID",
-    "FLUX_G",
-    "FLUX_R",
-    "FLUX_Z",
-]
+NPZ_CACHE = DESI_DIR / "desi_dr1_galaxies.npz"
+JSON_META = DESI_DIR / "desi_dr1_galaxies.json"
+LEGACY_JSON = DESI_DIR / "desi_dr1_galaxies_rows.json"
+
+Z_MIN, Z_MAX = 0.001, 3.0
 
 
-def load_json_safe(filepath):
-    if not filepath.exists():
-        return None
-    with open(filepath) as f:
-        return json.load(f)
-
-
-def needed_healpix_pixels():
-    """Return set of HEALPix nside=1 pixels required by GW events."""
-    filter_data = load_json_safe(STEP01_OUTPUT)
-    if not filter_data:
-        print_status("  [FAIL] step_01 output not found. Run step_01 first.", "ERROR")
-        return set()
-
-    events = filter_data.get("events", {}).get("filtered_events", [])
-
+def remote_content_length(url):
+    """Return the remote file size in bytes, or None if unavailable."""
     try:
-        import healpy as hp
-    except ImportError:
-        print_status("  [FAIL] healpy is required for pixel calculation", "ERROR")
-        return set()
-
-    # We need skymap centers to know which pixels to download.
-    # GraceDB IDs are resolved in step_02, so we use a conservative
-    # all-sky approach: download pixels that cover the events'
-    # approximate sky positions from the GWTC catalog jsonurl metadata.
-    # For simplicity, we use a broad set: all pixels that contain any
-    # event with z > 0.05 (where GLADE+ is known to be incomplete).
-
-    pixels = set()
-    for evt in events:
-        z = evt.get("redshift")
-        if z is None or z <= 0.05:
-            continue  # low-z events, GLADE+ should be sufficient
-
-        # Try to get approximate RA/Dec from skymap metadata if available
-        # For now, use a placeholder: we'll refine in step_02
-        # Instead, download ALL pixels that have any z>0.05 event.
-        # With 12 pixels at nside=1, we might as well download all of them
-        # to avoid missing any events.  This is ~12 files total.
-        for pix in range(12):
-            pixels.add(pix)
-
-    return pixels
+        out = subprocess.run(
+            ["curl", "-fsSIL", url], check=True,
+            capture_output=True, text=True, timeout=60,
+        ).stdout
+        for line in out.splitlines():
+            if line.lower().startswith("content-length:"):
+                return int(line.split(":", 1)[1].strip())
+    except Exception:
+        pass
+    return None
 
 
-def download_file(url, dest_path, timeout=300):
-    """Download with wget -c (resume support).  Returns True on success."""
+def fits_complete(path, url):
+    """A leftover partial download must not be treated as a full FITS."""
+    size = remote_content_length(url)
+    p = Path(path)
+    if size is None:
+        return p.exists() and p.stat().st_size > 1_000_000
+    return p.exists() and p.stat().st_size == size
+
+
+def download_file(url, dest_path, timeout=None):
+    """Download with curl (resume support).  Returns True on success."""
     dest = Path(dest_path)
-    if dest.exists() and dest.stat().st_size > 1_000_000:
-        print_status(f"  [SKIP] {dest.name} already exists ({dest.stat().st_size / 1e6:.0f} MB)", "INFO")
-        return True
-
+    tmp = dest.with_suffix(dest.suffix + ".part")
     print_status(f"  [DOWNLOAD] {url}", "PROCESS")
+    t0 = time.time()
     try:
         subprocess.run(
-            ["wget", "-c", "-q", "--show-progress", "-O", str(dest), url],
+            ["curl", "-fSL", "-C", "-", "-o", str(tmp), url],
             check=True,
-            timeout=timeout,
+        )
+        tmp.rename(dest)
+        dt = time.time() - t0
+        print_status(
+            f"  [DONE] {dest.name}: {dest.stat().st_size / 1e9:.2f} GB "
+            f"in {dt / 60:.1f} min ({dest.stat().st_size / dt / 1e6:.1f} MB/s)",
+            "INFO",
         )
         return True
     except subprocess.CalledProcessError as e:
-        print_status(f"  [FAIL] wget failed: {e}", "ERROR")
-        return False
-    except subprocess.TimeoutExpired:
-        print_status(f"  [FAIL] wget timed out after {timeout}s", "ERROR")
+        print_status(f"  [FAIL] curl failed: {e}", "ERROR")
         return False
     except FileNotFoundError:
-        print_status("  [FAIL] wget not found. Install wget.", "ERROR")
+        print_status("  [FAIL] curl not found", "ERROR")
         return False
 
 
-def extract_galaxies_from_fits(fits_path, pixel):
-    """Read a DESI fastspec FITS and return list of galaxy dicts."""
-    try:
-        from astropy.io import fits
-    except ImportError:
-        print_status("  [FAIL] astropy required for FITS reading", "ERROR")
-        return []
+def extract_galaxies_from_fits(fits_path, program):
+    """Read a zcatalog FITS and return columnar dict of good galaxies."""
+    from astropy.io import fits
 
-    galaxies = []
-    try:
-        with fits.open(fits_path, memmap=True) as hdul:
-            # The fastspec data is usually in extension 1
-            if len(hdul) < 2:
-                print_status(f"  [WARN] {fits_path.name}: only {len(hdul)} HDUs", "WARN")
-                return []
+    galaxies = {
+        "ra_deg": [], "dec_deg": [], "redshift": [], "redshift_err": [],
+        "targetid": [], "healpix": [], "rmag": [], "program": [],
+    }
+    with fits.open(fits_path, memmap=True) as hdul:
+        data = None
+        for hdu in hdul:
+            if hdu.name == "ZCATALOG":
+                data = hdu.data
+                break
+        if data is None and len(hdul) > 1:
             data = hdul[1].data
-            n_total = len(data)
-            if n_total == 0:
-                return []
+        if data is None or len(data) == 0:
+            print_status(f"  [WARN] {fits_path.name}: no ZCATALOG rows", "WARN")
+            return galaxies
 
-            # Check available columns
-            avail = set(data.columns.names)
-            needed = {
-                "TARGET_RA", "TARGET_DEC", "Z", "ZERR", "ZWARN",
-                "SPECTYPE", "TARGETID", "FLUX_G", "FLUX_R", "FLUX_Z",
-            }
-            missing = needed - avail
-            if missing:
-                print_status(
-                    f"  [WARN] {fits_path.name}: missing columns {missing}", "WARN"
-                )
+        avail = set(data.columns.names)
+        z = np.asarray(data["Z"], dtype=float)
+        zerr = np.asarray(data["ZERR"], dtype=float) if "ZERR" in avail else np.zeros(len(z))
+        zwarn = np.asarray(data["ZWARN"], dtype=int) if "ZWARN" in avail else np.zeros(len(z), dtype=int)
+        if "SPECTYPE" in avail:
+            spectype = np.char.upper(
+                np.char.strip(np.asarray(data["SPECTYPE"]).astype(str)))
+        else:
+            spectype = np.full(len(z), "GALAXY")
 
-            # Extract rows
-            # Use vectorized access for speed
-            ra = data["TARGET_RA"] if "TARGET_RA" in avail else None
-            dec = data["TARGET_DEC"] if "TARGET_DEC" in avail else None
-            z = data["Z"] if "Z" in avail else None
-            zerr = data["ZERR"] if "ZERR" in avail else None
-            zwarn = data["ZWARN"] if "ZWARN" in avail else np.zeros(n_total)
-            spectype = data["SPECTYPE"] if "SPECTYPE" in avail else np.full(n_total, "GALAXY")
-            targetid = data["TARGETID"] if "TARGETID" in avail else np.arange(n_total)
-            flux_g = data["FLUX_G"] if "FLUX_G" in avail else np.zeros(n_total)
-            flux_r = data["FLUX_R"] if "FLUX_R" in avail else np.zeros(n_total)
-            flux_z = data["FLUX_Z"] if "FLUX_Z" in avail else np.zeros(n_total)
+        good = (zwarn == 0) & (z > Z_MIN) & (z < Z_MAX) & (spectype == "GALAXY")
+        idx = np.where(good)[0]
+        print_status(
+            f"  [INFO] {fits_path.name}: {len(idx)} good galaxies / {len(z)} rows",
+            "INFO",
+        )
 
-            if ra is None or dec is None or z is None:
-                print_status(f"  [WARN] {fits_path.name}: missing RA/DEC/Z", "WARN")
-                return []
+        ra = data["TARGET_RA"][idx].astype(np.float64)
+        dec = data["TARGET_DEC"][idx].astype(np.float64)
+        zz = z[idx]
+        ze = zerr[idx]
+        tid = np.asarray(data["TARGETID"], dtype=np.int64)[idx] if "TARGETID" in avail else np.arange(len(idx))
+        hpix = np.asarray(data["HEALPIX"], dtype=np.int64)[idx] if "HEALPIX" in avail else np.full(len(idx), -1)
+        if "FLUX_R" in avail:
+            fr = np.asarray(data["FLUX_R"], dtype=float)[idx]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                rmag = np.where(fr > 0, -2.5 * np.log10(fr * 1e-9) + 22.5, 99.0)
+        else:
+            rmag = np.full(len(idx), 99.0)
 
-            # Filter: galaxies with good redshifts
-            # ZWARN == 0 means good redshift
-            # SPECTYPE == 'GALAXY' means galaxy (not QSO or STAR)
-            is_galaxy = np.array([str(s).strip().upper() == "GALAXY" for s in spectype])
-            good_z = (zwarn == 0) & (z > 0.001) & (z < 3.0) & is_galaxy
-
-            idx = np.where(good_z)[0]
-            print_status(
-                f"  [INFO] {fits_path.name}: {len(idx)} galaxies out of {n_total} rows",
-                "INFO",
-            )
-
-            for i in idx:
-                # Convert fluxes to magnitudes (nanomaggies to AB mag)
-                gmag = -2.5 * math.log10(flux_g[i] * 1e-9) + 22.5 if flux_g[i] > 0 else 99.0
-                rmag = -2.5 * math.log10(flux_r[i] * 1e-9) + 22.5 if flux_r[i] > 0 else 99.0
-                zmag = -2.5 * math.log10(flux_z[i] * 1e-9) + 22.5 if flux_z[i] > 0 else 99.0
-
-                galaxies.append({
-                    "ra_deg": float(ra[i]),
-                    "dec_deg": float(dec[i]),
-                    "redshift": float(z[i]),
-                    "redshift_err": float(zerr[i]) if zerr is not None else 0.0005,
-                    "targetid": int(targetid[i]),
-                    "healpix_nside1": int(pixel),
-                    "gmag": round(gmag, 3),
-                    "rmag": round(rmag, 3),
-                    "zmag": round(zmag, 3),
-                })
-
-    except Exception as e:
-        print_status(f"  [FAIL] Error reading {fits_path.name}: {e}", "ERROR")
-
+        galaxies["ra_deg"] = ra
+        galaxies["dec_deg"] = dec
+        galaxies["redshift"] = zz
+        galaxies["redshift_err"] = ze
+        galaxies["targetid"] = tid
+        galaxies["healpix"] = hpix
+        galaxies["rmag"] = rmag
+        galaxies["program"] = np.full(len(idx), program)
     return galaxies
 
 
 def main():
     print_status("[STEP 01b] Downloading DESI DR1 deep galaxy catalog...", "PROCESS")
 
-    pixels = needed_healpix_pixels()
-    if not pixels:
-        print_status("  [INFO] No pixels needed (all events are low-z). Skipping.", "INFO")
-        sys.exit(0)
+    if NPZ_CACHE.exists():
+        try:
+            arr = np.load(NPZ_CACHE, allow_pickle=False)
+            n = len(arr["redshift"])
+            print_status(f"  [SKIP] cache already exists ({n} galaxies)", "INFO")
+        except Exception:
+            pass
+        else:
+            print_status("[STEP 01b] COMPLETE", "INFO")
+            return
 
-    print_status(f"  [INFO] DESI pixels to download: {sorted(pixels)}", "INFO")
+    parts = {k: [] for k in
+             ("ra_deg", "dec_deg", "redshift", "redshift_err",
+              "targetid", "healpix", "rmag", "program")}
+    downloaded = []
 
-    all_galaxies = []
-    downloaded_files = []
+    for program in PROGRAMS:
+        fname = f"zpix-{program}.fits"
+        url = ZCAT_BASE_URL + fname
+        fits_path = DESI_DIR / fname
+        part_path = DESI_DIR / f"desi_part_{program}.npz"
 
-    for pixel in sorted(pixels):
-        for program in PROGRAMS:
-            fname = f"fastspec-iron-{program}-nside1-hp{pixel:02d}.fits"
-            url = DESI_BASE_URL + fname
-            fits_path = DESI_DIR / fname
+        if part_path.exists():
+            # Extraction already persisted for this program.
+            g = {k: v for k, v in
+                 np.load(part_path, allow_pickle=False).items()}
+            for k in parts:
+                parts[k].append(g[k])
+            downloaded.append(fname)
+            continue
 
-            if download_file(url, fits_path, timeout=1200):
-                if fits_path.exists() and fits_path.stat().st_size > 1_000_000:
-                    galaxies = extract_galaxies_from_fits(fits_path, pixel)
-                    all_galaxies.extend(galaxies)
-                    downloaded_files.append(str(fits_path))
+        if not fits_complete(fits_path, url):
+            if not download_file(url, fits_path):
+                continue
+            if not fits_complete(fits_path, url):
+                print_status(
+                    f"  [WARN] {fname}: still downloading or incomplete; "
+                    "re-run this step when it finishes", "WARN")
+                continue
 
-    # Save lightweight cache
-    cache_path = DESI_DIR / "desi_dr1_galaxies.json"
-    cache = {
-        "description": "DESI DR1 galaxy subset extracted for TEP-LVK pipeline",
-        "source_url": DESI_BASE_URL,
-        "pixels": sorted(pixels),
-        "programs": PROGRAMS,
-        "n_galaxies": len(all_galaxies),
+        g = extract_galaxies_from_fits(fits_path, program)
+        if len(g["redshift"]) == 0:
+            print_status(f"  [FAIL] {fname}: no good galaxies extracted",
+                         "ERROR")
+            continue
+        # Persist per-program part so a later rerun (after the other
+        # monolith finishes) doesn't re-download this file.
+        np.savez_compressed(
+            part_path,
+            **{k: np.asarray(v) for k, v in g.items()})
+        for k in parts:
+            parts[k].append(g[k])
+        downloaded.append(fname)
+        # Free the disk for the next monolith.
+        try:
+            fits_path.unlink()
+        except Exception:
+            pass
+        (fits_path.parent / (fits_path.name + ".part")).unlink(missing_ok=True)
+
+    missing_programs = [p for p in PROGRAMS
+                        if f"zpix-{p}.fits" not in downloaded]
+    if missing_programs:
+        print_status(
+            f"  [WARN] cache NOT built — missing: {missing_programs}; "
+            "extracted parts are cached for the next run", "WARN")
+        sys.exit(1)
+
+    if not downloaded:
+        print_status("  [FAIL] no DESI files downloaded", "ERROR")
+        sys.exit(1)
+
+    cat = {k: np.concatenate(v) for k, v in parts.items() if v}
+    n = len(cat["redshift"])
+
+    # nside=64 RING-order index for fast cone/region searches.  DESI's own
+    # HEALPIX column uses the nested scheme, so it is always recomputed
+    # here to keep a single convention throughout the cache and queries.
+    import healpy as hp
+    theta = np.radians(90.0 - cat["dec_deg"])
+    phi = np.radians(cat["ra_deg"])
+    cat["healpix"] = hp.ang2pix(64, theta, phi, nest=False)
+    order = np.argsort(cat["healpix"], kind="stable")
+    for k in cat:
+        if k != "program":
+            cat[k] = cat[k][order]
+    cat["program"] = cat["program"][order]
+
+    # healpix -> row-range index
+    uniq, starts, counts = np.unique(cat["healpix"], return_index=True, return_counts=True)
+    cat["_hpix"] = uniq
+    cat["_hpix_start"] = starts
+    cat["_hpix_count"] = counts
+
+    np.savez_compressed(NPZ_CACHE, **cat)
+
+    z = cat["redshift"]
+    meta = {
+        "description": "DESI DR1 zcatalog galaxy subset for TEP-LVK",
+        "source_url": ZCAT_BASE_URL,
+        "files": downloaded,
+        "programs_included": [f.replace("zpix-", "").replace(".fits", "")
+                              for f in downloaded],
+        "n_galaxies": int(n),
+        "z_min": float(z.min()),
+        "z_max": float(z.max()),
+        "z_median": float(np.median(z)),
+        "n_high_z_gt04": int((z > 0.4).sum()),
+        "columns": ["ra_deg", "dec_deg", "redshift", "redshift_err",
+                    "targetid", "healpix", "rmag", "program"],
+        "selection": "SPECTYPE==GALAXY, ZWARN==0, 0.001<Z<3",
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "galaxies": all_galaxies,
     }
-    with open(cache_path, "w") as f:
-        json.dump(cache, f, indent=2)
+    with open(JSON_META, "w") as f:
+        json.dump(meta, f, indent=2)
+
+    # Remove any legacy empty cache that would shadow the npz
+    if LEGACY_JSON.exists():
+        LEGACY_JSON.unlink()
 
     print_status(
-        f"  [INFO] Cached {len(all_galaxies)} galaxies to {cache_path}", "INFO"
+        f"  [INFO] cached {n} DESI galaxies "
+        f"(median z={meta['z_median']:.3f}, {meta['n_high_z_gt04']} at z>0.4)",
+        "INFO",
     )
-
-    # Optionally delete large FITS files to save space (commented out by default)
-    # for fp in downloaded_files:
-    #     Path(fp).unlink()
-    #     print_status(f"  [INFO] Deleted {Path(fp).name} to save space", "INFO")
-
-    print_status(
-        f"\n[STEP 01b] Complete. {len(all_galaxies)} galaxies cached.", "SUCCESS"
-    )
+    print_status("[STEP 01b] COMPLETE", "INFO")
 
 
 if __name__ == "__main__":
-    log_dir = PROJECT_ROOT / "logs"
-    log_dir.mkdir(parents=True, exist_ok=True)
-    logger = TEPLogger("step_01b_download_desi", log_dir / "step_01b_download_desi.log")
-    set_step_logger(logger)
+    set_step_logger(TEPLogger("step_01b_download_desi"))
     main()

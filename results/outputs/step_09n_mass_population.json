@@ -1,0 +1,529 @@
+{
+  "step": "09n",
+  "title": "Two-Sided Mass-Population Likelihood Test",
+  "status": "POPULATION_LIKELIHOOD_SHAPE_TEST",
+  "timestamp_utc": "2026-10-13T12:36:38Z",
+  "methodology": {
+    "score_coordinate": "detector_frame_chirp_mass",
+    "jacobian": "ln p(m_det|z) = ln p(M|z) + ln|dM/dm_det|",
+    "mass_tail": "Exact infinite-tail pure-power-law normalization (alpha>1); adaptive infinite-tail exponential-cutoff normalization.",
+    "floor_convention": "Fixed -30 intrinsic-coordinate penalty below M_LO; diagnostic score, not a normalized floor likelihood.",
+    "design": "Fit truncated power-law mass function on low-z anchor (z_L<0.4) in each frame, score high-z events out of sample against an empirical detection envelope m_det_min(d) = A*d^{6/5} calibrated to the lower mass edge of the far half of the sample. Identical machinery and flexibility in both frames.",
+    "frames": {
+      "GR": "M_int = m_src; Mmin = m_det_min/(1+z_L)",
+      "TEP": "M_int = m_src(1+z_L)(1+z_T); Mmin = m_det_min(1+z_T)"
+    },
+    "catalog_cut": "reported source chirp mass >=8; detector boundary 8(1+z_L) included in every frame and injection",
+    "selection": "Empirical detection envelope: m_det_min(d) = A*d^{6/5} (the physical SNR scaling), with A calibrated to the lower mass edge of the observed sample where selection binds. The detector-frame threshold is frame-independent because d_L^GW is the same measured quantity in both hypotheses. A free-exponent fit to the lower envelope is run as a robustness variant.",
+    "sample": "All 95 GWTC events with d_L and chirp_mass_source; BBH subset m_src>=8 (66 catalog entries lack a source chirp mass or fall below the BBH cut). Different subset of the 107-event analysis sample \u2014 legitimate because the test uses no catalog association.",
+    "mass_uncertainties": "Point chirp masses used; chirp mass is the best-measured parameter (~few %).",
+    "scope": "Stationary single-population test; does not model intrinsic z-evolution of the mass function beyond the TEP interior-tracking exponent scanned at a=1, FAR/p_astro cuts, or spin/mass-ratio structure."
+  },
+  "n_events": 95,
+  "snr_threshold": "empirical: m_det_min = A*d^(6/5), A calibrated to the 10th-percentile mass edge in the far half of the distance range",
+  "envelope_free_exponent_fit": 0.9430657435844858,
+  "z_split": 0.4,
+  "results": {
+    "n_low": 45,
+    "n_high": 50,
+    "catalog_cut_binds_low": 30,
+    "catalog_cut_binds_high": 0,
+    "threshold_A": 0.0015914546927664748,
+    "GR": {
+      "fit_low": {
+        "alpha": 1.8508489085543671,
+        "beta": 32.667649957618266,
+        "nll": 143.46899207969767
+      },
+      "score_coordinate": "detector_frame_chirp_mass",
+      "log_jacobian_high_total": -25.172924010047172,
+      "log_jacobian_low_total": -9.763711147310131,
+      "ll_high_total": -191.0001189072264,
+      "ll_high_median_per_event": -3.7447069961066823,
+      "ll_low_total": -153.2327032270078,
+      "n_high_above_65": 0,
+      "n_low_above_65": 0,
+      "max_high": 49.3,
+      "median_high": 29.4,
+      "median_low": 14.5
+    },
+    "TEP": {
+      "fit_low": {
+        "alpha": 2.3541542627146175,
+        "beta": 154.33272587628585,
+        "nll": 166.16841024991137
+      },
+      "score_coordinate": "detector_frame_chirp_mass",
+      "log_jacobian_high_total": 42.83385486151291,
+      "log_jacobian_low_total": 12.332782553002573,
+      "ll_high_total": -188.67905297142354,
+      "ll_high_median_per_event": -3.6791364611652164,
+      "ll_low_total": -153.83562769690877,
+      "n_high_above_65": 43,
+      "n_low_above_65": 2,
+      "max_high": 317.8579208140536,
+      "median_high": 111.05211121660402,
+      "median_low": 22.4838249817339
+    },
+    "dll_TEP_minus_GR_high": 2.3210659358028636
+  },
+  "amplitude_scan": {
+    "a_0": {
+      "ll_high_TEP_frame": -190.95753562089394,
+      "dll_vs_GR": 0.04258328633247288,
+      "n_high_above_65": 0,
+      "median_high": 29.357229360653985
+    },
+    "a_0.1": {
+      "ll_high_TEP_frame": -190.86200976963744,
+      "dll_vs_GR": 0.1381091375889696,
+      "n_high_above_65": 0,
+      "median_high": 31.357880461820173
+    },
+    "a_0.2": {
+      "ll_high_TEP_frame": -190.7631509500615,
+      "dll_vs_GR": 0.23696795716492147,
+      "n_high_above_65": 0,
+      "median_high": 34.31883653266429
+    },
+    "a_0.3": {
+      "ll_high_TEP_frame": -190.65819659393998,
+      "dll_vs_GR": 0.34192231328643174,
+      "n_high_above_65": 0,
+      "median_high": 38.180323719274185
+    },
+    "a_0.5": {
+      "ll_high_TEP_frame": -190.40899090044107,
+      "dll_vs_GR": 0.5911280067853397,
+      "n_high_above_65": 8,
+      "median_high": 48.66
+    },
+    "a_0.7": {
+      "ll_high_TEP_frame": -190.04111562977323,
+      "dll_vs_GR": 0.9590032774531778,
+      "n_high_above_65": 23,
+      "median_high": 62.18357012470538
+    },
+    "a_1": {
+      "ll_high_TEP_frame": -188.67905297142354,
+      "dll_vs_GR": 2.3210659358028636,
+      "n_high_above_65": 43,
+      "median_high": 111.05211121660402
+    }
+  },
+  "tracking_eps_scan": {
+    "eps_0": {
+      "ll_high_TEP_frame": -188.67905297142354,
+      "dll_vs_GR": 2.3210659358028636,
+      "n_high_above_65": 43,
+      "median_high": 111.05211121660402
+    },
+    "eps_0.1": {
+      "ll_high_TEP_frame": -189.1284142590073,
+      "dll_vs_GR": 1.8717046482191222,
+      "n_high_above_65": 36,
+      "median_high": 84.10214351669046
+    },
+    "eps_0.2": {
+      "ll_high_TEP_frame": -189.62773278342618,
+      "dll_vs_GR": 1.3723861238002257,
+      "n_high_above_65": 25,
+      "median_high": 64.45160517952297
+    },
+    "eps_0.3": {
+      "ll_high_TEP_frame": -190.19801238351883,
+      "dll_vs_GR": 0.8021065237075788,
+      "n_high_above_65": 15,
+      "median_high": 53.03732222021111
+    },
+    "eps_0.3333": {
+      "ll_high_TEP_frame": -190.40876425342637,
+      "dll_vs_GR": 0.5913546538000389,
+      "n_high_above_65": 8,
+      "median_high": 48.663793784340285
+    },
+    "eps_0.4": {
+      "ll_high_TEP_frame": -190.869642640235,
+      "dll_vs_GR": 0.13047626699139414,
+      "n_high_above_65": 0,
+      "median_high": 40.439662562097695
+    },
+    "eps_0.5": {
+      "ll_high_TEP_frame": -191.68560649219762,
+      "dll_vs_GR": -0.685487584971213,
+      "n_high_above_65": 0,
+      "median_high": 31.658270494769404
+    },
+    "eps_0.6": {
+      "ll_high_TEP_frame": -192.7058875393994,
+      "dll_vs_GR": -1.7057686321730046,
+      "n_high_above_65": 0,
+      "median_high": 23.432241752481065
+    },
+    "eps_0.6667": {
+      "ll_high_TEP_frame": -193.53897572146155,
+      "dll_vs_GR": -2.538856814235146,
+      "n_high_above_65": 0,
+      "median_high": 19.760253790366914
+    },
+    "eps_0.75": {
+      "ll_high_TEP_frame": -194.8026557516378,
+      "dll_vs_GR": -3.802536844411378,
+      "n_high_above_65": 0,
+      "median_high": 15.875718896837178
+    },
+    "eps_0.85": {
+      "ll_high_TEP_frame": -196.74059521229512,
+      "dll_vs_GR": -5.740476305068711,
+      "n_high_above_65": 0,
+      "median_high": 12.404688142012212
+    },
+    "eps_1": {
+      "ll_high_TEP_frame": -371.7916644960677,
+      "dll_vs_GR": -180.7915455888413,
+      "n_high_above_65": 0,
+      "median_high": 8.64692200076734
+    },
+    "profile": {
+      "eps_best": 0.0,
+      "ll_high_at_best": -188.67905297142354,
+      "dll_vs_GR_at_best": 2.3210659358028636,
+      "grid_best_eps": 0.0,
+      "grid_best_ll": -188.67905297142354
+    }
+  },
+  "gr_evolution_scan": {
+    "k_0": {
+      "ll_high_GRframe": -191.00011890710272,
+      "dll_vs_stationary_GR": 1.2369127944111824e-10
+    },
+    "k_0.5": {
+      "ll_high_GRframe": -191.5285920196295,
+      "dll_vs_stationary_GR": -0.5284731124031055
+    },
+    "k_1": {
+      "ll_high_GRframe": -192.30332443248963,
+      "dll_vs_stationary_GR": -1.3032055252632233
+    },
+    "k_1.5": {
+      "ll_high_GRframe": -193.4173401232775,
+      "dll_vs_stationary_GR": -2.4172212160511037
+    },
+    "k_2": {
+      "ll_high_GRframe": -194.96524405158135,
+      "dll_vs_stationary_GR": -3.9651251443549427
+    },
+    "k_2.5": {
+      "ll_high_GRframe": -196.16986808153015,
+      "dll_vs_stationary_GR": -5.169749174303746
+    },
+    "k_3": {
+      "ll_high_GRframe": -506.9661590212498,
+      "dll_vs_stationary_GR": -315.9660401140234
+    },
+    "profile": {
+      "k_best": 0.0,
+      "ll_high_at_best": -191.00011890710272,
+      "dll_vs_stationary_GR_at_best": 1.2369127944111824e-10
+    }
+  },
+  "sn_bound_consistent_plane": {
+    "a_0": {
+      "eps_0": 0.04258328633247288,
+      "eps_0.05": -0.08904864037415905,
+      "eps_0.1": -0.23786550671781015
+    },
+    "a_0.2": {
+      "eps_0": 0.23696795716492147,
+      "eps_0.05": 0.11595002088444062,
+      "eps_0.1": -0.020746906738111193
+    },
+    "a_0.4": {
+      "eps_0": 0.4576156553621331,
+      "eps_0.05": 0.3424838224580071,
+      "eps_0.1": 0.21277505391157092
+    },
+    "a_0.6": {
+      "eps_0": 0.7529050374453732,
+      "eps_0.05": 0.6338743972064549,
+      "eps_0.1": 0.5013790197617141
+    },
+    "a_0.8": {
+      "eps_0": 1.239448704733178,
+      "eps_0.05": 1.0975114218920794,
+      "eps_0.1": 0.9438006873561164
+    },
+    "a_1": {
+      "eps_0": 2.3210659358028636,
+      "eps_0.05": 2.101472926081442,
+      "eps_0.1": 1.8717046482191222
+    },
+    "optimum": {
+      "a": 1.0,
+      "eps": 0.0,
+      "ll_high": -188.67905297142354,
+      "dll_vs_stationary_GR": 2.3210659358028636,
+      "interpretation": "Scores compare the same detector-frame chirp masses at fixed catalog redshifts, including the change-of-variable Jacobian. The pinned comparison and tracking/evolution profiles are conditional population diagnostics with an empirical selection envelope and fixed below-floor penalty. Their numerical preference does not alone establish a calibrated discovery significance, Bayes factor, or a unique physical tracking response."
+    }
+  },
+  "injection_validation": {
+    "design": "Selection-matched scale-free identifiability controls; fixed observed envelope amplitude and catalog cut; alpha=2.7.",
+    "gr_stationary_true": {
+      "dll_TEP_minus_GR": -140.8757328848095,
+      "recovered": true
+    },
+    "canonical_pinned_true": {
+      "dll_TEP_minus_GR": -0.17292922615743578,
+      "recovered": false
+    },
+    "canonical_tracked_true": {
+      "injected_eps": 0.9,
+      "eps_hat": 0.7459573406771094,
+      "dll_pinned": -63.991124253114435
+    },
+    "gr_evo_true": {
+      "injected_k": 2.5,
+      "k_hat": 0.00013257981758342999,
+      "dll_pinned": -0.0347887197603427
+    },
+    "all_injected_events_pass_catalog_cut": true,
+    "minimum_reported_mass": 8.017625183397632,
+    "profile_recovery_errors": {
+      "eps_hat_minus_injected": -0.15404265932289063,
+      "k_hat_minus_injected": -2.4998674201824165
+    },
+    "verdict": "Selection-matched scale-free controls are not expected to identify endpoint frames when the fitted shapes remain pure power laws. Computed profile errors are diagnostics, not precision calibration."
+  },
+  "universality_scan": {
+    "mass_1_source": {
+      "n_events": 79,
+      "dll_vs_stationary_GR": {
+        "eps_0": -0.9022711710643705,
+        "eps_0.5": -0.3850503509723353,
+        "eps_0.6667": -7.054888846920136,
+        "eps_0.75": -11.124981920575578,
+        "eps_0.8": -13.755103954503937,
+        "eps_0.85": -16.520021300503885,
+        "eps_0.9": -19.396875830483538,
+        "eps_0.95": -22.3897932312249,
+        "eps_1": -79.5255929269926
+      },
+      "eps_at_max": 0.5,
+      "dll_at_max": -0.3850503509723353
+    },
+    "mass_2_source": {
+      "n_events": 104,
+      "dll_vs_stationary_GR": {
+        "eps_0": -2.026277456934622e-08,
+        "eps_0.5": -3.0998421607364435e-08,
+        "eps_0.6667": -8.700493481228477e-08,
+        "eps_0.75": -0.003056765073324641,
+        "eps_0.8": -0.005669734432387941,
+        "eps_0.85": -0.008319606495092557,
+        "eps_0.9": -29.226787422064376,
+        "eps_0.95": -117.23614522319284,
+        "eps_1": -205.54669582731444
+      },
+      "eps_at_max": 0.0,
+      "dll_at_max": -2.026277456934622e-08
+    },
+    "interpretation": "Related mass-observable profiles are coordinate-consistency checks on overlapping events, not independent detections. Their numerical maxima are reported without presuming a shared tracking optimum."
+  },
+  "machinery_audit": {
+    "lever_arm": {
+      "corr_ln1pzT_vs_ln1pzL": 0.9903553417820974,
+      "slope": 2.751027020831821,
+      "residual_rms": 0.038043007420811396,
+      "interpretation": "The drift bases are nearly proportional; model preference is determined by detector-coordinate scores, not that correlation alone."
+    },
+    "best_vs_best_per_event": {
+      "n_events": 50,
+      "n_events_preferring_TEP": 27,
+      "dll_mean_per_event": 0.04642131871358304,
+      "dll_min": -0.1277783982999523,
+      "dll_max": 0.4795348936090855
+    },
+    "pinned_decomposition": {
+      "pdf_term_dll": -241.0307128453856,
+      "norm_term_dll": 175.34499990962826,
+      "jacobian_term_dll": 68.00677887156007,
+      "total_dll": 2.3210659358027215
+    },
+    "bbh_cut_censorship": {
+      "n_excluded_sub8": 9,
+      "n_excluded_high_z": 0,
+      "assessment": "all excluded events lie in the low-z anchor; the GR-conditioned cut removes no high-z event"
+    },
+    "below_floor_counts_high_z": {
+      "eps_0.85": 0,
+      "eps_0.9": 1,
+      "eps_0.95": 3,
+      "eps_1": 6
+    },
+    "floor_position_sensitivity": {
+      "M_LO_5": {
+        "ll_high": {
+          "eps_0.85": -196.74059521229512,
+          "eps_0.9": -226.38980919579367,
+          "eps_0.95": -284.7481640394332,
+          "eps_1": -371.7916644960677
+        },
+        "eps_at_max": 0.85
+      },
+      "M_LO_3": {
+        "ll_high": {
+          "eps_0.85": -196.74059521229512,
+          "eps_0.9": -197.92174049363567,
+          "eps_0.95": -199.2696877399993,
+          "eps_1": -200.8029297406046
+        },
+        "eps_at_max": 0.85
+      },
+      "M_LO_2": {
+        "ll_high": {
+          "eps_0.85": -196.74059521229512,
+          "eps_0.9": -197.92174049363567,
+          "eps_0.95": -199.2696877399993,
+          "eps_1": -200.8029297406046
+        },
+        "eps_at_max": 0.85
+      }
+    },
+    "floor_interpretation": "The floor grid measures dependence on the assumed physical mass floor. Its maximum is computed from detector-coordinate scores; it is not assumed to be at maximal tracking.",
+    "external_scalefull_probe": {
+      "models": {
+        "external_pure_PL": {
+          "ll_stationary_GR": -197.99475641639378,
+          "ll_pinned_canonical": -197.99475641639384,
+          "dll_TEP_minus_GR": -5.684341886080802e-14
+        },
+        "external_cutoff_beta35": {
+          "ll_stationary_GR": -190.26968742486008,
+          "ll_pinned_canonical": -195.23081567940005,
+          "dll_TEP_minus_GR": -4.961128254539972,
+          "tracked_eps_dll_vs_stationary_GR": {
+            "eps_0": -4.961128254539972,
+            "eps_0.33": 0.7130447644817366,
+            "eps_0.5": -0.14646878341955016,
+            "eps_0.667": -1.565276160534438,
+            "eps_0.85": -3.116543116919871,
+            "eps_1": -178.78134170238508
+          },
+          "eps_at_max": 0.33
+        }
+      },
+      "interpretation": "A pure power law returns an exactly degenerate endpoint comparison for any alpha, fit or imposed. An imposed cutoff reactivates discrimination: the pinned canonical map is mildly disfavored because its mapped high-z masses exceed the imposed physical scale, while moderate interior tracking restores parity by returning the inferred intrinsic population to the standard BBH mass range. The channel's discriminating power therefore lives entirely in scale-full population structure."
+    },
+    "checks_ruled_out": "Injection recovery, reference-cosmology, catalog-cut, floor and mass-function checks are recorded numerically above. All compared scores include dM/dm_det; these controls do not replace an injection-derived selection function or posterior integration."
+  },
+  "best_vs_best": {
+    "ll_TEP_tracking_best": -188.67905297142354,
+    "ll_GR_evolution_best": -191.00011890710272,
+    "dll_TEP_minus_GR_at_respective_optima": 2.3210659356791723,
+    "eps_best": 0.0,
+    "k_best": 0.0,
+    "k_crossover": null,
+    "eps_edge_structure": {
+      "structure": "The profile optimum is selected from the grid, bounded refinement and domain endpoints. The high-tracking floor behavior is recorded below.",
+      "ll_at_0.88": -197.43028348120006,
+      "ll_at_0.90": -226.38980919579367,
+      "ll_at_0.95": -284.7481640394332
+    },
+    "verdict": "inconclusive at respective optima",
+    "prior_sensitivity": "The profiled comparison uses eps in [0,1] and k in [0,3]. The GR crossover is None; neither an evolution prior nor a Bayes factor is inferred from these maximized scores.",
+    "caveat": "The allowed families contain a TEP tracking parameter and a GR intrinsic evolution parameter; their fitted values are reported above. This conditional score is not a unique measurement of the drift mechanism. The SN progenitor tracking bound is not imposed on BBH progenitors without a derived host-transfer relation."
+  },
+  "sensitivity_grid": {
+    "zs0.3_pct5": {
+      "dll_TEP_minus_GR_high": 0.09887887615906266,
+      "n_low": 33,
+      "n_high": 62
+    },
+    "zs0.3_pct10": {
+      "dll_TEP_minus_GR_high": 0.49669316333466895,
+      "n_low": 33,
+      "n_high": 62
+    },
+    "zs0.3_pct20": {
+      "dll_TEP_minus_GR_high": -0.8629108546375619,
+      "n_low": 33,
+      "n_high": 62
+    },
+    "zs0.4_pct5": {
+      "dll_TEP_minus_GR_high": 1.1327093687994534,
+      "n_low": 45,
+      "n_high": 50
+    },
+    "zs0.4_pct10": {
+      "dll_TEP_minus_GR_high": 2.3210659358028636,
+      "n_low": 45,
+      "n_high": 50
+    },
+    "zs0.4_pct20": {
+      "dll_TEP_minus_GR_high": 3.453586078610101,
+      "n_low": 45,
+      "n_high": 50
+    },
+    "zs0.5_pct5": {
+      "dll_TEP_minus_GR_high": 1.552421899536995,
+      "n_low": 54,
+      "n_high": 41
+    },
+    "zs0.5_pct10": {
+      "dll_TEP_minus_GR_high": 2.888700651892975,
+      "n_low": 54,
+      "n_high": 41
+    },
+    "zs0.5_pct20": {
+      "dll_TEP_minus_GR_high": 5.298342046939126,
+      "n_low": 54,
+      "n_high": 41
+    },
+    "zs0.3_freeexp0.94": {
+      "dll_TEP_minus_GR_high": -1.21203925118607e-07,
+      "n_low": 33,
+      "n_high": 62
+    },
+    "zs0.4_freeexp0.94": {
+      "dll_TEP_minus_GR_high": -0.24876808963986718,
+      "n_low": 45,
+      "n_high": 50
+    },
+    "zs0.5_freeexp0.94": {
+      "dll_TEP_minus_GR_high": 0.7593574466592372,
+      "n_low": 54,
+      "n_high": 41
+    },
+    "h0_56": {
+      "dll_TEP_minus_GR_high_pinned": 1.9405578425735541,
+      "dll_eps0.85_vs_stationary_GR_high": -3.7580375194583837
+    },
+    "h0_66.7": {
+      "dll_TEP_minus_GR_high_pinned": 2.2782840623154357,
+      "dll_eps0.85_vs_stationary_GR_high": -5.509368669604328
+    },
+    "h0_73": {
+      "dll_TEP_minus_GR_high_pinned": 2.5151402272312,
+      "dll_eps0.85_vs_stationary_GR_high": -35.28666444707321
+    },
+    "interpretation": "The exact endpoint degeneracy requires both frames' anchor fits to remain pure power laws. Variants whose anchor selection lands a cutoff on one frame only reactivate discrimination; the non-degenerate variants here are [('h0_56', 1.9405578425735541), ('h0_66.7', 2.2782840623154357), ('h0_73', 2.5151402272312), ('zs0.3_pct10', 0.49669316333466895), ('zs0.3_pct20', -0.8629108546375619), ('zs0.3_pct5', 0.09887887615906266), ('zs0.4_freeexp0.94', -0.24876808963986718), ('zs0.4_pct10', 2.3210659358028636), ('zs0.4_pct20', 3.453586078610101), ('zs0.4_pct5', 1.1327093687994534), ('zs0.5_freeexp0.94', 0.7593574466592372), ('zs0.5_pct10', 2.888700651892975), ('zs0.5_pct20', 5.298342046939126), ('zs0.5_pct5', 1.552421899536995)]."
+  },
+  "verdict": "inconclusive",
+  "verdict_scope": "verdict applies to the pinned-interior branch (eps=0) only; see tracking_resolved_verdict for the specified tracking family",
+  "tracking_resolved_verdict": "canonical contract with profiled BBH interior tracking (eps=0.000, boundary-hit: False) inconclusive vs stationary GR; at respective optima vs GR+evolution see best_vs_best",
+  "interpretation": "Scores compare the same detector-frame chirp masses at fixed catalog redshifts, including the change-of-variable Jacobian. The pinned comparison and tracking/evolution profiles are conditional population diagnostics with an empirical selection envelope and fixed below-floor penalty. Their numerical preference does not alone establish a calibrated discovery significance, Bayes factor, or a unique physical tracking response.",
+  "source_sha256": "0a3869c0fad25e7db134a46eed27c2c1bc41fa81ffde46fb56a8bca33be0d32c",
+  "identifiability": "For pure scale-free power laws, mass/threshold rescaling cancels against the Jacobian. The current cutoff-enabled endpoint fits give delta ln L (TEP minus GR) = +2.321066. A fitted mass scale breaks the pure-power-law degeneracy.",
+  "score_comparison": {
+    "delta_log_likelihood_TEP_minus_GR": 2.3210659358028636,
+    "higher_score_frame": "TEP",
+    "both_endpoint_fits_pure_power_law": false,
+    "strength_label": "inconclusive",
+    "absolute_delta_logL_label_thresholds": [
+      4.6,
+      10.0
+    ],
+    "threshold_scope": "Reporting conventions, not calibrated significance or physical exclusion limits.",
+    "interpretation": "An inconclusive strength label does not erase the score direction or imply a failed TEP prediction."
+  }
+}

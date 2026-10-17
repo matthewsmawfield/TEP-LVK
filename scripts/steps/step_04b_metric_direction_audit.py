@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 TEP-LVK Step 04b — Metric Direction Audit
 
 Audit whether the conformal scaling A(z) is applied with the correct
@@ -50,15 +50,25 @@ def load_json_safe(filepath):
 
 
 _DL_CACHE = {}
+_DL_ZLUT = {}
+_H0_REF = 70.0
+
 
 def dL_LCDM(z, H0, OmegaM=0.315, OmegaL=0.685):
-    """Fast luminosity distance using vectorised trapezoidal integration."""
-    cache_key = (H0, OmegaM, OmegaL)
-    if cache_key not in _DL_CACHE:
-        from core.cosmology import CosmologyFLRW
-        _DL_CACHE[cache_key] = CosmologyFLRW(H0=H0, Om0=OmegaM, Ode0=OmegaL)
-    cosmo = _DL_CACHE[cache_key]
-    return cosmo.luminosity_distance(z)
+    """dL via cached z-LUT at H0_ref + 1/H0 rescaling (flat LCDM).
+
+    Posterior-marginalized chi2 evaluates the model ~401 x ~200 times per
+    event; the integral only depends on z and cosmology, so cache it once
+    per unique z and rescale by H0_ref/H0.
+    """
+    key = round(float(z), 9)
+    if key not in _DL_ZLUT:
+        cache_key = (_H0_REF, OmegaM, OmegaL)
+        if cache_key not in _DL_CACHE:
+            from core.cosmology import CosmologyFLRW
+            _DL_CACHE[cache_key] = CosmologyFLRW(H0=_H0_REF, Om0=OmegaM, Ode0=OmegaL)
+        _DL_ZLUT[key] = float(_DL_CACHE[cache_key].luminosity_distance(z))
+    return _DL_ZLUT[key] * (_H0_REF / H0)
 
 
 def _event_chi2(evt, dl_model_func, sigma_transform=None):
@@ -72,21 +82,23 @@ def _event_chi2(evt, dl_model_func, sigma_transform=None):
         sigma = sigma_raw
     if z_post:
         log_terms = []
+        wsum = 0.0
         for sample in z_post:
             z = sample["redshift"]
             w = sample["weight"]
             if w <= 0:
                 continue
             dl_model = dl_model_func(z)
-            chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+            chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2 - np.log(sigma)
+            wsum += w
             log_terms.append(np.log(w) + chi2_term)
         if not log_terms:
             return 1e6
-        return -2.0 * float(np.logaddexp.reduce(log_terms))
+        return -2.0 * float(np.logaddexp.reduce(log_terms) - np.log(wsum))
     else:
         z = evt["redshift"]
         dl_model = dl_model_func(z)
-        return ((dl_obs - dl_model) / sigma) ** 2
+        return ((dl_obs - dl_model) / sigma) ** 2 + 2.0 * math.log(sigma)
 
 
 def fit_variant(events, variant_name, model_func_builder, sigma_transform=None):

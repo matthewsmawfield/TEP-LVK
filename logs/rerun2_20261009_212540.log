@@ -1,0 +1,259 @@
+21:25:40 [PROCESS] ======================================================================
+21:25:40 [PROCESS] TEP-LVK PIPELINE INITIATED (Paper 22 — Maputo)
+21:25:40 [PROCESS] ======================================================================
+21:25:40 [INFO] Total steps: 19
+21:25:40 [INFO] Results dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+21:25:40 [INFO] Figures dir: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+21:25:40 [INFO] Logs dir:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs
+21:25:40 [INFO] [SKIP] step_00_download_gwtc5_catalog.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_01_precision_filtering.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_01b_download_desi.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_02_independent_redshifts.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_02b_host_association_systematics.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_03_compute_dl_gr.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_04_compute_dl_tep.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_04b_metric_direction_audit.py (before --start 9)
+21:25:40 [INFO] [SKIP] step_05_hubble_diagram.py (before --start 9)
+21:25:40 [INFO] ======================================================================
+21:25:40 [INFO] RUNNING: step_06_h0_reconciliation.py
+21:25:40 [INFO] DESC:   Secondary analysis: fit H_0 from full sample including fallback redshifts
+21:25:40 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_06_h0_reconciliation.log
+21:25:40 [INFO] ======================================================================
+21:25:42 [PROCESS] [STEP 06] Testing TEP distance-redshift relation...
+21:25:42 [INFO] dL LUT pre-built for 12938 unique redshifts
+21:26:23 [INFO] Running MCMC: 64 walkers x 10000 steps...
+21:51:17 [INFO] MCMC autocorr times: H0=74.5, phi0=103.3, n=94.0, beta=97.3
+21:51:17 [INFO] MCMC effective samples: 4959, converged=True
+21:51:17 [INFO] Events used: 107
+21:51:17 [INFO] ΛCDM best-fit H0: 60.20 km/s/Mpc (chi2=141.61)
+21:51:17 [INFO] TEP (lab-fixed)  H0: 60.20 km/s/Mpc (chi2=141.50)
+21:51:17 [INFO] TEP (joint-fit)  H0: 59.69 +/- 2.97, phi0=0.00005 +/- 0.02835, n=1.45 +/- 0.86, beta=0.007 +/- 2.840
+21:51:17 [INFO] phi0 68% CI: [-0.03315, 0.03312]
+21:51:17 [INFO] n 68% CI: [0.45, 2.45]
+21:51:17 [INFO] beta 68% CI: [-3.337, 3.322]
+21:51:17 [INFO] Lab beta=-1.0, GW posterior mean beta=0.007, diff=+1.007
+21:51:17 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.112
+21:51:17 [INFO] Δchi2 (ΛCDM - TEP joint): +82.044
+21:51:17 [INFO] Lab phi0=0.013, GW posterior mean phi0=0.00005, diff=-0.01295
+21:51:17 [SUCCESS] 
+[STEP 06] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06_h0_reconciliation.json
+21:51:17 [SUCCESS] Completed step_06_h0_reconciliation.py in 1536.4s
+21:51:17 [INFO] ======================================================================
+21:51:17 [INFO] RUNNING: step_06b_h0_reconciliation_independent.py
+21:51:17 [INFO] DESC:   Primary analysis: fit H_0 from independent-only redshifts (no circularity)
+21:51:17 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_06b_h0_reconciliation_independent.log
+21:51:17 [INFO] ======================================================================
+21:51:18 [PROCESS] [STEP 06b] Testing TEP distance-redshift relation (INDEPENDENT-ONLY)...
+21:51:18 [INFO] Total events with redshift: 107
+21:51:18 [INFO] Independent-quality events used (PRIMARY): 72
+21:51:19 [INFO] dL LUT pre-built for 12910 unique redshifts
+21:51:54 [INFO] Running MCMC: 64 walkers x 10000 steps...
+22:09:49 [INFO] MCMC autocorr times: H0=77.0, phi0=102.2, n=101.0, beta=94.0
+22:09:49 [INFO] MCMC effective samples: 5011, converged=True
+22:09:49 [INFO] Events used (independent): 72
+22:09:49 [INFO] ΛCDM best-fit H0: 56.00 km/s/Mpc (chi2=136.85)
+22:09:49 [INFO] TEP (lab-fixed)  H0: 55.80 km/s/Mpc (chi2=136.78)
+22:09:49 [INFO] TEP (joint-fit)  H0: 55.63 +/- 3.48, phi0=-0.00107 +/- 0.02875, n=1.52 +/- 0.87, beta=0.048 +/- 2.887
+22:09:49 [INFO] phi0 68% CI: [-0.03474, 0.03296]
+22:09:49 [INFO] n 68% CI: [0.50, 2.54]
+22:09:49 [INFO] beta 68% CI: [-3.371, 3.432]
+22:09:49 [INFO] Lab beta=-1.0, GW posterior mean beta=0.048, diff=+1.048
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.067
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP joint): +82.090
+22:09:49 [INFO] Lab phi0=0.013, GW posterior mean phi0=-0.00107, diff=-0.01407
+22:09:49 [SUCCESS] 
+[STEP 06b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_06b_h0_reconciliation_independent.json
+22:09:49 [SUCCESS] Completed step_06b_h0_reconciliation_independent.py in 1112.4s
+22:09:49 [INFO] ======================================================================
+22:09:49 [INFO] RUNNING: step_07_statistical_tests.py
+22:09:49 [INFO] DESC:   Goodness-of-fit, tension metrics, and model comparison for both analyses
+22:09:49 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_07_statistical_tests.log
+22:09:49 [INFO] ======================================================================
+22:09:49 [PROCESS] [STEP 07] Computing statistical tests...
+22:09:49 [INFO] --- PRIMARY (independent-only) (72 events) ---
+22:09:49 [INFO] ΛCDM:          H0=56.00, chi2=136.849
+22:09:49 [INFO] TEP lab-fixed:  H0=55.80, chi2=136.782
+22:09:49 [INFO] TEP joint:      H0=55.63, chi2=54.759
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.067
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP joint): +82.090
+22:09:49 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.067  (Inconclusive (|ΔBIC| < 2))
+22:09:49 [INFO] ΔBIC  (ΛCDM - TEP joint): +69.260  (Very strong evidence for TEP)
+22:09:49 [INFO] --- SECONDARY (full sample) (107 events) ---
+22:09:49 [INFO] ΛCDM:          H0=60.20, chi2=141.613
+22:09:49 [INFO] TEP lab-fixed:  H0=60.20, chi2=141.501
+22:09:49 [INFO] TEP joint:      H0=59.69, chi2=59.569
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP fixed): +0.112
+22:09:49 [INFO] Δchi2 (ΛCDM - TEP joint): +82.044
+22:09:49 [INFO] ΔBIC  (ΛCDM - TEP fixed): +0.112  (Inconclusive (|ΔBIC| < 2))
+22:09:49 [INFO] ΔBIC  (ΛCDM - TEP joint): +68.025  (Very strong evidence for TEP)
+22:09:49 [SUCCESS] 
+[STEP 07] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07_statistical_tests.json
+22:09:49 [SUCCESS] Completed step_07_statistical_tests.py in 0.2s
+22:09:49 [INFO] ======================================================================
+22:09:49 [INFO] RUNNING: step_07b_tep_matched_filter.py
+22:09:49 [INFO] DESC:   Primary discovery statistic: TEP-template residual projection and wrong-sign test
+22:09:49 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_07b_tep_matched_filter.log
+22:09:49 [INFO] ======================================================================
+22:09:50 [PROCESS] [STEP 07b] Computing TEP matched-filter statistic...
+22:09:53 [INFO] --- PRIMARY (independent-only) (72 events) ---
+22:09:53 [INFO] H0_LCDM = 61.80
+22:09:53 [INFO] gamma_hat = -17.0896 +/- 37.8335
+22:09:53 [INFO] Z_gamma   = -0.452
+22:09:53 [INFO] chi2(gamma=0) = 41.823
+22:09:53 [INFO] chi2(gamma=1) = 41.848
+22:09:53 [INFO] ln BF(TEP vs LCDM) = -0.012
+22:09:53 [INFO] ln BF(TEP vs sign-excluded) = -0.024
+22:09:53 [INFO] Spearman r=-0.076, p=0.5279
+22:09:53 [INFO] Shuffle p=0.4870
+22:09:56 [INFO] --- PRIMARY sky-only association control (72 events) ---
+22:09:56 [INFO] H0_LCDM = 61.80
+22:09:56 [INFO] gamma_hat = +61.6507 +/- 68.0870
+22:09:56 [INFO] Z_gamma   = +0.905
+22:09:56 [INFO] chi2(gamma=0) = 68.754
+22:09:56 [INFO] chi2(gamma=1) = 68.728
+22:09:56 [INFO] ln BF(TEP vs LCDM) = +0.013
+22:09:56 [INFO] ln BF(TEP vs sign-excluded) = +0.027
+22:09:56 [INFO] Spearman r=0.387, p=0.0008
+22:09:56 [INFO] Shuffle p=0.2860
+22:09:57 [INFO] --- PRIMARY point-redshift legacy (72 events) ---
+22:09:57 [INFO] H0_LCDM = 61.80
+22:09:57 [INFO] gamma_hat = +12.5512 +/- 24.5369
+22:09:57 [INFO] Z_gamma   = +0.512
+22:09:57 [INFO] chi2(gamma=0) = 52.247
+22:09:57 [INFO] chi2(gamma=1) = 52.207
+22:09:57 [INFO] ln BF(TEP vs LCDM) = +0.020
+22:09:57 [INFO] ln BF(TEP vs sign-excluded) = +0.042
+22:09:57 [INFO] Spearman r=0.037, p=0.7551
+22:09:57 [INFO] Shuffle p=0.4810
+22:10:01 [INFO] --- SECONDARY (full sample) (107 events) ---
+22:10:01 [INFO] H0_LCDM = 63.60
+22:10:01 [INFO] gamma_hat = +16.2042 +/- 22.3390
+22:10:01 [INFO] Z_gamma   = +0.725
+22:10:01 [INFO] chi2(gamma=0) = 55.604
+22:10:01 [INFO] chi2(gamma=1) = 55.541
+22:10:01 [INFO] ln BF(TEP vs LCDM) = +0.031
+22:10:01 [INFO] ln BF(TEP vs sign-excluded) = +0.065
+22:10:01 [INFO] Spearman r=0.152, p=0.1187
+22:10:01 [INFO] Shuffle p=0.2360
+22:10:02 [INFO] --- FALLBACK-ONLY control (35 events) ---
+22:10:02 [INFO] H0_LCDM = 67.60
+22:10:02 [INFO] gamma_hat = +0.8194 +/- 29.2726
+22:10:02 [INFO] Z_gamma   = +0.028
+22:10:02 [INFO] chi2(gamma=0) = 0.120
+22:10:02 [INFO] chi2(gamma=1) = 0.120
+22:10:02 [INFO] ln BF(TEP vs LCDM) = +0.000
+22:10:02 [INFO] ln BF(TEP vs sign-excluded) = +0.002
+22:10:02 [INFO] Spearman r=0.184, p=0.2893
+22:10:02 [INFO] Shuffle p=0.6460
+22:10:02 [SUCCESS] 
+[STEP 07b] Complete. Evidence tier: inconclusive. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07b_tep_matched_filter.json
+22:10:02 [SUCCESS] Completed step_07b_tep_matched_filter.py in 12.6s
+22:10:02 [INFO] ======================================================================
+22:10:02 [INFO] RUNNING: step_07c_independent_only_mcmc.py
+22:10:02 [INFO] DESC:   Primary independent-only joint MCMC with posterior gamma projection
+22:10:02 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_07c_independent_only_mcmc.log
+22:10:02 [INFO] ======================================================================
+22:10:03 [PROCESS] [STEP 07c] Independent-only joint MCMC...
+22:10:03 [INFO] Total events with redshift: 107
+22:10:03 [INFO] Independent-only events: 72
+22:10:03 [INFO] dL LUT built for 12910 unique redshifts
+22:10:26 [INFO] Running MCMC: 64 walkers x 10000 steps...
+22:25:40 [INFO] MCMC autocorr: H0=72.2, phi0=109.4, n=98.1, beta=103.5
+22:25:40 [INFO] MCMC effective samples: 4680, converged=True
+22:25:40 [INFO] Independent-only MCMC complete
+22:25:40 [INFO] H0_LCDM=56.00, H0_TEP_fixed=55.80, H0_joint=55.50
+22:25:40 [INFO] Posterior gamma: 1.932 +/- 6.040 (68% CI: [-3.270, 8.087])
+22:25:40 [INFO] P(gamma > 0) = 0.625, P(0.5 < gamma < 1.5) = 0.080
+22:25:40 [INFO] Δchi2_fixed=+0.067, Δchi2_joint=+82.078
+22:25:40 [SUCCESS] 
+[STEP 07c] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07c_independent_only_mcmc.json
+22:25:40 [SUCCESS] Completed step_07c_independent_only_mcmc.py in 938.2s
+22:25:40 [INFO] ======================================================================
+22:25:40 [INFO] RUNNING: step_07d_fallback_only_control.py
+22:25:40 [INFO] DESC:   Fallback-only control MCMC (circular redshifts should suppress signal)
+22:25:40 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_07d_fallback_only_control.log
+22:25:40 [INFO] ======================================================================
+22:25:41 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+22:25:41 [INFO] Total events: 107
+22:25:41 [INFO] Fallback-only events (control): 35
+22:25:41 [INFO] dL LUT built for 29 unique redshifts
+22:25:41 [INFO] Running MCMC: 64 walkers x 3000 steps...
+22:25:50 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 40;
+tau: [60.71964181 59.01153502 58.01635378 63.92779433]
+22:25:50 [INFO] Fallback-only control complete
+22:25:50 [INFO] H0_LCDM=67.40, H0_TEP_fixed=67.20, H0_joint=68.26
+22:25:50 [INFO] Posterior gamma: -0.070 +/- 5.769
+22:25:50 [INFO] P(gamma > 0) = 0.496
+22:25:50 [INFO] Δchi2_fixed=+0.002, Δchi2_joint=-0.034
+22:25:50 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+22:25:50 [SUCCESS] Completed step_07d_fallback_only_control.py in 9.5s
+22:25:50 [INFO] ======================================================================
+22:25:50 [INFO] RUNNING: step_08_synthetic_injections.py
+22:25:50 [INFO] DESC:   Synthetic injection test: recovery and false-positive calibration
+22:25:50 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_08_synthetic_injections.log
+22:25:50 [INFO] ======================================================================
+22:25:50 [PROCESS] [STEP 08] Running synthetic injection tests...
+22:27:59 [INFO] Synthetic injection tests complete for 4 amplitudes
+22:27:59 [INFO] Null (phi0=0) false-positive rate (Δχ²>2): 0.000 endpoint, 0.000 C0
+22:27:59 [INFO] Lab-convention (phi0=0.013) TEP recovery rate (Δχ²>2): 0.000 endpoint, 0.000 C0
+22:27:59 [SUCCESS] 
+[STEP 08] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08_synthetic_injections.json
+22:27:59 [SUCCESS] Completed step_08_synthetic_injections.py in 129.1s
+22:27:59 [INFO] ======================================================================
+22:27:59 [INFO] RUNNING: step_08e_event_jackknife_influence.py
+22:27:59 [INFO] DESC:   Event jackknife: leave-one-out, redshift cuts, and precision cuts
+22:27:59 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_08e_event_jackknife_influence.log
+22:27:59 [INFO] ======================================================================
+22:28:00 [PROCESS] [STEP 08e] Event jackknife influence...
+22:28:00 [INFO] dL LUT built for 12910 unique redshifts
+22:28:00 [INFO] Baseline: 72 events, gamma=17.207082412305745, Z=0.730408368472338
+22:28:07 [INFO] Jackknife variants computed: 6
+22:28:07 [INFO] Gamma always positive: False
+22:28:07 [INFO] Sign changes: 1/6
+22:28:07 [SUCCESS] 
+[STEP 08e] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_08e_event_jackknife_influence.json
+22:28:07 [SUCCESS] Completed step_08e_event_jackknife_influence.py in 8.2s
+22:28:07 [INFO] ======================================================================
+22:28:07 [INFO] RUNNING: step_09_generate_figures.py
+22:28:07 [INFO] DESC:   Generate manuscript figures from real pipeline outputs
+22:28:07 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_09_generate_figures.log
+22:28:07 [INFO] ======================================================================
+22:28:08 [PROCESS] [STEP 09] Generating manuscript figures...
+22:28:08 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+22:28:09 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+22:28:09 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+22:28:09 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+/Users/matthewsmawfield/opt/miniconda3/lib/python3.13/site-packages/arviz/__init__.py:50: FutureWarning: 
+ArviZ is undergoing a major refactor to improve flexibility and extensibility while maintaining a user-friendly interface.
+Some upcoming changes may be backward incompatible.
+For details and migration guidance, visit: https://python.arviz.org/en/latest/user_guide/migration_guide.html
+  warn(
+RuntimeWarning: This platform does not support extended precision floating-point, and PINT will run at reduced precision.
+22:28:13 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+22:36:00 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+22:43:55 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+22:43:55 [SUCCESS] 
+[STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+22:43:56 [SUCCESS] Completed step_09_generate_figures.py in 949.3s
+22:43:56 [INFO] ======================================================================
+22:43:56 [INFO] RUNNING: step_10_pipeline_audit.py
+22:43:56 [INFO] DESC:   Pipeline audit: verify execution integrity and output consistency
+22:43:56 [INFO] LOG:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs/step_10_pipeline_audit.log
+22:43:56 [INFO] ======================================================================
+22:43:57 [PROCESS] [STEP 10] Running pipeline audit...
+22:43:57 [SUCCESS] 
+[STEP 10] Audit complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_pipeline_audit.json
+22:43:57 [INFO]            18 step outputs verified.
+22:43:57 [INFO]            33 script hashes recorded.
+22:43:57 [SUCCESS] Completed step_10_pipeline_audit.py in 0.4s
+22:43:57 [PROCESS] ======================================================================
+22:43:57 [PROCESS] PIPELINE COMPLETE
+22:43:57 [PROCESS] ======================================================================
+22:43:57 [INFO] Steps completed/skipped successfully: 19/19
+22:43:57 [INFO] Steps executed in this run: 10
+22:43:57 [INFO] Summary: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/pipeline_summary.json
+22:43:57 [INFO] Results saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs
+22:43:57 [INFO] Figures saved to: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+22:43:57 [INFO] Logs saved to:    /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/logs

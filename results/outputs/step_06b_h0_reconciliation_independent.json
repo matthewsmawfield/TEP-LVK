@@ -2,29 +2,29 @@
   "step": "06b",
   "title": "TEP Distance-Redshift Test (Independent Redshifts Only)",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-09-23T18:50:15Z",
+  "timestamp_utc": "2026-10-13T11:32:31Z",
   "sample": {
     "description": "Primary analysis using only independent-quality redshifts",
     "events_total": 107,
-    "events_independent": 51,
-    "events_fallback": 56
+    "events_independent": 73,
+    "events_fallback": 34
   },
   "methodology": {
     "description": "Fit \u039bCDM and TEP distance-redshift relations to GW standard siren data with independent redshifts only",
     "lcdm_model": "d_L^\u039bCDM(z; H0) from numerical integral of 1/E(z)",
     "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=0.013, n=1.0) * d_L^\u039bCDM(z; H0)",
     "tep_joint_model": "d_L^TEP(z; H0, phi_0, n, beta) = exp(beta*phi(z)) * d_L^\u039bCDM(z; H0)",
-    "distance_uncertainty": "Per-event fractional uncertainty from GWOSC upper/lower bounds; 15% default if unavailable",
+    "distance_uncertainty": "Side-aware split-normal GW sigma from GWOSC asymmetric bounds + peculiar-velocity (sigma_v=300 km/s) + weak-lensing (0.066 z) scatter, in quadrature; 15% fractional default if no bounds exist",
     "H0_grid": {
-      "min": 60.0,
-      "max": 80.0,
-      "n_points": 201
+      "min": 40.0,
+      "max": 120.0,
+      "n_points": 401
     },
-    "joint_fit_method": "emcee MCMC with 64 walkers x 10000 steps, burn-in=2000, thin=10",
+    "joint_fit_method": "emcee MCMC with 64 walkers x 40000 steps, burn-in=2000, thin=10",
     "mcmc_diagnostics": {
-      "autocorr_time": 123.79856608576435,
+      "autocorr_time": null,
       "converged": true,
-      "n_samples": 51200
+      "n_samples": 243200
     },
     "note": "PRIMARY analysis: independent redshifts only (bright sirens + GLADE+/DESI). GWOSC fallback redshifts excluded to avoid \u039bCDM circularity. Three models compared: (1) \u039bCDM with H0 free; (2) TEP with lab-calibrated phi_0 and n, H0 free; (3) TEP with phi_0, n, H0, and beta all fitted jointly from GW data. The joint fit leaves beta FREE with a flat prior (-5, 5)."
   },
@@ -43,16 +43,16 @@
     }
   },
   "lcdm_fit": {
-    "best_fit_h0": 59.8,
-    "chi2_min": 74.26927979980113,
-    "distance_to_planck": 7.6000000000000085,
-    "distance_to_sh0es": 13.200000000000003
+    "best_fit_h0": 72.0,
+    "chi2_min": 931.8300029349748,
+    "distance_to_planck": 4.599999999999994,
+    "distance_to_sh0es": 1.0
   },
   "tep_lab_fixed_fit": {
-    "best_fit_h0": 59.6,
-    "chi2_min": 74.14185285199736,
-    "distance_to_planck": 7.800000000000004,
-    "distance_to_sh0es": 13.399999999999999,
+    "best_fit_h0": 72.2,
+    "chi2_min": 931.6329426698785,
+    "distance_to_planck": 4.799999999999997,
+    "distance_to_sh0es": 0.7999999999999972,
     "fixed_parameters": {
       "phi_0": 0.013,
       "n": 1.0,
@@ -60,72 +60,79 @@
     }
   },
   "tep_joint_fit": {
-    "best_fit_h0": 58.53865840024299,
-    "best_fit_phi0": 0.0007261172351001916,
-    "best_fit_n": 1.7231294451291703,
-    "best_fit_beta": -0.031131988948248354,
-    "chi2_min": 74.36381475292613,
-    "distance_to_planck": 8.861341599757019,
-    "distance_to_sh0es": 14.461341599757013,
+    "best_fit_h0": 71.20683717632683,
+    "best_fit_phi0": -5.8787112374553386e-05,
+    "best_fit_n": 1.4784615939958656,
+    "best_fit_beta": -0.028030679933345654,
+    "chi2_min": 931.9022226599349,
+    "map_chi2_min": 929.3924768350919,
+    "map_parameters": {
+      "H0": 69.46656064587157,
+      "phi0": 0.025852541880366706,
+      "n": 2.9347217503377836,
+      "beta": -1.7088996235611582
+    },
+    "distance_to_planck": 3.806837176326823,
+    "distance_to_sh0es": 1.7931628236731711,
     "posterior_statistics": {
-      "H0_mean": 58.53865840024299,
-      "H0_std": 4.786826041913047,
+      "H0_mean": 71.20683717632683,
+      "H0_std": 3.302130311165802,
       "H0_ci_68": [
-        53.793351570705056,
-        63.25804297981322
+        68.15042261241965,
+        74.31767204529484
       ],
       "H0_ci_95": [
-        49.58623547953573,
-        68.31367150471073
+        64.00587460789059,
+        77.45838009456453
       ],
-      "phi0_mean": 0.0007261172351001916,
-      "phi0_std": 0.03135241810446628,
+      "phi0_mean": -5.8787112374553386e-05,
+      "phi0_std": 0.02807119484342307,
       "phi0_ci_68": [
-        -0.03716190444700951,
-        0.03798870551365793
+        -0.0327122282687872,
+        0.03257512761079872
       ],
       "phi0_ci_95": [
-        -0.04811782420573803,
-        0.04829066319575638
+        -0.047206723068755244,
+        0.04708912873039314
       ],
-      "n_mean": 1.7231294451291703,
-      "n_std": 0.8728194264251342,
+      "n_mean": 1.4784615939958656,
+      "n_std": 0.8565807054306579,
       "n_ci_68": [
-        0.6437754310234612,
-        2.682382156399212
+        0.47469263905243675,
+        2.485808189907143
       ],
       "n_ci_95": [
-        0.09931932329596162,
-        2.951775334805823
+        0.07461306289197729,
+        2.9148251393088
       ],
-      "beta_mean": -0.031131988948248354,
-      "beta_std": 3.135441966840547,
+      "beta_mean": -0.028030679933345654,
+      "beta_std": 2.80270847779005,
       "beta_ci_68": [
-        -3.7616454337905187,
-        3.7396964859147217
+        -3.2826613797472204,
+        3.2314858836819744
       ],
       "beta_ci_95": [
-        -4.820426829916243,
-        4.827121606414092
+        -4.7222691602735605,
+        4.707350439356118
       ]
     },
     "flat_samples_file": "step_06b_joint_posterior_samples.npy"
   },
   "lab_vs_cosmo_crosscheck": {
     "lab_phi0": 0.013,
-    "gw_fitted_phi0": 0.0007261172351001916,
+    "gw_fitted_phi0": -5.8787112374553386e-05,
     "lab_n": 1.0,
-    "gw_fitted_n": 1.7231294451291703,
+    "gw_fitted_n": 1.4784615939958656,
     "lab_beta": -1.0,
-    "gw_fitted_beta": -0.031131988948248354,
-    "phi0_difference": -0.012273882764899808,
-    "n_difference": 0.7231294451291703,
-    "beta_difference": 0.9688680110517517,
+    "gw_fitted_beta": -0.028030679933345654,
+    "phi0_difference": -0.013058787112374553,
+    "n_difference": 0.47846159399586563,
+    "beta_difference": 0.9719693200666544,
     "interpretation": "If the GW-fitted phi_0, n, and beta agree with the lab-calibrated values, this validates the TEP parameter consistency across scales. If they differ significantly, it indicates either (a) scale-dependent physics, (b) systematic effects in one dataset, or (c) a need to refine the phi(z) functional form. A broad beta posterior means the GW data do not yet independently bound the conformal coupling amplitude."
   },
   "model_comparison": {
-    "delta_chi2_lab_fixed": 0.1274269478037695,
-    "delta_chi2_joint": -0.09453495312500593,
+    "delta_chi2_lab_fixed": 0.19706026509629737,
+    "delta_chi2_joint": 2.4375260998829162,
     "interpretation": "\u0394chi2 = chi2_\u039bCDM - chi2_TEP (positive: TEP fits better). |\u0394chi2| > 2.7 corresponds to ~90% confidence; |\u0394chi2| > 6.6 to ~99%."
   },
   "implications": {

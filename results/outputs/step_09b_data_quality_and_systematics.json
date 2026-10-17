@@ -1,43 +1,43 @@
 {
   "step": "09b",
   "title": "Data Quality & Systematics Audit + Parameter Search",
-  "timestamp_utc": "2026-09-23T19:41:14Z",
+  "timestamp_utc": "2026-10-13T12:10:39Z",
   "sample_info": {
     "total_events": 107,
-    "independent_events": 51,
-    "fallback_events": 56
+    "independent_events": 73,
+    "fallback_events": 34
   },
   "precision_cuts": {
     "all_independent": {
-      "H0_lcdm": 60.0,
-      "chi2_lcdm": 74.27204047128025,
-      "H0_tep": 60.0,
-      "chi2_tep": 74.15088060508275,
-      "delta_chi2": 0.12115986619750174,
-      "n_events": 51
+      "H0_lcdm": 72.0,
+      "chi2_lcdm": 931.8300029349745,
+      "H0_tep": 72.0,
+      "chi2_tep": 931.6786958806748,
+      "delta_chi2": 0.1513070542996502,
+      "n_events": 73
     },
     "frac_unc_lt_0.30": {
-      "H0_lcdm": 52.0,
-      "chi2_lcdm": 19.458450654423963,
-      "H0_tep": 52.0,
-      "chi2_tep": 19.453827156351988,
-      "delta_chi2": 0.004623498071975263,
-      "n_events": 9
+      "H0_lcdm": 70.0,
+      "chi2_lcdm": 136.23881570769097,
+      "H0_tep": 70.0,
+      "chi2_tep": 136.26556725661754,
+      "delta_chi2": -0.026751548926569058,
+      "n_events": 13
     },
     "frac_unc_lt_0.25": {
-      "H0_lcdm": 50.0,
-      "chi2_lcdm": 12.480792242640348,
-      "H0_tep": 50.0,
-      "chi2_tep": 12.491237478261759,
-      "delta_chi2": -0.010445235621411086,
-      "n_events": 4
+      "H0_lcdm": 68.0,
+      "chi2_lcdm": 65.08094575317627,
+      "H0_tep": 68.0,
+      "chi2_tep": 65.09668300054821,
+      "delta_chi2": -0.015737247371944818,
+      "n_events": 6
     },
     "frac_unc_lt_0.20": {
-      "H0_lcdm": 50.0,
-      "chi2_lcdm": 7.772568320213273,
-      "H0_tep": 50.0,
-      "chi2_tep": 7.784216104530392,
-      "delta_chi2": -0.01164778431711877,
+      "H0_lcdm": 62.0,
+      "chi2_lcdm": 21.737421661907305,
+      "H0_tep": 62.0,
+      "chi2_tep": 21.748107303378596,
+      "delta_chi2": -0.010685641471290808,
       "n_events": 2
     },
     "frac_unc_lt_0.15": {
@@ -47,76 +47,76 @@
   },
   "redshift_cuts": {
     "z_lt_0.10": {
-      "H0_lcdm": 57.0,
-      "chi2_lcdm": 23.840031066886414,
-      "H0_tep": 57.0,
-      "chi2_tep": 23.83421854937143,
-      "delta_chi2": 0.005812517514986126,
-      "n_events": 10
+      "H0_lcdm": 74.0,
+      "chi2_lcdm": 64.9985836642238,
+      "H0_tep": 74.0,
+      "chi2_tep": 65.00981333225478,
+      "delta_chi2": -0.011229668030978246,
+      "n_events": 7
     },
     "z_0.10_to_0.25": {
-      "H0_lcdm": 52.0,
-      "chi2_lcdm": 35.465694403433055,
-      "H0_tep": 52.0,
-      "chi2_tep": 35.44277367037271,
-      "delta_chi2": 0.02292073306034581,
+      "H0_lcdm": 69.0,
+      "chi2_lcdm": 351.3495861409713,
+      "H0_tep": 70.0,
+      "chi2_tep": 351.33718242244737,
+      "delta_chi2": 0.012403718523955831,
       "n_events": 29
     },
     "z_gt_0.25": {
-      "H0_lcdm": 78.0,
-      "chi2_lcdm": 9.077445488999492,
-      "H0_tep": 77.0,
-      "chi2_tep": 9.064115641264095,
-      "delta_chi2": 0.013329847735397138,
-      "n_events": 12
+      "H0_lcdm": 75.0,
+      "chi2_lcdm": 514.6212126032563,
+      "H0_tep": 74.0,
+      "chi2_tep": 514.5076876717161,
+      "delta_chi2": 0.1135249315401552,
+      "n_events": 37
     },
     "z_lt_0.20": {
-      "H0_lcdm": 55.0,
-      "chi2_lcdm": 44.67560653693704,
-      "H0_tep": 54.0,
-      "chi2_tep": 44.666666135566146,
-      "delta_chi2": 0.008940401370892914,
-      "n_events": 29
+      "H0_lcdm": 70.0,
+      "chi2_lcdm": 357.141595175157,
+      "H0_tep": 70.0,
+      "chi2_tep": 357.13478795845884,
+      "delta_chi2": 0.006807216698177854,
+      "n_events": 31
     },
     "z_0.20_to_0.40": {
-      "H0_lcdm": 64.0,
-      "chi2_lcdm": 23.405370714956465,
-      "H0_tep": 63.0,
-      "chi2_tep": 23.380288753845424,
-      "delta_chi2": 0.02508196111104155,
-      "n_events": 19
+      "H0_lcdm": 72.0,
+      "chi2_lcdm": 350.79908908387796,
+      "H0_tep": 71.0,
+      "chi2_tep": 350.81745057026797,
+      "delta_chi2": -0.01836148639000612,
+      "n_events": 27
     }
   },
   "combined_best": {
-    "H0_lcdm": 50.0,
-    "chi2_lcdm": 12.480792242640348,
-    "H0_tep": 50.0,
-    "chi2_tep": 12.491237478261759,
-    "delta_chi2": -0.010445235621411086,
-    "n_events": 4
+    "H0_lcdm": 68.0,
+    "chi2_lcdm": 65.08094575317627,
+    "H0_tep": 68.0,
+    "chi2_tep": 65.09668300054821,
+    "delta_chi2": -0.015737247371944818,
+    "n_events": 6
   },
   "full_sample_with_fallback": {
-    "H0_lcdm": 65.0,
-    "chi2_lcdm": 76.45972264284158,
-    "H0_tep": 64.0,
-    "chi2_tep": 76.31602054305279,
-    "delta_chi2": 0.143702099788797,
+    "H0_lcdm": 73.0,
+    "chi2_lcdm": 1359.6201887034283,
+    "H0_tep": 73.0,
+    "chi2_tep": 1359.6715814104778,
+    "delta_chi2": -0.05139270704944465,
     "n_events": 107
   },
   "mcmc_posterior_best": {
-    "H0": 50.28915977309508,
-    "phi0": 0.04809203622286669,
-    "n": 2.86420224709554,
-    "beta": -4.8474450761240035,
-    "gamma": -0.23312350418931235,
-    "chi2_min": 68.57677177590388,
-    "delta_chi2_vs_lcdm": 5.752577893131686
+    "H0": 63.16265429972281,
+    "phi0": 0.02431342050224409,
+    "n": 2.9054100544044443,
+    "beta": -3.4336285762589642,
+    "gamma": -0.08348325542310588,
+    "chi2_min": 26.528783398961487,
+    "delta_chi2_vs_lcdm": 12.054426493233727
   },
   "conclusions": {
     "precision": "Tighter distance-uncertainty cuts reduce sample size but do not reveal a TEP signal",
     "redshift": "No redshift subsample shows convincing TEP preference",
     "fallback": "Including fallback redshifts does not change the conclusion",
-    "mcmc": "Even the best posterior point from the full MCMC exploration does not significantly prefer TEP over LCDM",
+    "mcmc": "The best posterior point improves on the LCDM reference at the legacy fixed H0=60.8 (with the legacy constant-frac sigma) by dchi2 = +12.1; with 3 extra parameters this is BIC-neutral (penalty ~12.9) but TEP-favouring in sign \u2014 the calibrated comparison is the main step_06b analysis, not this diagnostic",
     "sensitivity": "With median ~40% distance uncertainties, a 1-2% TEP amplitude yields SNR ~0.4 for 53 events \u2014 undetectable"
   }
 }

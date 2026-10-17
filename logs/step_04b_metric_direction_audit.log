@@ -1,13 +1,57 @@
 /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/scripts/steps/step_04b_metric_direction_audit.py:7: SyntaxWarning: invalid escape sequence '\L'
   d_L^{GW}(z) = A(z) d_L^{\Lambda CDM}(z)
-19:26:19 [PROCESS] [STEP 04b] Metric direction audit...
-19:28:56 [INFO] Events: 107
-19:28:56 [INFO] LCDM     H0=64.60, chi2=76.443
-19:28:56 [INFO] V1 (A*LCDM)   H0=64.40, chi2=76.288, shift=down
-19:28:56 [INFO] V2 (LCDM/A)   H0=64.80, chi2=76.604, shift=up
-19:28:56 [INFO] V3 (obs/A)    H0=64.60, chi2=76.156, shift=down
-19:28:56 [INFO] V4 (obs*A)    H0=64.60, chi2=76.731, shift=down
-19:28:56 [INFO] Best variant: v3 (chi2=76.156)
-19:28:56 [INFO] Manuscript convention (V1) agrees with predicted sign: True
-19:28:56 [SUCCESS] 
+21:08:08 [PROCESS] [STEP 04b] Metric direction audit...
+21:09:35 [INFO] Events: 107
+21:09:35 [INFO] LCDM     H0=61.40, chi2=137.541
+21:09:35 [INFO] V1 (A*LCDM)   H0=61.20, chi2=137.459, shift=down
+21:09:35 [INFO] V2 (LCDM/A)   H0=61.60, chi2=137.628, shift=up
+21:09:35 [INFO] V3 (obs/A)    H0=61.40, chi2=137.250, shift=down
+21:09:35 [INFO] V4 (obs*A)    H0=61.40, chi2=137.834, shift=down
+21:09:35 [INFO] Best variant: v3 (chi2=137.250)
+21:09:35 [INFO] Manuscript convention (V1) agrees with predicted sign: True
+21:09:35 [SUCCESS] 
+[STEP 04b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04b_metric_direction_audit.json
+2026-10-10 10:48:35 [PROCESS] [STEP 04b] Metric direction audit...
+2026-10-10 10:48:55 [INFO] Events: 107
+2026-10-10 10:48:55 [INFO] LCDM     H0=68.80, chi2=504.887
+2026-10-10 10:48:55 [INFO] V1 (A*LCDM)   H0=68.60, chi2=504.726, shift=down
+2026-10-10 10:48:55 [INFO] V2 (LCDM/A)   H0=69.20, chi2=505.057, shift=up
+2026-10-10 10:48:55 [INFO] V3 (obs/A)    H0=68.80, chi2=504.686, shift=down
+2026-10-10 10:48:55 [INFO] V4 (obs*A)    H0=68.80, chi2=505.091, shift=down
+2026-10-10 10:48:55 [INFO] Best variant: v3 (chi2=504.686)
+2026-10-10 10:48:55 [INFO] Manuscript convention (V1) agrees with predicted sign: True
+2026-10-10 10:48:55 [SUCCESS] 
+[STEP 04b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04b_metric_direction_audit.json
+2026-10-10 16:24:57 [PROCESS] [STEP 04b] Metric direction audit...
+2026-10-10 16:25:17 [INFO] Events: 107
+2026-10-10 16:25:17 [INFO] LCDM     H0=68.80, chi2=29.223
+2026-10-10 16:25:17 [INFO] V1 (A*LCDM)   H0=68.60, chi2=29.061, shift=down
+2026-10-10 16:25:17 [INFO] V2 (LCDM/A)   H0=69.20, chi2=29.393, shift=up
+2026-10-10 16:25:17 [INFO] V3 (obs/A)    H0=68.80, chi2=29.021, shift=down
+2026-10-10 16:25:17 [INFO] V4 (obs*A)    H0=68.80, chi2=29.426, shift=down
+2026-10-10 16:25:17 [INFO] Best variant: v3 (chi2=29.021)
+2026-10-10 16:25:17 [INFO] Manuscript convention (V1) agrees with predicted sign: True
+2026-10-10 16:25:17 [SUCCESS] 
+[STEP 04b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04b_metric_direction_audit.json
+2026-10-13 10:06:01 [PROCESS] [STEP 04b] Metric direction audit...
+2026-10-13 10:06:34 [INFO] Events: 107
+2026-10-13 10:06:34 [INFO] LCDM     H0=68.80, chi2=1365.144
+2026-10-13 10:06:34 [INFO] V1 (A*LCDM)   H0=68.60, chi2=1364.982, shift=down
+2026-10-13 10:06:34 [INFO] V2 (LCDM/A)   H0=69.20, chi2=1365.314, shift=up
+2026-10-13 10:06:34 [INFO] V3 (obs/A)    H0=68.80, chi2=1365.770, shift=down
+2026-10-13 10:06:34 [INFO] V4 (obs*A)    H0=68.80, chi2=1364.520, shift=down
+2026-10-13 10:06:34 [INFO] Best variant: v4 (chi2=1364.520)
+2026-10-13 10:06:34 [INFO] Manuscript convention (V1) agrees with predicted sign: True
+2026-10-13 10:06:34 [SUCCESS] 
+[STEP 04b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04b_metric_direction_audit.json
+2026-10-17 18:05:51 [PROCESS] [STEP 04b] Metric direction audit...
+2026-10-17 18:06:21 [INFO] Events: 107
+2026-10-17 18:06:21 [INFO] LCDM     H0=68.80, chi2=1365.144
+2026-10-17 18:06:21 [INFO] V1 (A*LCDM)   H0=68.60, chi2=1364.982, shift=down
+2026-10-17 18:06:21 [INFO] V2 (LCDM/A)   H0=69.20, chi2=1365.314, shift=up
+2026-10-17 18:06:21 [INFO] V3 (obs/A)    H0=68.80, chi2=1365.770, shift=down
+2026-10-17 18:06:21 [INFO] V4 (obs*A)    H0=68.80, chi2=1364.520, shift=down
+2026-10-17 18:06:21 [INFO] Best variant: v4 (chi2=1364.520)
+2026-10-17 18:06:21 [INFO] Manuscript convention (V1) agrees with predicted sign: True
+2026-10-17 18:06:21 [SUCCESS] 
 [STEP 04b] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04b_metric_direction_audit.json

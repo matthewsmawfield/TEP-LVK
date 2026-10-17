@@ -1,0 +1,15 @@
+10:02:16 [PROCESS] [STEP 07f] Per-galaxy hypothesis-consistent likelihood...
+10:02:17 [INFO] 72 independent events with host posteriors
+10:03:13 [INFO] usable pools: 72; skipped: 0
+10:03:38 [INFO] Decoy control: off-region rotated pools...
+10:04:14 [INFO] Null calibration: 50 within-event redshift permutations...
+10:05:29 [INFO]     shuffle 10/50 done
+10:06:47 [INFO]     shuffle 20/50 done
+10:08:05 [INFO]     shuffle 30/50 done
+10:09:23 [INFO]     shuffle 40/50 done
+10:10:40 [INFO]     shuffle 50/50 done
+10:10:40 [INFO] Discriminating-candidate subset...
+10:13:03 [INFO] a_hat=+2.00; Delta chi2(a=1 vs a=0)=+21.48; Delta chi2(a_hat vs a=0)=+32.55
+10:13:03 [INFO] null depth exceedance p=0.980; null a_hat median=+1.95 (catalog-density bias); rho_obs=+0.303 vs null median +0.312 (p=0.620)
+10:13:03 [SUCCESS] 
+[STEP 07f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07f_per_galaxy_likelihood.json

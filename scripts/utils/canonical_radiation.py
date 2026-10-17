@@ -41,6 +41,11 @@ def matter_mass_from_gr_reported_source_mass(gr_source_mass, z):
     return _physical_value(gr_source_mass) / siren_distance_ratio(z)**2
 
 
+def matter_mass_from_catalog_source_mass(gr_source_mass, z_catalog, z_true):
+    return (_physical_value(gr_source_mass) / siren_distance_ratio(z_catalog)
+            / siren_distance_ratio(z_true))
+
+
 def matter_distance_from_gr_siren_distance(gr_distance, z):
     return _physical_value(gr_distance) / siren_distance_ratio(z)
 

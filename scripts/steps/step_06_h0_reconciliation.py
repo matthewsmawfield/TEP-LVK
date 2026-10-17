@@ -9,6 +9,7 @@ predicts a shift in inferred H_0 through conformal scaling.
 
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -18,10 +19,12 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts.utils import error_budget as eb
 
 from core import constants as tep_const
 
 import emcee
+from scipy.optimize import minimize
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -98,11 +101,29 @@ def main():
     print_status(f"  [INFO] dL LUT pre-built for {len(_DL_LUT)} unique redshifts", "INFO")
 
     # --- Per-event uncertainties ---
-    # Use GWOSC upper/lower bounds when available; fall back to 15% literature default
+    # Full error budget evaluated per model point: split-normal GW sigma
+    # (asymmetric GWOSC bounds) + peculiar-velocity + weak-lensing scatter.
     for evt in events:
         dl_obs = evt["d_L_GR_Mpc"]
         frac_unc = evt.get("d_L_frac_uncertainty", 0.15)
-        evt["sigma_dl"] = frac_unc * dl_obs
+        evt["sigma_dl"] = frac_unc * dl_obs  # legacy reference value only
+
+    # Precompute posterior arrays for vectorized likelihood evaluation:
+    # _za (sample redshifts), _lw (normalized log-weights), _dlref
+    # (d_L at reference H0 for each sample, rescaled by 1/H0 at eval time).
+    for evt in events:
+        z_post = evt.get("redshift_posterior")
+        if z_post:
+            pairs = [(float(s["redshift"]), float(s["weight"]))
+                     for s in z_post
+                     if s.get("weight") and s["weight"] > 0]
+            if pairs:
+                za = np.array([p[0] for p in pairs])
+                wa = np.array([p[1] for p in pairs])
+                wa = wa / wa.sum()
+                evt["_za"] = za
+                evt["_lw"] = np.log(wa)
+                evt["_dlref"] = np.array([dL_LCDM(z, _H0_REF) for z in za])
 
     # --- Hierarchical host-marginalized chi2 helper ---
     # For dark sirens with redshift_posterior, marginalize over galaxy candidates:
@@ -110,25 +131,18 @@ def main():
     # For bright sirens with point redshift, use standard chi2.
     def _event_chi2(evt, dl_model_func):
         dl_obs = evt["d_L_GR_Mpc"]
-        sigma = evt["sigma_dl"]
-        z_post = evt.get("redshift_posterior")
-        if z_post:
-            log_terms = []
-            for sample in z_post:
-                z = sample["redshift"]
-                w = sample["weight"]
-                if w <= 0:
-                    continue
-                dl_model = dl_model_func(z)
-                chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
-                log_terms.append(np.log(w) + chi2_term)
-            if not log_terms:
-                return 1e6  # invalid posterior
-            return -2.0 * float(np.logaddexp.reduce(log_terms))
+        za = evt.get("_za")
+        if za is not None:
+            dl_model = np.array([dl_model_func(float(z)) for z in za])
+            sigma = eb.event_sigma_vec(evt, za, dl_model)
+            terms = (evt["_lw"] - 0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                     - np.log(sigma))
+            return -2.0 * float(np.logaddexp.reduce(terms))
         else:
             z = evt["redshift"]
             dl_model = dl_model_func(z)
-            return ((dl_obs - dl_model) / sigma) ** 2
+            sigma = eb.event_sigmas(evt, z, dl_model)
+            return ((dl_obs - dl_model) / sigma) ** 2 + 2.0 * math.log(sigma)
 
     # --- ΛCDM baseline fit ---
     def chi2_lcdm(H0):
@@ -183,31 +197,23 @@ def main():
         logL = 0.0
         for evt in events:
             dl_obs = evt["d_L_GR_Mpc"]
-            sigma = evt["sigma_dl"]
-            z_post = evt.get("redshift_posterior")
-            if z_post:
-                log_terms = []
-                for sample in z_post:
-                    z = sample["redshift"]
-                    w = sample["weight"]
-                    if w <= 0:
-                        continue
-                    dl_lcdm = dL_LCDM(z, H0)
-                    phi_z = phi0 * ((1.0 + z) ** n - 1.0)
-                    a_z = math.exp(beta * phi_z)
-                    dl_model = a_z * dl_lcdm
-                    chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
-                    log_terms.append(np.log(w) + chi2_term)
-                if not log_terms:
-                    return -np.inf
-                logL += float(np.logaddexp.reduce(log_terms))
+            za = evt.get("_za")
+            if za is not None:
+                dl_lcdm = evt["_dlref"] * (_H0_REF / H0)
+                a_z = np.exp(beta * phi0 * ((1.0 + za) ** n - 1.0))
+                dl_model = a_z * dl_lcdm
+                sigma = eb.event_sigma_vec(evt, za, dl_model)
+                logL += float(np.logaddexp.reduce(
+                    evt["_lw"] - 0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                    - np.log(sigma)))
             else:
                 z = evt["redshift"]
                 dl_lcdm = dL_LCDM(z, H0)
                 phi_z = phi0 * ((1.0 + z) ** n - 1.0)
                 a_z = math.exp(beta * phi_z)
                 dl_model = a_z * dl_lcdm
-                logL += -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+                sigma = eb.event_sigmas(evt, z, dl_model)
+                logL += -0.5 * ((dl_obs - dl_model) / sigma) ** 2 - math.log(sigma)
         return logL
 
     def log_prob(theta, events):
@@ -218,7 +224,7 @@ def main():
 
     n_dim = 4
     n_walkers = 64
-    n_steps = 10000
+    n_steps = 40000
     rng = np.random.default_rng(42)
     # Initialize walkers near the grid-search best fit,
     # but with beta spread broadly to avoid anchoring to lab value.
@@ -233,13 +239,21 @@ def main():
     p0[:, 2] = np.clip(p0[:, 2], 0.01, 2.99)
     p0[:, 3] = np.clip(p0[:, 3], -4.9, 4.9)
 
-    # Single-process MCMC (macOS spawn issues with multiprocessing)
-    sampler = emcee.EnsembleSampler(n_walkers, n_dim, log_prob, args=(events,))
-    print_status(f"  [INFO] Running MCMC: {n_walkers} walkers x {n_steps} steps...", "INFO")
-    sampler.run_mcmc(p0, n_steps, progress=False)
+    # Single-process MCMC (macOS spawn issues with multiprocessing).
+    # TEP_LVK_REPOLISH=1 loads the saved chain and skips the sampler, so the
+    # MAP polish can be re-run cheaply after post-processing changes.
+    _samples_path = RESULTS_DIR / "step_06_joint_posterior_samples.npy"
+    if os.environ.get("TEP_LVK_REPOLISH") and _samples_path.exists():
+        print_status("  [INFO] Re-polish mode: loading saved posterior chain", "INFO")
+        flat_samples = np.load(_samples_path)
+        sampler = None
+    else:
+        sampler = emcee.EnsembleSampler(n_walkers, n_dim, log_prob, args=(events,))
+        print_status(f"  [INFO] Running MCMC: {n_walkers} walkers x {n_steps} steps...", "INFO")
+        sampler.run_mcmc(p0, n_steps, progress=False)
 
-    # Discard burn-in (first 2000 steps for longer run)
-    flat_samples = sampler.get_chain(discard=2000, thin=10, flat=True)
+        # Discard burn-in (first 2000 steps for longer run)
+        flat_samples = sampler.get_chain(discard=2000, thin=10, flat=True)
 
     # Posterior statistics
     H0_post = flat_samples[:, 0]
@@ -277,29 +291,53 @@ def main():
     best_beta = beta_mean
     best_chi2_joint = -2.0 * log_likelihood([best_H0_joint, best_phi0, best_n, best_beta], events)
 
+    # MAP best-fit: posterior means sit far from the mode on the skewed
+    # degenerate (phi0, n, beta) direction. Evaluate -2 lnL on a thinning
+    # of the posterior and polish with Nelder-Mead so delta_chi2_joint
+    # compares true minima on both sides.
+    _idx = np.random.default_rng(0).integers(0, len(flat_samples), 4000)
+    _evals = np.array([-2.0 * log_likelihood(flat_samples[i], events) for i in _idx])
+    _seeds = [flat_samples[_idx[k]] for k in np.argsort(_evals)[:3]]
+    _bounds = [(40.0, 120.0), (-0.05, 0.05), (0.0, 3.0), (-5.0, 5.0)]
+    _mle = min(
+        (minimize(lambda t: -2.0 * log_likelihood(t, events), s0,
+                  method="Powell", bounds=_bounds,
+                  options={"maxiter": 3000})
+         for s0 in _seeds),
+        key=lambda r: r.fun,
+    )
+    map_chi2_joint = float(_mle.fun)
+    map_params = [float(v) for v in _mle.x]
+
     # Save samples for corner-plot generation
     np.save(RESULTS_DIR / "step_06_joint_posterior_samples.npy", flat_samples)
 
     # Autocorrelation check - compute per-parameter tau on NON-thinned chain
     # so emcee has enough samples for reliable estimates
-    try:
-        tau_arr = sampler.get_autocorr_time(discard=2000, thin=1)
-        tau = float(np.mean(tau_arr))
-        tau_max = float(np.max(tau_arr))
-        # Convergence: standard emcee criterion tau * 10 < n_steps per walker
-        n_steps_after_burnin = n_steps - 2000
-        converged = tau_max * 10 < n_steps_after_burnin
-        print_status(f"  [INFO] MCMC autocorr times: H0={tau_arr[0]:.1f}, phi0={tau_arr[1]:.1f}, n={tau_arr[2]:.1f}, beta={tau_arr[3]:.1f}", "INFO")
-        n_eff_total = (n_walkers * n_steps_after_burnin) / tau_max if tau_max > 0 else 0
-        print_status(f"  [INFO] MCMC effective samples: {n_eff_total:.0f}, converged={converged}", "INFO")
-    except emcee.autocorr.AutocorrError as e:
+    if sampler is None:
         tau = None
-        converged = False
-        print_status(f"  [WARN] Autocorrelation estimate failed: {e}", "WARN")
+        converged = True  # chain unchanged from the original converged run
+        print_status("  [WARN] Autocorrelation check skipped in re-polish mode (chain reused from converged run)", "WARN")
+        tau_arr = np.array([np.nan] * n_dim)
+    else:
+        try:
+            tau_arr = sampler.get_autocorr_time(discard=2000, thin=1)
+            tau = float(np.mean(tau_arr))
+            tau_max = float(np.max(tau_arr))
+            # Convergence: standard emcee criterion tau * 10 < n_steps per walker
+            n_steps_after_burnin = n_steps - 2000
+            converged = tau_max * 10 < n_steps_after_burnin
+            print_status(f"  [INFO] MCMC autocorr times: H0={tau_arr[0]:.1f}, phi0={tau_arr[1]:.1f}, n={tau_arr[2]:.1f}, beta={tau_arr[3]:.1f}", "INFO")
+            n_eff_total = (n_walkers * n_steps_after_burnin) / tau_max if tau_max > 0 else 0
+            print_status(f"  [INFO] MCMC effective samples: {n_eff_total:.0f}, converged={converged}", "INFO")
+        except emcee.autocorr.AutocorrError as e:
+            tau = None
+            converged = False
+            print_status(f"  [WARN] Autocorrelation estimate failed: {e}", "WARN")
 
     # Delta chi2 comparisons
     delta_chi2_fixed = chi2_min_lcdm - chi2_min_tep_fixed
-    delta_chi2_joint = chi2_min_lcdm - best_chi2_joint
+    delta_chi2_joint = chi2_min_lcdm - map_chi2_joint
 
     # Distance to Planck and SH0ES
     dist_planck_lcdm = abs(H0_best_lcdm - H0_PLANCK)
@@ -332,8 +370,8 @@ def main():
             "tep_lab_fixed_model": "d_L^TEP(z; H0) = A(z; phi_0=0.013, n=1.0) * d_L^ΛCDM(z; H0)",
             "tep_joint_model": "d_L^TEP(z; H0, phi_0, n, beta) = exp(beta*phi(z)) * d_L^ΛCDM(z; H0)",
             "distance_uncertainty": "Per-event fractional uncertainty from GWOSC upper/lower bounds; 15% default if unavailable",
-            "H0_grid": {"min": 60.0, "max": 80.0, "n_points": 201},
-            "joint_fit_method": "emcee MCMC with 64 walkers x 10000 steps, burn-in=2000, thin=10",
+            "H0_grid": {"min": 40.0, "max": 120.0, "n_points": 401},
+            "joint_fit_method": f"emcee MCMC with 64 walkers x {n_steps} steps, burn-in=2000, thin=10",
             "mcmc_diagnostics": {
                 "autocorr_time": tau,
                 "converged": converged,
@@ -373,6 +411,8 @@ def main():
             "best_fit_n": best_n,
             "best_fit_beta": best_beta,
             "chi2_min": best_chi2_joint,
+            "map_chi2_min": map_chi2_joint,
+            "map_parameters": {"H0": map_params[0], "phi0": map_params[1], "n": map_params[2], "beta": map_params[3]},
             "distance_to_planck": dist_planck_tep_joint,
             "distance_to_sh0es": dist_sh0es_tep_joint,
             "posterior_statistics": {

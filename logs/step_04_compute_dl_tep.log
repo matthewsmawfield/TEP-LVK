@@ -1,10 +1,19 @@
-19:26:19 [PROCESS] [STEP 04] Computing TEP luminosity distances...
-19:26:19 [INFO] Total events: 107
-19:26:19 [INFO] Events with TEP scaling applied: 107
-19:26:19 [INFO] A(z=0) = 1.000000
-19:26:19 [INFO] A(z) mean = 0.996619, range [0.987598, 0.999880]
-19:26:19 [INFO] φ_0 = 0.013, n = 1.0
-19:26:19 [INFO] TEP prediction: distance bias grows with redshift
-19:26:19 [SUCCESS] 
+20:42:48 [PROCESS] [STEP 04] Computing TEP luminosity distances...
+20:42:48 [INFO] Total events: 107
+20:42:48 [INFO] Events with TEP scaling applied: 107
+20:42:48 [INFO] A(z=0) = 1.000000
+20:42:48 [INFO] A(z) mean = 0.996551, range [0.987598, 0.999880]
+20:42:48 [INFO] φ_0 = 0.013, n = 1.0
+20:42:48 [INFO] TEP prediction: distance bias grows with redshift
+20:42:49 [SUCCESS] 
 [STEP 04] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json
 /www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json
+2026-10-10 10:31:48 [PROCESS] [STEP 04] Computing TEP luminosity distances...
+2026-10-10 10:31:48 [INFO] Total events: 107
+2026-10-10 10:31:48 [INFO] Events with TEP scaling applied: 107
+2026-10-10 10:31:48 [INFO] A(z=0) = 1.000000
+2026-10-10 10:31:48 [INFO] A(z) mean = 0.996144, range [0.987598, 0.999880]
+2026-10-10 10:31:48 [INFO] φ_0 = 0.013, n = 1.0
+2026-10-10 10:31:48 [INFO] TEP prediction: distance bias grows with redshift
+2026-10-10 10:31:48 [SUCCESS] 
+[STEP 04] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_04_compute_dl_tep.json

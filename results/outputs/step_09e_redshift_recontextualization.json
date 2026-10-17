@@ -1,8 +1,8 @@
 {
   "step": "09e",
   "title": "Redshift Recontextualization Audit",
-  "timestamp_utc": "2026-09-23T19:59:43Z",
-  "n_events": 51,
+  "timestamp_utc": "2026-10-10T15:36:29Z",
+  "n_events": 73,
   "theoretical_consistency": {
     "tep_c0_relation": "1+z = A_0/A_em",
     "A_0": 1.0,
@@ -98,26 +98,26 @@
   ],
   "fit_results": {
     "lcdm": {
-      "H0_best": 60.0,
-      "chi2_min": 74.27204047128023,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 29.021739009435052,
+      "n_events": 73
     },
     "endpoint_rescaling": {
-      "H0_best": 60.0,
-      "chi2_min": 74.15088060508273,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.850418294632096,
+      "n_events": 73
     },
     "jordan_frame": {
-      "H0_best": 59.0,
-      "chi2_min": 74.14259802248266,
-      "n_events": 51
+      "H0_best": 68.0,
+      "chi2_min": 28.852526424616237,
+      "n_events": 73
     }
   },
   "endpoint_vs_jordan": {
     "max_frac_deviation": 0.013046923497736873,
     "mean_frac_deviation": 0.013023235508272904,
     "z_of_max_deviation": 0.5,
-    "detectability_snr": 0.1689326516613151
+    "detectability_snr": 0.20211099543221273
   },
   "conclusions": {
     "tension": "Resolved: the corpus-convention TEP-LVK template A(z)=exp(-0.013*((1+z)-1)) decreases with z, consistent with TEP-C0's 1+z=A_0/A_em (A_em < A_0 at z>0). The earlier inconsistency was the sign of the tested template, corrected under issues 22-1/22-2.",

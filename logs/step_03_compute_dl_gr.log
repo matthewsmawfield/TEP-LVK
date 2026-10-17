@@ -1,22 +1,15 @@
-17:03:39 [PROCESS] [STEP 03] Computing GR luminosity distances...
-17:03:39 [INFO] Filtered events: 83
-17:03:39 [INFO] Events with d_L: 83
-17:03:39 [INFO] Events without d_L: 0
-17:03:39 [INFO] Events with independent redshift: 83
-17:03:39 [PROCESS] 
+20:42:46 [PROCESS] [STEP 03] Computing GR luminosity distances...
+20:42:47 [INFO] Filtered events: 107
+20:42:47 [INFO] Events with d_L: 107
+20:42:47 [INFO] Events without d_L: 0
+20:42:47 [INFO] Events with redshift: 107; external-redshift sources: 72
+20:42:47 [PROCESS] 
 [STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
 ence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
-2026-06-14 17:08:29 [PROCESS] [STEP 03] Computing GR luminosity distances...
-2026-06-14 17:08:29 [INFO] Filtered events: 83
-2026-06-14 17:08:29 [INFO] Events with d_L: 83
-2026-06-14 17:08:29 [INFO] Events without d_L: 0
-2026-06-14 17:08:29 [INFO] Events with independent redshift: 83
-2026-06-14 17:08:29 [PROCESS] 
-[STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json
-2026-06-16 04:19:19 [PROCESS] [STEP 03] Computing GR luminosity distances...
-2026-06-16 04:19:19 [INFO] Filtered events: 107
-2026-06-16 04:19:19 [INFO] Events with d_L: 107
-2026-06-16 04:19:19 [INFO] Events without d_L: 0
-2026-06-16 04:19:19 [INFO] Events with independent redshift: 107
-2026-06-16 04:19:19 [PROCESS] 
+2026-10-10 10:31:46 [PROCESS] [STEP 03] Computing GR luminosity distances...
+2026-10-10 10:31:47 [INFO] Filtered events: 107
+2026-10-10 10:31:47 [INFO] Events with d_L: 107
+2026-10-10 10:31:47 [INFO] Events without d_L: 0
+2026-10-10 10:31:47 [INFO] Events with redshift: 107; external-redshift sources: 73
+2026-10-10 10:31:47 [PROCESS] 
 [STEP 03] COMPLETE. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_03_compute_dl_gr.json

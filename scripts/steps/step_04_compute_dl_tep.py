@@ -117,6 +117,9 @@ def main():
             "d_L_GR_Mpc": dl_gr,
             "d_L_TEP_Mpc": dl_tep,
             "d_L_frac_uncertainty": evt.get("d_L_frac_uncertainty"),
+            "d_L_frac_lower": evt.get("d_L_frac_lower"),
+            "d_L_frac_upper": evt.get("d_L_frac_upper"),
+            "redshift_posterior_sky": evt.get("redshift_posterior_sky"),
             "scaling_factor_A": a_z,
             "quality": evt.get("quality"),
         })

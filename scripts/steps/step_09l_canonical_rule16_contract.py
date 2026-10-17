@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RULES_PATH = PROJECT_ROOT.parent / 'TEP' / 'tep-rules.md'
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.canonical_radiation import (
     MODEL_ID, event_identity, redshift_provenance, siren_distance_ratio,
@@ -43,7 +44,8 @@ def main():
         'status': 'CONTRACT_CHECK_ONLY_NOT_A_LIKELIHOOD',
         'source_path': str(source.relative_to(PROJECT_ROOT)),
         'source_sha256': hashlib.sha256(payload).hexdigest(),
-        'rules_sha256': hashlib.sha256((PROJECT_ROOT.parent/'tep-rules.md').read_bytes()).hexdigest(),
+        'rules_path': str(RULES_PATH.relative_to(PROJECT_ROOT.parent)),
+        'rules_sha256': hashlib.sha256(RULES_PATH.read_bytes()).hexdigest(),
         'source_scope': 'Cached point redshifts retained only to check transforms; circular catalog redshifts must not enter independent inference. Host-catalog posteriors require joint distance/redshift reanalysis.',
         'counts_by_redshift_provenance': dict(Counter(r['redshift_provenance'] for r in rows)),
         'n_events': len(rows),

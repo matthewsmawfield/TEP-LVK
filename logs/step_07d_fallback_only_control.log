@@ -1,16 +1,121 @@
-20:39:28 [PROCESS] [STEP 07d] Fallback-only control MCMC...
-20:39:28 [INFO] Total events: 107
-20:39:28 [INFO] Fallback-only events (control): 56
-20:39:28 [INFO] dL LUT built for 39 unique redshifts
-20:39:28 [INFO] Running MCMC: 64 walkers x 3000 steps...
-20:39:31 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+22:25:41 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+22:25:41 [INFO] Total events: 107
+22:25:41 [INFO] Fallback-only events (control): 35
+22:25:41 [INFO] dL LUT built for 29 unique redshifts
+22:25:41 [INFO] Running MCMC: 64 walkers x 3000 steps...
+22:25:50 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
 N/50 = 40;
-tau: [52.25065856 62.75213678 60.38564819 65.36557672]
-20:39:31 [INFO] Fallback-only control complete
-20:39:31 [INFO] H0_LCDM=67.40, H0_TEP_fixed=67.20, H0_joint=67.91
-20:39:31 [INFO] Posterior gamma: 0.121 +/- 5.530
-20:39:31 [INFO] P(gamma > 0) = 0.507
-20:39:31 [INFO] Δchi2_fixed=+0.004, Δchi2_joint=-0.022
-20:39:31 [SUCCESS] 
+tau: [60.71964181 59.01153502 58.01635378 63.92779433]
+22:25:50 [INFO] Fallback-only control complete
+22:25:50 [INFO] H0_LCDM=67.40, H0_TEP_fixed=67.20, H0_joint=68.26
+22:25:50 [INFO] Posterior gamma: -0.070 +/- 5.769
+22:25:50 [INFO] P(gamma > 0) = 0.496
+22:25:50 [INFO] Δchi2_fixed=+0.002, Δchi2_joint=-0.034
+22:25:50 [SUCCESS] 
 [STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
 t written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+2026-10-10 11:10:21 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-10 11:10:21 [INFO] Total events: 107
+2026-10-10 11:10:21 [INFO] Fallback-only events (control): 34
+2026-10-10 11:10:21 [INFO] dL LUT built for 28 unique redshifts
+2026-10-10 11:10:21 [INFO] Running MCMC: 64 walkers x 3000 steps...
+2026-10-10 11:10:25 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 40;
+tau: [56.18814417 59.05984593 56.47191074 60.95502977]
+2026-10-10 11:10:25 [INFO] Fallback-only control complete
+2026-10-10 11:10:25 [INFO] H0_LCDM=67.40, H0_TEP_fixed=67.20, H0_joint=68.09
+2026-10-10 11:10:25 [INFO] Posterior gamma: 0.092 +/- 5.695
+2026-10-10 11:10:25 [INFO] P(gamma > 0) = 0.507
+2026-10-10 11:10:25 [INFO] Δchi2_fixed=+0.003, Δchi2_joint=-0.020
+2026-10-10 11:10:25 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+2026-10-10 16:44:25 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-10 16:44:25 [INFO] Total events: 107
+2026-10-10 16:44:25 [INFO] Fallback-only events (control): 34
+2026-10-10 16:44:25 [INFO] dL LUT built for 28 unique redshifts
+2026-10-10 16:44:25 [INFO] Running MCMC: 64 walkers x 3000 steps...
+2026-10-10 16:44:29 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 40;
+tau: [58.84045096 63.88515224 67.27170174 64.98039463]
+2026-10-10 16:44:29 [INFO] Fallback-only control complete
+2026-10-10 16:44:29 [INFO] H0_LCDM=67.40, H0_TEP_fixed=67.20, H0_joint=67.90
+2026-10-10 16:44:29 [INFO] Posterior gamma: 0.055 +/- 5.656
+2026-10-10 16:44:29 [INFO] P(gamma > 0) = 0.504
+2026-10-10 16:44:29 [INFO] Δchi2_fixed=+0.003, Δchi2_joint=-0.011
+2026-10-10 16:44:29 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+2026-10-10 20:06:02 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-10 20:06:03 [INFO] Total events: 107
+2026-10-10 20:06:03 [INFO] Fallback-only events (control): 34
+2026-10-10 20:06:03 [INFO] dL LUT built for 28 unique redshifts
+2026-10-10 20:06:03 [INFO] Running MCMC: 64 walkers x 3000 steps...
+2026-10-10 20:06:23 [INFO] Autocorrelation estimate failed: The chain is shorter than 50 times the integrated autocorrelation time for 4 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 40;
+tau: [53.96182314 71.60465434 65.5921448  61.7964556 ]
+2026-10-10 20:06:23 [INFO] Fallback-only control complete
+2026-10-10 20:06:23 [INFO] H0_LCDM=67.40, H0_TEP_fixed=67.20, H0_joint=68.14
+2026-10-10 20:06:23 [INFO] Posterior gamma: -0.106 +/- 5.801
+2026-10-10 20:06:23 [INFO] P(gamma > 0) = 0.494
+2026-10-10 20:06:23 [INFO] Δchi2_fixed=+0.003, Δchi2_joint=-0.024
+2026-10-10 20:06:23 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+2026-10-13 00:11:04 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-13 00:11:04 [INFO] Total events: 107
+2026-10-13 00:11:04 [INFO] Fallback-only events (control): 34
+2026-10-13 00:11:04 [INFO] dL LUT built for 28 unique redshifts
+2026-10-13 00:11:04 [INFO] Running MCMC: 64 walkers x 40000 steps...
+2026-10-13 00:11:55 [INFO] MCMC autocorr: H0=75.5, phi0=94.1, n=91.6, beta=91.3
+2026-10-13 00:11:55 [INFO] MCMC effective samples: 26527, converged=True
+2026-10-13 00:11:55 [INFO] Fallback-only control complete
+2026-10-13 00:11:55 [INFO] H0_LCDM=67.40, H0_TEP_fixed=67.20, H0_joint=68.17
+2026-10-13 00:11:55 [INFO] Posterior gamma: 0.025 +/- 5.736
+2026-10-13 00:11:55 [INFO] P(gamma > 0) = 0.499
+2026-10-13 00:11:55 [INFO] Δchi2_fixed=+0.003, Δchi2_joint=-0.025
+2026-10-13 00:11:55 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+2026-10-13 08:21:39 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-13 08:21:39 [INFO] Total events: 107
+2026-10-13 08:21:39 [INFO] Fallback-only events (control): 34
+2026-10-13 08:21:39 [INFO] dL LUT built for 28 unique redshifts
+2026-10-13 08:21:39 [INFO] Running MCMC: 64 walkers x 40000 steps...
+2026-10-13 08:23:41 [INFO] MCMC autocorr: H0=88.4, phi0=103.4, n=100.3, beta=104.8
+2026-10-13 08:23:41 [INFO] MCMC effective samples: 23824, converged=True
+2026-10-13 08:23:41 [INFO] Fallback-only control complete
+2026-10-13 08:23:41 [INFO] H0_LCDM=68.40, H0_TEP_fixed=68.20, H0_joint=70.00
+2026-10-13 08:23:41 [INFO] Posterior gamma: -0.636 +/- 5.897
+2026-10-13 08:23:41 [INFO] P(gamma > 0) = 0.452
+2026-10-13 08:23:41 [INFO] Δchi2_fixed=-0.307, Δchi2_joint=+1.547
+2026-10-13 08:23:41 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+2026-10-13 12:25:51 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-13 12:25:51 [INFO] Total events: 107
+2026-10-13 12:25:51 [INFO] Fallback-only events (control): 34
+2026-10-13 12:25:51 [INFO] dL LUT built for 28 unique redshifts
+2026-10-13 12:25:51 [INFO] Running MCMC: 64 walkers x 40000 steps...
+2026-10-13 12:26:47 [INFO] MCMC autocorr: H0=86.1, phi0=105.3, n=95.3, beta=104.2
+2026-10-13 12:26:47 [INFO] MCMC effective samples: 23715, converged=True
+2026-10-13 12:26:47 [INFO] Fallback-only control complete
+2026-10-13 12:26:47 [INFO] H0_LCDM=68.40, H0_TEP_fixed=68.20, H0_joint=70.02
+2026-10-13 12:26:47 [INFO] Posterior gamma: -0.681 +/- 5.925
+2026-10-13 12:26:47 [INFO] P(gamma > 0) = 0.449
+2026-10-13 12:26:47 [INFO] Δchi2_fixed=-0.307, Δchi2_joint=+0.639
+2026-10-13 12:26:47 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json
+2026-10-13 12:30:07 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-13 12:30:07 [INFO] Total events: 107
+2026-10-13 12:30:07 [INFO] Fallback-only events (control): 34
+2026-10-13 12:30:07 [INFO] dL LUT built for 28 unique redshifts
+2026-10-13 12:30:07 [INFO] Re-polish mode: loading saved posterior chain
+2026-10-13 12:32:41 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+2026-10-13 12:32:41 [INFO] Total events: 107
+2026-10-13 12:32:41 [INFO] Fallback-only events (control): 34
+2026-10-13 12:32:41 [INFO] dL LUT built for 28 unique redshifts
+2026-10-13 12:32:41 [INFO] Re-polish mode: loading saved posterior chain
+2026-10-13 12:32:41 [INFO] Autocorrelation check skipped in re-polish mode (chain reused from converged run)
+2026-10-13 12:32:41 [INFO] Fallback-only control complete
+2026-10-13 12:32:41 [INFO] H0_LCDM=68.40, H0_TEP_fixed=68.20, H0_joint=70.02
+2026-10-13 12:32:41 [INFO] Posterior gamma: -0.681 +/- 5.925
+2026-10-13 12:32:41 [INFO] P(gamma > 0) = 0.449
+2026-10-13 12:32:41 [INFO] Δchi2_fixed=-0.307, Δchi2_joint=+0.639
+2026-10-13 12:32:41 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json

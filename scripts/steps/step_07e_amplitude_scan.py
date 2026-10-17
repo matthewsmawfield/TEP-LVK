@@ -48,6 +48,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts.utils import error_budget as eb
 
 from core.cosmology import luminosity_distance_lcdm
 
@@ -87,21 +88,25 @@ def load_events():
 
 
 def prep_event(evt, n):
-    """Return (dl_obs, sigma, z_arr, w_arr or None) with model-free pieces."""
+    """Return (evt, dl_obs, z_arr, w_arr or None) with model-free pieces."""
     dl_obs = float(evt["d_L_GR_Mpc"])
-    sigma = float(evt.get("d_L_frac_uncertainty", 0.15)) * dl_obs
     zp = evt.get("redshift_posterior")
     if zp:
         za = np.array([float(s["redshift"]) for s in zp])
         wa = np.array([float(s["weight"]) for s in zp])
         ok = wa > 0
-        return dl_obs, sigma, za[ok], wa[ok]
-    return dl_obs, sigma, np.array([float(evt["redshift"])]), None
+        # Normalize: raw catalog posterior weights are not unit-summed.
+        wa = wa[ok] / wa[ok].sum()
+        return evt, dl_obs, za[ok], wa
+    return evt, dl_obs, np.array([float(evt["redshift"])]), None
 
 
 def event_chi2(prepped, dl_model_vals):
-    dl_obs, sigma, _, wa = prepped
-    r2 = -0.5 * ((dl_obs - dl_model_vals) / sigma) ** 2
+    evt, dl_obs, za, wa = prepped
+    sigma = np.array([
+        eb.event_sigmas(evt, z, m) for z, m in zip(za, dl_model_vals)
+    ])
+    r2 = -0.5 * ((dl_obs - dl_model_vals) / sigma) ** 2 - np.log(sigma)
     if wa is None:
         return float(-2.0 * r2[0])
     return float(-2.0 * np.logaddexp.reduce(np.log(wa) + r2))
@@ -112,17 +117,20 @@ def scan(events, n_index):
     # Precompute per-event arrays once for this n.
     prepped = []
     for evt in events:
-        dl_obs, sigma, za, wa = prep_event(evt, n_index)
+        _, dl_obs, za, wa = prep_event(evt, n_index)
         f = np.power(1.0 + za, n_index) - 1.0       # deviation kernel
         dl_ref = np.array([dL_ref(z) for z in za])  # H0_ref distances
-        prepped.append((dl_obs, sigma, za, wa, f, dl_ref))
+        prepped.append((evt, dl_obs, za, wa, f, dl_ref))
 
     def chi2_model(H0, phi0):
         tot = 0.0
-        for dl_obs, sigma, za, wa, f, dl_ref in prepped:
+        for evt, dl_obs, za, wa, f, dl_ref in prepped:
             a = np.exp(BETA_A * phi0 * f)
             dl_mod = a * dl_ref * (_H0_REF / H0)
-            r2 = -0.5 * ((dl_obs - dl_mod) / sigma) ** 2
+            sigma = np.array([
+                eb.event_sigmas(evt, z, m) for z, m in zip(za, dl_mod)
+            ])
+            r2 = -0.5 * ((dl_obs - dl_mod) / sigma) ** 2 - np.log(sigma)
             if wa is None:
                 tot += -2.0 * r2[0]
             else:

@@ -30,27 +30,31 @@ def dL_LCDM(z, H0, OmegaM=0.315, OmegaL=0.685):
     c_over_H0 = 299792.458 / H0
     return c_over_H0 * (1 + z) * integral
 
-def _event_chi2(evt, dl_model_func):
+def _event_chi2(evt, dl_model_func, posterior_key="redshift_posterior"):
+    from scripts.utils import error_budget as eb
     dl_obs = evt["d_L_GR_Mpc"]
-    sigma = evt.get("d_L_frac_uncertainty", 0.15) * dl_obs
-    z_post = evt.get("redshift_posterior")
+    z_post = evt.get(posterior_key)
     if z_post:
         log_terms = []
+        wsum = 0.0
         for sample in z_post:
             z = sample["redshift"]
             w = sample["weight"]
             if w <= 0:
                 continue
             dl_model = dl_model_func(z)
-            chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2
+            sigma = eb.event_sigmas(evt, z, dl_model)
+            chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2 - np.log(sigma)
+            wsum += w
             log_terms.append(np.log(w) + chi2_term)
         if not log_terms:
             return 1e6
-        return -2.0 * float(np.logaddexp.reduce(log_terms))
+        return -2.0 * float(np.logaddexp.reduce(log_terms) - np.log(wsum))
     else:
         z = evt["redshift"]
         dl_model = dl_model_func(z)
-        return ((dl_obs - dl_model) / sigma) ** 2
+        sigma = eb.event_sigmas(evt, z, dl_model)
+        return ((dl_obs - dl_model) / sigma) ** 2 + 2.0 * math.log(sigma)
 
 def main():
     tep_dl_data = load_json_safe(RESULTS_DIR / "step_04_compute_dl_tep.json")
@@ -60,37 +64,26 @@ def main():
     events = [e for e in events_all if e.get("quality") == "independent"]
     print(f"Independent events: {len(events)}")
 
-    def chi2_lcdm(H0):
-        return sum(_event_chi2(evt, lambda z: dL_LCDM(z, H0)) for evt in events)
-
     H0_grid = np.linspace(40.0, 120.0, 401)
-    chi2_lcdm_vals = [chi2_lcdm(H0) for H0 in H0_grid]
-    H0_best_lcdm = float(H0_grid[np.argmin(chi2_lcdm_vals)])
-    chi2_min_lcdm = float(min(chi2_lcdm_vals))
+    for posterior_key in ("redshift_posterior", "redshift_posterior_sky"):
+        def chi2_lcdm(H0):
+            return sum(_event_chi2(evt, lambda z: dL_LCDM(z, H0),
+                                   posterior_key) for evt in events)
 
-    BETA_LAB = tep_const.BETA_A
-    PHI_0_LAB = 0.013
-    N_LAB = 1.0
-
-    def chi2_tep_fixed(H0):
-        chi2 = 0.0
-        for evt in events:
+        def chi2_tep_fixed(H0):
             def _dl_tep(z):
-                dl_lcdm = dL_LCDM(z, H0)
-                phi_z = PHI_0_LAB * ((1.0 + z) ** N_LAB - 1.0)
-                a_z = math.exp(BETA_LAB * phi_z)
-                return a_z * dl_lcdm
-            chi2 += _event_chi2(evt, _dl_tep)
-        return chi2
+                return dL_LCDM(z, H0) * math.exp(
+                    tep_const.BETA_A * 0.013 * z)
+            return sum(_event_chi2(evt, _dl_tep, posterior_key)
+                       for evt in events)
 
-    chi2_tep_fixed_vals = [chi2_tep_fixed(H0) for H0 in H0_grid]
-    H0_best_tep_fixed = float(H0_grid[np.argmin(chi2_tep_fixed_vals)])
-    chi2_min_tep_fixed = float(min(chi2_tep_fixed_vals))
-
-    delta_chi2 = chi2_min_lcdm - chi2_min_tep_fixed
-    print(f"ΛCDM H0: {H0_best_lcdm:.2f}, chi2={chi2_min_lcdm:.3f}")
-    print(f"TEP fixed H0: {H0_best_tep_fixed:.2f}, chi2={chi2_min_tep_fixed:.3f}")
-    print(f"Δchi2 (ΛCDM - TEP): {delta_chi2:+.3f}")
+        chi2_lcdm_vals = [chi2_lcdm(H0) for H0 in H0_grid]
+        chi2_tep_vals = [chi2_tep_fixed(H0) for H0 in H0_grid]
+        i0, i1 = int(np.argmin(chi2_lcdm_vals)), int(np.argmin(chi2_tep_vals))
+        print(f"{posterior_key}: LCDM H0={H0_grid[i0]:.2f} "
+              f"chi2={chi2_lcdm_vals[i0]:.3f}; "
+              f"TEP H0={H0_grid[i1]:.2f} chi2={chi2_tep_vals[i1]:.3f}; "
+              f"delta={chi2_lcdm_vals[i0]-chi2_tep_vals[i1]:+.3f}")
 
 if __name__ == "__main__":
     main()

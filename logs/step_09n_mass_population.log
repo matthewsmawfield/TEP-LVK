@@ -1,0 +1,935 @@
+2026-10-10 22:03:00 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:03:22 [INFO]   GR: alpha=2.20 beta=30.0 | ll_high=-130.2 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:03:22 [INFO]   TEP: alpha=1.77 beta=30.0 | ll_high=-160.9 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:03:22 [INFO]   Δll(TEP−GR) on high-z = -30.7 → GR frame strongly preferred
+2026-10-10 22:03:22 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:04:40 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:05:09 [INFO]   GR: alpha=1.05 beta=30.0 | ll_high=-169.9 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:05:09 [INFO]   TEP: alpha=0.63 beta=30.0 | ll_high=-227.5 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:05:09 [INFO]   Δll(TEP−GR) on high-z = -57.6 → GR frame strongly preferred
+2026-10-10 22:05:09 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:06:01 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:06:32 [INFO]   a=0.0: ll_high=-209.4 (vs GR -169.9) >65=35
+2026-10-10 22:06:34 [INFO]   a=0.1: ll_high=-210.2 (vs GR -169.9) >65=36
+2026-10-10 22:06:36 [INFO]   a=0.2: ll_high=-211.1 (vs GR -169.9) >65=36
+2026-10-10 22:06:38 [INFO]   a=0.3: ll_high=-212.1 (vs GR -169.9) >65=36
+2026-10-10 22:06:41 [INFO]   a=0.5: ll_high=-214.6 (vs GR -169.9) >65=39
+2026-10-10 22:06:43 [INFO]   a=0.7: ll_high=-218.0 (vs GR -169.9) >65=41
+2026-10-10 22:06:45 [INFO]   a=1.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:06:45 [INFO]   GR: alpha=1.05 beta=30.0 | ll_high=-169.9 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:06:45 [INFO]   TEP: alpha=0.63 beta=30.0 | ll_high=-227.5 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:06:45 [INFO]   Δll(TEP−GR) on high-z = -57.6 → GR frame strongly preferred
+2026-10-10 22:06:45 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:07:47 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:08:39 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:09:08 [INFO]   a=0.0: ll_high=-169.9 (vs GR -169.9) >65=0
+2026-10-10 22:09:10 [INFO]   a=0.1: ll_high=-173.0 (vs GR -169.9) >65=0
+2026-10-10 22:09:11 [INFO]   a=0.2: ll_high=-176.4 (vs GR -169.9) >65=0
+2026-10-10 22:09:12 [INFO]   a=0.3: ll_high=-180.1 (vs GR -169.9) >65=0
+2026-10-10 22:09:13 [INFO]   a=0.5: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:09:14 [INFO]   a=0.7: ll_high=-199.1 (vs GR -169.9) >65=23
+2026-10-10 22:09:15 [INFO]   a=1.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:09:15 [INFO]   GR: alpha=1.05 beta=30.0 | ll_high=-169.9 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:09:15 [INFO]   TEP: alpha=0.63 beta=30.0 | ll_high=-227.5 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:09:15 [INFO]   Δll(TEP−GR) on high-z = -57.6 → GR frame strongly preferred
+2026-10-10 22:09:15 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:23:10 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:23:43 [INFO]   a=0.0: ll_high=-169.9 (vs GR -169.9) >65=0
+2026-10-10 22:23:44 [INFO]   a=0.1: ll_high=-173.0 (vs GR -169.9) >65=0
+2026-10-10 22:23:46 [INFO]   a=0.2: ll_high=-176.4 (vs GR -169.9) >65=0
+2026-10-10 22:23:47 [INFO]   a=0.3: ll_high=-180.1 (vs GR -169.9) >65=0
+2026-10-10 22:23:48 [INFO]   a=0.5: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:23:50 [INFO]   a=0.7: ll_high=-199.1 (vs GR -169.9) >65=23
+2026-10-10 22:23:51 [INFO]   a=1.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:23:51 [INFO]   GR: alpha=1.05 beta=30.0 | ll_high=-169.9 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:23:51 [INFO]   TEP: alpha=0.63 beta=30.0 | ll_high=-227.5 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:23:51 [INFO]   Δll(TEP−GR) on high-z = -57.6 → GR frame strongly preferred
+2026-10-10 22:23:51 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:25:38 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:26:14 [INFO]   a=0.0: ll_high=-169.9 (vs GR -169.9) >65=0
+2026-10-10 22:26:15 [INFO]   a=0.1: ll_high=-173.0 (vs GR -169.9) >65=0
+2026-10-10 22:26:16 [INFO]   a=0.2: ll_high=-176.4 (vs GR -169.9) >65=0
+2026-10-10 22:26:18 [INFO]   a=0.3: ll_high=-180.1 (vs GR -169.9) >65=0
+2026-10-10 22:26:19 [INFO]   a=0.5: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:26:20 [INFO]   a=0.7: ll_high=-199.1 (vs GR -169.9) >65=23
+2026-10-10 22:26:22 [INFO]   a=1.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:26:23 [INFO]   eps=0.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:26:24 [INFO]   eps=0.1: ll_high=-213.5 (vs GR -169.9) >65=36
+2026-10-10 22:26:26 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -169.9) >65=25
+2026-10-10 22:26:27 [INFO]   eps=0.3: ll_high=-191.6 (vs GR -169.9) >65=15
+2026-10-10 22:26:29 [INFO]   eps=0.3333: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:26:30 [INFO]   eps=0.4: ll_high=-182.2 (vs GR -169.9) >65=0
+2026-10-10 22:26:31 [INFO]   eps=0.5: ll_high=-173.3 (vs GR -169.9) >65=0
+2026-10-10 22:26:33 [INFO]   eps=0.6: ll_high=-164.4 (vs GR -169.9) >65=0
+2026-10-10 22:26:34 [INFO]   eps=0.6667: ll_high=-158.4 (vs GR -169.9) >65=0
+2026-10-10 22:26:35 [INFO]   eps=0.75: ll_high=-150.7 (vs GR -169.9) >65=0
+2026-10-10 22:26:37 [INFO]   eps=0.85: ll_high=-141.2 (vs GR -169.9) >65=0
+2026-10-10 22:26:38 [INFO]   eps=1.0: ll_high=-126.1 (vs GR -169.9) >65=0
+2026-10-10 22:27:00 [INFO]   eps profile: best eps=1.000 ll_high=-126.2 (vs GR -169.9)
+2026-10-10 22:27:00 [INFO]   GR: alpha=1.05 beta=30.0 | ll_high=-169.9 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:27:00 [INFO]   TEP: alpha=0.63 beta=30.0 | ll_high=-227.5 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:27:00 [INFO]   Δll(TEP−GR) on high-z = -57.6 → GR frame strongly preferred
+2026-10-10 22:27:00 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:27:32 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:28:07 [INFO]   a=0.0: ll_high=-169.9 (vs GR -169.9) >65=0
+2026-10-10 22:28:08 [INFO]   a=0.1: ll_high=-173.0 (vs GR -169.9) >65=0
+2026-10-10 22:28:10 [INFO]   a=0.2: ll_high=-176.4 (vs GR -169.9) >65=0
+2026-10-10 22:28:11 [INFO]   a=0.3: ll_high=-180.1 (vs GR -169.9) >65=0
+2026-10-10 22:28:12 [INFO]   a=0.5: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:28:14 [INFO]   a=0.7: ll_high=-199.1 (vs GR -169.9) >65=23
+2026-10-10 22:28:15 [INFO]   a=1.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:28:16 [INFO]   eps=0.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:28:18 [INFO]   eps=0.1: ll_high=-213.5 (vs GR -169.9) >65=36
+2026-10-10 22:28:19 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -169.9) >65=25
+2026-10-10 22:28:21 [INFO]   eps=0.3: ll_high=-191.6 (vs GR -169.9) >65=15
+2026-10-10 22:28:22 [INFO]   eps=0.3333: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:28:23 [INFO]   eps=0.4: ll_high=-182.2 (vs GR -169.9) >65=0
+2026-10-10 22:28:25 [INFO]   eps=0.5: ll_high=-173.3 (vs GR -169.9) >65=0
+2026-10-10 22:28:26 [INFO]   eps=0.6: ll_high=-164.4 (vs GR -169.9) >65=0
+2026-10-10 22:28:27 [INFO]   eps=0.6667: ll_high=-158.4 (vs GR -169.9) >65=0
+2026-10-10 22:28:29 [INFO]   eps=0.75: ll_high=-150.7 (vs GR -169.9) >65=0
+2026-10-10 22:28:30 [INFO]   eps=0.85: ll_high=-141.2 (vs GR -169.9) >65=0
+2026-10-10 22:28:32 [INFO]   eps=1.0: ll_high=-126.1 (vs GR -169.9) >65=0
+2026-10-10 22:28:39 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:28:54 [INFO]   eps profile: best eps=1.000 ll_high=-126.2 (vs GR -169.9)
+2026-10-10 22:28:54 [INFO]   GR: alpha=1.05 beta=30.0 | ll_high=-169.9 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:28:54 [INFO]   TEP: alpha=0.63 beta=30.0 | ll_high=-227.5 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:28:54 [INFO]   Δll(TEP−GR) on high-z = -57.6 → GR frame strongly preferred
+2026-10-10 22:28:54 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:29:16 [INFO]   a=0.0: ll_high=-169.9 (vs GR -169.9) >65=0
+2026-10-10 22:29:17 [INFO]   a=0.1: ll_high=-173.0 (vs GR -169.9) >65=0
+2026-10-10 22:29:19 [INFO]   a=0.2: ll_high=-176.4 (vs GR -169.9) >65=0
+2026-10-10 22:29:20 [INFO]   a=0.3: ll_high=-180.1 (vs GR -169.9) >65=0
+2026-10-10 22:29:21 [INFO]   a=0.5: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:29:23 [INFO]   a=0.7: ll_high=-199.1 (vs GR -169.9) >65=23
+2026-10-10 22:29:24 [INFO]   a=1.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:29:26 [INFO]   eps=0.0: ll_high=-227.5 (vs GR -169.9) >65=43
+2026-10-10 22:29:27 [INFO]   eps=0.1: ll_high=-213.5 (vs GR -169.9) >65=36
+2026-10-10 22:29:29 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -169.9) >65=25
+2026-10-10 22:29:30 [INFO]   eps=0.3: ll_high=-191.6 (vs GR -169.9) >65=15
+2026-10-10 22:29:31 [INFO]   eps=0.3333: ll_high=-188.4 (vs GR -169.9) >65=8
+2026-10-10 22:29:33 [INFO]   eps=0.4: ll_high=-182.2 (vs GR -169.9) >65=0
+2026-10-10 22:29:34 [INFO]   eps=0.5: ll_high=-173.3 (vs GR -169.9) >65=0
+2026-10-10 22:29:36 [INFO]   eps=0.6: ll_high=-164.4 (vs GR -169.9) >65=0
+2026-10-10 22:29:37 [INFO]   eps=0.6667: ll_high=-158.4 (vs GR -169.9) >65=0
+2026-10-10 22:29:38 [INFO]   eps=0.75: ll_high=-150.7 (vs GR -169.9) >65=0
+2026-10-10 22:29:40 [INFO]   eps=0.85: ll_high=-141.2 (vs GR -169.9) >65=0
+2026-10-10 22:29:41 [INFO]   eps=1.0: ll_high=-126.1 (vs GR -169.9) >65=0
+2026-10-10 22:30:04 [INFO]   eps profile: best eps=1.000 ll_high=-126.2 (vs GR -169.9)
+2026-10-10 22:30:04 [INFO]   GR: alpha=1.05 beta=30.0 | ll_high=-169.9 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:30:04 [INFO]   TEP: alpha=0.63 beta=30.0 | ll_high=-227.5 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:30:04 [INFO]   Δll(TEP−GR) on high-z = -57.6 → GR frame strongly preferred
+2026-10-10 22:30:04 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-10 22:35:19 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:35:53 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-10 22:35:54 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-10 22:35:55 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-10 22:35:57 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-10 22:35:58 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-10 22:35:59 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-10 22:36:01 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-10 22:36:02 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-10 22:36:03 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-10 22:36:05 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-10 22:36:06 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-10 22:36:07 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-10 22:36:08 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-10 22:36:10 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-10 22:36:11 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-10 22:36:12 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-10 22:36:14 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-10 22:36:15 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-10 22:36:16 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-10 22:36:37 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-10 22:36:44 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-10 22:37:19 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-10 22:37:21 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-10 22:37:22 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-10 22:37:23 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-10 22:37:25 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-10 22:37:26 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-10 22:37:27 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-10 22:37:29 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-10 22:37:30 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-10 22:37:31 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-10 22:37:32 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-10 22:37:34 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-10 22:37:35 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-10 22:37:36 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-10 22:37:38 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-10 22:37:39 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-10 22:37:41 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-10 22:37:42 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-10 22:37:43 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-10 22:38:04 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-10 22:38:06 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-10 22:38:07 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-10 22:38:08 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-10 22:38:10 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-10 22:38:11 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-10 22:38:12 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-10 22:38:14 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-10 22:38:38 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-10 22:38:38 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-10 22:38:38 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-10 22:38:38 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-10 22:38:38 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 00:00:04 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 00:00:39 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 00:00:41 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 00:00:42 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 00:00:44 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 00:00:45 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 00:00:46 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 00:00:48 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 00:00:49 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 00:00:50 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 00:00:52 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 00:00:53 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 00:00:55 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 00:00:56 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 00:00:57 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 00:00:59 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 00:01:00 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 00:01:01 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 00:01:03 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 00:01:04 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 00:01:25 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 00:01:27 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 00:01:28 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 00:01:29 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 00:01:31 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 00:01:32 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 00:01:33 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 00:01:35 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 00:01:59 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 00:01:59 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 00:01:59 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 00:01:59 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 00:01:59 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 08:06:21 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 08:06:53 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 08:06:54 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 08:06:56 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 08:06:57 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 08:06:58 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 08:06:59 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 08:07:00 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 08:07:02 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 08:07:03 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 08:07:04 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 08:07:05 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 08:07:06 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 08:07:08 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 08:07:09 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 08:07:10 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 08:07:11 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 08:07:12 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 08:07:14 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 08:07:15 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 08:08:26 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 08:08:34 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 08:08:41 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 08:08:48 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 08:08:55 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 08:09:02 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 08:09:09 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 08:09:17 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 08:11:25 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 08:11:47 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 08:12:10 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 08:12:31 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 08:12:48 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 08:13:08 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 08:13:29 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 08:13:29 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 08:13:29 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 08:13:29 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 08:13:29 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 10:45:04 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 10:47:51 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 10:47:58 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 10:48:04 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 10:48:11 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 10:48:17 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 10:48:22 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 10:48:29 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 10:48:36 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 10:48:42 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 10:48:48 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 10:48:55 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 10:49:01 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 10:49:06 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 10:49:13 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 10:49:19 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 10:49:26 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 10:49:33 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 10:49:40 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 10:49:46 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 10:51:54 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 10:52:02 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 10:52:09 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 10:52:17 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 10:52:25 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 10:52:32 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 10:52:41 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 10:52:49 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 10:55:27 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 10:55:48 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 10:56:10 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 10:56:33 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 10:56:57 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 10:57:21 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 10:57:45 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 11:06:26 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 11:06:26 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 11:06:26 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 11:06:26 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 11:06:26 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 11:38:56 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 11:39:45 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 11:42:13 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 11:42:28 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 11:42:44 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 11:42:59 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 11:43:13 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 11:43:27 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 11:43:43 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 11:43:58 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 11:44:07 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 11:44:14 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 11:44:23 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 11:44:29 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 11:44:39 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 11:44:47 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 11:44:58 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 11:45:05 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 11:45:15 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 11:45:22 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 11:45:33 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 11:45:40 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 11:45:51 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 11:45:58 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 11:46:10 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 11:46:16 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 11:46:29 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 11:46:35 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 11:46:47 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 11:46:53 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 11:47:05 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 11:47:10 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 11:47:23 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 11:47:40 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 11:47:57 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 11:48:15 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 11:48:30 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 11:48:37 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 11:48:44 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 11:48:50 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 11:49:55 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 11:50:03 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 11:50:09 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 11:50:16 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 11:50:23 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 11:50:30 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 11:50:39 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 11:50:48 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 11:50:54 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 11:51:00 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 11:51:08 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 11:51:16 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 11:51:23 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 11:51:30 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 11:51:39 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 11:51:46 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 11:53:27 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 11:53:50 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 11:54:10 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 11:54:24 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 11:54:33 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 11:54:48 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 11:54:58 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 11:55:11 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 11:55:20 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 11:55:34 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 11:55:42 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 11:55:56 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 11:56:23 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 11:56:50 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 12:04:36 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 12:05:40 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 12:10:31 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 12:10:31 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 12:10:31 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 12:10:31 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 12:11:44 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 12:11:44 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 12:11:44 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 12:11:44 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 12:25:41 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 12:29:39 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 12:29:48 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 12:29:57 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 12:30:07 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 12:30:17 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 12:30:26 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 12:30:36 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 12:30:45 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 12:30:55 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 12:31:04 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 12:31:14 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 12:31:23 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 12:31:34 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 12:31:45 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 12:31:54 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 12:32:02 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 12:32:08 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 12:32:10 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 12:32:11 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 12:32:38 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 12:32:40 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 12:32:42 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 12:32:43 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 12:32:45 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 12:32:47 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 12:32:48 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 12:32:50 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 12:33:19 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 12:33:24 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 12:33:28 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 12:33:32 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 12:33:37 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 12:33:41 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 12:33:45 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 12:35:19 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 12:35:31 [INFO]   universality mass_1_source: n=79 eps_max=0.95 dll=+28.4
+2026-10-11 12:35:51 [INFO]   universality mass_2_source: n=104 eps_max=0.85 dll=+33.8
+2026-10-11 12:36:54 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 12:36:54 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 12:36:54 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 12:36:54 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 12:37:48 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 12:38:38 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 12:38:40 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 12:38:41 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 12:38:43 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 12:38:44 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 12:38:45 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 12:38:47 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 12:38:48 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 12:38:50 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 12:38:51 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 12:38:53 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 12:38:54 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 12:38:56 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 12:38:57 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 12:38:58 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 12:39:00 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 12:39:02 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 12:39:03 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 12:39:04 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 12:39:31 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 12:39:32 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 12:39:33 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 12:39:35 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 12:39:36 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 12:39:37 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 12:39:39 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 12:39:40 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 12:40:10 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 12:40:14 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 12:40:19 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 12:40:24 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 12:40:29 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 12:40:34 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 12:40:38 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 12:42:20 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 12:42:33 [INFO]   universality mass_1_source: n=79 eps_max=0.95 dll=+28.4
+2026-10-11 12:42:53 [INFO]   universality mass_2_source: n=104 eps_max=0.85 dll=+33.8
+2026-10-11 12:44:00 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 12:44:00 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 12:44:00 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 12:44:00 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 12:57:17 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 12:58:11 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 12:58:12 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 12:58:14 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 12:58:15 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 12:58:17 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 12:58:18 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 12:58:20 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 12:58:21 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 12:58:22 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 12:58:24 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 12:58:25 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 12:58:27 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 12:58:28 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 12:58:30 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 12:58:31 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 12:58:33 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 12:58:34 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 12:58:36 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 12:58:37 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 12:59:03 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 12:59:05 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 12:59:06 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 12:59:08 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 12:59:09 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 12:59:10 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 12:59:12 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 12:59:14 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 12:59:43 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 12:59:47 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 12:59:51 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 12:59:56 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 13:00:00 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 13:00:04 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 13:00:09 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 13:01:41 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 13:01:53 [INFO]   universality mass_1_source: n=79 eps_max=0.95 dll=+28.4
+2026-10-11 13:02:13 [INFO]   universality mass_2_source: n=104 eps_max=0.85 dll=+33.8
+2026-10-11 13:03:21 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 13:03:21 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 13:03:21 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 13:03:21 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 13:03:25 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 13:04:19 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 13:04:21 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 13:04:22 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 13:04:24 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 13:04:25 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 13:04:27 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 13:04:28 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 13:04:30 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 13:04:32 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 13:04:33 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 13:04:34 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 13:04:36 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 13:04:38 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 13:04:39 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 13:04:41 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 13:04:42 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 13:04:44 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 13:04:45 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 13:04:47 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 13:05:13 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 13:05:15 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 13:05:16 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 13:05:18 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 13:05:19 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 13:05:21 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 13:05:22 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 13:05:24 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 13:05:54 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 13:05:59 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 13:06:03 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 13:06:07 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 13:06:12 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 13:06:16 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 13:06:21 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 13:07:55 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 13:08:07 [INFO]   universality mass_1_source: n=79 eps_max=0.95 dll=+28.4
+2026-10-11 13:08:27 [INFO]   universality mass_2_source: n=104 eps_max=0.85 dll=+33.8
+2026-10-11 13:10:08 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-168.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 13:10:08 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-228.1 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 13:10:08 [INFO]   Δll(TEP−GR) on high-z = -60.0 → GR frame strongly preferred
+2026-10-11 13:10:08 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 13:10:25 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 13:11:24 [INFO]   a=0.0: ll_high=-168.0 (vs GR -168.0) >65=0
+2026-10-11 13:11:25 [INFO]   a=0.1: ll_high=-171.5 (vs GR -168.0) >65=0
+2026-10-11 13:11:27 [INFO]   a=0.2: ll_high=-175.1 (vs GR -168.0) >65=0
+2026-10-11 13:11:28 [INFO]   a=0.3: ll_high=-179.0 (vs GR -168.0) >65=0
+2026-10-11 13:11:30 [INFO]   a=0.5: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 13:11:32 [INFO]   a=0.7: ll_high=-199.0 (vs GR -168.0) >65=23
+2026-10-11 13:11:33 [INFO]   a=1.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 13:11:35 [INFO]   eps=0.0: ll_high=-228.1 (vs GR -168.0) >65=43
+2026-10-11 13:11:37 [INFO]   eps=0.1: ll_high=-213.9 (vs GR -168.0) >65=36
+2026-10-11 13:11:38 [INFO]   eps=0.2: ll_high=-201.9 (vs GR -168.0) >65=25
+2026-10-11 13:11:40 [INFO]   eps=0.3: ll_high=-191.2 (vs GR -168.0) >65=15
+2026-10-11 13:11:41 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -168.0) >65=8
+2026-10-11 13:11:43 [INFO]   eps=0.4: ll_high=-181.3 (vs GR -168.0) >65=0
+2026-10-11 13:11:45 [INFO]   eps=0.5: ll_high=-171.7 (vs GR -168.0) >65=0
+2026-10-11 13:11:46 [INFO]   eps=0.6: ll_high=-162.1 (vs GR -168.0) >65=0
+2026-10-11 13:11:48 [INFO]   eps=0.6667: ll_high=-155.5 (vs GR -168.0) >65=0
+2026-10-11 13:11:50 [INFO]   eps=0.75: ll_high=-146.9 (vs GR -168.0) >65=0
+2026-10-11 13:11:51 [INFO]   eps=0.85: ll_high=-136.3 (vs GR -168.0) >65=0
+2026-10-11 13:11:53 [INFO]   eps=1.0: ll_high=-290.0 (vs GR -168.0) >65=0
+2026-10-11 13:12:23 [INFO]   eps profile: best eps=0.897 ll_high=-130.9 (vs GR -168.0)
+2026-10-11 13:12:24 [INFO]   GR+evo k=0.0: ll_high=-168.0 (vs stationary -168.0)
+2026-10-11 13:12:26 [INFO]   GR+evo k=0.5: ll_high=-157.9 (vs stationary -168.0)
+2026-10-11 13:12:28 [INFO]   GR+evo k=1.0: ll_high=-147.4 (vs stationary -168.0)
+2026-10-11 13:12:29 [INFO]   GR+evo k=1.5: ll_high=-136.1 (vs stationary -168.0)
+2026-10-11 13:12:31 [INFO]   GR+evo k=2.0: ll_high=-123.6 (vs stationary -168.0)
+2026-10-11 13:12:33 [INFO]   GR+evo k=2.5: ll_high=-110.1 (vs stationary -168.0)
+2026-10-11 13:12:34 [INFO]   GR+evo k=3.0: ll_high=-407.2 (vs stationary -168.0)
+2026-10-11 13:13:07 [INFO]   GR+evo profile: best k=2.526 ll=-109.3
+2026-10-11 13:13:12 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / +3.0 / +6.0
+2026-10-11 13:13:17 [INFO]   a=0.2 @ eps=0/0.05/0.1: -7.1 / -3.9 / -0.7
+2026-10-11 13:13:22 [INFO]   a=0.4 @ eps=0/0.05/0.1: -15.2 / -11.8 / -8.4
+2026-10-11 13:13:27 [INFO]   a=0.6 @ eps=0/0.05/0.1: -25.0 / -21.1 / -17.3
+2026-10-11 13:13:32 [INFO]   a=0.8 @ eps=0/0.05/0.1: -38.2 / -33.3 / -28.6
+2026-10-11 13:13:37 [INFO]   a=1.0 @ eps=0/0.05/0.1: -60.0 / -52.6 / -45.8
+2026-10-11 13:14:57 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 13:15:17 [INFO]   injection: GR-true dll=-94.0; canonical-true dll=+958.4; eps_hat=0.92 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 13:15:31 [INFO]   universality mass_1_source: n=79 eps_max=0.95 dll=+28.4
+2026-10-11 13:15:57 [INFO]   a=0.0: ll_high=-193.2 (vs GR -193.2) >65=0
+2026-10-11 13:15:59 [INFO]   a=0.1: ll_high=-192.3 (vs GR -193.2) >65=0
+2026-10-11 13:16:00 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 13:16:00 [INFO]   a=0.2: ll_high=-191.4 (vs GR -193.2) >65=0
+2026-10-11 13:16:02 [INFO]   a=0.3: ll_high=-190.3 (vs GR -193.2) >65=0
+2026-10-11 13:16:04 [INFO]   a=0.5: ll_high=-187.9 (vs GR -193.2) >65=8
+2026-10-11 13:16:05 [INFO]   a=0.7: ll_high=-185.4 (vs GR -193.2) >65=23
+2026-10-11 13:16:07 [INFO]   a=1.0: ll_high=-185.2 (vs GR -193.2) >65=43
+2026-10-11 13:16:09 [INFO]   eps=0.0: ll_high=-185.2 (vs GR -193.2) >65=43
+2026-10-11 13:16:10 [INFO]   eps=0.1: ll_high=-183.9 (vs GR -193.2) >65=36
+2026-10-11 13:16:12 [INFO]   eps=0.2: ll_high=-184.7 (vs GR -193.2) >65=25
+2026-10-11 13:16:14 [INFO]   eps=0.3: ll_high=-186.9 (vs GR -193.2) >65=15
+2026-10-11 13:16:15 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -193.2) >65=8
+2026-10-11 13:16:17 [INFO]   eps=0.4: ll_high=-189.9 (vs GR -193.2) >65=0
+2026-10-11 13:16:19 [INFO]   eps=0.5: ll_high=-193.1 (vs GR -193.2) >65=0
+2026-10-11 13:16:20 [INFO]   eps=0.6: ll_high=-196.3 (vs GR -193.2) >65=0
+2026-10-11 13:16:22 [INFO]   eps=0.6667: ll_high=-198.3 (vs GR -193.2) >65=0
+2026-10-11 13:16:24 [INFO]   eps=0.75: ll_high=-200.5 (vs GR -193.2) >65=0
+2026-10-11 13:16:25 [INFO]   eps=0.85: ll_high=-202.7 (vs GR -193.2) >65=0
+2026-10-11 13:16:27 [INFO]   eps=1.0: ll_high=-375.7 (vs GR -193.2) >65=0
+2026-10-11 13:16:47 [INFO]   eps profile: best eps=0.104 ll_high=-183.9 (vs GR -193.2)
+2026-10-11 13:16:49 [INFO]   GR+evo k=0.0: ll_high=-193.2 (vs stationary -193.2)
+2026-10-11 13:16:51 [INFO]   GR+evo k=0.5: ll_high=-195.7 (vs stationary -193.2)
+2026-10-11 13:16:53 [INFO]   GR+evo k=1.0: ll_high=-197.8 (vs stationary -193.2)
+2026-10-11 13:16:55 [INFO]   GR+evo k=1.5: ll_high=-199.0 (vs stationary -193.2)
+2026-10-11 13:16:56 [INFO]   GR+evo k=2.0: ll_high=-199.1 (vs stationary -193.2)
+2026-10-11 13:16:58 [INFO]   GR+evo k=2.5: ll_high=-198.2 (vs stationary -193.2)
+2026-10-11 13:17:00 [INFO]   a=0.0: ll_high=-193.2 (vs GR -193.2) >65=0
+2026-10-11 13:17:00 [INFO]   GR+evo k=3.0: ll_high=-507.9 (vs stationary -193.2)
+2026-10-11 13:17:02 [INFO]   a=0.1: ll_high=-192.3 (vs GR -193.2) >65=0
+2026-10-11 13:17:04 [INFO]   a=0.2: ll_high=-191.4 (vs GR -193.2) >65=0
+2026-10-11 13:17:06 [INFO]   a=0.3: ll_high=-190.3 (vs GR -193.2) >65=0
+2026-10-11 13:17:08 [INFO]   a=0.5: ll_high=-187.9 (vs GR -193.2) >65=8
+2026-10-11 13:17:10 [INFO]   a=0.7: ll_high=-185.4 (vs GR -193.2) >65=23
+2026-10-11 13:17:12 [INFO]   a=1.0: ll_high=-185.2 (vs GR -193.2) >65=43
+2026-10-11 13:17:14 [INFO]   eps=0.0: ll_high=-185.2 (vs GR -193.2) >65=43
+2026-10-11 13:17:16 [INFO]   eps=0.1: ll_high=-183.9 (vs GR -193.2) >65=36
+2026-10-11 13:17:18 [INFO]   eps=0.2: ll_high=-184.7 (vs GR -193.2) >65=25
+2026-10-11 13:17:20 [INFO]   eps=0.3: ll_high=-186.9 (vs GR -193.2) >65=15
+2026-10-11 13:17:21 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -193.2) >65=8
+2026-10-11 13:17:23 [INFO]   eps=0.4: ll_high=-189.9 (vs GR -193.2) >65=0
+2026-10-11 13:17:25 [INFO]   eps=0.5: ll_high=-193.1 (vs GR -193.2) >65=0
+2026-10-11 13:17:27 [INFO]   eps=0.6: ll_high=-196.3 (vs GR -193.2) >65=0
+2026-10-11 13:17:30 [INFO]   eps=0.6667: ll_high=-198.3 (vs GR -193.2) >65=0
+2026-10-11 13:17:32 [INFO]   eps=0.75: ll_high=-200.5 (vs GR -193.2) >65=0
+2026-10-11 13:17:34 [INFO]   eps=0.85: ll_high=-202.7 (vs GR -193.2) >65=0
+2026-10-11 13:17:35 [INFO]   eps=1.0: ll_high=-375.7 (vs GR -193.2) >65=0
+2026-10-11 13:17:39 [INFO]   GR+evo profile: best k=0.000 ll=-193.2
+2026-10-11 13:17:43 [INFO]   a=0.0 @ eps=0/0.05/0.1: -0.0 / -0.8 / -1.5
+2026-10-11 13:17:49 [INFO]   a=0.2 @ eps=0/0.05/0.1: +1.9 / +1.0 / +0.1
+2026-10-11 13:17:55 [INFO]   a=0.4 @ eps=0/0.05/0.1: +4.1 / +3.1 / +2.2
+2026-10-11 13:17:57 [INFO]   eps profile: best eps=0.104 ll_high=-183.9 (vs GR -193.2)
+2026-10-11 13:17:58 [INFO]   GR+evo k=0.0: ll_high=-193.2 (vs stationary -193.2)
+2026-10-11 13:18:00 [INFO]   a=0.6 @ eps=0/0.05/0.1: +6.6 / +5.7 / +4.7
+2026-10-11 13:18:00 [INFO]   GR+evo k=0.5: ll_high=-195.7 (vs stationary -193.2)
+2026-10-11 13:18:02 [INFO]   GR+evo k=1.0: ll_high=-197.8 (vs stationary -193.2)
+2026-10-11 13:18:03 [INFO]   GR+evo k=1.5: ll_high=-199.0 (vs stationary -193.2)
+2026-10-11 13:18:05 [INFO]   a=0.8 @ eps=0/0.05/0.1: +8.8 / +8.2 / +7.4
+2026-10-11 13:18:05 [INFO]   GR+evo k=2.0: ll_high=-199.1 (vs stationary -193.2)
+2026-10-11 13:18:07 [INFO]   GR+evo k=2.5: ll_high=-198.2 (vs stationary -193.2)
+2026-10-11 13:18:08 [INFO]   GR+evo k=3.0: ll_high=-507.9 (vs stationary -193.2)
+2026-10-11 13:18:10 [INFO]   a=1.0 @ eps=0/0.05/0.1: +8.0 / +9.0 / +9.3
+2026-10-11 13:18:45 [INFO]   GR+evo profile: best k=0.000 ll=-193.2
+2026-10-11 13:18:50 [INFO]   a=0.0 @ eps=0/0.05/0.1: -0.0 / -0.8 / -1.5
+2026-10-11 13:18:55 [INFO]   a=0.2 @ eps=0/0.05/0.1: +1.9 / +1.0 / +0.1
+2026-10-11 13:19:01 [INFO]   a=0.4 @ eps=0/0.05/0.1: +4.1 / +3.1 / +2.2
+2026-10-11 13:19:06 [INFO]   a=0.6 @ eps=0/0.05/0.1: +6.6 / +5.7 / +4.7
+2026-10-11 13:19:11 [INFO]   a=0.8 @ eps=0/0.05/0.1: +8.8 / +8.2 / +7.4
+2026-10-11 13:19:16 [INFO]   a=1.0 @ eps=0/0.05/0.1: +8.0 / +9.0 / +9.3
+2026-10-11 13:19:37 [INFO]   injection: GR-true dll=-25.9; canonical-true dll=+1026.4; eps_hat=0.63 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 13:19:50 [INFO]   universality mass_1_source: n=79 eps_max=0.00 dll=+7.6
+2026-10-11 13:20:13 [INFO]   universality mass_2_source: n=104 eps_max=0.00 dll=+6.1
+2026-10-11 13:20:38 [INFO]   injection: GR-true dll=-25.9; canonical-true dll=+1026.4; eps_hat=0.63 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 13:20:43 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-193.2 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 13:20:43 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-185.2 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 13:20:43 [INFO]   Δll(TEP−GR) on high-z = +8.0 → TEP frame preferred
+2026-10-11 13:20:43 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 13:20:51 [INFO]   universality mass_1_source: n=79 eps_max=0.00 dll=+7.6
+2026-10-11 13:21:11 [INFO]   universality mass_2_source: n=104 eps_max=0.00 dll=+6.1
+2026-10-11 13:21:38 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-193.2 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 13:21:38 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-185.2 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 13:21:38 [INFO]   Δll(TEP−GR) on high-z = +8.0 → TEP frame preferred
+2026-10-11 13:21:38 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 14:37:29 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 14:37:43 [INFO]   a=0.0: ll_high=-193.2 (vs GR -193.2) >65=0
+2026-10-11 14:37:43 [INFO]   a=0.1: ll_high=-192.3 (vs GR -193.2) >65=0
+2026-10-11 14:37:44 [INFO]   a=0.2: ll_high=-191.4 (vs GR -193.2) >65=0
+2026-10-11 14:37:44 [INFO]   a=0.3: ll_high=-190.3 (vs GR -193.2) >65=0
+2026-10-11 14:37:45 [INFO]   a=0.5: ll_high=-187.9 (vs GR -193.2) >65=8
+2026-10-11 14:37:45 [INFO]   a=0.7: ll_high=-185.4 (vs GR -193.2) >65=23
+2026-10-11 14:37:46 [INFO]   a=1.0: ll_high=-185.2 (vs GR -193.2) >65=43
+2026-10-11 14:37:46 [INFO]   eps=0.0: ll_high=-185.2 (vs GR -193.2) >65=43
+2026-10-11 14:37:47 [INFO]   eps=0.1: ll_high=-183.9 (vs GR -193.2) >65=36
+2026-10-11 14:37:47 [INFO]   eps=0.2: ll_high=-184.7 (vs GR -193.2) >65=25
+2026-10-11 14:37:47 [INFO]   eps=0.3: ll_high=-186.9 (vs GR -193.2) >65=15
+2026-10-11 14:37:48 [INFO]   eps=0.3333: ll_high=-187.9 (vs GR -193.2) >65=8
+2026-10-11 14:37:48 [INFO]   eps=0.4: ll_high=-189.9 (vs GR -193.2) >65=0
+2026-10-11 14:37:49 [INFO]   eps=0.5: ll_high=-193.1 (vs GR -193.2) >65=0
+2026-10-11 14:37:49 [INFO]   eps=0.6: ll_high=-196.3 (vs GR -193.2) >65=0
+2026-10-11 14:37:49 [INFO]   eps=0.6667: ll_high=-198.3 (vs GR -193.2) >65=0
+2026-10-11 14:37:50 [INFO]   eps=0.75: ll_high=-200.5 (vs GR -193.2) >65=0
+2026-10-11 14:37:50 [INFO]   eps=0.85: ll_high=-202.7 (vs GR -193.2) >65=0
+2026-10-11 14:37:50 [INFO]   eps=1.0: ll_high=-375.7 (vs GR -193.2) >65=0
+2026-10-11 14:37:55 [INFO]   eps profile: best eps=0.104 ll_high=-183.9 (vs GR -193.2)
+2026-10-11 14:37:56 [INFO]   GR+evo k=0.0: ll_high=-193.2 (vs stationary -193.2)
+2026-10-11 14:37:56 [INFO]   GR+evo k=0.5: ll_high=-195.7 (vs stationary -193.2)
+2026-10-11 14:37:57 [INFO]   GR+evo k=1.0: ll_high=-197.8 (vs stationary -193.2)
+2026-10-11 14:37:57 [INFO]   GR+evo k=1.5: ll_high=-199.0 (vs stationary -193.2)
+2026-10-11 14:37:57 [INFO]   GR+evo k=2.0: ll_high=-199.1 (vs stationary -193.2)
+2026-10-11 14:37:58 [INFO]   GR+evo k=2.5: ll_high=-198.2 (vs stationary -193.2)
+2026-10-11 14:37:58 [INFO]   GR+evo k=3.0: ll_high=-507.9 (vs stationary -193.2)
+2026-10-11 14:38:06 [INFO]   GR+evo profile: best k=0.000 ll=-193.2
+2026-10-11 14:38:07 [INFO]   a=0.0 @ eps=0/0.05/0.1: -0.0 / -0.8 / -1.5
+2026-10-11 14:38:08 [INFO]   a=0.2 @ eps=0/0.05/0.1: +1.9 / +1.0 / +0.1
+2026-10-11 14:38:09 [INFO]   a=0.4 @ eps=0/0.05/0.1: +4.1 / +3.1 / +2.2
+2026-10-11 14:38:10 [INFO]   a=0.6 @ eps=0/0.05/0.1: +6.6 / +5.7 / +4.7
+2026-10-11 14:38:12 [INFO]   a=0.8 @ eps=0/0.05/0.1: +8.8 / +8.2 / +7.4
+2026-10-11 14:38:13 [INFO]   a=1.0 @ eps=0/0.05/0.1: +8.0 / +9.0 / +9.3
+2026-10-11 14:38:32 [INFO]   injection: GR-true dll=-25.9; canonical-true dll=+1026.4; eps_hat=0.63 (inj 0.9); k_hat=2.61 (inj 2.5)
+2026-10-11 14:38:36 [INFO]   universality mass_1_source: n=79 eps_max=0.00 dll=+7.6
+2026-10-11 14:38:41 [INFO]   universality mass_2_source: n=104 eps_max=0.00 dll=+6.1
+2026-10-11 14:38:48 [INFO]   GR: alpha=1.28 beta=30.0 | ll_high=-193.2 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 14:38:48 [INFO]   TEP: alpha=0.75 beta=30.0 | ll_high=-185.2 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 14:38:48 [INFO]   Δll(TEP−GR) on high-z = +8.0 → TEP frame preferred
+2026-10-11 14:38:48 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 14:45:56 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 14:46:08 [INFO]   a=0.0: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 14:46:09 [INFO]   a=0.1: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 14:46:09 [INFO]   a=0.2: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 14:46:09 [INFO]   a=0.3: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 14:46:10 [INFO]   a=0.5: ll_high=-198.0 (vs GR -198.0) >65=8
+2026-10-11 14:46:10 [INFO]   a=0.7: ll_high=-198.0 (vs GR -198.0) >65=23
+2026-10-11 14:46:11 [INFO]   a=1.0: ll_high=-198.0 (vs GR -198.0) >65=43
+2026-10-11 14:46:11 [INFO]   eps=0.0: ll_high=-198.0 (vs GR -198.0) >65=43
+2026-10-11 14:46:11 [INFO]   eps=0.1: ll_high=-198.0 (vs GR -198.0) >65=36
+2026-10-11 14:46:12 [INFO]   eps=0.2: ll_high=-198.0 (vs GR -198.0) >65=25
+2026-10-11 14:46:12 [INFO]   eps=0.3: ll_high=-198.0 (vs GR -198.0) >65=15
+2026-10-11 14:46:12 [INFO]   eps=0.3333: ll_high=-198.0 (vs GR -198.0) >65=8
+2026-10-11 14:46:13 [INFO]   eps=0.4: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 14:46:13 [INFO]   eps=0.5: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 14:46:13 [INFO]   eps=0.6: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 14:46:14 [INFO]   eps=0.6667: ll_high=-194.1 (vs GR -198.0) >65=0
+2026-10-11 14:46:14 [INFO]   eps=0.75: ll_high=-195.7 (vs GR -198.0) >65=0
+2026-10-11 14:46:14 [INFO]   eps=0.85: ll_high=-197.3 (vs GR -198.0) >65=0
+2026-10-11 14:46:15 [INFO]   eps=1.0: ll_high=-371.9 (vs GR -198.0) >65=0
+2026-10-11 14:46:20 [INFO]   eps profile: best eps=0.604 ll_high=-192.8 (vs GR -198.0)
+2026-10-11 14:46:21 [INFO]   GR+evo k=0.0: ll_high=-198.0 (vs stationary -198.0)
+2026-10-11 14:46:21 [INFO]   GR+evo k=0.5: ll_high=-192.4 (vs stationary -198.0)
+2026-10-11 14:46:21 [INFO]   GR+evo k=1.0: ll_high=-194.1 (vs stationary -198.0)
+2026-10-11 14:46:22 [INFO]   GR+evo k=1.5: ll_high=-195.6 (vs stationary -198.0)
+2026-10-11 14:46:22 [INFO]   GR+evo k=2.0: ll_high=-196.8 (vs stationary -198.0)
+2026-10-11 14:46:23 [INFO]   GR+evo k=2.5: ll_high=-196.7 (vs stationary -198.0)
+2026-10-11 14:46:23 [INFO]   GR+evo k=3.0: ll_high=-507.2 (vs stationary -198.0)
+2026-10-11 14:46:30 [INFO]   GR+evo profile: best k=0.228 ll=-191.5
+2026-10-11 14:46:31 [INFO]   a=0.0 @ eps=0/0.05/0.1: -0.0 / +0.0 / +6.3
+2026-10-11 14:46:32 [INFO]   a=0.2 @ eps=0/0.05/0.1: -0.0 / -0.0 / +0.0
+2026-10-11 14:46:33 [INFO]   a=0.4 @ eps=0/0.05/0.1: -0.0 / -0.0 / -0.0
+2026-10-11 14:46:34 [INFO]   a=0.6 @ eps=0/0.05/0.1: -0.0 / +0.0 / +0.0
+2026-10-11 14:46:35 [INFO]   a=0.8 @ eps=0/0.05/0.1: -0.0 / +0.0 / +0.0
+2026-10-11 14:46:36 [INFO]   a=1.0 @ eps=0/0.05/0.1: +0.0 / +0.0 / -0.0
+2026-10-11 14:46:59 [INFO] Selection-matched scale-free injection controls completed
+2026-10-11 14:47:03 [INFO]   universality mass_1_source: n=79 eps_max=0.00 dll=+7.4
+2026-10-11 14:47:07 [INFO]   universality mass_2_source: n=104 eps_max=0.50 dll=+0.0
+2026-10-11 14:47:27 [INFO]   GR: alpha=2.70 beta=None | ll_high=-198.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 14:47:27 [INFO]   TEP: alpha=2.70 beta=None | ll_high=-198.0 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 14:47:27 [INFO]   Δll(TEP−GR) on high-z = +0.0 → inconclusive
+2026-10-11 14:47:27 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 15:17:01 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 15:17:13 [INFO]   a=0.0: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:17:14 [INFO]   a=0.1: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:17:14 [INFO]   a=0.2: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:17:14 [INFO]   a=0.3: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:17:15 [INFO]   a=0.5: ll_high=-198.0 (vs GR -198.0) >65=8
+2026-10-11 15:17:15 [INFO]   a=0.7: ll_high=-198.0 (vs GR -198.0) >65=23
+2026-10-11 15:17:15 [INFO]   a=1.0: ll_high=-198.0 (vs GR -198.0) >65=43
+2026-10-11 15:17:16 [INFO]   eps=0.0: ll_high=-198.0 (vs GR -198.0) >65=43
+2026-10-11 15:17:16 [INFO]   eps=0.1: ll_high=-198.0 (vs GR -198.0) >65=36
+2026-10-11 15:17:16 [INFO]   eps=0.2: ll_high=-198.0 (vs GR -198.0) >65=25
+2026-10-11 15:17:17 [INFO]   eps=0.3: ll_high=-198.0 (vs GR -198.0) >65=15
+2026-10-11 15:17:17 [INFO]   eps=0.3333: ll_high=-198.0 (vs GR -198.0) >65=8
+2026-10-11 15:17:18 [INFO]   eps=0.4: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:17:18 [INFO]   eps=0.5: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:17:18 [INFO]   eps=0.6: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:17:19 [INFO]   eps=0.6667: ll_high=-194.1 (vs GR -198.0) >65=0
+2026-10-11 15:17:19 [INFO]   eps=0.75: ll_high=-195.7 (vs GR -198.0) >65=0
+2026-10-11 15:17:19 [INFO]   eps=0.85: ll_high=-197.3 (vs GR -198.0) >65=0
+2026-10-11 15:17:20 [INFO]   eps=1.0: ll_high=-371.9 (vs GR -198.0) >65=0
+2026-10-11 15:17:25 [INFO]   eps profile: best eps=0.604 ll_high=-192.8 (vs GR -198.0)
+2026-10-11 15:17:26 [INFO]   GR+evo k=0.0: ll_high=-198.0 (vs stationary -198.0)
+2026-10-11 15:17:26 [INFO]   GR+evo k=0.5: ll_high=-192.4 (vs stationary -198.0)
+2026-10-11 15:17:26 [INFO]   GR+evo k=1.0: ll_high=-194.1 (vs stationary -198.0)
+2026-10-11 15:17:27 [INFO]   GR+evo k=1.5: ll_high=-195.6 (vs stationary -198.0)
+2026-10-11 15:17:27 [INFO]   GR+evo k=2.0: ll_high=-196.8 (vs stationary -198.0)
+2026-10-11 15:17:27 [INFO]   GR+evo k=2.5: ll_high=-196.7 (vs stationary -198.0)
+2026-10-11 15:17:28 [INFO]   GR+evo k=3.0: ll_high=-507.2 (vs stationary -198.0)
+2026-10-11 15:17:35 [INFO]   GR+evo profile: best k=0.228 ll=-191.5
+2026-10-11 15:17:36 [INFO]   a=0.0 @ eps=0/0.05/0.1: -0.0 / +0.0 / +6.3
+2026-10-11 15:17:37 [INFO]   a=0.2 @ eps=0/0.05/0.1: -0.0 / -0.0 / +0.0
+2026-10-11 15:17:38 [INFO]   a=0.4 @ eps=0/0.05/0.1: -0.0 / -0.0 / -0.0
+2026-10-11 15:17:39 [INFO]   a=0.6 @ eps=0/0.05/0.1: -0.0 / +0.0 / +0.0
+2026-10-11 15:17:40 [INFO]   a=0.8 @ eps=0/0.05/0.1: -0.0 / +0.0 / +0.0
+2026-10-11 15:17:41 [INFO]   a=1.0 @ eps=0/0.05/0.1: +0.0 / +0.0 / -0.0
+2026-10-11 15:18:03 [INFO] Selection-matched scale-free injection controls completed
+2026-10-11 15:18:07 [INFO]   universality mass_1_source: n=79 eps_max=0.00 dll=+7.4
+2026-10-11 15:18:11 [INFO]   universality mass_2_source: n=104 eps_max=0.50 dll=+0.0
+2026-10-11 15:18:31 [INFO]   GR: alpha=2.70 beta=None | ll_high=-198.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 15:18:31 [INFO]   TEP: alpha=2.70 beta=None | ll_high=-198.0 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 15:18:31 [INFO]   Δll(TEP−GR) on high-z = +0.0 → inconclusive
+2026-10-11 15:18:31 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-11 15:19:52 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-11 15:20:05 [INFO]   a=0.0: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:20:05 [INFO]   a=0.1: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:20:05 [INFO]   a=0.2: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:20:06 [INFO]   a=0.3: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:20:06 [INFO]   a=0.5: ll_high=-198.0 (vs GR -198.0) >65=8
+2026-10-11 15:20:07 [INFO]   a=0.7: ll_high=-198.0 (vs GR -198.0) >65=23
+2026-10-11 15:20:07 [INFO]   a=1.0: ll_high=-198.0 (vs GR -198.0) >65=43
+2026-10-11 15:20:07 [INFO]   eps=0.0: ll_high=-198.0 (vs GR -198.0) >65=43
+2026-10-11 15:20:08 [INFO]   eps=0.1: ll_high=-198.0 (vs GR -198.0) >65=36
+2026-10-11 15:20:08 [INFO]   eps=0.2: ll_high=-198.0 (vs GR -198.0) >65=25
+2026-10-11 15:20:08 [INFO]   eps=0.3: ll_high=-198.0 (vs GR -198.0) >65=15
+2026-10-11 15:20:09 [INFO]   eps=0.3333: ll_high=-198.0 (vs GR -198.0) >65=8
+2026-10-11 15:20:09 [INFO]   eps=0.4: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:20:09 [INFO]   eps=0.5: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:20:10 [INFO]   eps=0.6: ll_high=-198.0 (vs GR -198.0) >65=0
+2026-10-11 15:20:10 [INFO]   eps=0.6667: ll_high=-194.1 (vs GR -198.0) >65=0
+2026-10-11 15:20:10 [INFO]   eps=0.75: ll_high=-195.7 (vs GR -198.0) >65=0
+2026-10-11 15:20:11 [INFO]   eps=0.85: ll_high=-197.3 (vs GR -198.0) >65=0
+2026-10-11 15:20:11 [INFO]   eps=1.0: ll_high=-371.9 (vs GR -198.0) >65=0
+2026-10-11 15:20:17 [INFO]   eps profile: best eps=0.604 ll_high=-192.8 (vs GR -198.0)
+2026-10-11 15:20:17 [INFO]   GR+evo k=0.0: ll_high=-198.0 (vs stationary -198.0)
+2026-10-11 15:20:18 [INFO]   GR+evo k=0.5: ll_high=-192.4 (vs stationary -198.0)
+2026-10-11 15:20:18 [INFO]   GR+evo k=1.0: ll_high=-194.1 (vs stationary -198.0)
+2026-10-11 15:20:18 [INFO]   GR+evo k=1.5: ll_high=-195.6 (vs stationary -198.0)
+2026-10-11 15:20:19 [INFO]   GR+evo k=2.0: ll_high=-196.8 (vs stationary -198.0)
+2026-10-11 15:20:19 [INFO]   GR+evo k=2.5: ll_high=-196.7 (vs stationary -198.0)
+2026-10-11 15:20:19 [INFO]   GR+evo k=3.0: ll_high=-507.2 (vs stationary -198.0)
+2026-10-11 15:20:27 [INFO]   GR+evo profile: best k=0.228 ll=-191.5
+2026-10-11 15:20:28 [INFO]   a=0.0 @ eps=0/0.05/0.1: -0.0 / +0.0 / +6.3
+2026-10-11 15:20:29 [INFO]   a=0.2 @ eps=0/0.05/0.1: -0.0 / -0.0 / +0.0
+2026-10-11 15:20:30 [INFO]   a=0.4 @ eps=0/0.05/0.1: -0.0 / -0.0 / -0.0
+2026-10-11 15:20:31 [INFO]   a=0.6 @ eps=0/0.05/0.1: -0.0 / +0.0 / +0.0
+2026-10-11 15:20:32 [INFO]   a=0.8 @ eps=0/0.05/0.1: -0.0 / +0.0 / +0.0
+2026-10-11 15:20:33 [INFO]   a=1.0 @ eps=0/0.05/0.1: +0.0 / +0.0 / -0.0
+2026-10-11 15:20:56 [INFO] Selection-matched scale-free injection controls completed
+2026-10-11 15:20:59 [INFO]   universality mass_1_source: n=79 eps_max=0.00 dll=+7.4
+2026-10-11 15:21:03 [INFO]   universality mass_2_source: n=104 eps_max=0.50 dll=+0.0
+2026-10-11 15:21:24 [INFO]   GR: alpha=2.70 beta=None | ll_high=-198.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-11 15:21:24 [INFO]   TEP: alpha=2.70 beta=None | ll_high=-198.0 | >65 lo/hi=2/43 max_hi=318
+2026-10-11 15:21:24 [INFO]   Δll(TEP−GR) on high-z = +0.0 → inconclusive
+2026-10-11 15:21:24 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-13 12:48:36 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-13 12:49:01 [INFO]   a=0.0: ll_high=-191.0 (vs GR -191.0) >65=0
+2026-10-13 12:49:01 [INFO]   a=0.1: ll_high=-190.9 (vs GR -191.0) >65=0
+2026-10-13 12:49:02 [INFO]   a=0.2: ll_high=-190.8 (vs GR -191.0) >65=0
+2026-10-13 12:49:03 [INFO]   a=0.3: ll_high=-190.7 (vs GR -191.0) >65=0
+2026-10-13 12:49:03 [INFO]   a=0.5: ll_high=-190.4 (vs GR -191.0) >65=8
+2026-10-13 12:49:04 [INFO]   a=0.7: ll_high=-190.0 (vs GR -191.0) >65=23
+2026-10-13 12:49:04 [INFO]   a=1.0: ll_high=-188.7 (vs GR -191.0) >65=43
+2026-10-13 12:49:05 [INFO]   eps=0.0: ll_high=-188.7 (vs GR -191.0) >65=43
+2026-10-13 12:49:05 [INFO]   eps=0.1: ll_high=-189.1 (vs GR -191.0) >65=36
+2026-10-13 12:49:06 [INFO]   eps=0.2: ll_high=-189.6 (vs GR -191.0) >65=25
+2026-10-13 12:49:07 [INFO]   eps=0.3: ll_high=-190.2 (vs GR -191.0) >65=15
+2026-10-13 12:49:07 [INFO]   eps=0.3333: ll_high=-190.4 (vs GR -191.0) >65=8
+2026-10-13 12:49:08 [INFO]   eps=0.4: ll_high=-190.9 (vs GR -191.0) >65=0
+2026-10-13 12:49:09 [INFO]   eps=0.5: ll_high=-191.7 (vs GR -191.0) >65=0
+2026-10-13 12:49:09 [INFO]   eps=0.6: ll_high=-192.7 (vs GR -191.0) >65=0
+2026-10-13 12:49:10 [INFO]   eps=0.6667: ll_high=-193.5 (vs GR -191.0) >65=0
+2026-10-13 12:49:11 [INFO]   eps=0.75: ll_high=-194.8 (vs GR -191.0) >65=0
+2026-10-13 12:49:12 [INFO]   eps=0.85: ll_high=-196.7 (vs GR -191.0) >65=0
+2026-10-13 12:49:13 [INFO]   eps=1.0: ll_high=-371.8 (vs GR -191.0) >65=0
+2026-10-13 12:49:22 [INFO]   eps profile: best eps=0.000 ll_high=-188.7 (vs GR -191.0)
+2026-10-13 12:49:23 [INFO]   GR+evo k=0.0: ll_high=-191.0 (vs stationary -191.0)
+2026-10-13 12:49:24 [INFO]   GR+evo k=0.5: ll_high=-191.5 (vs stationary -191.0)
+2026-10-13 12:49:24 [INFO]   GR+evo k=1.0: ll_high=-192.3 (vs stationary -191.0)
+2026-10-13 12:49:25 [INFO]   GR+evo k=1.5: ll_high=-193.4 (vs stationary -191.0)
+2026-10-13 12:49:26 [INFO]   GR+evo k=2.0: ll_high=-195.0 (vs stationary -191.0)
+2026-10-13 12:49:27 [INFO]   GR+evo k=2.5: ll_high=-196.2 (vs stationary -191.0)
+2026-10-13 12:49:27 [INFO]   GR+evo k=3.0: ll_high=-507.0 (vs stationary -191.0)
+2026-10-13 12:49:42 [INFO]   GR+evo profile: best k=0.000 ll=-191.0
+2026-10-13 12:49:44 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / -0.1 / -0.2
+2026-10-13 12:49:45 [INFO]   a=0.2 @ eps=0/0.05/0.1: +0.2 / +0.1 / -0.0
+2026-10-13 12:49:47 [INFO]   a=0.4 @ eps=0/0.05/0.1: +0.5 / +0.3 / +0.2
+2026-10-13 12:49:49 [INFO]   a=0.6 @ eps=0/0.05/0.1: +0.8 / +0.6 / +0.5
+2026-10-13 12:49:50 [INFO]   a=0.8 @ eps=0/0.05/0.1: +1.2 / +1.1 / +0.9
+2026-10-13 12:49:52 [INFO]   a=1.0 @ eps=0/0.05/0.1: +2.3 / +2.1 / +1.9
+2026-10-13 12:50:33 [INFO] Selection-matched scale-free injection controls completed
+2026-10-13 12:50:43 [INFO]   universality mass_1_source: n=79 eps_max=0.50 dll=-0.4
+2026-10-13 12:50:58 [INFO]   universality mass_2_source: n=104 eps_max=0.00 dll=-0.0
+2026-10-13 12:51:13 [INFO]   GR: alpha=1.85 beta=32.667649957618266 | ll_high=-191.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-13 12:51:13 [INFO]   TEP: alpha=2.35 beta=154.33272587628585 | ll_high=-188.7 | >65 lo/hi=2/43 max_hi=318
+2026-10-13 12:51:13 [INFO]   Δll(TEP−GR) on high-z = +2.3 → inconclusive
+2026-10-13 12:51:13 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json
+2026-10-13 13:34:45 [PROCESS] [STEP 09n] Two-sided mass-population likelihood test...
+2026-10-13 13:35:01 [INFO]   a=0.0: ll_high=-191.0 (vs GR -191.0) >65=0
+2026-10-13 13:35:02 [INFO]   a=0.1: ll_high=-190.9 (vs GR -191.0) >65=0
+2026-10-13 13:35:02 [INFO]   a=0.2: ll_high=-190.8 (vs GR -191.0) >65=0
+2026-10-13 13:35:02 [INFO]   a=0.3: ll_high=-190.7 (vs GR -191.0) >65=0
+2026-10-13 13:35:03 [INFO]   a=0.5: ll_high=-190.4 (vs GR -191.0) >65=8
+2026-10-13 13:35:03 [INFO]   a=0.7: ll_high=-190.0 (vs GR -191.0) >65=23
+2026-10-13 13:35:04 [INFO]   a=1.0: ll_high=-188.7 (vs GR -191.0) >65=43
+2026-10-13 13:35:04 [INFO]   eps=0.0: ll_high=-188.7 (vs GR -191.0) >65=43
+2026-10-13 13:35:05 [INFO]   eps=0.1: ll_high=-189.1 (vs GR -191.0) >65=36
+2026-10-13 13:35:05 [INFO]   eps=0.2: ll_high=-189.6 (vs GR -191.0) >65=25
+2026-10-13 13:35:06 [INFO]   eps=0.3: ll_high=-190.2 (vs GR -191.0) >65=15
+2026-10-13 13:35:06 [INFO]   eps=0.3333: ll_high=-190.4 (vs GR -191.0) >65=8
+2026-10-13 13:35:07 [INFO]   eps=0.4: ll_high=-190.9 (vs GR -191.0) >65=0
+2026-10-13 13:35:07 [INFO]   eps=0.5: ll_high=-191.7 (vs GR -191.0) >65=0
+2026-10-13 13:35:08 [INFO]   eps=0.6: ll_high=-192.7 (vs GR -191.0) >65=0
+2026-10-13 13:35:08 [INFO]   eps=0.6667: ll_high=-193.5 (vs GR -191.0) >65=0
+2026-10-13 13:35:09 [INFO]   eps=0.75: ll_high=-194.8 (vs GR -191.0) >65=0
+2026-10-13 13:35:09 [INFO]   eps=0.85: ll_high=-196.7 (vs GR -191.0) >65=0
+2026-10-13 13:35:10 [INFO]   eps=1.0: ll_high=-371.8 (vs GR -191.0) >65=0
+2026-10-13 13:35:18 [INFO]   eps profile: best eps=0.000 ll_high=-188.7 (vs GR -191.0)
+2026-10-13 13:35:19 [INFO]   GR+evo k=0.0: ll_high=-191.0 (vs stationary -191.0)
+2026-10-13 13:35:20 [INFO]   GR+evo k=0.5: ll_high=-191.5 (vs stationary -191.0)
+2026-10-13 13:35:20 [INFO]   GR+evo k=1.0: ll_high=-192.3 (vs stationary -191.0)
+2026-10-13 13:35:21 [INFO]   GR+evo k=1.5: ll_high=-193.4 (vs stationary -191.0)
+2026-10-13 13:35:22 [INFO]   GR+evo k=2.0: ll_high=-195.0 (vs stationary -191.0)
+2026-10-13 13:35:22 [INFO]   GR+evo k=2.5: ll_high=-196.2 (vs stationary -191.0)
+2026-10-13 13:35:23 [INFO]   GR+evo k=3.0: ll_high=-507.0 (vs stationary -191.0)
+2026-10-13 13:35:34 [INFO]   GR+evo profile: best k=0.000 ll=-191.0
+2026-10-13 13:35:35 [INFO]   a=0.0 @ eps=0/0.05/0.1: +0.0 / -0.1 / -0.2
+2026-10-13 13:35:36 [INFO]   a=0.2 @ eps=0/0.05/0.1: +0.2 / +0.1 / -0.0
+2026-10-13 13:35:38 [INFO]   a=0.4 @ eps=0/0.05/0.1: +0.5 / +0.3 / +0.2
+2026-10-13 13:35:39 [INFO]   a=0.6 @ eps=0/0.05/0.1: +0.8 / +0.6 / +0.5
+2026-10-13 13:35:40 [INFO]   a=0.8 @ eps=0/0.05/0.1: +1.2 / +1.1 / +0.9
+2026-10-13 13:35:42 [INFO]   a=1.0 @ eps=0/0.05/0.1: +2.3 / +2.1 / +1.9
+2026-10-13 13:36:10 [INFO] Selection-matched scale-free injection controls completed
+2026-10-13 13:36:16 [INFO]   universality mass_1_source: n=79 eps_max=0.50 dll=-0.4
+2026-10-13 13:36:28 [INFO]   universality mass_2_source: n=104 eps_max=0.00 dll=-0.0
+2026-10-13 13:36:38 [INFO]   GR: alpha=1.85 beta=32.667649957618266 | ll_high=-191.0 | >65 lo/hi=0/0 max_hi=49
+2026-10-13 13:36:38 [INFO]   TEP: alpha=2.35 beta=154.33272587628585 | ll_high=-188.7 | >65 lo/hi=2/43 max_hi=318
+2026-10-13 13:36:38 [INFO]   Δll(TEP−GR) on high-z = +2.3 → inconclusive
+2026-10-13 13:36:38 [SUCCESS] 
+[STEP 09n] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09n_mass_population.json

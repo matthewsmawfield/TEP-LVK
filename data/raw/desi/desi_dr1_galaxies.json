@@ -1,0 +1,29 @@
+{
+  "description": "DESI DR1 zcatalog galaxy subset for TEP-LVK",
+  "source_url": "https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/zcatalog/v1/",
+  "files": [
+    "zpix-main-dark.fits",
+    "zpix-main-bright.fits"
+  ],
+  "programs_included": [
+    "main-dark",
+    "main-bright"
+  ],
+  "n_galaxies": 13402488,
+  "z_min": 0.0010002942414298892,
+  "z_max": 1.6978827736715651,
+  "z_median": 0.4392347383237663,
+  "n_high_z_gt04": 7062921,
+  "columns": [
+    "ra_deg",
+    "dec_deg",
+    "redshift",
+    "redshift_err",
+    "targetid",
+    "healpix",
+    "rmag",
+    "program"
+  ],
+  "selection": "SPECTYPE==GALAXY, ZWARN==0, 0.001<Z<3",
+  "timestamp_utc": "2026-10-10T09:27:25Z"
+}

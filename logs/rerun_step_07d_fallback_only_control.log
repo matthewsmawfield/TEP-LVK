@@ -1,0 +1,14 @@
+08:21:39 [PROCESS] [STEP 07d] Fallback-only control MCMC...
+08:21:39 [INFO] Total events: 107
+08:21:39 [INFO] Fallback-only events (control): 34
+08:21:39 [INFO] dL LUT built for 28 unique redshifts
+08:21:39 [INFO] Running MCMC: 64 walkers x 40000 steps...
+08:23:41 [INFO] MCMC autocorr: H0=88.4, phi0=103.4, n=100.3, beta=104.8
+08:23:41 [INFO] MCMC effective samples: 23824, converged=True
+08:23:41 [INFO] Fallback-only control complete
+08:23:41 [INFO] H0_LCDM=68.40, H0_TEP_fixed=68.20, H0_joint=70.00
+08:23:41 [INFO] Posterior gamma: -0.636 +/- 5.897
+08:23:41 [INFO] P(gamma > 0) = 0.452
+08:23:41 [INFO] Δchi2_fixed=-0.307, Δchi2_joint=+1.547
+08:23:41 [SUCCESS] 
+[STEP 07d] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07d_fallback_only_control.json

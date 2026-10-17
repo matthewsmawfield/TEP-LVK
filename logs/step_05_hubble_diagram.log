@@ -1,6 +1,11 @@
-19:28:56 [PROCESS] [STEP 05] Constructing Hubble diagram data...
-19:28:56 [INFO] Events with GR d_L+z: 107
-19:28:56 [INFO] Events with TEP d_L+z: 107
-19:28:56 [SUCCESS] 
+21:09:36 [PROCESS] [STEP 05] Constructing Hubble diagram data...
+21:09:36 [INFO] Events with GR d_L+z: 107
+21:09:36 [INFO] Events with TEP d_L+z: 107
+21:09:36 [SUCCESS] 
 [STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json
 results/outputs/step_05_hubble_diagram.json
+2026-10-10 10:48:55 [PROCESS] [STEP 05] Constructing Hubble diagram data...
+2026-10-10 10:48:55 [INFO] Events with GR d_L+z: 107
+2026-10-10 10:48:55 [INFO] Events with TEP d_L+z: 107
+2026-10-10 10:48:55 [SUCCESS] 
+[STEP 05] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_05_hubble_diagram.json

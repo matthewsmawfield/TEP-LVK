@@ -1,8 +1,8 @@
 {
   "step": "09d",
   "title": "CMB Screening Test",
-  "timestamp_utc": "2026-09-23T19:59:34Z",
-  "n_events": 51,
+  "timestamp_utc": "2026-10-10T15:35:37Z",
+  "n_events": 73,
   "A_z_comparison": {
     "unscreened": {
       "z_0.0": 1.0,
@@ -95,49 +95,49 @@
   },
   "fit_results": {
     "lcdm": {
-      "H0_best": 60.0,
-      "chi2_min": 74.27204047128025,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 29.021739009435045,
+      "n_events": 73
     },
     "unscreened": {
-      "H0_best": 60.0,
-      "chi2_min": 74.15088060508275,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.8504182946321,
+      "n_events": 73
     },
     "tanh_zsat2": {
-      "H0_best": 60.0,
-      "chi2_min": 74.15377262699035,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.861335179558928,
+      "n_events": 73
     },
     "tanh_zsat5": {
-      "H0_best": 60.0,
-      "chi2_min": 74.15135636925343,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.852272808266623,
+      "n_events": 73
     },
     "tanh_zsat10": {
-      "H0_best": 60.0,
-      "chi2_min": 74.15100003481749,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.85088606203924,
+      "n_events": 73
     },
     "powerlaw_zc1_m2": {
-      "H0_best": 60.0,
-      "chi2_min": 74.1968406031034,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.933338633075564,
+      "n_events": 73
     },
     "powerlaw_zc2_m2": {
-      "H0_best": 60.0,
-      "chi2_min": 74.17660768473748,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 28.900273209825066,
+      "n_events": 73
     },
     "density_rho1e-25": {
-      "H0_best": 60.0,
-      "chi2_min": 74.27204047128025,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 29.021739009435045,
+      "n_events": 73
     },
     "density_rho1e-27": {
-      "H0_best": 60.0,
-      "chi2_min": 74.27204047128025,
-      "n_events": 51
+      "H0_best": 69.0,
+      "chi2_min": 29.021739009435045,
+      "n_events": 73
     }
   },
   "low_z_deviations": {

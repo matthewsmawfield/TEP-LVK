@@ -2,7 +2,7 @@
   "step": "01",
   "title": "Precision Filtering",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-06-16T01:13:18Z",
+  "timestamp_utc": "2026-10-11T07:16:06Z",
   "filters": {
     "snr_min": 12.0,
     "far_max_per_yr": 1.0,

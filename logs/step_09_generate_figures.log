@@ -1,26 +1,76 @@
-20:40:21 [PROCESS] [STEP 09] Generating manuscript figures...
-20:40:21 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
-20:40:21 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
-20:40:21 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
-20:40:21 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+22:28:08 [PROCESS] [STEP 09] Generating manuscript figures...
+22:28:08 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+22:28:09 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+22:28:09 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+22:28:09 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
 /Users/matthewsmawfield/opt/miniconda3/lib/python3.13/site-packages/arviz/__init__.py:50: FutureWarning: 
 ArviZ is undergoing a major refactor to improve flexibility and extensibility while maintaining a user-friendly interface.
 Some upcoming changes may be backward incompatible.
 For details and migration guidance, visit: https://python.arviz.org/en/latest/user_guide/migration_guide.html
   warn(
 RuntimeWarning: This platform does not support extended precision floating-point, and PINT will run at reduced precision.
-20:40:24 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
-20:40:47 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
-20:41:07 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
-20:41:07 [SUCCESS] 
+22:28:13 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+22:36:00 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+22:43:55 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+22:43:55 [SUCCESS] 
 [STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
-2026-09-23 21:07:26 [PROCESS] [STEP 09] Generating manuscript figures...
-2026-09-23 21:07:26 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
-2026-09-23 21:07:26 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
-2026-09-23 21:07:26 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
-2026-09-23 21:07:26 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
-2026-09-23 21:07:29 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
-2026-09-23 21:07:54 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
-2026-09-23 21:08:15 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
-2026-09-23 21:08:15 [SUCCESS] 
+2026-10-09 23:52:34 [PROCESS] [STEP 09] Generating manuscript figures...
+2026-10-09 23:52:34 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+2026-10-09 23:52:34 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+2026-10-09 23:52:34 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+2026-10-09 23:52:34 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+2026-10-09 23:52:37 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+2026-10-09 23:54:54 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+2026-10-09 23:56:51 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+2026-10-09 23:56:51 [SUCCESS] 
+[STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+2026-10-10 11:15:35 [PROCESS] [STEP 09] Generating manuscript figures...
+2026-10-10 11:15:36 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+2026-10-10 11:15:36 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+2026-10-10 11:15:36 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+2026-10-10 11:15:36 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+2026-10-10 11:15:38 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+2026-10-10 11:17:54 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+2026-10-10 11:19:49 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+2026-10-10 11:19:49 [SUCCESS] 
+[STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+2026-10-10 16:46:37 [PROCESS] [STEP 09] Generating manuscript figures...
+2026-10-10 16:46:37 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+2026-10-10 16:46:37 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+2026-10-10 16:46:37 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+2026-10-10 16:46:37 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+2026-10-10 16:46:40 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+2026-10-10 16:49:00 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+2026-10-10 16:50:59 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+2026-10-10 16:50:59 [SUCCESS] 
+[STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+2026-10-13 00:48:09 [PROCESS] [STEP 09] Generating manuscript figures...
+2026-10-13 00:48:09 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+2026-10-13 00:48:09 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+2026-10-13 00:48:09 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+2026-10-13 00:48:09 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+2026-10-13 00:48:12 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+2026-10-13 00:50:30 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+2026-10-13 00:52:27 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+2026-10-13 00:52:27 [SUCCESS] 
+[STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+2026-10-13 10:13:58 [PROCESS] [STEP 09] Generating manuscript figures...
+2026-10-13 10:13:59 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+2026-10-13 10:13:59 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+2026-10-13 10:13:59 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+2026-10-13 10:13:59 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+2026-10-13 10:14:02 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+2026-10-13 10:16:39 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+2026-10-13 10:18:51 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+2026-10-13 10:18:51 [SUCCESS] 
+[STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+2026-10-13 17:28:48 [PROCESS] [STEP 09] Generating manuscript figures...
+2026-10-13 17:28:48 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+2026-10-13 17:28:48 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+2026-10-13 17:28:48 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+2026-10-13 17:28:48 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+2026-10-13 17:28:51 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+2026-10-13 17:31:22 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+2026-10-13 17:33:38 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
+2026-10-13 17:33:38 [SUCCESS] 
 [STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures

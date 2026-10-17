@@ -7,6 +7,7 @@ from scripts.utils.canonical_radiation import (
     siren_distance_ratio, einstein_frame_source_mass, gr_detector_frame_mass,
     gr_reported_source_mass, matter_mass_from_gr_reported_source_mass,
     matter_distance_from_gr_siren_distance, event_identity, redshift_provenance,
+    matter_mass_from_catalog_source_mass,
 )
 
 
@@ -24,6 +25,10 @@ class CanonicalRadiationTests(unittest.TestCase):
         reported=gr_reported_source_mass(m,z)
         np.testing.assert_allclose(reported,gr_detector_frame_mass(m,z)/(1+z))
         np.testing.assert_allclose(matter_mass_from_gr_reported_source_mass(reported,z),m)
+
+    def test_catalog_source_mass_with_distinct_catalog_and_host_redshifts(self):
+        self.assertAlmostEqual(matter_mass_from_catalog_source_mass(20., .2, .5), 36.)
+        self.assertAlmostEqual(matter_mass_from_catalog_source_mass(20., .2, .2), 28.8)
 
     def test_invalid_endpoints_fail(self):
         for z in [-1,-2,np.nan,np.inf]:

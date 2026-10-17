@@ -34,6 +34,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
+from scripts.utils import error_budget as eb
 from scripts import dark_siren as ds
 from core import cosmology as tep_cosmo
 
@@ -50,7 +51,7 @@ STEP00_OUTPUT = RESULTS_DIR / "step_00_download_gwtc5_catalog.json"
 STEP01_OUTPUT = RESULTS_DIR / "step_01_precision_filtering.json"
 SKYMAP_MAPPING = DATA_DIR / "skymap_event_mapping.json"
 GLADE_CATALOG = GLADE_DIR / "glade+.dat"
-DESI_CACHE = DATA_DIR / "desi" / "desi_dr1_galaxies.json"
+DESI_CACHE = DATA_DIR / "desi" / "desi_dr1_galaxies.npz"
 
 # =============================================================================
 # BRIGHT SIRENS — spectroscopic host identifications (literature values)
@@ -430,11 +431,11 @@ def main():
         dl_upper = raw.get("luminosity_distance_upper")
         jsonurl = raw.get("jsonurl")
 
-        # Per-event fractional distance uncertainty
-        if dl is not None and dl > 0 and dl_lower is not None and dl_upper is not None:
-            frac_lower = (dl - dl_lower) / dl
-            frac_upper = (dl_upper - dl) / dl
-            frac_unc = (frac_lower + frac_upper) / 2.0
+        # Per-event fractional distance uncertainty. GWOSC bounds are SIGNED
+        # deviations from the central value (lower < 0); store asymmetry.
+        frac_lo, frac_hi = eb.asymmetric_fracs(dl, dl_lower, dl_upper)
+        if frac_lo is not None and frac_hi is not None:
+            frac_unc = (frac_lo + frac_hi) / 2.0
         else:
             frac_unc = 0.15
 
@@ -447,6 +448,8 @@ def main():
             "d_L_lower_Mpc": dl_lower,
             "d_L_upper_Mpc": dl_upper,
             "d_L_frac_uncertainty": frac_unc,
+            "d_L_frac_lower": frac_lo,
+            "d_L_frac_upper": frac_hi,
             "redshift": None,
             "redshift_err": None,
             "redshift_source": None,
@@ -585,54 +588,123 @@ def main():
         dl_lcdm_func = lambda z: tep_cosmo.luminosity_distance_lcdm(z, H0=70.0)
         dl_gw = dl if dl and dl > 0 else None
 
-        # Query galaxies: local GLADE+ first, then VizieR fallback
-        galaxies = query_glade_cone(ra_c, dec_c, radius, max_galaxies=500, local_galaxies=local_glade)
-
-        # ---- DESI DR1 deep fallback ----
-        # If GLADE+ returns nothing or only very low-z galaxies that are
-        # inconsistent with the GW distance, try DESI DR1 spectroscopic catalog.
-        desi_galaxies = []
-        if DESI_CACHE.exists():
-            desi_all = ds.query_desi_cached_cone(
-                DESI_CACHE, ra_c, dec_c, radius, max_galaxies=500
+        # ---- Full-region galaxy coverage ----
+        # LVK localizations are predominantly sky-spanning rings: a single
+        # cone centred on the peak pixel covers only a few percent of the
+        # probability.  Tile the 90% region with a greedy cover of ~20 deg
+        # cones, merge the cone-search results (deduplicated), then drop
+        # candidates outside the 95% region so cone overshoot cannot
+        # contaminate the host posterior.
+        cones, prob_covered = ds.coverage_disc_centers(skymap_dict)
+        if not cones:
+            cones = [(ra_c, dec_c, radius)]
+            prob_covered = None
+        else:
+            print_status(
+                f"  [INFO] {name}: {len(cones)} coverage discs, "
+                f"~{100 * (prob_covered or 0):.0f}% of 90% region tiled",
+                "INFO",
             )
-            # Filter DESI galaxies by distance compatibility with GW d_L
-            if dl_gw is not None and desi_all:
-                for gal in desi_all:
-                    z_gal = gal.get("redshift")
-                    if z_gal is None or z_gal <= 0:
-                        continue
-                    try:
-                        dl_gal = dl_lcdm_func(z_gal)
-                    except Exception:
-                        continue
-                    if dl_gal > 0 and 0.25 <= (dl_gal / dl_gw) <= 4.0:
-                        gal["dl_lcdm"] = dl_gal
-                        desi_galaxies.append(gal)
-                if desi_galaxies:
-                    print_status(
-                        f"  [INFO] {name}: DESI DR1 found {len(desi_galaxies)} "
-                        f"distance-compatible galaxies", "INFO"
-                    )
-            elif desi_all:
-                desi_galaxies = desi_all
 
-        # Use DESI if GLADE+ is empty or if DESI has better high-z candidates
-        use_desi = False
-        if not galaxies and desi_galaxies:
-            galaxies = desi_galaxies
-            use_desi = True
-            print_status(f"  [INFO] {name}: using DESI DR1 (no GLADE+ galaxies)", "INFO")
-        elif desi_galaxies and galaxies:
-            # If GLADE+ best z is very low but GW suggests high z, supplement with DESI
-            glade_zs = [g["redshift"] for g in galaxies if g.get("redshift")]
-            if glade_zs and max(glade_zs) < 0.05 and dl_gw and dl_gw > 400:
-                galaxies = desi_galaxies
-                use_desi = True
+        galaxies = []
+        seen_gal = set()
+        for (cra, cdec, crad) in cones:
+            for gal in query_glade_cone(
+                cra, cdec, crad, max_galaxies=3000, local_galaxies=local_glade
+            ):
+                gkey = gal.get("name") or (
+                    round(gal.get("ra_deg", 0.0), 4),
+                    round(gal.get("dec_deg", 0.0), 4),
+                )
+                if gkey in seen_gal:
+                    continue
+                seen_gal.add(gkey)
+                galaxies.append(gal)
+
+        # Post-filter cone results to the 95% credible region: large cover
+        # cones necessarily overshoot the annulus, and off-region galaxies
+        # carry no meaningful posterior weight anyway.
+        try:
+            thr95 = ds.region_prob_threshold(skymap_dict, target_prob=0.95)
+            n_prefilter = len(galaxies)
+            galaxies = [
+                gal for gal in galaxies
+                if ds.pixel_in_region(
+                    gal.get("ra_deg", 0.0), gal.get("dec_deg", 0.0),
+                    skymap_dict, thr95)
+            ]
+            if n_prefilter > len(galaxies):
                 print_status(
-                    f"  [INFO] {name}: using DESI DR1 (GLADE+ only low-z, GW dL={dl_gw:.0f} Mpc)",
+                    f"  [INFO] {name}: region mask kept "
+                    f"{len(galaxies)}/{n_prefilter} cone-search galaxies",
                     "INFO",
                 )
+        except Exception:
+            pass  # keep unfiltered list if mask computation fails
+
+        # ---- DESI DR1 deep supplement ----
+        # Query the DESI cache over the exact 95%-region pixel set and
+        # merge into the candidate list.  GLADE+ is dense at low z but
+        # exhausted by z~0.3; DESI supplies the deep spectroscopic
+        # coverage where the canonical-contract deviation is largest.
+        # This is a union, not a fallback: restricting DESI to
+        # GLADE-empty events would preserve low-z contamination inside
+        # distant-event pools.
+        desi_galaxies = []
+        n_desi_cone = 0
+        if DESI_CACHE.exists():
+            region_pix = ds.region_pixels_nside64(skymap_dict, target_prob=0.95)
+            try:
+                thr95_desi = ds.region_prob_threshold(
+                    skymap_dict, target_prob=0.95)
+            except Exception:
+                thr95_desi = None
+            desi_all = ds.query_desi_region(
+                DESI_CACHE, region_pix,
+                skymap_dict=skymap_dict if thr95_desi is not None else None,
+                region_thr=thr95_desi)
+            n_desi_cone = len(desi_all)
+            if dl_gw is not None and desi_all:
+                # Broad distance sanity gate, vectorised (LUT) so
+                # million-row DESI pools don't pay per-galaxy quadrature.
+                zz = np.array(
+                    [g.get("redshift") or np.nan for g in desi_all])
+                dl_arr = ds.dl_lut(zz, dl_lcdm_func)
+                ratio = dl_arr / dl_gw
+                keep = np.isfinite(ratio) & (ratio >= 0.1) & (ratio <= 10.0)
+                desi_galaxies = []
+                for gal, dl_gal, k in zip(desi_all, dl_arr, keep):
+                    if k:
+                        gal["dl_lcdm"] = float(dl_gal)
+                        desi_galaxies.append(gal)
+            elif desi_all:
+                desi_galaxies = desi_all
+            if desi_galaxies:
+                # Positional dedup: the same galaxy can appear in both
+                # catalogs; the DESI spectroscopic redshift supersedes the
+                # GLADE+ (often photometric) entry.  ~3.6 arcsec cells.
+                desi_cells = {
+                    (round(g["ra_deg"], 3), round(g["dec_deg"], 3))
+                    for g in desi_galaxies
+                }
+                galaxies = [
+                    g for g in galaxies
+                    if (round(g.get("ra_deg", 0.0), 3),
+                        round(g.get("dec_deg", 0.0), 3)) not in desi_cells
+                    or g.get("name") in {d["name"] for d in desi_galaxies}
+                ]
+                n_existing = len(galaxies)
+                for gal in desi_galaxies:
+                    if gal["name"] not in seen_gal:
+                        seen_gal.add(gal["name"])
+                        galaxies.append(gal)
+                print_status(
+                    f"  [INFO] {name}: DESI DR1 +{len(galaxies) - n_existing} "
+                    f"galaxies ({n_desi_cone} in region, "
+                    f"{len(desi_galaxies)} after gates)", "INFO"
+                )
+
+        use_desi = bool(desi_galaxies)
 
         if not galaxies:
             gwosc_z = raw.get("redshift")
@@ -659,15 +731,18 @@ def main():
 
         # Pre-filter by distance compatibility with GW measurement to eliminate
         # nearby bright galaxies that are completely inconsistent with the event.
+        # Wide window ([0.1, 10]) — the ranked skymap posterior is the real
+        # distance weight; hard ΛCDM-conditioned cuts bias the residual test.
         if dl_gw is not None:
+            zz = np.array(
+                [g.get("redshift") or np.nan for g in galaxies])
+            dl_arr = ds.dl_lut(zz, dl_lcdm_func)
+            ratio = dl_arr / dl_gw
+            keep = np.isfinite(ratio) & (ratio >= 0.1) & (ratio <= 10.0)
             compatible = []
-            for gal in galaxies:
-                z_gal = gal.get("redshift")
-                if z_gal is None or z_gal <= 0:
-                    continue
-                dl_gal = dl_lcdm_func(z_gal)
-                if dl_gal > 0 and 0.25 <= (dl_gal / dl_gw) <= 4.0:
-                    gal["dl_lcdm"] = dl_gal
+            for gal, dl_gal, k in zip(galaxies, dl_arr, keep):
+                if k:
+                    gal["dl_lcdm"] = float(dl_gal)
                     compatible.append(gal)
             if compatible:
                 galaxies = compatible
@@ -703,7 +778,7 @@ def main():
             continue
 
         # Build redshift posterior: keep top candidates for efficiency
-        MAX_POSTERIOR_GALS = 50
+        MAX_POSTERIOR_GALS = 200
         posterior = []
         for gal in ranked[:MAX_POSTERIOR_GALS]:
             posterior.append({
@@ -714,26 +789,49 @@ def main():
                 "ra_deg": gal.get("ra_deg"),
                 "dec_deg": gal.get("dec_deg"),
                 "dl_consistency_ratio": gal.get("dl_consistency_ratio"),
+                "dl_consistency_sigma": gal.get("dl_consistency_sigma"),
                 "posterior_prob": gal.get("posterior_prob"),
             })
+
+        # Sky-only control posterior: identical candidate list scored by sky
+        # probability alone (no ΛCDM distance prior). Downstream steps can
+        # swap this in to test how much of the association is driven by the
+        # fiducial-cosmology distance gate.
+        ranked_sky = ds.rank_host_candidates(
+            galaxies, skymap_dict, dl_lcdm_func, use_distance=False
+        )
+        posterior_sky = [
+            {
+                "redshift": gal["redshift"],
+                "redshift_err": gal.get("redshift_err"),
+                "weight": gal["posterior_weight"],
+                "name": gal.get("name"),
+                "ra_deg": gal.get("ra_deg"),
+                "dec_deg": gal.get("dec_deg"),
+            }
+            for gal in ranked_sky[:MAX_POSTERIOR_GALS]
+        ]
 
         best_gal = ranked[0]
         dl_ratio = best_gal.get("dl_consistency_ratio")
         glade_quality = "independent" if (dl_ratio is not None and 0.5 <= dl_ratio <= 2.0) else "poor"
 
         if glade_quality == "independent":
-            catalog_label = "DESI" if use_desi else "GLADE+"
+            catalog_label = "GLADE++DESI" if use_desi else "GLADE+"
             record["redshift"] = best_gal["redshift"]
             record["redshift_err"] = best_gal["redshift_err"]
             record["redshift_source"] = f"dark_siren:{catalog_label}_{best_gal['redshift_source']}"
             record["host_galaxy"] = best_gal["name"] if best_gal["name"] else f"{catalog_label}_host"
             record["quality"] = "independent"
             record["redshift_posterior"] = posterior
-            record["dark_galaxies"] = galaxies
+            record["redshift_posterior_sky"] = posterior_sky
+            record["dark_galaxies"] = ds.cap_galaxies_by_sky(galaxies, skymap_dict, 5000)
             record["method"] = "dark_siren"
             record["skymap_center_ra"] = ra_c
             record["skymap_center_dec"] = dec_c
             record["skymap_radius_deg"] = radius
+            record["n_coverage_discs"] = len(cones)
+            record["skymap_prob_covered"] = prob_covered
             record["n_galaxies_in_cone"] = len(galaxies)
             record["host_posterior_prob"] = best_gal.get("posterior_prob")
             record["host_posterior_rank"] = best_gal.get("posterior_rank")
@@ -762,7 +860,7 @@ def main():
                 # redshift_posterior so downstream steps use the fallback z
                 # rather than marginalizing over the low-z GLADE+ posterior.
                 record["redshift_posterior"] = None
-                record["dark_galaxies"] = galaxies
+                record["dark_galaxies"] = ds.cap_galaxies_by_sky(galaxies, skymap_dict, 5000)
                 record["method"] = "dark_siren"
                 record["skymap_center_ra"] = ra_c
                 record["skymap_center_dec"] = dec_c
@@ -784,18 +882,21 @@ def main():
                 )
             else:
                 # No GWOSC fallback available; keep poor catalog result with warning
-                catalog_label = "DESI" if use_desi else "GLADE+"
+                catalog_label = "GLADE++DESI" if use_desi else "GLADE+"
                 record["redshift"] = best_gal["redshift"]
                 record["redshift_err"] = best_gal["redshift_err"]
                 record["redshift_source"] = f"dark_siren:{catalog_label}_{best_gal['redshift_source']}"
                 record["host_galaxy"] = best_gal["name"] if best_gal["name"] else f"{catalog_label}_host"
                 record["quality"] = "poor"
                 record["redshift_posterior"] = posterior
-                record["dark_galaxies"] = galaxies
+                record["redshift_posterior_sky"] = posterior_sky
+                record["dark_galaxies"] = ds.cap_galaxies_by_sky(galaxies, skymap_dict, 5000)
                 record["method"] = "dark_siren"
                 record["skymap_center_ra"] = ra_c
                 record["skymap_center_dec"] = dec_c
                 record["skymap_radius_deg"] = radius
+                record["n_coverage_discs"] = len(cones)
+                record["skymap_prob_covered"] = prob_covered
                 record["n_galaxies_in_cone"] = len(galaxies)
                 record["host_posterior_prob"] = best_gal.get("posterior_prob")
                 record["host_posterior_rank"] = best_gal.get("posterior_rank")
@@ -836,13 +937,14 @@ def main():
             "dark_sirens": {
                 "description": (
                     "Events localized via GW skymap, cross-matched to galaxy catalogs. "
-                    "GLADE+ is primary for z < 0.1; DESI DR1 fastspec is used as a deep "
-                    "fallback for higher-z events where GLADE+ is incomplete."
+                    "GLADE+ (dense at low z) and DESI DR1 spectroscopic redshifts "
+                    "(deep coverage to z~1) are merged as a union; DESI spec-z "
+                    "replaces GLADE+ entries at matching positions."
                 ),
                 "skymap_source": "GraceDB HEALPix skymaps (LIGO/Virgo/KAGRA) via scripts.dark_siren",
                 "galaxy_catalogs": [
                     "GLADE+ (VizieR VII/291, CMB-frame zcmb preferred, B-band magnitude ranked)",
-                    "DESI DR1 fastspec (downloaded HEALPix pixels, spectroscopic z)",
+                    "DESI DR1 zcatalog (zpix-main-dark/bright, ZWARN==0 spec-z)",
                 ],
                 "redshift_column": "zcmb (CMB-frame) preferred over zsp and zph for GLADE+; DESI Z for DESI",
                 "attempted": dark_attempted,
@@ -854,8 +956,8 @@ def main():
                 "neither GLADE+ nor DESI DR1 can identify a plausible host "
                 "(dl_consistency_ratio outside [0.5, 2.0]). The majority of redshifts come from "
                 "(a) spectroscopic host-galaxy measurements, (b) GLADE+ galaxy-catalog "
-                "cone searches targeted by GW sky localization, or (c) DESI DR1 "
-                "spectroscopic redshifts for higher-z events where GLADE+ is incomplete. "
+                "cone searches targeted by GW sky localization, merged with (c) DESI DR1 "
+                "spectroscopic redshifts covering the deep range where GLADE+ is incomplete. "
                 "These are independent of the GW luminosity distance and break the circularity "
                 "that invalidates cosmological tests using ΛCDM-derived redshifts. "
                 "Events using GWOSC fallback are explicitly tagged with quality='fallback' and can be "
