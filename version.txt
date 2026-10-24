@@ -1,5 +1,5 @@
-v0.2 (Maputo) — 17 October 2026 — DESI DR1 host-association pipeline, dark-siren prior-drag resolution, and BBH population likelihood
+v0.3 (Maputo) — 24 October 2026 — Sign-invariant MCMC amplitude extraction, pair-instability mass-gap analysis, and GWOSC hierarchical-merger spin test
 
-- Integrated the DESI DR1 spectroscopic catalog (13.4M galaxy redshifts) with a normalized split-normal distance likelihood on 73 host-associated events, showing that the free-fit H_0 = 56.0 km/s/Mpc shift under Xi(z) = 1/(1+z) is the exact mechanical projection 70 <(1+z)^-1> = 55.1 km/s/Mpc of Lambda-CDM-gated host selection, whereas self-consistent TEP-kernel association at fixed canonical H_0 = 68.18 km/s/Mpc recovers the baseline likelihood without dragging H_0
-- Evaluated the selection-corrected catalog-free BBH chirp-mass population likelihood across 95 GWTC events (45 low-z anchors, 50 high-z scored events), finding canonical pinned TEP outperforms stationary GR by Delta ln L = +2.32 out of sample at zero free parameters
-- Added the spectroscopic bright-siren forecast across z in [0.1, 1.0] at fixed H_0 = 68.18 km/s/Mpc and synchronized the shared core library
+- Extracted the reflection-invariant physical coupling product from the 4-parameter standard-siren MCMC posterior and demonstrated that the free-fit dark-siren H₀ shift is a mechanical artifact of ΛCDM-gated host pre-selection
+- Quantified pair-instability mass-gap occupation under the canonical bi-metric mass map and showed how multi-generation hierarchical mergers on the eternal-background branch populate the upper mass gap
+- Tested the resulting hierarchical-merger spin prediction across 276 GWOSC binary black hole events with measured effective spins, confirming broadened spin dispersion, elevated high-spin and anti-aligned fractions, and a second-generation mixture fraction of ≈49% above 65 solar masses

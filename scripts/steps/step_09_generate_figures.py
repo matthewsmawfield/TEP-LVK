@@ -462,6 +462,97 @@ def main():
         figures.append({"figure_number": 7, "title": "Adversarial Controls", "file": str(fpath), "status": "PLOTTED"})
         print_status(f"  [FIG 7] Adversarial controls plotted -> {fpath.name}", "SUCCESS")
 
+    # ====================================================================
+    # FIGURE 8: Canonical Endpoint & Population/Spin Tests (Steps 09f, 09m, 09n)
+    # ====================================================================
+    step09f = load_json_safe(RESULTS_DIR / "step_09f_tep_c0_consistent_model.json")
+    step09m = load_json_safe(RESULTS_DIR / "step_09m_mass_map.json")
+    step09n = load_json_safe(RESULTS_DIR / "step_09n_mass_population.json")
+
+    if step09f and step09m and step09n:
+        fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
+
+        # Panel A: Step 09n Out-of-Sample BBH Chirp-Mass Population Likelihood vs Interior Tracking eps
+        ax = axes[0]
+        eps_scan = step09n.get("tracking_eps_scan", {})
+        eps_vals, dll_vals = [], []
+        for k_str, v_dict in eps_scan.items():
+            if k_str.startswith("eps_"):
+                eps_vals.append(float(k_str.replace("eps_", "")))
+                dll_vals.append(float(v_dict["dll_vs_GR"]))
+        order = np.argsort(eps_vals)
+        eps_vals = np.array(eps_vals)[order]
+        dll_vals = np.array(dll_vals)[order]
+        mask_plot = eps_vals <= 0.85
+        ax.plot(eps_vals[mask_plot], dll_vals[mask_plot], "o-", color="#2E86AB", lw=2.2, markersize=6,
+                label=r"TEP profile $\Delta\ln L(\epsilon)$ vs GR")
+        ax.axhline(0.0, color="black", ls="--", lw=1.2, label=r"Stationary GR baseline ($\hat{k}=0$)")
+        ax.axvline(0.0, color="#A23B72", ls=":", lw=1.5, label=r"Canonical pinned TEP ($\hat{\epsilon}=0$: $+2.32$)")
+        ax.axvspan(0.24, 0.52, color="#F18F01", alpha=0.18, label=r"Field-spiral/dwarf bracket ($\epsilon_{\rm eff}\simeq 0.24$–$0.52$)")
+        ax.set_xlabel(r"Interior tracking fraction $\epsilon$ ($\mathcal{M}_{\rm det}\propto (1+z)^{3\epsilon-1}$)")
+        ax.set_ylabel(r"Out-of-sample $\Delta\ln L$ (TEP $-$ GR, $N_{\rm high}=50$)")
+        ax.set_title(r"(a) BBH Population Cutoff Profile (Step 09n)")
+        ax.legend(loc="lower left", fontsize=7.5)
+        ax.grid(alpha=0.25)
+
+        # Panel B: Step 09m Two-Component 1G+2G Spin Mixture & PISN-Gap Occupation
+        ax = axes[1]
+        pisn = step09m.get("pair_instability_gap_diagnostics", {})
+        spin_mix = pisn.get("hierarchical_spin_test", {}).get("two_component_1g_2g_spin_mixture", {})
+        labels_b = [
+            "Sub-PISN\n($\\tilde{m}_1 < 65\\,M_\\odot$)\n$N=113$",
+            "Low-$z$\n($z_L \\leq 0.3$)\n$N=104$",
+            "High-$z$\n($z_L > 0.3$)\n$N=172$",
+            "TEP PISN+\n($\\tilde{m}_1 \\geq 65\\,M_\\odot$)\n$N=163$",
+        ]
+        keys_b = ["m1_tilde_lt_65", "z_L_le_0p3", "z_L_gt_0p3", "m1_tilde_ge_65"]
+        f_mle = [spin_mix[k]["f_2G_mle"] * 100.0 for k in keys_b]
+        f_lo = [f_mle[i] - spin_mix[k]["f_2G_ci68"][0] * 100.0 for i, k in enumerate(keys_b)]
+        f_hi = [spin_mix[k]["f_2G_ci68"][1] * 100.0 - f_mle[i] for i, k in enumerate(keys_b)]
+        x_b = np.arange(len(labels_b))
+        colors_b = ["#7A8B99", "#5C768D", "#2E86AB", "#A23B72"]
+        ax.bar(x_b, f_mle, yerr=[f_lo, f_hi], capsize=5, color=colors_b, alpha=0.88, edgecolor="black", width=0.58)
+        pisn_req = float(pisn.get("frac_m1_in_pisn_gap_65_130_zL_ge_0p3", 0.55)) * 100.0
+        ax.axhline(pisn_req, color="#A23B72", ls="--", lw=1.6,
+                   label=f"TEP $z_L\\geq 0.3$ PISN-gap fraction ({pisn_req:.0f}%)")
+        for i, val in enumerate(f_mle):
+            ax.text(x_b[i], val + f_hi[i] + 2.0, f"{val:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        ax.set_xticks(x_b)
+        ax.set_xticklabels(labels_b, fontsize=8)
+        ax.set_ylim(0, 72)
+        ax.set_ylabel(r"Fitted 2G+ hierarchical spin fraction $\hat{f}_{\rm 2G}$ (%)")
+        ax.set_title(r"(b) GWOSC $N=276$ Spin Mixture (Step 09m)")
+        ax.legend(loc="upper left", fontsize=8)
+        ax.grid(axis="y", alpha=0.25)
+
+        # Panel C: Step 09f Canonical Xi(z) = 1/(1+z) Bright-Siren Discrimination Forecast
+        ax = axes[2]
+        fc_list = step09f.get("fit_results", {}).get("fixed_H0_68p18_analysis", {}).get("bright_siren_forecast_fixed_H0_68p18", [])
+        z_fc = [row["z"] for row in fc_list]
+        xi_fc = [row["Xi_TEP_pred"] for row in fc_list]
+        n5_fc = [row["N_bright_sirens_for_5sigma_discrimination"] for row in fc_list]
+        z_grid = np.linspace(0.0, 1.0, 200)
+        ax.plot(z_grid, np.ones_like(z_grid), "k--", lw=1.5, label=r"GR ($\Xi(z) = 1$)")
+        ax.plot(z_grid, 1.0 / (1.0 + z_grid), color="#A23B72", lw=2.4, label=r"Canonical TEP ($\Xi(z) = (1+z)^{-1}$)")
+        ax.scatter(z_fc, xi_fc, color="#2E86AB", zorder=5, s=45, edgecolors="black")
+        for z_pt, xi_pt, n5_pt in zip(z_fc, xi_fc, n5_fc):
+            if z_pt in (0.1, 0.2, 0.3, 0.5, 1.0):
+                ax.annotate(f"$N_{{5\\sigma}}={n5_pt}$", (z_pt, xi_pt),
+                            textcoords="offset points", xytext=(4, 8), fontsize=7.5, fontweight="bold", color="#1B4F72")
+        ax.set_xlabel(r"Spectroscopic host redshift $z$")
+        ax.set_ylabel(r"Distance ratio $\Xi(z) \equiv d_L^{\rm GW} / d_L^{\rm EM}$")
+        ax.set_title(r"(c) Canonical $\Xi(z)$ & $5\sigma$ Bright-Siren Forecast (Step 09f)")
+        ax.set_ylim(0.42, 1.12)
+        ax.legend(loc="lower left", fontsize=8)
+        ax.grid(alpha=0.25)
+
+        fig.tight_layout()
+        fpath = FIGURES_DIR / "fig_08_canonical_population_spin.png"
+        fig.savefig(fpath, dpi=200)
+        plt.close(fig)
+        figures.append({"figure_number": 8, "title": "Canonical Population, Spin Mixture & Bright-Siren Forecast", "file": str(fpath), "status": "PLOTTED"})
+        print_status(f"  [FIG 8] Canonical population & spin mixture plotted -> {fpath.name}", "SUCCESS")
+
     plotted_count = sum(1 for f in figures if f["status"] == "PLOTTED")
 
     result = {

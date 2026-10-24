@@ -2,9 +2,9 @@
   "step": "10",
   "title": "Pipeline Audit",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-17T19:30:26Z",
+  "timestamp_utc": "2026-10-24T17:56:30Z",
   "overall_status": "PASS",
-  "git_commit": "dff399c463b76a30a10d027680ec0993df43b2b8",
+  "git_commit": "144ed2033b73235bf7a3094da65888d7fdd7c2a2",
   "system": "Darwin MacBook-Pro-2.local 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:12 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6050 arm64",
   "output_manifest": [
     {
@@ -74,8 +74,8 @@
     },
     {
       "file": "step_07c_independent_only_mcmc.json",
-      "sha256": "70d78c2614f79d95dfb951c44b74bb491806017c7f2428c99b4364a72950e543",
-      "size_bytes": 2830
+      "sha256": "ecbc3bed8936978a031046147d02cad3e79a1f3dcd13ee253d0521cd4d527ae7",
+      "size_bytes": 3650
     },
     {
       "file": "step_07d_fallback_only_control.json",
@@ -114,7 +114,7 @@
     },
     {
       "file": "step_10_pipeline_audit.json",
-      "sha256": "3b97096ecd151d8f10a30c8d75b649ac743638e07b1cfa7bde0b4b7129a8c67f",
+      "sha256": "9c097b0ac66b325a89af0b556d0954f561c585490b98fa37b0f785a589c2c514",
       "size_bytes": 10383
     }
   ],
@@ -193,7 +193,7 @@
     },
     {
       "file": "step_07c_independent_only_mcmc.py",
-      "sha256": "809d5c9aea6b221b67f005761988899445bfee0b505769cb5e9834d1a18f8da4"
+      "sha256": "8464d00c89bc70267ad6f282ca73d388da16c253e33c6ea5e605e65383f95736"
     },
     {
       "file": "step_07d_fallback_only_control.py",

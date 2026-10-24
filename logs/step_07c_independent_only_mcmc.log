@@ -103,3 +103,16 @@ tau: [100.93510266 194.83415188 117.06286143 182.20801238]
 2026-10-13 12:32:41 [INFO] Δchi2_fixed=+0.197, Δchi2_joint=+2.432
 2026-10-13 12:32:41 [SUCCESS] 
 [STEP 07c] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07c_independent_only_mcmc.json
+2026-10-24 18:56:20 [PROCESS] [STEP 07c] Independent-only joint MCMC...
+2026-10-24 18:56:21 [INFO] Total events with redshift: 107
+2026-10-24 18:56:21 [INFO] Independent-only events: 73
+2026-10-24 18:56:21 [INFO] dL LUT built for 14394 unique redshifts
+2026-10-24 18:56:24 [INFO] Re-polish mode: loading saved posterior chain
+2026-10-24 18:56:30 [INFO] Autocorrelation check skipped in re-polish mode (chain reused from converged run)
+2026-10-24 18:56:30 [INFO] Independent-only MCMC complete
+2026-10-24 18:56:30 [INFO] H0_LCDM=72.00, H0_TEP_fixed=72.20, H0_joint=71.20
+2026-10-24 18:56:30 [INFO] Posterior gamma: 2.635 +/- 5.269 (68% CI: [-1.517, 7.742])
+2026-10-24 18:56:30 [INFO] P(gamma > 0) = 0.714, P(0.5 < gamma < 1.5) = 0.095
+2026-10-24 18:56:30 [INFO] Δchi2_fixed=+0.197, Δchi2_joint=+2.432
+2026-10-24 18:56:30 [SUCCESS] 
+[STEP 07c] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_07c_independent_only_mcmc.json

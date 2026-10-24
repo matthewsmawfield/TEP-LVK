@@ -154,3 +154,51 @@
 2026-10-10 20:36:41 [INFO]   matter-frame chirp mass: median 45 max 160 M_sun; frac>65=0.26 frac>100=0.09
 2026-10-10 20:36:41 [SUCCESS] 
 [STEP 09m] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09m_mass_map.json
+2026-10-24 21:52:36 [PROCESS] [STEP 09m] Canonical mass-map population diagnostic...
+2026-10-24 21:52:36 [INFO]   GW250104_015122-v1: zL=0.76 zT=1.68 Mc_rep=33.9 -> Mc_matter=160
+2026-10-24 21:52:36 [INFO]   GW240923_204006-v1: zL=0.65 zT=1.26 Mc_rep=34.1 -> Mc_matter=127
+2026-10-24 21:52:36 [INFO]   GW241230_233618-v1: zL=0.47 zT=0.74 Mc_rep=49.3 -> Mc_matter=126
+2026-10-24 21:52:36 [INFO]   GW240705_053215-v1: zL=0.61 zT=1.13 Mc_rep=34.9 -> Mc_matter=120
+2026-10-24 21:52:36 [INFO]   GW241102_144729-v1: zL=0.57 zT=1.00 Mc_rep=31.5 -> Mc_matter=99
+2026-10-24 21:52:36 [INFO]   GW240514_121713-v1: zL=0.45 zT=0.70 Mc_rep=35.4 -> Mc_matter=88
+2026-10-24 21:52:36 [INFO]   GW250109_010541-v1: zL=0.56 zT=1.00 Mc_rep=27.4 -> Mc_matter=86
+2026-10-24 21:52:36 [INFO]   GW241225_082815-v1: zL=0.34 zT=0.48 Mc_rep=41.8 -> Mc_matter=83
+2026-10-24 21:52:36 [INFO]   matter-frame chirp mass: median 45 max 160 M_sun; frac>65=0.26 frac>100=0.09
+2026-10-24 21:52:36 [SUCCESS] 
+[STEP 09m] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09m_mass_map.json
+2026-10-24 22:29:25 [PROCESS] [STEP 09m] Canonical mass-map population diagnostic...
+2026-10-24 22:29:26 [INFO]   GW250104_015122-v1: zL=0.76 zT=1.68 Mc_rep=33.9 -> Mc_matter=160
+2026-10-24 22:29:26 [INFO]   GW240923_204006-v1: zL=0.65 zT=1.26 Mc_rep=34.1 -> Mc_matter=127
+2026-10-24 22:29:26 [INFO]   GW241230_233618-v1: zL=0.47 zT=0.74 Mc_rep=49.3 -> Mc_matter=126
+2026-10-24 22:29:26 [INFO]   GW240705_053215-v1: zL=0.61 zT=1.13 Mc_rep=34.9 -> Mc_matter=120
+2026-10-24 22:29:26 [INFO]   GW241102_144729-v1: zL=0.57 zT=1.00 Mc_rep=31.5 -> Mc_matter=99
+2026-10-24 22:29:26 [INFO]   GW240514_121713-v1: zL=0.45 zT=0.70 Mc_rep=35.4 -> Mc_matter=88
+2026-10-24 22:29:26 [INFO]   GW250109_010541-v1: zL=0.56 zT=1.00 Mc_rep=27.4 -> Mc_matter=86
+2026-10-24 22:29:26 [INFO]   GW241225_082815-v1: zL=0.34 zT=0.48 Mc_rep=41.8 -> Mc_matter=83
+2026-10-24 22:29:26 [INFO]   matter-frame chirp mass: median 45 max 160 M_sun; frac>65=0.26 frac>100=0.09
+2026-10-24 22:29:26 [SUCCESS] 
+[STEP 09m] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09m_mass_map.json
+2026-10-24 23:02:45 [PROCESS] [STEP 09m] Canonical mass-map population diagnostic...
+2026-10-24 23:02:45 [INFO]   GW250104_015122-v1: zL=0.76 zT=1.68 Mc_rep=33.9 -> Mc_matter=160
+2026-10-24 23:02:45 [INFO]   GW240923_204006-v1: zL=0.65 zT=1.26 Mc_rep=34.1 -> Mc_matter=127
+2026-10-24 23:02:45 [INFO]   GW241230_233618-v1: zL=0.47 zT=0.74 Mc_rep=49.3 -> Mc_matter=126
+2026-10-24 23:02:45 [INFO]   GW240705_053215-v1: zL=0.61 zT=1.13 Mc_rep=34.9 -> Mc_matter=120
+2026-10-24 23:02:45 [INFO]   GW241102_144729-v1: zL=0.57 zT=1.00 Mc_rep=31.5 -> Mc_matter=99
+2026-10-24 23:02:45 [INFO]   GW240514_121713-v1: zL=0.45 zT=0.70 Mc_rep=35.4 -> Mc_matter=88
+2026-10-24 23:02:45 [INFO]   GW250109_010541-v1: zL=0.56 zT=1.00 Mc_rep=27.4 -> Mc_matter=86
+2026-10-24 23:02:45 [INFO]   GW241225_082815-v1: zL=0.34 zT=0.48 Mc_rep=41.8 -> Mc_matter=83
+2026-10-24 23:02:45 [INFO]   matter-frame chirp mass: median 45 max 160 M_sun; frac>65=0.26 frac>100=0.09
+2026-10-24 23:02:45 [SUCCESS] 
+[STEP 09m] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09m_mass_map.json
+2026-10-24 23:16:30 [PROCESS] [STEP 09m] Canonical mass-map population diagnostic...
+2026-10-24 23:16:30 [INFO]   GW250104_015122-v1: zL=0.76 zT=1.68 Mc_rep=33.9 -> Mc_matter=160
+2026-10-24 23:16:30 [INFO]   GW240923_204006-v1: zL=0.65 zT=1.26 Mc_rep=34.1 -> Mc_matter=127
+2026-10-24 23:16:30 [INFO]   GW241230_233618-v1: zL=0.47 zT=0.74 Mc_rep=49.3 -> Mc_matter=126
+2026-10-24 23:16:30 [INFO]   GW240705_053215-v1: zL=0.61 zT=1.13 Mc_rep=34.9 -> Mc_matter=120
+2026-10-24 23:16:30 [INFO]   GW241102_144729-v1: zL=0.57 zT=1.00 Mc_rep=31.5 -> Mc_matter=99
+2026-10-24 23:16:30 [INFO]   GW240514_121713-v1: zL=0.45 zT=0.70 Mc_rep=35.4 -> Mc_matter=88
+2026-10-24 23:16:30 [INFO]   GW250109_010541-v1: zL=0.56 zT=1.00 Mc_rep=27.4 -> Mc_matter=86
+2026-10-24 23:16:30 [INFO]   GW241225_082815-v1: zL=0.34 zT=0.48 Mc_rep=41.8 -> Mc_matter=83
+2026-10-24 23:16:30 [INFO]   matter-frame chirp mass: median 45 max 160 M_sun; frac>65=0.26 frac>100=0.09
+2026-10-24 23:16:30 [SUCCESS] 
+[STEP 09m] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09m_mass_map.json

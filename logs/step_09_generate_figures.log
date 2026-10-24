@@ -74,3 +74,11 @@ RuntimeWarning: This platform does not support extended precision floating-point
 2026-10-13 17:33:38 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png
 2026-10-13 17:33:38 [SUCCESS] 
 [STEP 09] Complete. 7 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+2026-10-24 23:52:22 [PROCESS] [STEP 09] Generating manuscript figures...
+2026-10-24 23:52:22 [SUCCESS]   [FIG 1] Hubble diagram plotted -> fig_01_hubble_diagram.png
+2026-10-24 23:52:22 [SUCCESS]   [FIG 2] H0 comparison plotted -> fig_02_h0_reconciliation.png
+2026-10-24 23:52:22 [SUCCESS]   [FIG 3] Model comparison plotted -> fig_03_model_comparison.png
+2026-10-24 23:52:22 [SUCCESS]   [FIG 4] Conformal scaling plotted -> fig_04_conformal_scaling.png
+2026-10-24 23:52:26 [SUCCESS]   [FIG 5] Corner posterior plotted -> fig_05_corner_posterior.png
+2026-10-24 23:54:46 [SUCCESS]   [FIG 6] Robustness diagnostics plotted -> fig_06_tep_robustness.png
+2026-10-24 23:56:45 [SUCCESS]   [FIG 7] Adversarial controls plotted -> fig_07_adversarial_controls.png

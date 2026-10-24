@@ -2,7 +2,7 @@
   "step": "07c",
   "title": "Independent-Only Joint MCMC",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-13T11:32:41Z",
+  "timestamp_utc": "2026-10-24T17:56:30Z",
   "sample": {
     "events_total": 107,
     "events_independent": 73,
@@ -86,7 +86,30 @@
         13.738267522537008
       ],
       "gamma_positive_fraction": 0.7142639802631578,
-      "gamma_near_one_fraction": 0.095078125
+      "gamma_near_one_fraction": 0.095078125,
+      "c_product_beta_phi0_mean": -0.03425391674107291,
+      "c_product_beta_phi0_std": 0.06850166734796267,
+      "c_product_beta_phi0_median": -0.028096224131950884,
+      "c_product_beta_phi0_ci_68": [
+        -0.1006506303272386,
+        0.01971646805490738
+      ],
+      "c_product_beta_phi0_ci_95": [
+        -0.1785974777929811,
+        0.11211374475866
+      ],
+      "phi0_eff_at_beta_minus1_mean": 0.03425391674107291,
+      "phi0_eff_at_beta_minus1_std": 0.06850166734796267,
+      "phi0_eff_at_beta_minus1_median": 0.028096224131950884,
+      "phi0_eff_at_beta_minus1_ci_68": [
+        -0.01971646805490735,
+        0.1006506303272386
+      ],
+      "phi0_eff_at_beta_minus1_ci_95": [
+        -0.11211374475866,
+        0.1785974777929811
+      ],
+      "map_phi0_eff_at_beta_minus1": 0.03903122441970994
     },
     "flat_samples_file": "step_07c_joint_posterior_samples.npy"
   },

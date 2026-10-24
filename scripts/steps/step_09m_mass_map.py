@@ -225,6 +225,143 @@ def main():
     n_over = {f"gt_{int(t)}": int(np.sum(m_tilde_arr > t))
               for t in THRESHOLDS}
 
+    from scipy.stats import spearmanr, ks_2samp, levene, mannwhitneyu
+    from scipy.special import erf
+
+    # Primary component mass m1_tilde and pair-instability supernova (PISN) gap (65-130 M_sun) diagnostics
+    m1_rows = [r for r in rows if r["mass_1_matter_canonical"] is not None]
+    m1_arr = np.array([r["mass_1_matter_canonical"] for r in m1_rows], dtype=float)
+    zL_m1 = np.array([r["z_L_lcdm_inferred"] for r in m1_rows], dtype=float)
+    m1_hi = m1_arr[zL_m1 >= 0.3]
+    pisn_diagnostics = {
+        "n_events_with_m1": int(len(m1_arr)),
+        "m1_matter_median_all": float(np.median(m1_arr)),
+        "m1_matter_median_zL_ge_0p3": float(np.median(m1_hi)) if len(m1_hi) else None,
+        "frac_m1_in_pisn_gap_65_130_all": float(np.mean((m1_arr >= 65.0) & (m1_arr <= 130.0))),
+        "n_m1_in_pisn_gap_65_130_all": int(np.sum((m1_arr >= 65.0) & (m1_arr <= 130.0))),
+        "frac_m1_gt_130_all": float(np.mean(m1_arr > 130.0)),
+        "n_m1_gt_130_all": int(np.sum(m1_arr > 130.0)),
+        "frac_m1_gt_65_all": float(np.mean(m1_arr >= 65.0)),
+        "n_m1_gt_65_all": int(np.sum(m1_arr >= 65.0)),
+        "frac_m1_in_pisn_gap_65_130_zL_ge_0p3": float(np.mean((m1_hi >= 65.0) & (m1_hi <= 130.0))) if len(m1_hi) else None,
+        "n_m1_in_pisn_gap_65_130_zL_ge_0p3": int(np.sum((m1_hi >= 65.0) & (m1_hi <= 130.0))) if len(m1_hi) else 0,
+        "frac_m1_gt_65_zL_ge_0p3": float(np.mean(m1_hi >= 65.0)) if len(m1_hi) else None,
+        "n_m1_gt_65_zL_ge_0p3": int(np.sum(m1_hi >= 65.0)) if len(m1_hi) else 0,
+        "astrophysical_interpretation": (
+            "On the eternal-background branch where accumulated matter-frame proper time exceeds the FLRW age "
+            "assignment (Paper 0 §8; Papers 12, 29, 30), high-redshift nuclear star clusters and AGN disks "
+            "undergo multi-generation (2G+) hierarchical black-hole mergers (alongside low-metallicity VMO "
+            "channels, Paper 29), populating the 65-130 M_sun PISN window and predicting broadened effective "
+            "spin magnitudes |chi_eff| and isotropic spin-tilt distributions."
+        ),
+    }
+
+    # Empirical GWOSC chi_eff spin test across N=276 unique BBH events and 42 matched step_09m events
+    chi_cache_path = PROJECT_ROOT / "data" / "raw" / "gwtc5" / "gwosc_bbh_chi_eff.json"
+    spin_test = {}
+    if chi_cache_path.exists():
+        chi_data = json.loads(chi_cache_path.read_text()).get("events", [])
+        chi_lookup = {}
+        all_m1t, all_zL, all_zT, all_chi, all_achi = [], [], [], [], []
+        for ev in chi_data:
+            m1_s = float(ev["mass_1_source"])
+            dl_s = float(ev["luminosity_distance"])
+            zL_s = float(ev["redshift"]) if ev.get("redshift") else _z_of_d(dl_s)
+            zT_s = _z_true_of_d(dl_s)
+            if zL_s is None or zT_s is None:
+                continue
+            m1t_s = m1_s * (1.0 + zL_s) * (1.0 + zT_s)
+            c_val = float(ev["chi_eff"])
+            c_lo = float(ev.get("chi_eff_lower") or 0.0)
+            c_up = float(ev.get("chi_eff_upper") or 0.0)
+            all_m1t.append(m1t_s)
+            all_zL.append(zL_s)
+            all_zT.append(zT_s)
+            all_chi.append(c_val)
+            all_achi.append(abs(c_val))
+            chi_lookup[ev["commonName"]] = (c_val, c_lo, c_up)
+            chi_lookup[ev["event_key"]] = (c_val, c_lo, c_up)
+        all_m1t = np.array(all_m1t, dtype=float)
+        all_zL = np.array(all_zL, dtype=float)
+        all_zT = np.array(all_zT, dtype=float)
+        all_chi = np.array(all_chi, dtype=float)
+        all_achi = np.array(all_achi, dtype=float)
+        rho_m1_achi, p_m1_achi = spearmanr(all_m1t, all_achi)
+        rho_zT_achi, p_zT_achi = spearmanr(all_zT, all_achi)
+        rho_m1_chi_signed, p_m1_chi_signed = spearmanr(all_m1t, all_chi)
+        lev_stat, lev_p = levene(all_chi[all_m1t >= 65.0], all_chi[all_m1t < 65.0])
+
+        # Two-component 1G + 2G spin-mixture fit on posterior-summary chi_eff:
+        # 1G natal component N(mu_1G=0.05, sigma_1G^2=0.08^2) vs 2G+ isotropic hierarchical component N(0.0, sigma_2G^2=0.25^2)
+        def _fit_2g_mixture(c_sub, s1=0.08, s2=0.25):
+            p1 = np.exp(-0.5 * ((c_sub - 0.05) / s1) ** 2) / (np.sqrt(2.0 * np.pi) * s1)
+            p2 = np.exp(-0.5 * ((c_sub - 0.0) / s2) ** 2) / (np.sqrt(2.0 * np.pi) * s2)
+            fg = np.linspace(0.0, 1.0, 1001)
+            ll = np.array([np.sum(np.log((1.0 - f) * p1 + f * p2 + 1e-300)) for f in fg])
+            imax = int(np.argmax(ll))
+            ci68 = fg[ll >= ll[imax] - 0.5]
+            ci95 = fg[ll >= ll[imax] - 1.92]
+            return {
+                "n": int(len(c_sub)),
+                "f_2G_mle": float(fg[imax]),
+                "f_2G_ci68": [float(ci68[0]), float(ci68[-1])],
+                "f_2G_ci95": [float(ci95[0]), float(ci95[-1])],
+                "delta_lnL_vs_pure_1G": float(ll[imax] - ll[0]),
+            }
+
+        mixture_fits = {
+            "model_components": "1G: N(0.05, 0.08^2); 2G+ isotropic: N(0.00, 0.25^2)",
+            "z_L_le_0p3": _fit_2g_mixture(all_chi[all_zL <= 0.3]),
+            "z_L_gt_0p3": _fit_2g_mixture(all_chi[all_zL > 0.3]),
+            "m1_tilde_lt_65": _fit_2g_mixture(all_chi[all_m1t < 65.0]),
+            "m1_tilde_ge_65": _fit_2g_mixture(all_chi[all_m1t >= 65.0]),
+            "z_L_gt_0p3_and_m1_tilde_ge_65": _fit_2g_mixture(all_chi[(all_zL > 0.3) & (all_m1t >= 65.0)]),
+        }
+        matched_m1t, matched_eabs = [], []
+        for r in rows:
+            en = r["event_name"]
+            base = en.split("-v")[0]
+            c_rec = chi_lookup.get(en) or chi_lookup.get(base)
+            if c_rec is not None and r["mass_1_matter_canonical"] is not None:
+                cv, clo, cup = c_rec
+                sig_c = 0.5 * (abs(clo) + abs(cup))
+                e_abs = (sig_c * np.sqrt(2.0 / np.pi) * np.exp(-cv ** 2 / (2.0 * sig_c ** 2))
+                         + abs(cv) * float(erf(abs(cv) / (sig_c * np.sqrt(2.0))))) if sig_c > 0 else abs(cv)
+                matched_m1t.append(float(r["mass_1_matter_canonical"]))
+                matched_eabs.append(float(e_abs))
+        matched_m1t = np.array(matched_m1t, dtype=float)
+        matched_eabs = np.array(matched_eabs, dtype=float)
+        rho_42, p_42 = spearmanr(matched_m1t, matched_eabs)
+        mw_42 = mannwhitneyu(matched_eabs[matched_m1t >= 65.0], matched_eabs[matched_m1t < 65.0], alternative="greater")
+        spin_test = {
+            "n_gwosc_unique_bbh": int(len(all_m1t)),
+            "spearman_m1_tilde_vs_abs_chi_eff": {"rho": float(rho_m1_achi), "p": float(p_m1_achi)},
+            "spearman_z_true_vs_abs_chi_eff": {"rho": float(rho_zT_achi), "p": float(p_zT_achi)},
+            "spearman_m1_tilde_vs_signed_chi_eff": {"rho": float(rho_m1_chi_signed), "p": float(p_m1_chi_signed)},
+            "levene_variance_test_m1_ge_65_vs_lt_65": {"F": float(lev_stat), "p": float(lev_p)},
+            "below_65_M_sun": {
+                "n": int((all_m1t < 65.0).sum()),
+                "rms_chi_eff": float(np.sqrt(np.mean(all_chi[all_m1t < 65.0] ** 2))),
+                "mean_abs_chi_eff": float(np.mean(all_achi[all_m1t < 65.0])),
+                "frac_abs_chi_gt_0p20": float(np.mean(all_achi[all_m1t < 65.0] > 0.20)),
+                "frac_chi_lt_minus_0p05_antialigned": float(np.mean(all_chi[all_m1t < 65.0] < -0.05)),
+            },
+            "in_or_above_pisn_gap_ge_65_M_sun": {
+                "n": int((all_m1t >= 65.0).sum()),
+                "rms_chi_eff": float(np.sqrt(np.mean(all_chi[all_m1t >= 65.0] ** 2))),
+                "mean_abs_chi_eff": float(np.mean(all_achi[all_m1t >= 65.0])),
+                "frac_abs_chi_gt_0p20": float(np.mean(all_achi[all_m1t >= 65.0] > 0.20)),
+                "frac_chi_lt_minus_0p05_antialigned": float(np.mean(all_chi[all_m1t >= 65.0] < -0.05)),
+            },
+            "step09m_matched_subset_posterior_expected_abs_chi": {
+                "n_matched": int(len(matched_m1t)),
+                "spearman_m1_tilde_vs_E_abs_chi_eff": {"rho": float(rho_42), "p": float(p_42)},
+                "mannwhitney_ge65_vs_lt65_p": float(mw_42.pvalue),
+            },
+            "two_component_1g_2g_spin_mixture": mixture_fits,
+        }
+    pisn_diagnostics["hierarchical_spin_test"] = spin_test
+
     from scipy.stats import spearmanr, ks_2samp
     rho_mt_z, p_mt_z = spearmanr(zT_arr, m_tilde_arr)
     rho_rep_z, p_rep_z = spearmanr(zL_arr, m_rep_arr)
@@ -394,6 +531,7 @@ def main():
             "spearman_reportedMass_vs_zL_p": float(p_rep_z),
         },
         "population_stationarity_null": pop_null,
+        "pair_instability_gap_diagnostics": pisn_diagnostics,
         "h0_distance_map_sensitivity": h0_sensitivity,
         "distance_uncertainty_propagation": dist_mc,
         "association_z_scenario": hostz_summary,

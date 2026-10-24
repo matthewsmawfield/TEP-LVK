@@ -342,6 +342,27 @@ def main():
     gamma_positive = float(np.mean(gamma_post > 0))
     gamma_near_one = float(np.mean((gamma_post > 0.5) & (gamma_post < 1.5)))
 
+    # ---- Z2 sign-reflection invariant physical amplitude ----
+    # Because the likelihood A(z) = exp(beta * phi0 * ((1+z)^n - 1)) depends
+    # only on the product C = beta * phi0 while priors on phi0 and beta are
+    # symmetric around 0, the 4D posterior has an exact (phi0, beta) <-> (-phi0, -beta)
+    # reflection symmetry that cancels the unconditioned marginal means of
+    # phi0 and beta to zero. The identifiable physical amplitude is C = beta * phi0
+    # (or phi0_eff = -beta * phi0 at canonical beta_A = -1).
+    c_prod_post = beta_post * phi0_post
+    phi0_eff_post = -c_prod_post
+    c_prod_mean = float(np.mean(c_prod_post))
+    c_prod_std = float(np.std(c_prod_post))
+    c_prod_median = float(np.median(c_prod_post))
+    c_prod_ci68 = credible_interval(c_prod_post, 0.68)
+    c_prod_ci95 = credible_interval(c_prod_post, 0.95)
+    phi0_eff_mean = float(np.mean(phi0_eff_post))
+    phi0_eff_std = float(np.std(phi0_eff_post))
+    phi0_eff_median = float(np.median(phi0_eff_post))
+    phi0_eff_ci68 = credible_interval(phi0_eff_post, 0.68)
+    phi0_eff_ci95 = credible_interval(phi0_eff_post, 0.95)
+    map_phi0_eff = float(-map_params[1] * map_params[3])
+
     print_status(f"  [INFO] Independent-only MCMC complete", "INFO")
     print_status(f"  [INFO] H0_LCDM={H0_best_lcdm:.2f}, H0_TEP_fixed={H0_best_tep_fixed:.2f}, H0_joint={best_H0_joint:.2f}", "INFO")
     print_status(f"  [INFO] Posterior gamma: {gamma_mean:.3f} +/- {gamma_std:.3f} (68% CI: [{gamma_ci68[0]:.3f}, {gamma_ci68[1]:.3f}])", "INFO")
@@ -383,6 +404,17 @@ def main():
                 "gamma_mean": gamma_mean, "gamma_std": gamma_std, "gamma_ci_68": gamma_ci68, "gamma_ci_95": gamma_ci95,
                 "gamma_positive_fraction": gamma_positive,
                 "gamma_near_one_fraction": gamma_near_one,
+                "c_product_beta_phi0_mean": c_prod_mean,
+                "c_product_beta_phi0_std": c_prod_std,
+                "c_product_beta_phi0_median": c_prod_median,
+                "c_product_beta_phi0_ci_68": c_prod_ci68,
+                "c_product_beta_phi0_ci_95": c_prod_ci95,
+                "phi0_eff_at_beta_minus1_mean": phi0_eff_mean,
+                "phi0_eff_at_beta_minus1_std": phi0_eff_std,
+                "phi0_eff_at_beta_minus1_median": phi0_eff_median,
+                "phi0_eff_at_beta_minus1_ci_68": phi0_eff_ci68,
+                "phi0_eff_at_beta_minus1_ci_95": phi0_eff_ci95,
+                "map_phi0_eff_at_beta_minus1": map_phi0_eff,
             },
             "flat_samples_file": "step_07c_joint_posterior_samples.npy",
         },
