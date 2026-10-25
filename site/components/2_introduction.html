@@ -3,7 +3,7 @@
 <h2>1.1 Bi-Metric Propagation and the Hubble Tension</h2>
 
 <p>
-    Measurements from the cosmic microwave background (Planck, <em>H</em><sub>0</sub> ≈ 67.4 km/s/Mpc under ΛCDM) and the local distance ladder (SH0ES, <em>H</em><sub>0</sub> ≈ 73 km/s/Mpc) differ by approximately 5σ. Paper 11 resolves the Hubble tension through an environment-dependent Cepheid response in the endpoint observing chain, not an additional cosmic-web path-integrated shear. Its host-level corrected value is <em>H</em><sub>0</sub> = 67.83 ± 1.56 km/s/Mpc (0.26σ from Planck), internally consistent with the TEP-CMB value 66.70 ± 0.58 (Paper 26) at 0.68σ; that internal agreement is not independent confirmation. The endpoint environmental slope is detected at 2.33σ at the canonical velocity-scatter convention, the within-host period-coupled carrier reaches 2.28–2.79σ across anchor conventions, and Paper 11 Step 62 derives the Cepheid response scale $|\kappa_{P^2}^{\rm pred}(\lambda_0=1)| = 1.196\times 10^6$ mag directly from the envelope density ratio $\rho_T/\langle\rho\rangle(10\text{ d}) = 8.45\times 10^5$ at the unit-transport benchmark $\lambda_0 = 1$ with bare coupling $|\beta_A| = 1$ fixed by Paper 0 ($\lambda_0 = 0.995 \pm 0.401$). The present paper does not revisit the ladder fit: it tests the separate, falsifiable inter-sector prediction that gravitational waves and electromagnetic radiation yield a <em>redshift-dependent</em> difference in inferred luminosity distance.
+    Measurements from the cosmic microwave background (Planck, <em>H</em><sub>0</sub> ≈ 67.4 km/s/Mpc under ΛCDM) and the local distance ladder (SH0ES, <em>H</em><sub>0</sub> ≈ 73 km/s/Mpc) differ by approximately 5σ. Paper 11 resolves the Hubble tension through an environment-dependent Cepheid response in the endpoint observing chain, not an additional cosmic-web path-integrated shear. Its host-level corrected value is <em>H</em><sub>0</sub> = 67.83 ± 1.56 km/s/Mpc (0.26σ from Planck), internally consistent with the TEP-CMB value 66.70 ± 0.58 (Paper 26) at 0.68σ; that internal agreement is not independent confirmation. The endpoint environmental slope is detected at 2.33σ at the canonical velocity-scatter convention, the within-host period-coupled carrier reaches 2.28–2.79σ across anchor conventions, and Paper 11 derives the Cepheid response scale $|\kappa_{P^2}^{\rm pred}(\lambda_0=1)| = 1.196\times 10^6$ mag directly from the envelope density ratio $\rho_T/\langle\rho\rangle(10\text{ d}) = 8.45\times 10^5$ at the unit-transport benchmark $\lambda_0 = 1$ with bare coupling $|\beta_A| = 1$ fixed by Paper 0 ($\lambda_0 = 0.995 \pm 0.401$). The present paper does not revisit the ladder fit: it tests the separate, falsifiable inter-sector prediction that gravitational waves and electromagnetic radiation yield a <em>redshift-dependent</em> difference in inferred luminosity distance.
 </p>
 
 <p>
@@ -13,35 +13,39 @@
 <h2>1.2 The TEP Bi-Metric Prediction</h2>
 
 <p>
-    In the TEP framework, the metric governing gravitational-wave propagation is related to the electromagnetic metric by a conformal factor that depends on a cosmological scalar field <em>φ</em>(<em>z</em>):
+    In the TEP framework, matter fields couple to the disformally and conformally related physical metric \(\tilde g_{\mu\nu}\), whereas gravitational waves propagate on the Einstein-frame tensor sector \(g_{\mu\nu}\). Under the canonical two-metric endpoint identity \(1 + z = A_0 / A_{\rm em}\) (Paper 0 &sect;2.2; Paper 26), this produces two parameter-free observational predictions for gravitational-wave astronomy. First, the ratio of the gravitational-wave luminosity distance to the electromagnetic luminosity distance at host redshift \(z\) follows the canonical endpoint law
 </p>
 
 <div class="equation">
     \begin{equation}
-    d_L^{(\text{TEP})}(z) = A(z) \, d_L^{\Lambda\text{CDM}}(z; H_0)
+    \Xi(z) \equiv \frac{d_L^{\rm GW}(z)}{d_L^{\rm EM}(z; H_0)} = A_{\rm em}(z) = \frac{1}{1+z}, \qquad \widetilde{\mathcal{M}}(z;\epsilon) = \mathcal{M}_{\rm det}^{\rm GR}\,(1+z)^{1-3\epsilon} ,
     \end{equation}
 </div>
 
 <p>
-    where the redshift-dependent conformal factor is
+    where \(\widetilde{\mathcal{M}}\) is the intrinsic matter-frame chirp mass, \(\mathcal{M}_{\rm det}^{\rm GR}\) is the detector-frame chirp mass, and \(\epsilon \in [0,1]\) is the interior screening-tracking fraction of the progenitor host environment (\(\epsilon = 0\) in the source-epoch-pinned limit, where \(\mathcal{M}_{\rm det} \propto (1+z)^{-1}\) in contrast to the standard GR scaling \(\mathcal{M}_{\rm det} \propto (1+z)\)).
+</p>
+
+<p>
+    Second, to quantify continuous perturbative departures from \(\Lambda\)CDM and link the standard-siren distance scale to the historical homogeneous scalar-field benchmark, the conformal factor is also evaluated under the two-parameter exponential family
 </p>
 
 <div class="equation">
     \begin{equation}
-    A(z) = \exp\!\bigl[\beta_A\,\phi(z)/M_{\rm Pl}\bigr], \qquad \phi(z) = \phi_0 \bigl[(1+z)^n - 1\bigr] .
+    d_L^{(\text{TEP})}(z) = A_{\rm leg}(z)\,d_L^{\Lambda\text{CDM}}(z; H_0), \qquad A_{\rm leg}(z) = \exp\!\bigl[\beta_A\,\phi(z)/M_{\rm Pl}\bigr], \qquad \phi(z) = \phi_0 \bigl[(1+z)^n - 1\bigr] .
     \end{equation}
 </div>
 
 <p>
-    In the lab-fixed test, the parameters <em>&phi;</em><sub>0</sub> and <em>n</em> are not free: |<em>&phi;</em><sub>0</sub>| follows from the exploratory Naivasha lab-sector benchmark (now retired), and <em>n</em> &approx; 1 is derived in Section 2.1 from minimum-tracking of the density-dependent quartic effective potential, which gives &phi;<sub>min</sub> &prop; &rho;&#772;<sub>m</sub><sup>1/3</sup> &prop; (1+<em>z</em>) with a quantified correction <em>n</em><sub>eff</sub> = 0.982 (pipeline step 09k). Throughout this paper <em>&phi;</em><sub>0</sub> denotes the <em>dimensionless</em> ratio <em>&phi;</em>/<em>M</em><sub>Pl</sub>. The deviation form [<em>(1+z)<sup>n</sup></em> &minus; 1] enforces the ambient convention &phi;(0) = 0, hence <em>A</em>(0) = 1. The dimensionless conformal coupling is <em>&beta;<sub>A</sub></em> = &minus;1, with sign fixed by the same convention used in Paper 11: the Cepheid period-contraction effect requires <em>&beta;<sub>A</sub>&phi;</em> &lt; 0 in deep potentials, and the corpus endpoint identity 1+<em>z</em> = <em>A</em><sub>0</sub>/<em>A</em><sub>em</sub> requires <em>A</em><sub>em</sub> &lt; <em>A</em><sub>0</sub> at positive redshift, so &phi;(<em>z</em>) &gt; 0 in the past and the conformal factor satisfies <em>A</em>(<em>z</em>) &lt; 1 with the magnitude of the departure growing with redshift. This produces a redshift-dependent distance-scale distortion that is tested against &Lambda;CDM in the current public sample.
+    In the lab-fixed sensitivity benchmark, the parameters <em>&phi;</em><sub>0</sub> and <em>n</em> are not free: |<em>&phi;</em><sub>0</sub>| = 0.013 follows from the exploratory Naivasha lab-sector benchmark (now retired in favor of the parameter-free canonical map \(\Xi(z) = (1+z)^{-1}\)), and <em>n</em> &approx; 1 is derived in Section 2.1 from minimum-tracking of the density-dependent quartic effective potential, which gives &phi;<sub>min</sub> &prop; &rho;&#772;<sub>m</sub><sup>1/3</sup> &prop; (1+<em>z</em>) with a quantified correction <em>n</em><sub>eff</sub> = 0.982. Throughout this paper <em>&phi;</em><sub>0</sub> denotes the dimensionless ratio <em>&phi;</em>/<em>M</em><sub>Pl</sub>. The deviation form \([(1+z)^n - 1]\) enforces the ambient convention &phi;(0) = 0, hence <em>A</em>(0) = 1. The dimensionless bare conformal coupling is <em>&beta;<sub>A</sub></em> = &minus;1 (Paper 0 &sect;2.2; Paper 11), so &phi;(<em>z</em>) &gt; 0 in the past and the conformal factor satisfies <em>A</em>(<em>z</em>) &lt; 1 with the magnitude of the departure growing with redshift.
 </p>
 
 <h2>1.3 This Work</h2>
 
 <p>
-    This paper tests the TEP bi-metric prediction against combined GWTC standard siren data. Both &Lambda;CDM and TEP distance-redshift relations are fitted to the independent-redshift sample and their &chi;&sup2;, AIC, and BIC values are compared. The primary lab-fixed comparison has the same number of fitted parameters as &Lambda;CDM (only <em>H</em><sub>0</sub> is fitted in each case). A secondary joint-fit diagnostic lets <em>H</em><sub>0</sub>, <em>&phi;</em><sub>0</sub>, <em>n</em>, and <em>&beta;</em> vary, with an explicit information-criterion penalty for the two effective additional parameters &mdash; the likelihood constrains only the product <em>&beta;&phi;</em><sub>0</sub> and <em>n</em>.
+    This paper tests both the parameter-free canonical bi-metric scaling \(\Xi(z) = (1+z)^{-1}\) and the perturbative conformal template \(A_{\rm leg}(z)\) across cumulative GWTC-1 through GWTC-5.0 catalogs in two complementary channels: (i) the host-catalog-free BBH mass-population and effective-spin distribution channel, and (ii) the standard-siren distance-redshift and environmental host-association channel. Spectral-siren cosmology exploits characteristic features in compact-binary mass distributions to constrain the mapping between gravitational-wave luminosity distance, redshift, and intrinsic source mass (Ezquiaga &amp; Holz, 2022), while recent GWTC-5.0 population analyses and semiparametric reconstructions show that inferred cosmological and modified-propagation parameters depend strongly on the adopted mass-spectrum parameterization and redshift-evolution assumptions (LIGO Scientific, Virgo, and KAGRA Collaborations, 2026b; Tagliazucchi et al., 2026; Pierra et al., 2024; Agapito et al., 2026). Both parameter-free models (\(\Lambda\)CDM, canonical TEP \(\Xi(z) = (1+z)^{-1}\), and lab-fixed \(A_{\rm leg}(z)\)) and the 4-parameter joint MCMC family \((H_0, \phi_0, n, \beta)\) are therefore evaluated alongside bidirectional redshift-evolving GR mass tapers, continuous antenna-selection integrals, and end-to-end dark-siren concordance-dilution controls.
 </p>
 
 <p>
-    The structure is as follows: Section 2 derives the cosmological scalar field profile from lab-scale TEP parameters; Section 3 describes the combined GWTC catalog data selection and independent-redshift methodology; Section 4 details the computation pipeline; Section 5 reports the model comparison results; Section 6 discusses the implications for bi-metric propagation; and Section 7 concludes.
+    The structure is as follows: Section 2 presents the canonical two-metric radiation identities and the quartic scalar-field tracking derivation; Section 3 defines the cumulative GWTC catalog branches, precision filtering, and circularity-free redshift selection; Section 4 formulates the distance, mass-population, and spin-mixture likelihoods; Section 5 reports the observational results across the distance and BBH population channels; Section 6 discusses the physical implications and resolves the GWTC-5.0 \(\Xi_0\) degeneracy; and Section 7 concludes.
 </p>

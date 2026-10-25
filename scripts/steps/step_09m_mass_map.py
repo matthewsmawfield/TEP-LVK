@@ -231,8 +231,10 @@ def main():
     # Primary component mass m1_tilde and pair-instability supernova (PISN) gap (65-130 M_sun) diagnostics
     m1_rows = [r for r in rows if r["mass_1_matter_canonical"] is not None]
     m1_arr = np.array([r["mass_1_matter_canonical"] for r in m1_rows], dtype=float)
+    m1_gr_43 = np.array([r["mass_1_matter_canonical"] / r["mass_inflation_factor"] for r in m1_rows], dtype=float)
     zL_m1 = np.array([r["z_L_lcdm_inferred"] for r in m1_rows], dtype=float)
     m1_hi = m1_arr[zL_m1 >= 0.3]
+    m1_gr_43_hi = m1_gr_43[zL_m1 >= 0.3]
     pisn_diagnostics = {
         "n_events_with_m1": int(len(m1_arr)),
         "m1_matter_median_all": float(np.median(m1_arr)),
@@ -247,6 +249,12 @@ def main():
         "n_m1_in_pisn_gap_65_130_zL_ge_0p3": int(np.sum((m1_hi >= 65.0) & (m1_hi <= 130.0))) if len(m1_hi) else 0,
         "frac_m1_gt_65_zL_ge_0p3": float(np.mean(m1_hi >= 65.0)) if len(m1_hi) else None,
         "n_m1_gt_65_zL_ge_0p3": int(np.sum(m1_hi >= 65.0)) if len(m1_hi) else 0,
+        "gr_baseline_43_subset": {
+            "frac_m1_gr_in_pisn_gap_65_130_all": float(np.mean((m1_gr_43 >= 65.0) & (m1_gr_43 <= 130.0))),
+            "n_m1_gr_in_pisn_gap_65_130_all": int(np.sum((m1_gr_43 >= 65.0) & (m1_gr_43 <= 130.0))),
+            "frac_m1_gr_in_pisn_gap_65_130_zL_ge_0p3": float(np.mean((m1_gr_43_hi >= 65.0) & (m1_gr_43_hi <= 130.0))) if len(m1_gr_43_hi) else 0.0,
+            "n_m1_gr_in_pisn_gap_65_130_zL_ge_0p3": int(np.sum((m1_gr_43_hi >= 65.0) & (m1_gr_43_hi <= 130.0))) if len(m1_gr_43_hi) else 0,
+        },
         "astrophysical_interpretation": (
             "On the eternal-background branch where accumulated matter-frame proper time exceeds the FLRW age "
             "assignment (Paper 0 §8; Papers 12, 29, 30), high-redshift nuclear star clusters and AGN disks "
@@ -309,13 +317,486 @@ def main():
                 "delta_lnL_vs_pure_1G": float(ll[imax] - ll[0]),
             }
 
+        all_m1_gr = np.array([float(ev["mass_1_source"]) for ev in chi_data if (ev.get("redshift") or _z_of_d(float(ev["luminosity_distance"]))) is not None], dtype=float)
+        all_sig_chi = np.array([
+            0.5 * (abs(float(ev.get("chi_eff_lower") or 0.08)) + abs(float(ev.get("chi_eff_upper") or 0.08))) / 1.6448536
+            for ev in chi_data
+            if (ev.get("redshift") or _z_of_d(float(ev["luminosity_distance"]))) is not None
+        ], dtype=float)
+        med_sig_chi = float(np.median(all_sig_chi))
+        hp_mask = all_sig_chi <= med_sig_chi
+
+        m1_t_eps025 = all_m1_gr * (1.0 + all_zL) * (1.0 + all_zT) ** 0.25
+        m1_t_eps033 = all_m1_gr * (1.0 + all_zL) * (1.0 + all_zT) ** 0.0
+        hi_z_mask = all_zL > 0.3
+        hi_hp_mask = hi_z_mask & hp_mask
+
+        def _spin_ll_at_f(c_sub, f_val, s1=0.08, s2=0.25):
+            fv = float(np.clip(f_val, 1e-4, 1.0 - 1e-4))
+            p1 = np.exp(-0.5 * ((c_sub - 0.05) / s1) ** 2) / (np.sqrt(2.0 * np.pi) * s1)
+            p2 = np.exp(-0.5 * ((c_sub - 0.0) / s2) ** 2) / (np.sqrt(2.0 * np.pi) * s2)
+            return float(np.sum(np.log((1.0 - fv) * p1 + fv * p2 + 1e-300)))
+
+        f_gr_172 = float(np.mean((all_m1_gr[hi_z_mask] >= 65.0) & (all_m1_gr[hi_z_mask] <= 130.0)))
+        f_gr_54 = float(np.mean((all_m1_gr[hi_hp_mask] >= 65.0) & (all_m1_gr[hi_hp_mask] <= 130.0)))
+        ll_spin_gr_172 = _spin_ll_at_f(all_chi[hi_z_mask], f_gr_172)
+        ll_spin_gr_54 = _spin_ll_at_f(all_chi[hi_hp_mask], f_gr_54)
+
+        eps_spin_profile = {}
+        for ep in (0.0, 0.1, 0.2, 0.25, 0.3, 0.3333, 0.4, 0.5, 0.6667):
+            m1_ep = all_m1_gr * (1.0 + all_zL) * (1.0 + all_zT) ** (1.0 - 3.0 * ep)
+            fg_172 = float(np.mean((m1_ep[hi_z_mask] >= 65.0) & (m1_ep[hi_z_mask] <= 130.0)))
+            fg_54 = float(np.mean((m1_ep[hi_hp_mask] >= 65.0) & (m1_ep[hi_hp_mask] <= 130.0)))
+            eps_spin_profile[f"eps_{ep:g}"] = {
+                "f_gap_172": fg_172,
+                "dll_spin_172_vs_GR_gap": float(_spin_ll_at_f(all_chi[hi_z_mask], fg_172) - ll_spin_gr_172),
+                "f_gap_54_hp": fg_54,
+                "dll_spin_54_hp_vs_GR_gap": float(_spin_ll_at_f(all_chi[hi_hp_mask], fg_54) - ll_spin_gr_54),
+            }
+
+        # Per-event Bayes posterior responsibility P(2G_i | chi_eff_i) at prior f0=0.35
+        p1_all = np.exp(-0.5 * ((all_chi - 0.05) / 0.08) ** 2) / 0.08
+        p2_all = np.exp(-0.5 * ((all_chi - 0.0) / 0.25) ** 2) / 0.25
+        post_2g_all = (0.35 * p2_all) / (0.65 * p1_all + 0.35 * p2_all)
+        rho_p2g_0, p_p2g_0 = spearmanr(all_m1t, post_2g_all)
+        rho_p2g_025, p_p2g_025 = spearmanr(m1_t_eps025, post_2g_all)
+        mw_p2g_0 = mannwhitneyu(post_2g_all[all_m1t >= 65.0], post_2g_all[all_m1t < 65.0], alternative="greater")
+        mw_p2g_025 = mannwhitneyu(
+            post_2g_all[(m1_t_eps025 >= 65.0) & (m1_t_eps025 <= 130.0)],
+            post_2g_all[m1_t_eps025 < 65.0],
+            alternative="greater",
+        )
+
+        # Gap-window lower-edge sensitivity scan ([45, 130], [50, 130], [65, 130] M_sun; Antonini et al. 2026; Tong et al. 2026)
+        gap_window_sensitivity = {}
+        for m_lo_w, m_hi_w in [(45.0, 130.0), (50.0, 130.0), (65.0, 130.0)]:
+            w_key = f"window_{int(m_lo_w)}_{int(m_hi_w)}"
+            gr_172_w = float(np.mean((all_m1_gr[hi_z_mask] >= m_lo_w) & (all_m1_gr[hi_z_mask] <= m_hi_w)))
+            gr_54_w = float(np.mean((all_m1_gr[hi_hp_mask] >= m_lo_w) & (all_m1_gr[hi_hp_mask] <= m_hi_w)))
+            ll_gr_172_w = _spin_ll_at_f(all_chi[hi_z_mask], gr_172_w)
+            ll_gr_54_w = _spin_ll_at_f(all_chi[hi_hp_mask], gr_54_w)
+            tep_w = {}
+            for ep_w in (0.0, 0.25, 0.3333, 0.40, 0.50):
+                m1_w = all_m1_gr * (1.0 + all_zL) * ((1.0 + all_zT) ** (1.0 - 3.0 * ep_w))
+                fg_172_w = float(np.mean((m1_w[hi_z_mask] >= m_lo_w) & (m1_w[hi_z_mask] <= m_hi_w)))
+                fg_54_w = float(np.mean((m1_w[hi_hp_mask] >= m_lo_w) & (m1_w[hi_hp_mask] <= m_hi_w)))
+                tep_w[f"eps_{ep_w:g}"] = {
+                    "f_gap_172": fg_172_w,
+                    "f_gap_54_hp": fg_54_w,
+                    "dll_spin_172_vs_GR_gap": float(_spin_ll_at_f(all_chi[hi_z_mask], fg_172_w) - ll_gr_172_w),
+                    "dll_spin_54_hp_vs_GR_gap": float(_spin_ll_at_f(all_chi[hi_hp_mask], fg_54_w) - ll_gr_54_w),
+                }
+            gap_window_sensitivity[w_key] = {
+                "gr_f_gap_172": gr_172_w,
+                "gr_f_gap_54_hp": gr_54_w,
+                "tep_by_eps": tep_w,
+            }
+
+        # Mass-ratio q = m2/m1 transition across the PISN boundary (Flanagan et al. 2026, arXiv:2606.14472):
+        # q = m2/m1 = m2_tilde/m1_tilde is conformal-frame invariant; 2G+1G mergers in the gap have lower q.
+        comb_q_raw = json.loads((PROJECT_ROOT / "data" / "raw" / "gwtc_combined" / "gwtc_combined_catalog.json").read_text())["events"]
+        m1_q_arr, m1_gr_q_arr, q_val_arr = [], [], []
+        m2_lookup_comb = {}
+        gw231123_rec = None
+        for eq_ev in comb_q_raw:
+            en_c = eq_ev.get("event_name") or eq_ev.get("commonName")
+            if en_c and eq_ev.get("mass_2_source"):
+                m2_lookup_comb[str(en_c)] = float(eq_ev["mass_2_source"])
+                m2_lookup_comb[str(en_c).split("-v")[0]] = float(eq_ev["mass_2_source"])
+            if "231123" in str(en_c or ""):
+                gw231123_rec = eq_ev
+            m1v, m2v, dv, snrv = eq_ev.get("mass_1_source"), eq_ev.get("mass_2_source"), eq_ev.get("luminosity_distance"), eq_ev.get("network_matched_filter_snr")
+            if not m1v or not m2v or m2v < 5.0 or not dv or not snrv or snrv <= 0:
+                continue
+            zcv = eq_ev.get("redshift")
+            zLv = float(zcv) if zcv and zcv > 0 else _z_of_d(dv)
+            zTv = _z_true_of_d(dv)
+            m1_gr_q_arr.append(float(m1v))
+            m1_q_arr.append(float(m1v) * (1.0 + zLv) * ((1.0 + zTv) ** 0.25))
+            q_val_arr.append(float(m2v) / float(m1v))
+        m1_q_arr, m1_gr_q_arr, q_val_arr = np.array(m1_q_arr), np.array(m1_gr_q_arr), np.array(q_val_arr)
+        mw_q = mannwhitneyu(q_val_arr[m1_q_arr < 65.0], q_val_arr[m1_q_arr >= 65.0], alternative="greater")
+        n_above_65_tep = int(np.sum(m1_q_arr >= 65.0))
+        thr_gr_matched_q = float(np.sort(m1_gr_q_arr)[-n_above_65_tep])
+        mw_q_gr_matched = mannwhitneyu(q_val_arr[m1_gr_q_arr < thr_gr_matched_q], q_val_arr[m1_gr_q_arr >= thr_gr_matched_q], alternative="greater")
+        mw_q_gr_41p5 = mannwhitneyu(q_val_arr[m1_gr_q_arr < 41.5], q_val_arr[m1_gr_q_arr >= 41.5], alternative="greater")
+        flanagan_q_transition = {
+            "n_events": int(len(q_val_arr)),
+            "n_above_65_eps025": n_above_65_tep,
+            "mean_q_below_65_eps025": float(np.mean(q_val_arr[m1_q_arr < 65.0])),
+            "mean_q_above_65_eps025": float(np.mean(q_val_arr[m1_q_arr >= 65.0])),
+            "frac_q_lt_0p70_below_65": float(np.mean(q_val_arr[m1_q_arr < 65.0] < 0.70)),
+            "frac_q_lt_0p70_above_65": float(np.mean(q_val_arr[m1_q_arr >= 65.0] < 0.70)),
+            "mannwhitney_q_drop_p": float(mw_q.pvalue),
+            "gr_matched_quantile_control_n113": {
+                "m1_gr_threshold_Msun": thr_gr_matched_q,
+                "n_above_threshold": int(np.sum(m1_gr_q_arr >= thr_gr_matched_q)),
+                "mean_q_below": float(np.mean(q_val_arr[m1_gr_q_arr < thr_gr_matched_q])),
+                "mean_q_above": float(np.mean(q_val_arr[m1_gr_q_arr >= thr_gr_matched_q])),
+                "mannwhitney_q_drop_p": float(mw_q_gr_matched.pvalue),
+            },
+            "gr_m1_ge_41p5_control": {
+                "n_above_41p5": int(np.sum(m1_gr_q_arr >= 41.5)),
+                "mean_q_below_41p5": float(np.mean(q_val_arr[m1_gr_q_arr < 41.5])),
+                "mean_q_above_41p5": float(np.mean(q_val_arr[m1_gr_q_arr >= 41.5])),
+                "mannwhitney_q_drop_p": float(mw_q_gr_41p5.pvalue),
+            },
+        }
+
+        # 1G-remnant to 2G-primary spectral inheritance (Li, Wang, Tang & Fan 2026, arXiv:2607.01121),
+        # non-bulk spin asymmetry (Alvarez-Lopez, Heinzel & Vitale 2026, arXiv:2606.12205),
+        # nested temporal-well escape barrier & GW-recoil retention, and GW231123 resolution:
+        from scipy.stats import gaussian_kde, ks_2samp
+        all_m2_gr = np.array([
+            float(ev.get("mass_2_source") or m2_lookup_comb.get(ev.get("commonName") or "") or m2_lookup_comb.get(str(ev.get("event_key") or "").split("-v")[0]))
+            for ev in chi_data
+            if (ev.get("redshift") or _z_of_d(float(ev["luminosity_distance"]))) is not None
+        ], dtype=float)
+        mask_1g_spin = np.abs(all_chi) < 0.15
+        mask_2g_spin = np.abs(all_chi) >= 0.15
+        spin_thresh_sens = {}
+        sf_025_arr = (1.0 + all_zL) * ((1.0 + all_zT) ** 0.25)
+        for st_val in (0.10, 0.15, 0.20):
+            m1g_st = np.abs(all_chi) < st_val
+            m2g_st = np.abs(all_chi) >= st_val
+            d_gr_st, p_gr_st = ks_2samp(0.95 * (all_m1_gr[m1g_st] + all_m2_gr[m1g_st]), all_m1_gr[m2g_st])
+            d_tep_st, p_tep_st = ks_2samp(0.95 * (all_m1_gr[m1g_st] + all_m2_gr[m1g_st]) * sf_025_arr[m1g_st], all_m1_gr[m2g_st] * sf_025_arr[m2g_st])
+            spin_thresh_sens[f"abs_chi_thr_{st_val:.2f}"] = {
+                "n_1g_proxy": int(m1g_st.sum()),
+                "n_2g_proxy": int(m2g_st.sum()),
+                "gr_ks_D": float(d_gr_st),
+                "gr_ks_p": float(p_gr_st),
+                "tep_eps025_ks_D": float(d_tep_st),
+                "tep_eps025_ks_p": float(p_tep_st),
+            }
+        li_2026_inheritance = {
+            "n_1g_low_spin": int(mask_1g_spin.sum()),
+            "n_2g_high_spin": int(mask_2g_spin.sum()),
+            "median_zL_1g_low_spin": float(np.median(all_zL[mask_1g_spin])),
+            "median_zL_2g_high_spin": float(np.median(all_zL[mask_2g_spin])),
+            "spin_threshold_sensitivity": spin_thresh_sens,
+            "by_frame": {},
+        }
+        for f_lbl, ep_val in [("GR", None), ("TEP_eps_0", 0.0), ("TEP_eps_0.25", 0.25), ("TEP_eps_0.30", 0.30), ("TEP_eps_0.3333", 1.0 / 3.0)]:
+            sf_arr = np.ones_like(all_zL) if ep_val is None else (1.0 + all_zL) * ((1.0 + all_zT) ** (1.0 - 3.0 * ep_val))
+            m1_f = all_m1_gr * sf_arr
+            m2_f = all_m2_gr * sf_arr
+            rem_1g_all = 0.95 * (m1_f[mask_1g_spin] + m2_f[mask_1g_spin])
+            pri_2g_all = m1_f[mask_2g_spin]
+            # Full-catalog unclipped linear-mass & scale-invariant log10-mass Bhattacharyya + KS/Mann-Whitney
+            g_all_lin = np.linspace(min(np.min(rem_1g_all), np.min(pri_2g_all)) * 0.8,
+                                    max(np.max(rem_1g_all), np.max(pri_2g_all)) * 1.1, 1200)
+            k_rem_all = gaussian_kde(rem_1g_all, bw_method=0.30)(g_all_lin)
+            k_2g_all = gaussian_kde(pri_2g_all, bw_method=0.30)(g_all_lin)
+            k_rem_all /= np.trapezoid(k_rem_all, g_all_lin)
+            k_2g_all /= np.trapezoid(k_2g_all, g_all_lin)
+            bc_all = float(np.trapezoid(np.sqrt(k_rem_all * k_2g_all), g_all_lin))
+
+            g_all_log = np.linspace(min(np.min(np.log10(rem_1g_all)), np.min(np.log10(pri_2g_all))) - 0.2,
+                                    max(np.max(np.log10(rem_1g_all)), np.max(np.log10(pri_2g_all))) + 0.2, 1000)
+            k_rem_log = gaussian_kde(np.log10(rem_1g_all), bw_method=0.30)(g_all_log)
+            k_2g_log = gaussian_kde(np.log10(pri_2g_all), bw_method=0.30)(g_all_log)
+            k_rem_log /= np.trapezoid(k_rem_log, g_all_log)
+            k_2g_log /= np.trapezoid(k_2g_log, g_all_log)
+            bc_all_log = float(np.trapezoid(np.sqrt(k_rem_log * k_2g_log), g_all_log))
+            ks_all_d, ks_all_p = ks_2samp(rem_1g_all, pri_2g_all)
+            mw_all_u, mw_all_p = mannwhitneyu(rem_1g_all, pri_2g_all)
+
+            # Restricted high-mass PISN window [40, 120] M_sun (Li et al. 2026):
+            # (a) Frame-consistent 1G ceiling M_PISN (45 M_sun in GR per Tong et al. 2026 / Antonini et al. 2026 vs 65 M_sun in TEP)
+            m_pisn_ceil = 45.0 if ep_val is None else 65.0
+            idx_1g_fc = mask_1g_spin & (m1_f < m_pisn_ceil)
+            rem_1g_fc_all = 0.95 * (m1_f[idx_1g_fc] + m2_f[idx_1g_fc])
+            rem_fc_40_120 = rem_1g_fc_all[(rem_1g_fc_all >= 40.0) & (rem_1g_fc_all <= 120.0)]
+            pri_2g_40_120 = m1_f[mask_2g_spin & (m1_f >= 40.0) & (m1_f <= 120.0)]
+            g_40_120 = np.linspace(40.0, 120.0, 1000)
+            k_rem_fc = gaussian_kde(rem_fc_40_120, bw_method=0.35)(g_40_120)
+            k_2g_fc = gaussian_kde(pri_2g_40_120, bw_method=0.35)(g_40_120)
+            k_rem_fc /= np.trapezoid(k_rem_fc, g_40_120)
+            k_2g_fc /= np.trapezoid(k_2g_fc, g_40_120)
+            bc_fc_40_120 = float(np.trapezoid(np.sqrt(k_rem_fc * k_2g_fc), g_40_120))
+            ks_fc_d, ks_fc_p = ks_2samp(rem_fc_40_120, pri_2g_40_120)
+
+            # (b) Zero-tuning empirical 95th-percentile m2 ceiling P95(m2) in every frame on [40, 120] M_sun
+            m2_p95_ceil = float(np.percentile(m2_f, 95))
+            idx_1g_p95 = mask_1g_spin & (m1_f <= m2_p95_ceil)
+            rem_1g_p95_all = 0.95 * (m1_f[idx_1g_p95] + m2_f[idx_1g_p95])
+            rem_p95_40_120 = rem_1g_p95_all[(rem_1g_p95_all >= 40.0) & (rem_1g_p95_all <= 120.0)]
+            k_rem_p95 = gaussian_kde(rem_p95_40_120, bw_method=0.35)(g_40_120)
+            k_rem_p95 /= np.trapezoid(k_rem_p95, g_40_120)
+            bc_p95_40_120 = float(np.trapezoid(np.sqrt(k_rem_p95 * k_2g_fc), g_40_120))
+            ks_p95_d, ks_p95_p = ks_2samp(rem_p95_40_120, pri_2g_40_120)
+
+            # (c) Uniform <65 M_sun ceiling on [40, 130] M_sun (both distributions restricted to [40, 130] M_sun)
+            idx_1g_sub = mask_1g_spin & (m1_f < 65.0)
+            rem_1g_sub = 0.95 * (m1_f[idx_1g_sub] + m2_f[idx_1g_sub])
+            rem_ge40 = rem_1g_sub[(rem_1g_sub >= 40.0) & (rem_1g_sub <= 130.0)]
+            pri_2g_pisn = m1_f[mask_2g_spin & (m1_f >= 40.0) & (m1_f <= 130.0)]
+            g_pisn = np.linspace(40.0, 130.0, 1000)
+            k_rem_p = gaussian_kde(rem_ge40, bw_method=0.35)(g_pisn)
+            k_2g_p = gaussian_kde(pri_2g_pisn, bw_method=0.35)(g_pisn)
+            k_rem_p /= np.trapezoid(k_rem_p, g_pisn)
+            k_2g_p /= np.trapezoid(k_2g_p, g_pisn)
+            bc_pisn = float(np.trapezoid(np.sqrt(k_rem_p * k_2g_p), g_pisn))
+            ks_d, ks_p = ks_2samp(rem_ge40, pri_2g_pisn)
+            n_2g_w = int(np.sum(mask_2g_spin & (m1_f >= 40.0) & (m1_f <= 120.0)))
+            n_rem_w = int(np.sum((rem_1g_sub >= 40.0) & (rem_1g_sub <= 120.0)))
+            li_2026_inheritance["by_frame"][f_lbl] = {
+                "full_catalog_bhattacharyya_bc": bc_all,
+                "full_catalog_log_mass_bhattacharyya_bc": bc_all_log,
+                "full_catalog_ks_D": float(ks_all_d),
+                "full_catalog_ks_p": float(ks_all_p),
+                "full_catalog_mannwhitney_p": float(mw_all_p),
+                "median_M_rem_1G_all": float(np.median(rem_1g_all)),
+                "median_m1_2G_all": float(np.median(pri_2g_all)),
+                "ratio_m1_2G_to_M_rem_1G_all": float(np.median(pri_2g_all) / np.median(rem_1g_all)),
+                "frame_consistent_pisn_40_120_bc": bc_fc_40_120,
+                "frame_consistent_pisn_40_120_ks_D": float(ks_fc_d),
+                "frame_consistent_pisn_40_120_ks_p": float(ks_fc_p),
+                "frame_consistent_median_M_rem_1G_40_120": float(np.median(rem_fc_40_120)),
+                "frame_consistent_median_m1_2G_40_120": float(np.median(pri_2g_40_120)),
+                "p95_m2_ceiling_Msun": m2_p95_ceil,
+                "p95_m2_ceiling_40_120_bc": bc_p95_40_120,
+                "p95_m2_ceiling_40_120_ks_D": float(ks_p95_d),
+                "p95_m2_ceiling_40_120_ks_p": float(ks_p95_p),
+                "pisn_window_bhattacharyya_bc": bc_pisn,
+                "pisn_window_ks_D_ge40": float(ks_d),
+                "pisn_window_ks_p_ge40": float(ks_p),
+                "median_M_rem_1G_ge40": float(np.median(rem_ge40)),
+                "median_m1_2G_pisn_40_130": float(np.median(pri_2g_pisn)),
+                "remnant_to_2g_scaling_ratio_fs_40_120": float(n_2g_w / max(n_rem_w, 1)),
+            }
+
+        # Alvarez-Lopez et al. (2026, arXiv:2606.12205) non-bulk spin asymmetry & cluster/AGN partition
+        alvarez_lopez_asymmetry = {}
+        for thr_c in (0.10, 0.15, 0.20):
+            pos_m = all_chi >= thr_c
+            neg_m = all_chi <= -thr_c
+            n_p = int(np.sum(pos_m))
+            n_n = int(np.sum(neg_m))
+            n_tot_nb = n_p + n_n
+            alvarez_lopez_asymmetry[f"abs_chi_ge_{thr_c:.2f}"] = {
+                "n_non_bulk": n_tot_nb,
+                "frac_non_bulk_of_catalog": float(n_tot_nb / len(all_chi)),
+                "n_positive_aligned": n_p,
+                "n_negative_antialigned": n_n,
+                "pos_to_neg_ratio": float(n_p / max(n_n, 1)),
+                "inferred_isotropic_cluster_fraction_of_non_bulk": float(2.0 * n_n / max(n_tot_nb, 1)),
+                "inferred_aligned_agn_disk_fraction_of_non_bulk": float((n_p - n_n) / max(n_tot_nb, 1)),
+                "negative_antialigned_median_m1_GR_Msun": float(np.median(all_m1_gr[neg_m])),
+                "negative_antialigned_frac_ge65_GR": float(np.mean(all_m1_gr[neg_m] >= 65.0)),
+                "negative_antialigned_median_m1_TEP_eps025_Msun": float(np.median(m1_t_eps025[neg_m])),
+                "negative_antialigned_frac_ge65_TEP_eps025": float(np.mean(m1_t_eps025[neg_m] >= 65.0)),
+            }
+
+        # Nested temporal-well escape velocity & GW recoil retention (Paper 0 §7, Paper 6 two-branch sector)
+        G_si, M_sun_si, pc_si, c_si, a_eff_si = 6.67430e-11, 1.98847e30, 3.085677581e16, 2.99792458e8, 1.20e-10
+        def _maxwell_cdf(v_esc_kms, sig_1d_kms):
+            x = v_esc_kms / (np.sqrt(2.0) * sig_1d_kms)
+            return float(erf(x) - np.sqrt(2.0 / np.pi) * (v_esc_kms / sig_1d_kms) * np.exp(-x * x))
+
+        nested_well_retention = {}
+        for env_key, M_cl_s, a_cl_p, M_gal_s, a_gal_kp, r_max_kp, M_200_s, c_200, r_200_kp in [
+            ("dwarf_host_NSC", 1.0e6, 2.0, 1.0e8, 0.4, 15.0, 1.0e10, 12.0, 45.0),
+            ("field_spiral_NSC", 5.0e6, 2.5, 1.0e10, 2.0, 80.0, 3.0e11, 10.0, 140.0),
+            ("massive_host_AGN_core_NSC", 2.0e7, 3.0, 5.0e10, 3.5, 150.0, 1.5e12, 8.5, 240.0),
+        ]:
+            Phi_N_c = G_si * (M_cl_s * M_sun_si) / (a_cl_p * pc_si)
+            Phi_N_g = G_si * (M_gal_s * M_sun_si) / (a_gal_kp * 1e3 * pc_si)
+            v_esc_N_baryon = float(np.sqrt(2.0 * (Phi_N_c + Phi_N_g)) / 1e3)
+            r_s_kp = r_200_kp / c_200
+            f_c_nfw = np.log(1.0 + c_200) - c_200 / (1.0 + c_200)
+            x_m_nfw = r_max_kp / r_s_kp
+            dPhi_nfw = float((G_si * M_200_s * M_sun_si / (r_s_kp * 1e3 * pc_si * f_c_nfw)) * (1.0 - np.log(1.0 + x_m_nfw) / x_m_nfw))
+            v_esc_gr_nfw = float(np.sqrt(2.0 * (Phi_N_c + Phi_N_g + dPhi_nfw)) / 1e3)
+            r1g_nfw, r2g_nfw = _maxwell_cdf(v_esc_gr_nfw, 120.0), _maxwell_cdf(v_esc_gr_nfw, 220.0)
+            r_g = np.geomspace(0.1 * pc_si, r_max_kp * 1e3 * pc_si, 6000)
+            g_N_t = (G_si * M_cl_s * M_sun_si * r_g / ((r_g ** 2 + (a_cl_p * pc_si) ** 2) ** 1.5)
+                     + G_si * M_gal_s * M_sun_si * r_g / ((r_g ** 2 + (a_gal_kp * 1e3 * pc_si) ** 2) ** 1.5))
+            # Exact two-branch screened acceleration a_phi = sqrt((g_N/2)^2 + g_N*a_eff) - g_N/2 (Paper 0 §7, Paper 6)
+            a_phi_2branch = np.sqrt((0.5 * g_N_t) ** 2 + g_N_t * a_eff_si) - 0.5 * g_N_t
+            dPhi_phi_2branch = float(np.trapezoid(a_phi_2branch, r_g))
+            v_esc_tep_2branch = float(np.sqrt(2.0 * (Phi_N_c + Phi_N_g + dPhi_phi_2branch)) / 1e3)
+            # Deep low-acceleration asymptotic limit sqrt(g_N * a_eff) for reference
+            dPhi_phi = float(np.trapezoid(np.sqrt(g_N_t * a_eff_si), r_g))
+            v_esc_tep = float(np.sqrt(2.0 * (Phi_N_c + Phi_N_g + dPhi_phi)) / 1e3)
+            u_grav_loc = float((Phi_N_c + Phi_N_g + dPhi_phi_2branch) / (c_si ** 2))
+            r1g_n, r1g_t = _maxwell_cdf(v_esc_N_baryon, 120.0), _maxwell_cdf(v_esc_tep, 120.0)
+            r2g_n, r2g_t = _maxwell_cdf(v_esc_N_baryon, 220.0), _maxwell_cdf(v_esc_tep, 220.0)
+            r1g_t_2b, r2g_t_2b = _maxwell_cdf(v_esc_tep_2branch, 120.0), _maxwell_cdf(v_esc_tep_2branch, 220.0)
+            rmax_sens = {}
+            for mult_r in (0.5, 1.0, 2.0):
+                r_g_m = np.geomspace(0.1 * pc_si, mult_r * r_max_kp * 1e3 * pc_si, 6000)
+                g_N_m = (G_si * M_cl_s * M_sun_si * r_g_m / ((r_g_m ** 2 + (a_cl_p * pc_si) ** 2) ** 1.5)
+                         + G_si * M_gal_s * M_sun_si * r_g_m / ((r_g_m ** 2 + (a_gal_kp * 1e3 * pc_si) ** 2) ** 1.5))
+                a_2b_m = np.sqrt((0.5 * g_N_m) ** 2 + g_N_m * a_eff_si) - 0.5 * g_N_m
+                v_2b_m = float(np.sqrt(2.0 * (Phi_N_c + Phi_N_g + float(np.trapezoid(a_2b_m, r_g_m)))) / 1e3)
+                rmax_sens[f"r_max_{mult_r:g}x_{mult_r * r_max_kp:g}_kpc"] = {
+                    "v_esc_nested_TEP_2branch_kms": v_2b_m,
+                    "ret_1G_1G_sig120": _maxwell_cdf(v_2b_m, 120.0),
+                    "ret_2G_2G_sig220": _maxwell_cdf(v_2b_m, 220.0),
+                }
+            nested_well_retention[env_key] = {
+                "baryonic_profile": "Concentric Plummer spheres: cluster (M_cl, a_cl) + host galaxy (M_gal, a_gal); 3D Maxwellian GW-recoil kicks (sigma_1D = 120 km/s for 1G+1G, 220 km/s for 2G+2G)",
+                "M_cl_Msun": M_cl_s,
+                "a_cl_pc": a_cl_p,
+                "M_gal_Msun": M_gal_s,
+                "a_gal_kpc": a_gal_kp,
+                "r_min_pc": 0.1,
+                "r_max_kpc": r_max_kp,
+                "v_esc_baryon_GR_kms": v_esc_N_baryon,
+                "v_esc_GR_plus_NFW_halo_kms": v_esc_gr_nfw,
+                "v_esc_nested_TEP_2branch_screened_kms": v_esc_tep_2branch,
+                "v_esc_nested_TEP_kms": v_esc_tep,
+                "local_clock_depression_1_minus_A_loc": u_grav_loc,
+                "ret_1G_1G_sig120_baryon_GR": r1g_n,
+                "ret_1G_1G_sig120_GR_plus_NFW_halo": r1g_nfw,
+                "ret_1G_1G_sig120_nested_TEP_2branch": r1g_t_2b,
+                "ret_1G_1G_boost_factor_2branch": float(r1g_t_2b / max(r1g_n, 1e-6)),
+                "ret_1G_1G_sig120_nested_TEP": r1g_t,
+                "ret_1G_1G_boost_factor": float(r1g_t / max(r1g_n, 1e-6)),
+                "ret_2G_2G_sig220_baryon_GR": r2g_n,
+                "ret_2G_2G_sig220_GR_plus_NFW_halo": r2g_nfw,
+                "ret_2G_2G_sig220_nested_TEP_2branch": r2g_t_2b,
+                "ret_2G_2G_boost_factor_2branch": float(r2g_t_2b / max(r2g_n, 1e-6)),
+                "ret_2G_2G_sig220_nested_TEP": r2g_t,
+                "ret_2G_2G_boost_factor": float(r2g_t / max(r2g_n, 1e-6)),
+                "outer_boundary_r_max_sensitivity": rmax_sens,
+            }
+
+        gw231123_diag = {}
+        if gw231123_rec:
+            m1_23, m2_23, dl_23 = float(gw231123_rec["mass_1_source"]), float(gw231123_rec["mass_2_source"]), float(gw231123_rec["luminosity_distance"])
+            zL_23 = float(gw231123_rec.get("redshift") or _z_of_d(dl_23))
+            zT_23 = float(_z_true_of_d(dl_23))
+            m1_det_23, m2_det_23 = m1_23 * (1.0 + zL_23), m2_23 * (1.0 + zL_23)
+            gw231123_diag = {
+                "event_name": "GW231123_135430",
+                "d_L_GW_Mpc": dl_23,
+                "z_L": zL_23,
+                "z_T": zT_23,
+                "m1_GR_Msun": m1_23,
+                "m2_GR_Msun": m2_23,
+                "m1_det_Msun": m1_det_23,
+                "m2_det_Msun": m2_det_23,
+                "m1_TEP_eps025_Msun": float(m1_det_23 * ((1.0 + zT_23) ** 0.25)),
+                "m2_TEP_eps025_Msun": float(m2_det_23 * ((1.0 + zT_23) ** 0.25)),
+                "m1_TEP_eps033_Msun": float(m1_det_23),
+                "m2_TEP_eps033_Msun": float(m2_det_23),
+                "m1_TEP_eps0_Msun": float(m1_det_23 * (1.0 + zT_23)),
+                "m2_TEP_eps0_Msun": float(m2_det_23 * (1.0 + zT_23)),
+            }
+
+        # Held-out O4 (GW23-GW25, N=182; precision-matched N=110) and O4b (GW24-GW25, N=101)
+        # event-by-event spin-dispersion test (zero use of aggregate f_2G = f_gap!):
+        from scipy.stats import levene
+        is_o4_ev = np.array([
+            any(str(ev.get("commonName") or ev.get("event_key") or "").startswith(p) for p in ("GW23", "GW24", "GW25"))
+            for ev in chi_data
+            if (ev.get("redshift") or _z_of_d(float(ev["luminosity_distance"]))) is not None
+        ], dtype=bool)
+        is_o4b_ev = np.array([
+            any(str(ev.get("commonName") or ev.get("event_key") or "").startswith(p) for p in ("GW24", "GW25"))
+            for ev in chi_data
+            if (ev.get("redshift") or _z_of_d(float(ev["luminosity_distance"]))) is not None
+        ], dtype=bool)
+        tr_o13_m = ~is_o4_ev
+        te_o4_hp_m = is_o4_ev & hp_mask
+
+        def _score_o4_event_disp(ep_val):
+            m1_f = all_m1_gr if ep_val is None else all_m1_gr * (1.0 + all_zL) * ((1.0 + all_zT) ** (1.0 - 3.0 * ep_val))
+            gap_tr = m1_f[tr_o13_m] >= 65.0
+            gap_te = m1_f[te_o4_hp_m] >= 65.0
+            c_tr, c_te = all_chi[tr_o13_m], all_chi[te_o4_hp_m]
+            mu_sub = float(np.mean(c_tr[~gap_tr]))
+            s_sub = float(np.std(c_tr[~gap_tr], ddof=1))
+            s_gap = float(np.std(c_tr[gap_tr], ddof=1)) if np.sum(gap_tr) >= 3 else s_sub
+            s_v = np.where(gap_te, s_gap, s_sub)
+            mu_v = np.where(gap_te, 0.0, mu_sub)
+            ll_te = float(np.sum(-0.5 * ((c_te - mu_v) / s_v) ** 2 - np.log(np.sqrt(2.0 * np.pi) * s_v)))
+            lev_f, lev_p = levene(c_te[gap_te], c_te[~gap_te]) if np.sum(gap_te) >= 3 else (0.0, 1.0)
+            mw_abs_p = float(mannwhitneyu(np.abs(c_te[gap_te]), np.abs(c_te[~gap_te]), alternative="greater").pvalue) if np.sum(gap_te) >= 3 else 1.0
+            mw_p2g_p = float(mannwhitneyu(post_2g_all[te_o4_hp_m][gap_te], post_2g_all[te_o4_hp_m][~gap_te], alternative="greater").pvalue) if np.sum(gap_te) >= 3 else 1.0
+            gap_o4b = m1_f[is_o4b_ev] >= 65.0
+            mw_o4b_p2g = float(mannwhitneyu(post_2g_all[is_o4b_ev][gap_o4b], post_2g_all[is_o4b_ev][~gap_o4b], alternative="greater").pvalue) if np.sum(gap_o4b) >= 3 else 1.0
+            return {
+                "ll_o4_hp_event_dispersion": ll_te,
+                "sigma_sub_trained_o1_o3": s_sub,
+                "sigma_gap_trained_o1_o3": s_gap,
+                "n_gap_o4_hp": int(np.sum(gap_te)),
+                "levene_F_o4_hp": float(lev_f),
+                "levene_p_o4_hp": float(lev_p),
+                "mannwhitney_abs_chi_o4_hp_p": mw_abs_p,
+                "mannwhitney_P2G_o4_hp_p": mw_p2g_p,
+                "n_gap_o4b_all": int(np.sum(gap_o4b)),
+                "mannwhitney_P2G_o4b_all_p": mw_o4b_p2g,
+            }
+
+        o4_disp_gr = _score_o4_event_disp(None)
+        o4_disp_by_eps = {"GR": o4_disp_gr}
+        for ep_d in (0.0, 0.20, 0.25, 0.30, 1.0 / 3.0):
+            res_d = _score_o4_event_disp(ep_d)
+            res_d["dll_vs_GR_o4_hp"] = float(res_d["ll_o4_hp_event_dispersion"] - o4_disp_gr["ll_o4_hp_event_dispersion"])
+            o4_disp_by_eps[f"TEP_eps_{ep_d:.4f}".rstrip("0").rstrip(".")] = res_d
+
         mixture_fits = {
             "model_components": "1G: N(0.05, 0.08^2); 2G+ isotropic: N(0.00, 0.25^2)",
+            "held_out_o4_and_o4b_event_level_spin_dispersion_test": {
+                "n_train_o1_o3": int(np.sum(tr_o13_m)),
+                "n_test_o4_precision_matched": int(np.sum(te_o4_hp_m)),
+                "n_test_o4b_all": int(np.sum(is_o4b_ev)),
+                "by_model": o4_disp_by_eps,
+            },
+            "flanagan_2026_mass_ratio_q_transition": flanagan_q_transition,
+            "li_2026_remnant_to_2g_spectral_inheritance": li_2026_inheritance,
+            "alvarez_lopez_2026_non_bulk_spin_asymmetry": alvarez_lopez_asymmetry,
+            "nested_temporal_well_recoil_retention": nested_well_retention,
+            "gw231123_upper_gap_resolution": gw231123_diag,
+            "gap_window_lower_edge_sensitivity": gap_window_sensitivity,
+            "per_event_2g_posterior_responsibility_test": {
+                "spearman_m1_tilde_eps0_vs_P2G": {"rho": float(rho_p2g_0), "p": float(p_p2g_0)},
+                "spearman_m1_tilde_eps025_vs_P2G": {"rho": float(rho_p2g_025), "p": float(p_p2g_025)},
+                "mannwhitney_P2G_gap_vs_subgap_eps025_p": float(mw_p2g_025.pvalue),
+                "mannwhitney_P2G_ge65_vs_lt65_eps0_p": float(mw_p2g_0.pvalue),
+            },
             "z_L_le_0p3": _fit_2g_mixture(all_chi[all_zL <= 0.3]),
             "z_L_gt_0p3": _fit_2g_mixture(all_chi[all_zL > 0.3]),
             "m1_tilde_lt_65": _fit_2g_mixture(all_chi[all_m1t < 65.0]),
             "m1_tilde_ge_65": _fit_2g_mixture(all_chi[all_m1t >= 65.0]),
             "z_L_gt_0p3_and_m1_tilde_ge_65": _fit_2g_mixture(all_chi[(all_zL > 0.3) & (all_m1t >= 65.0)]),
+            "eps_spin_gap_likelihood_profile": eps_spin_profile,
+            "gr_cluster_synthesis_reference_range": [0.10, 0.20],
+            "matched_n172_high_z_gap_occupation": {
+                "n_high_z": int(hi_z_mask.sum()),
+                "tep_eps0_in_65_130": float(np.mean((all_m1t[hi_z_mask] >= 65.0) & (all_m1t[hi_z_mask] <= 130.0))),
+                "tep_eps0_ge_65": float(np.mean(all_m1t[hi_z_mask] >= 65.0)),
+                "tep_eps025_in_65_130": float(np.mean((m1_t_eps025[hi_z_mask] >= 65.0) & (m1_t_eps025[hi_z_mask] <= 130.0))),
+                "tep_eps033_in_65_130": float(np.mean((m1_t_eps033[hi_z_mask] >= 65.0) & (m1_t_eps033[hi_z_mask] <= 130.0))),
+                "gr_in_65_130": float(np.mean((all_m1_gr[hi_z_mask] >= 65.0) & (all_m1_gr[hi_z_mask] <= 130.0))),
+                "gr_ge_65": float(np.mean(all_m1_gr[hi_z_mask] >= 65.0)),
+            },
+            "gr_pisn_gap_occupation_n276": {
+                "frac_m1_gr_in_pisn_gap_65_130_all": float(np.mean((all_m1_gr >= 65.0) & (all_m1_gr <= 130.0))),
+                "n_m1_gr_in_pisn_gap_65_130_all": int(np.sum((all_m1_gr >= 65.0) & (all_m1_gr <= 130.0))),
+                "frac_m1_gr_in_pisn_gap_65_130_zL_gt_0p3": float(np.mean((all_m1_gr[all_zL > 0.3] >= 65.0) & (all_m1_gr[all_zL > 0.3] <= 130.0))),
+                "n_m1_gr_in_pisn_gap_65_130_zL_gt_0p3": int(np.sum((all_m1_gr[all_zL > 0.3] >= 65.0) & (all_m1_gr[all_zL > 0.3] <= 130.0))),
+                "frac_m1_gr_ge_65_zL_gt_0p3": float(np.mean(all_m1_gr[all_zL > 0.3] >= 65.0)),
+            },
+            "precision_matched_low_sigma_chi_control": {
+                "median_1sigma_chi_eff_uncertainty": med_sig_chi,
+                "n_high_precision": int(hp_mask.sum()),
+                "z_L_le_0p3": _fit_2g_mixture(all_chi[hp_mask & (all_zL <= 0.3)]),
+                "z_L_gt_0p3": _fit_2g_mixture(all_chi[hp_mask & (all_zL > 0.3)]),
+                "m1_tilde_lt_65": _fit_2g_mixture(all_chi[hp_mask & (all_m1t < 65.0)]),
+                "m1_tilde_ge_65": _fit_2g_mixture(all_chi[hp_mask & (all_m1t >= 65.0)]),
+                "matched_n54_high_z_gap_occupation": {
+                    "n_high_z_hp": int(hi_hp_mask.sum()),
+                    "tep_eps0_in_65_130": float(np.mean((all_m1t[hi_hp_mask] >= 65.0) & (all_m1t[hi_hp_mask] <= 130.0))),
+                    "tep_eps025_in_65_130": float(np.mean((m1_t_eps025[hi_hp_mask] >= 65.0) & (m1_t_eps025[hi_hp_mask] <= 130.0))),
+                    "tep_eps033_in_65_130": float(np.mean((m1_t_eps033[hi_hp_mask] >= 65.0) & (m1_t_eps033[hi_hp_mask] <= 130.0))),
+                    "gr_in_65_130": float(np.mean((all_m1_gr[hi_hp_mask] >= 65.0) & (all_m1_gr[hi_hp_mask] <= 130.0))),
+                },
+            },
         }
         matched_m1t, matched_eabs = [], []
         for r in rows:

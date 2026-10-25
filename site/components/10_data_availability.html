@@ -5,7 +5,7 @@
 </p>
 
 <p>
-    Synthetic catalogs appear only in the Step 08 sensitivity-calibration diagnostic, where mock distances are generated from the real event redshift and uncertainty structure to estimate false-positive and recovery rates. They are not used as observational evidence in the main ΛCDM/TEP comparison.
+    Synthetic catalogs appear only in the synthetic-injection sensitivity-calibration diagnostic, where mock distances are generated from the real event redshift and uncertainty structure to estimate false-positive and recovery rates. They are not used as observational evidence in the main ΛCDM/TEP comparison.
 </p>
 
 <p>
@@ -21,10 +21,11 @@
 </ul>
 
 <p>
-    <em>Pipeline steps (23 sequential stages):</em>
+    <em>Pipeline steps (25 sequential stages):</em>
 </p>
 
-<table>
+<table class="results-table">
+    <caption>Table 3. Sequential pipeline execution stages (Steps 00–10).</caption>
     <thead>
         <tr><th scope="col">Step</th><th scope="col">Script</th><th scope="col">Description</th></tr>
     </thead>
@@ -33,7 +34,7 @@
         <tr><td>01</td><td><code>step_01_precision_filtering.py</code></td><td>Filter events by SNR &gt; 12 and high confidence</td></tr>
         <tr><td>01b</td><td><code>step_01b_download_desi.py</code></td><td>Download DESI DR1 zcatalog monoliths and build the HEALPix-indexed 13.4M-galaxy cache (optional, ~20 GB download)</td></tr>
         <tr><td>02</td><td><code>step_02_independent_redshifts.py</code></td><td>Build independent-redshift dataset (bright + GLADE+/DESI DR1 dark sirens)</td></tr>
-        <tr><td>02b</td><td><code>step_02b_host_association_systematics.py</code></td><td>Host-association systematics: cone coverage, misassociation bound, and concordance-bias injection</td></tr>
+        <tr><td>02b</td><td><code>step_02b_host_association_systematics.py</code></td><td>Host-association systematics: cone coverage, misassociation bound, concordance-bias injection, and environmental host-luminosity split</td></tr>
         <tr><td>02c</td><td><code>step_02c_desi_supplement.py</code></td><td>Merge DESI DR1 candidates into stored host pools and rebuild posteriors</td></tr>
         <tr><td>03</td><td><code>step_03_compute_dl_gr.py</code></td><td>Extract GR luminosity distances from LVK posteriors</td></tr>
         <tr><td>04</td><td><code>step_04_compute_dl_tep.py</code></td><td>Compute TEP conformal scaling and matter-frame corrected distances</td></tr>
@@ -51,8 +52,8 @@
         <tr><td>09</td><td><code>step_09_generate_figures.py</code></td><td>Generate manuscript figures from real pipeline outputs</td></tr>
         <tr><td>09f</td><td><code>step_09f_tep_c0_consistent_model.py</code></td><td>Canonical endpoint map $\Xi(z)=1/(1+z)$ split-normal distance likelihood, self-consistent TEP-kernel reassociation, and bright-siren $5\sigma$ sample-size forecast</td></tr>
         <tr><td>09k</td><td><code>step_09k_density_scaling_index.py</code></td><td>Quartic density-tracking effective exponent ($n_{\rm eff}=0.982$) and adiabatic mass-to-Hubble ratio audit</td></tr>
-        <tr><td>09m</td><td><code>step_09m_mass_map.py</code></td><td>Canonical bi-metric mass-inversion map population consistency diagnostic (catalog-free)</td></tr>
-        <tr><td>09n</td><td><code>step_09n_mass_population.py</code></td><td>Two-sided mass-population likelihood test: GR vs TEP bookkeeping with empirical selection envelope and contract-amplitude contour</td></tr>
+        <tr><td>09m</td><td><code>step_09m_mass_map.py</code></td><td>Canonical bi-metric mass-inversion map, matched PISN-gap occupation, 1G+2G spin mixture, held-out O4/O4b event-level spin-dispersion test, 1G-remnant to 2G-primary spectral inheritance, non-bulk spin asymmetry, nested temporal-well GW-recoil retention (vs GR+NFW), GW231123 resolution, and joint mass+spin \(\epsilon\) profile (catalog-free)</td></tr>
+        <tr><td>09n</td><td><code>step_09n_mass_population.py</code></td><td>Two-sided mass-population likelihood test: GR vs TEP bookkeeping, cumulative GWTC secondary-mass \(m_2\) taper, pure detector-frame boundary audit, Finn&ndash;Chernoff and aLIGO IMR-PSD selection integrals, chronological O1&ndash;O3 to O4 split, PowerLaw+Peak comparator, bidirectional GR evolution scan, chirp-mass ladder coherence, and \(\Xi_0\) degeneracy</td></tr>
         <tr><td>10</td><td><code>step_10_pipeline_audit.py</code></td><td>Pipeline audit: verify execution integrity and output consistency</td></tr>
     </tbody>
 </table>

@@ -2,9 +2,9 @@
   "step": "10",
   "title": "Pipeline Audit",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-24T17:56:30Z",
+  "timestamp_utc": "2026-10-25T22:41:47Z",
   "overall_status": "PASS",
-  "git_commit": "144ed2033b73235bf7a3094da65888d7fdd7c2a2",
+  "git_commit": "843174ef26d386f076b4de1485ceb66daa2b2b97",
   "system": "Darwin MacBook-Pro-2.local 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:12 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6050 arm64",
   "output_manifest": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "file": "step_02b_host_association_systematics.json",
-      "sha256": "ed8815651e47d1ffeeeb62c313767660dccf80e2429f97a28a8ffcce4226d8f5",
-      "size_bytes": 758657
+      "sha256": "f4eada2313d6744fc8e79207295dcdc019047e276e669e0b9746597d41422399",
+      "size_bytes": 760743
     },
     {
       "file": "step_02c_desi_supplement.json",
@@ -99,22 +99,22 @@
     },
     {
       "file": "step_09_generate_figures.json",
-      "sha256": "87a9b8645cd905d4b4be73c318691b2edd1e6eb4106869a91bf8a6aed68742e6",
-      "size_bytes": 1865
+      "sha256": "45e79d6ddac8f74077cd79a16075e73de8fdd8b2c00eb868a5fc28824d3064dd",
+      "size_bytes": 1154
     },
     {
       "file": "step_09m_mass_map.json",
-      "sha256": "fbe744f30325aab89497639ad8c882b088e4c33a09bc363c5599371e98a1a632",
-      "size_bytes": 33126
+      "sha256": "670ee989509b3c8e045ec62bbf7698f020c421aca77835ddf9b83577c5e13ebf",
+      "size_bytes": 70883
     },
     {
       "file": "step_09n_mass_population.json",
-      "sha256": "0cce22bfd56d4b9f57ce5458ffe66377c557fad49e0869dd963fe863f32d4e83",
-      "size_bytes": 21431
+      "sha256": "fd4781675b89e46bf849e5c823a0c73abdcdd858a89cf4de01fd9445d6ece904",
+      "size_bytes": 50411
     },
     {
       "file": "step_10_pipeline_audit.json",
-      "sha256": "9c097b0ac66b325a89af0b556d0954f561c585490b98fa37b0f785a589c2c514",
+      "sha256": "00e17640ffef7edcca3f2fdc5d83f734cb25183825814cc837960c836c55bf7f",
       "size_bytes": 10383
     }
   ],
@@ -153,7 +153,7 @@
     },
     {
       "file": "step_02b_host_association_systematics.py",
-      "sha256": "44baa1fa14851c1d3c9f062c17d407bc5614f91c8daf163af15007dbbf360671"
+      "sha256": "c73ed918eed4d6d206af2b484fd0a533c0ac694988e586034857790ddcd272a5"
     },
     {
       "file": "step_02c_desi_supplement.py",
@@ -217,7 +217,7 @@
     },
     {
       "file": "step_09_generate_figures.py",
-      "sha256": "f54736a9901f30c74a0ec061165a8d3a85c81b9a20baddb44a487c4870ebc46f"
+      "sha256": "24462f63319744cf491fab1f3a0989ed3acce6cdf83b8a9e959ded6e328b2302"
     },
     {
       "file": "step_09b_data_quality_and_systematics.py",
@@ -269,11 +269,11 @@
     },
     {
       "file": "step_09m_mass_map.py",
-      "sha256": "d242a911f8ad353b55c00e60888662f58e7b302bd9eccf0185bf9cec498e915d"
+      "sha256": "8b33e0425404206912c53663460ca9c8b69c02c791f9f555316d14b8a60307eb"
     },
     {
       "file": "step_09n_mass_population.py",
-      "sha256": "0a3869c0fad25e7db134a46eed27c2c1bc41fa81ffde46fb56a8bca33be0d32c"
+      "sha256": "9751c48c7012fef8b3e62f9f40788234827385a81105c5dfe09147924ace5f52"
     },
     {
       "file": "step_10_pipeline_audit.py",

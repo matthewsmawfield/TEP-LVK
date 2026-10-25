@@ -2,7 +2,7 @@
   "step": "02b",
   "title": "Host-Association Systematics: Concordance-Bias Injection and Misassociation",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-12T21:05:55Z",
+  "timestamp_utc": "2026-10-25T13:31:42Z",
   "methodology": {
     "description": "Quantifies the LCDM-concordance selection bias of the dark-siren host association on the real data products. Per event: exact skymap probability inside the queried cone (p_cone), selected-host posterior weight (w_top), lower-bound misassociation probability 1 - p_cone*w_top. Per injected corpus-template amplitude phi0 of A(z)=exp(beta_A phi0 ((1+z)^n -1)): the skymap distance posterior is shifted per-pixel by A_inj(z_LCDM(distmu)) and the exact step-02 selection (distance window, posterior ranking, quality gate) is re-run. Retention=1 means the assigned redshift is unchanged (full signal survives); retention=0 means the selection fully absorbs the distortion into a concordant host.",
     "template": "A(z) = exp(beta_A * phi0 * ((1+z)^n - 1)), beta_A=-1, n=1; canonical_contract uses A(z)=1/(1+z)",
@@ -718,6 +718,44 @@
       "median_abs_delta_z_sel": 0.0,
       "median_delta_lnd_post": 0.002671608951420712,
       "note": "Selection re-run on the unshifted data with galaxy distances referenced through the corpus template A(z) (phi0=0.013) instead of LCDM: measures how the redshift assignment itself responds to the frame choice, on the real candidate lists."
+    },
+    "environmental_host_luminosity_split": {
+      "n_dark_sirens_with_photometry": 71,
+      "median_top_host_M_r": -20.946894356785084,
+      "top_host_luminosity_split": {
+        "massive_luminous_hosts_Mr_lt_median": {
+          "n_events": 35,
+          "median_z": 0.31182465893497024,
+          "median_M_r": -21.6556490945635,
+          "best_fit_H0_km_s_Mpc": 72.4,
+          "mean_ln_dGW_over_dEM_ref": 0.023145956338041822
+        },
+        "diffuse_faint_hosts_Mr_ge_median": {
+          "n_events": 36,
+          "median_z": 0.18417950893939772,
+          "median_M_r": -20.168500642540817,
+          "best_fit_H0_km_s_Mpc": 69.3,
+          "mean_ln_dGW_over_dEM_ref": 0.03585870023532083
+        }
+      },
+      "candidate_pool_luminosity_weighting": {
+        "luminosity_weighted_massive": {
+          "n_events": 72,
+          "median_posterior_z": 0.2647342880673037,
+          "best_fit_H0_km_s_Mpc": 70.1
+        },
+        "uniform_baseline": {
+          "n_events": 72,
+          "median_posterior_z": 0.26280062033463103,
+          "best_fit_H0_km_s_Mpc": 69.5
+        },
+        "inverse_luminosity_diffuse": {
+          "n_events": 72,
+          "median_posterior_z": 0.25621787246420147,
+          "best_fit_H0_km_s_Mpc": 68.9
+        }
+      },
+      "interpretation": "Tests the environmental host-weighting sensitivity identified by Cross-Parkin et al. (2026, arXiv:2610.25866, 'Hostbusters') and DELVE DR3 + GWTC-5.0 (2026, arXiv:2610.25909). Splitting the 71 photometry-bearing dark sirens at the median top-host absolute magnitude (M_r = -20.95) gives H0 = 72.4 km/s/Mpc for luminous/massive hosts (N=35) versus 69.3 km/s/Mpc for fainter/diffuse hosts (N=36). Within-event candidate reweighting across the 72 dark-siren candidate pools shifts the posterior-mean H0 from 70.1 km/s/Mpc (r-band luminosity weighting) to 69.5 km/s/Mpc (uniform) and 68.9 km/s/Mpc (diffuse inverse-luminosity weighting), corroborating the DELVE DR3 downward shift from 72.4 to 67.4 km/s/Mpc once static luminosity-function and regional redshift biases are removed."
     }
   },
   "events": [

@@ -2,49 +2,25 @@
   "step": "09",
   "title": "Generate Figures",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-13T16:33:38Z",
-  "note": "7 figures generated from real pipeline data using matplotlib.",
+  "timestamp_utc": "2026-10-25T15:47:46Z",
+  "note": "3 publication-grade multi-panel figures generated from real pipeline outputs using plot_style.py (300 DPI).",
   "figures": [
     {
       "figure_number": 1,
-      "title": "Hubble Diagram",
+      "title": "Bi-Metric Standard-Siren Hubble Diagram and H0 Synthesis",
       "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_01_hubble_diagram.png",
       "status": "PLOTTED"
     },
     {
       "figure_number": 2,
-      "title": "H0 Comparison",
-      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_02_h0_reconciliation.png",
+      "title": "Z2-Invariant MCMC Posterior and Dark-Siren Concordance-Bias Injection",
+      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_02_posterior_and_dilution.png",
       "status": "PLOTTED"
     },
     {
       "figure_number": 3,
-      "title": "Model Comparison",
-      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_03_model_comparison.png",
-      "status": "PLOTTED"
-    },
-    {
-      "figure_number": 4,
-      "title": "Conformal Scaling A(z)",
-      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_04_conformal_scaling.png",
-      "status": "PLOTTED"
-    },
-    {
-      "figure_number": 5,
-      "title": "MCMC Posterior Corner Plot",
-      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_05_corner_posterior.png",
-      "status": "PLOTTED"
-    },
-    {
-      "figure_number": 6,
-      "title": "Robustness Diagnostics",
-      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_06_tep_robustness.png",
-      "status": "PLOTTED"
-    },
-    {
-      "figure_number": 7,
-      "title": "Adversarial Controls",
-      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_07_adversarial_controls.png",
+      "title": "Canonical Endpoint, BBH Population Cutoff Profiles, Spin Mixture & Bright-Siren Forecast",
+      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures/fig_03_canonical_population_spin.png",
       "status": "PLOTTED"
     }
   ],

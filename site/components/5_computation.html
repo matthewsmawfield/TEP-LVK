@@ -9,7 +9,7 @@
 <h2>4.2 GR Distance Extraction</h2>
 
 <p>
-    The standard General Relativity luminosity distance d<sub>L</sub><sup>(GR)</sup> and its upper/lower uncertainties are extracted from the GWOSC JSON API for each filtered event. Per-event fractional uncertainties are computed from the published distance bounds. Independent redshifts are taken from step 02 (bright-siren spectroscopy + GLADE+/DESI DR1 dark-siren Bayesian host association); GWOSC redshift fields are used only as a fallback when no catalog host can be identified.
+    The standard General Relativity luminosity distance d<sub>L</sub><sup>(GR)</sup> and its upper/lower uncertainties are extracted from the GWOSC JSON API for each filtered event. Per-event fractional uncertainties are computed from the published distance bounds. Independent redshifts are taken from bright-siren spectroscopy and GLADE+/DESI DR1 dark-siren Bayesian host association; GWOSC redshift fields are used only as a fallback when no catalog host can be identified.
 </p>
 
 <h2>4.3 TEP Distance Transformation</h2>
@@ -43,5 +43,45 @@
 </div>
 
 <p>
-    For observed GW-inferred distances, the corresponding endpoint-only matter-frame corrected distance is d<sub>L</sub><sup>GR</sup> / A(z). Downstream fits use the propagated per-event distance uncertainties from the GWOSC bounds and redshift uncertainty in distance space. The pipeline fails rather than silently reverting to a default uncertainty if the required uncertainty fields are missing from an upstream step.
+    For observed GW-inferred distances, the corresponding endpoint-only matter-frame corrected distance is \(d_L^{\rm GR} / A(z)\). Downstream fits use the propagated per-event distance uncertainties from the GWOSC bounds and redshift uncertainty in distance space. The pipeline fails rather than silently reverting to a default uncertainty if the required uncertainty fields are missing from an upstream step.
+</p>
+
+<h2>4.4 Catalog-Free Population and Spin-Mixture Likelihoods</h2>
+
+<p>
+    In the host-catalog-free BBH population channel, each event is characterized purely by its measured detector-frame mass \(m_{\rm det}^{\rm GR}\) and gravitational-wave luminosity distance \(d_L^{\rm GW}\), without reference to any galaxy catalog or skymap. Let \(z_L\) denote the standard \(\Lambda\)CDM redshift inferred from \(d_L^{\rm GW}\) and \(z_T\) denote the matter-frame redshift solving \(d_L^{\rm EM}(z_T) / (1 + z_T) = d_L^{\rm GW}\) under the canonical two-metric endpoint law \(\Xi(z_T) = (1 + z_T)^{-1}\). For an interior screening-tracking fraction \(\epsilon \in [0, 1]\), the intrinsic matter-frame mass coordinate \(\widetilde{m}(z_T; \epsilon)\) and its detector-to-intrinsic coordinate Jacobian are
+</p>
+
+<div class="equation">
+    \begin{equation}
+    \widetilde{m}(z_T;\epsilon) = m_{\rm det}^{\rm GR}\,(1+z_T)^{1-3\epsilon}, \qquad \left|\frac{\partial\widetilde{m}}{\partial m_{\rm det}^{\rm GR}}\right| = (1+z_T)^{1-3\epsilon} ,
+    \end{equation}
+</div>
+
+<p>
+    whereas standard General Relativity assigns the physical source-frame mass \(m_{\rm src}^{\rm GR}(z_L) = m_{\rm det}^{\rm GR}(1 + z_L)^{-1}\) with detector-to-source Jacobian \((1 + z_L)^{-1}\) (and for a redshift-evolving GR taper \(\beta(z_L) = \beta_0(1 + z_L)^k\), defines the rescaled population coordinate \(x_{\rm GR}(z_L; k) \equiv m_{\rm src}^{\rm GR}(1 + z_L)^{-k} = m_{\rm det}^{\rm GR}(1 + z_L)^{-1-k}\) with Jacobian \((1 + z_L)^{-1-k}\); because the per-event detection threshold satisfies \(M_{{\rm min},i}^{\rm GR} \ge m_{\rm lo} = 5\,M_\odot\), evaluating the likelihood in \(x_{\rm GR}\) is mathematically identical for all \(k \le 0\) to evaluating \(p(m_{\rm src}^{\rm GR}\mid z_L) \propto (m_{\rm src}^{\rm GR})^{-\alpha}\exp[-m_{\rm src}^{\rm GR}/(\beta_0(1+z_L)^k)]\) above the fixed physical floor \(m_{\rm lo} = 5\,M_\odot\)). To break the scale-free power-law degeneracy inherent to spectral-siren mass inference (Ezquiaga &amp; Holz, 2022; Pierra et al., 2024; Tagliazucchi et al., 2026; LIGO Scientific, Virgo, and KAGRA Collaborations, 2026b), both frames are modeled by an exponentially tapered power-law mass function with characteristic pair-instability-motivated taper scale \(\beta\) above \(m_{\rm lo} = 5\,M_\odot\),
+</p>
+
+<div class="equation">
+    \begin{equation}
+    p(\widetilde{m}\mid\alpha,\beta) \propto \widetilde{m}^{-\alpha}\exp\!\left(-\frac{\widetilde{m}}{\beta}\right), \qquad \ln L(\epsilon) = \sum_{i \in \text{high-}z} \ln\!\left[\frac{p\!\left(\widetilde{m}_i(\epsilon)\mid\hat\alpha_{\rm low},\hat\beta_{\rm low}\right)}{\int_{\widetilde{m}_{{\rm min},i}(\epsilon)}^{\infty} p(\widetilde{m}\mid\hat\alpha_{\rm low},\hat\beta_{\rm low})\,d\widetilde{m}} \left|\frac{\partial\widetilde{m}_i}{\partial m_{{\rm det},i}^{\rm GR}}\right|\right] ,
+    \end{equation}
+</div>
+
+<p>
+    where \((\hat\alpha_{\rm low}, \hat\beta_{\rm low})\) are calibrated by maximum likelihood on the low-redshift anchor subsample (\(z_L &lt; 0.4\)) — and explicitly refitted from scratch on the low-redshift training subsample for every tested tracking parameter \(\epsilon\) and every tested GR evolution exponent \(k\) in \(\beta(z_L) = \beta_0(1+z_L)^k\) — before scoring strictly out of sample on the high-redshift subsample (\(z_L \ge 0.4\)) above the detector-mass selection envelope \(m_{{\rm det,min},i} = \max[A_{\rm env}(d_{L,i}^{\rm GW})^{6/5},\, m_{\rm cut}(1 + z_{L,i})]\). Five structural audits protect the secondary-mass (\(m_2 \ge 5\,M_\odot\)) taper score against selection-boundary and point-mass systematics: (i) on the high-redshift scored sample (\(z_L \ge 0.4\), \(N_{\rm high} = 131\)), \(A_{\rm env}(d_{L,i}^{\rm GW})^{6/5}\) exceeds \(m_{\rm cut}(1+z_{L,i})\) on every single event (\(0/131\) bound by the catalog cut), and replacing \(m_{\rm cut}(1+z_{L,i})\) across the entire catalog with a purely detector-frame threshold \(m_{2,\rm det} \ge 5.5\,M_\odot\) (containing zero reference to \(z_L\)) increases the out-of-sample preference from \(\Delta\ln L = +11.02\) to \(\Delta\ln L = +11.18\) (\(\ln L_{\rm TEP} = -491.79\) vs \(-502.97\)); (ii) replacing the hard step-function truncation with a Mandel, Farr &amp; Gair (2019)-style selection-weighted denominator \(\alpha_i(\alpha,\beta) = \int_{m_{\rm lo}}^\infty p(\widetilde{m}\mid\alpha,\beta)\,P_{\rm det}^{\rm FC}(\widetilde{m}\mid d_{L,i})\,d\widetilde{m}\) using the piecewise-clamped Finn &amp; Chernoff (1993) analytic antenna-projection survival approximation \(P_{\rm det}^{\rm FC}(\Theta > \Theta_{\rm thr}) = \tfrac{1}{256}(4-\Theta_{\rm thr})^4(1+\Theta_{\rm thr})\) for \(\Theta_{\rm thr} \in [0, 4]\) (and \(P_{\rm det}^{\rm FC} \equiv 0\) for \(\Theta_{\rm thr} \ge 4\), i.e. \(\widetilde{m}/\widetilde{m}_{{\rm min},i} \le (\Theta_0/4)^{6/5}\)) with threshold orientation \(\Theta_{\rm thr}(\widetilde{m}, d_{L,i}) = \Theta_0\,(\widetilde{m}_{{\rm min},i}/\widetilde{m})^{5/6}\) increases the out-of-sample preference to \(\Delta\ln L_{\rm MFG} = +20.00\) at \(\epsilon = 0\) (\(\ln L = -284.72\) vs \(-304.72\)) and \(\Delta\ln L_{\rm MFG} = +10.22\) at \(\epsilon = 0.25\) (\(-294.50\) vs \(-304.72\); and \(+13.12\) at \(\epsilon = 0\) or \(+3.35\) at \(\epsilon = 0.25\) against evolving GR at \(k = -1.0\)) for \(\Theta_0 = 2.68\) (\(P_{\rm det}^{\rm FC}(\Theta_0) = 4.36\%\) orientation survival at \(\widetilde{m} = \widetilde{m}_{{\rm min},i}\)), while anchoring at \(\Theta_0 = 2.336\) (\(P_{\rm det}^{\rm FC}(\Theta_0) = 10.0\%\) survival at \(\widetilde{m} = \widetilde{m}_{{\rm min},i}\)) yields \(\Delta\ln L_{\rm MFG} = +8.41\) at \(\epsilon = 0\) and \(+8.62\) at \(\epsilon = 0.25\) (where \(\epsilon = 0.25\) exceeds \(\epsilon = 0\) on the mass taper itself and gives a composite mass+spin score of \(+12.88\)); (iii) performing an 80-draw event-uncertainty marginalization — where for each event \(K = 80\) draws \((m_{2,{\rm det},ik}, d_{L,ik})\) are generated from the published GWOSC split-normal luminosity-distance interval (scaled by \(0.5\) along the SNR distance-mass degeneracy) and SNR-scaled detector-mass uncertainty \(\sigma(\ln m_{2,\rm det}) = 0.05\,(12/\mathrm{SNR}_i)\) subject to \(q = m_2/m_1 \le 1\), and averaged in likelihood space at the event's baseline threshold — yields \(\Delta\ln L_{\rm hier} = +22.55\) at \(\epsilon = 0\) (\(\ln L_{\rm hier} = -477.21\) vs \(-499.77\); \(+4.58\) at \(\epsilon = 0.25\), stable within \(<0.3\) \(\ln L\) units at \(K = 160\) and \(320\)); (iv) varying the envelope power-law exponent across \(d^{1.0}\)–\(d^{1.4}\) yields \(\Delta\ln L = +5.13, +11.02,\) and \(+18.08\) at \(\epsilon = 0\) (and perturbing \(A_{\rm env}\) across \([0.90, 1.20]\,A_{\rm env}\) maintains \(\Delta\ln L \in [+0.79, +25.33]\)); and (v) because \(q = m_2/m_1 \le 1\), posterior scatter at \(q \approx 1\) is one-sided toward lower \(m_2\), with symmetric detector-frame Monte Carlo resampling yielding a median \(\Delta\ln L = +13.32\) (\(68\%\) interval \([+8.82, +17.68]\), \(100\%\) positive).
+</p>
+
+<p>
+    To test whether the high-redshift BBH population occupying the \(65\)–\(130\,M_\odot\) pair-instability supernova (PISN) mass gap under the \(\epsilon = 0\) map carries the kinematic signature of multi-generation (2G+) hierarchical mergers, the catalog posterior-median effective inspiral spins \(\chi_{{\rm eff},i}\) across all \(N = 276\) GWOSC BBHs are fitted with a two-component Gaussian mixture likelihood:
+</p>
+
+<div class="equation">
+    \begin{equation}
+    p(\chi_{{\rm eff},i}\mid f_{\rm 2G}) = (1 - f_{\rm 2G})\,\mathcal{N}\!\left(\chi_{{\rm eff},i};\,\mu_{\rm 1G},\,\sigma_{\rm 1G}^2\right) + f_{\rm 2G}\,\mathcal{N}\!\left(\chi_{{\rm eff},i};\,\mu_{\rm 2G},\,\sigma_{\rm 2G}^2\right) ,
+    \end{equation}
+</div>
+
+<p>
+    where the narrow first-generation (1G) natal component has \((\mu_{\rm 1G}, \sigma_{\rm 1G}) = (0.05, 0.08)\) and the isotropic hierarchical (2G+) remnant component has \((\mu_{\rm 2G}, \sigma_{\rm 2G}) = (0.0, 0.25)\) arising from dimensionless remnant spins \(a_{\rm fin} \approx 0.68\). To ensure that broader \(\chi_{\rm eff}\) posteriors at lower signal-to-noise do not bias the inferred mixture, the fit is verified both on the precision-matched half of the catalog (\(\sigma_{\chi,i} \le \text{median}(0.146)\), \(N = 140\), where \(\sigma_{\chi,i} = \tfrac{1}{2}(|\sigma_{\chi,i}^-| + |\sigma_{\chi,i}^+|)/1.645\)) and by integrating the posterior-expected spin magnitude \(E[|\chi_{\rm eff}|_i]\) over each event's individual split-normal uncertainty \(\sigma_{\chi,i}\).
 </p>

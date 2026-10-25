@@ -47,6 +47,15 @@
     border-collapse: collapse;
     margin: 20px 0;
     font-size: 13px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.results-table tr,
+.results-table td,
+.results-table th {
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .results-table thead {

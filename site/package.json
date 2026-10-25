@@ -1,6 +1,6 @@
 {
   "name": "tep-lvk-site",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation",
   "main": "index.html",
   "scripts": {
