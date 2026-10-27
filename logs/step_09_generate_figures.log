@@ -188,3 +188,9 @@ RuntimeWarning: This platform does not support extended precision floating-point
 2026-10-25 15:47:46 [SUCCESS]   [FIG 3] Canonical population & spin mixture plotted -> fig_03_canonical_population_spin.png
 2026-10-25 15:47:46 [SUCCESS] 
 [STEP 09] Complete. 3 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures
+2026-10-26 12:26:59 [PROCESS] [STEP 09] Generating 3 publication-grade manuscript figures...
+2026-10-26 12:26:59 [SUCCESS]   [FIG 1] Hubble diagram & H0 synthesis plotted -> fig_01_hubble_diagram.png
+2026-10-26 12:27:00 [SUCCESS]   [FIG 2] Posterior & concordance-bias dilution plotted -> fig_02_posterior_and_dilution.png
+2026-10-26 12:27:00 [SUCCESS]   [FIG 3] Canonical population & spin mixture plotted -> fig_03_canonical_population_spin.png
+2026-10-26 12:27:00 [SUCCESS] 
+[STEP 09] Complete. 3 figures written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/figures

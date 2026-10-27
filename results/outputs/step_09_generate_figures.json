@@ -2,7 +2,7 @@
   "step": "09",
   "title": "Generate Figures",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-25T15:47:46Z",
+  "timestamp_utc": "2026-10-26T12:27:00Z",
   "note": "3 publication-grade multi-panel figures generated from real pipeline outputs using plot_style.py (300 DPI).",
   "figures": [
     {

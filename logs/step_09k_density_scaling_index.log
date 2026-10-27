@@ -8,3 +8,8 @@
 2026-10-13 10:19:09 [INFO] Derived n = 0.9817 (leading: 1)
 2026-10-13 10:19:09 [INFO] Implied lambda = 2.342e-118 (M_Pl^4 units)
 2026-10-13 10:19:09 [INFO] min m_phi/H = 2.55
+2026-10-26 12:20:59 [INFO] Starting step_09k_density_scaling_index
+2026-10-26 12:20:59 [SUCCESS] Step step_09k_density_scaling_index completed
+2026-10-26 12:20:59 [INFO] Derived n = 0.9817 (leading: 1)
+2026-10-26 12:20:59 [INFO] Implied lambda = 2.342e-118 (M_Pl^4 units)
+2026-10-26 12:20:59 [INFO] min m_phi/H = 2.55

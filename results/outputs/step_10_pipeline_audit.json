@@ -2,9 +2,9 @@
   "step": "10",
   "title": "Pipeline Audit",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-25T22:41:47Z",
+  "timestamp_utc": "2026-10-27T00:15:58Z",
   "overall_status": "PASS",
-  "git_commit": "843174ef26d386f076b4de1485ceb66daa2b2b97",
+  "git_commit": "987882155c173c0a5d5e3bc7576324df24fd964e",
   "system": "Darwin MacBook-Pro-2.local 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:12 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6050 arm64",
   "output_manifest": [
     {
@@ -99,22 +99,22 @@
     },
     {
       "file": "step_09_generate_figures.json",
-      "sha256": "45e79d6ddac8f74077cd79a16075e73de8fdd8b2c00eb868a5fc28824d3064dd",
+      "sha256": "c44bff8e2d89ca5162e828c7d1a40e942333136728cca197bac4d2f768f55e26",
       "size_bytes": 1154
     },
     {
       "file": "step_09m_mass_map.json",
-      "sha256": "670ee989509b3c8e045ec62bbf7698f020c421aca77835ddf9b83577c5e13ebf",
-      "size_bytes": 70883
+      "sha256": "4157f39d96e8050a518c42c2c35c0b4cd097373107d9ed7d4ebf4bf3b3add62a",
+      "size_bytes": 73545
     },
     {
       "file": "step_09n_mass_population.json",
-      "sha256": "fd4781675b89e46bf849e5c823a0c73abdcdd858a89cf4de01fd9445d6ece904",
-      "size_bytes": 50411
+      "sha256": "7783cf9d9d395573f8d32e05dd8808cf2a00da93c4b4f0ff1b3376df7c6f1f28",
+      "size_bytes": 59570
     },
     {
       "file": "step_10_pipeline_audit.json",
-      "sha256": "00e17640ffef7edcca3f2fdc5d83f734cb25183825814cc837960c836c55bf7f",
+      "sha256": "de3064f93acda678fd1f8bdec82483a62eac2a9511a43821c3c6c55e4ae5313b",
       "size_bytes": 10383
     }
   ],
@@ -137,7 +137,7 @@
   "script_hashes": [
     {
       "file": "step_00_download_gwtc5_catalog.py",
-      "sha256": "2711c368ec16a8853584b7585b741bfcc2a53e211b9e41c44a19e195a8df56d1"
+      "sha256": "b4c5ebd2f3ef8489365c4a304ffd861f6bc29ce3fd92fb59668f7c8f38b974c2"
     },
     {
       "file": "step_01_precision_filtering.py",
@@ -261,7 +261,7 @@
     },
     {
       "file": "step_09k_density_scaling_index.py",
-      "sha256": "790c494ca0b15c0f73bc1822023b16bb64c8dece6a49c14646d6cecafb7f55ac"
+      "sha256": "c9c2185eb5aa1dd7a05146cb29d3865e86552b105742b085a2f9af77eac6ce30"
     },
     {
       "file": "step_09l_canonical_rule16_contract.py",
@@ -269,11 +269,11 @@
     },
     {
       "file": "step_09m_mass_map.py",
-      "sha256": "8b33e0425404206912c53663460ca9c8b69c02c791f9f555316d14b8a60307eb"
+      "sha256": "8f3c6979954ab31cbb5269b5c6146327f432ef10f9c4b0e99a80e2673562d20d"
     },
     {
       "file": "step_09n_mass_population.py",
-      "sha256": "9751c48c7012fef8b3e62f9f40788234827385a81105c5dfe09147924ace5f52"
+      "sha256": "3df13afaa031b3e1d94ca1970ff9ef6f0a1f664ecef3a810174c18ce2660963f"
     },
     {
       "file": "step_10_pipeline_audit.py",

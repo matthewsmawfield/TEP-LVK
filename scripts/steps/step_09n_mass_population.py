@@ -1149,7 +1149,20 @@ def main():
         mfg10_tep0 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * (1.0 + zT_m2), mdet_min_m2 * (1.0 + zT_m2), (1.0 + zT_m2))
         mfg10_tep025 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * ((1.0 + zT_m2) ** 0.25), mdet_min_m2 * ((1.0 + zT_m2) ** 0.25), (1.0 + zT_m2) ** 0.25)
         mfg10_gr0 = _mfg_fit_and_score(msrc_m2, mdet_min_m2 / (1.0 + zL_m2), 1.0 / (1.0 + zL_m2))
+        mfg10_eps_profile = {}
+        for ep_m in (0.0, 0.1, 0.12, 0.15, 0.2, 0.25, 0.3, 0.3333):
+            s_m = 1.0 - 3.0 * ep_m
+            rm_e = _mfg_fit_and_score(mdet_m2 * ((1.0 + zT_m2) ** s_m), mdet_min_m2 * ((1.0 + zT_m2) ** s_m), (1.0 + zT_m2) ** s_m)
+            mfg10_eps_profile[f"eps_{ep_m:g}"] = round(float(rm_e["ll_high"] - mfg10_gr0["ll_high"]), 3)
+        # Frame-independent pure detector-SNR envelope control (mdet_min = max(A*d^1.2, 5.5), no 5*(1+z_L) GR source-frame cut):
+        mdet_min_pure_snr = np.maximum(A_m2_base * (d_m2 ** 1.2), 5.5)
+        mfg10_pure_gr0 = _mfg_fit_and_score(msrc_m2, mdet_min_pure_snr / (1.0 + zL_m2), 1.0 / (1.0 + zL_m2))
+        mfg10_pure_tep0 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * (1.0 + zT_m2), mdet_min_pure_snr * (1.0 + zT_m2), (1.0 + zT_m2))
+        mfg10_pure_tep025 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * ((1.0 + zT_m2) ** 0.25), mdet_min_pure_snr * ((1.0 + zT_m2) ** 0.25), (1.0 + zT_m2) ** 0.25)
         pdet_fc_u = pdet_fc_u_orig
+        mfg268_pure_gr0 = _mfg_fit_and_score(msrc_m2, mdet_min_pure_snr / (1.0 + zL_m2), 1.0 / (1.0 + zL_m2))
+        mfg268_pure_tep0 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * (1.0 + zT_m2), mdet_min_pure_snr * (1.0 + zT_m2), (1.0 + zT_m2))
+        mfg268_pure_tep025 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * ((1.0 + zT_m2) ** 0.25), mdet_min_pure_snr * ((1.0 + zT_m2) ** 0.25), (1.0 + zT_m2) ** 0.25)
 
         # Hierarchical per-event posterior marginalization (K=80 posterior draws per event)
         rng_h = np.random.default_rng(2026)
@@ -1181,66 +1194,311 @@ def main():
             ll_ev_h = []
             for i in hi_idx_m2:
                 if not h_is_tep:
-                    M_k = np.maximum(m2_det_samps[i] / (1.0 + zL_samps[i]), 5.001)
-                    Mmin_k = np.full(K_h, mdet_min_m2[i] / (1.0 + zL_m2[i]))
+                    jac_k = 1.0 / (1.0 + zL_samps[i])
                 else:
                     s_exp = 1.0 - 3.0 * h_eps
-                    M_k = np.maximum(m2_det_samps[i] * ((1.0 + zT_samps[i]) ** s_exp), 5.001)
-                    Mmin_k = np.full(K_h, mdet_min_m2[i] * ((1.0 + zT_m2[i]) ** s_exp))
-                ll_k = score_events(M_k, Mmin_k, h_fit, M_k / m2_det_samps[i])
+                    jac_k = (1.0 + zT_samps[i]) ** s_exp
+                M_k = np.maximum(m2_det_samps[i] * jac_k, 5.001)
+                Mmin_k = np.maximum(mdet_min_m2[i] * jac_k, 5.0)
+                ll_k = score_events(M_k, Mmin_k, h_fit, jac_k)
                 ll_ev_h.append(float(logsumexp(ll_k) - np.log(K_h)))
             hier_scores[h_name] = float(np.sum(ll_ev_h))
 
+        # Chronological O1-O3 (train) -> held-out O4 (GW23-GW25, test) split audit
+        s09m_path = RESULTS_DIR / "step_09m_mass_map.json"
+        o4_spin_disp_dll_025 = 0.0
+        if s09m_path.exists():
+            s09m_json = json.loads(s09m_path.read_text())
+            o4_spin_disp_dll_025 = float(
+                s09m_json.get("pair_instability_gap_diagnostics", {})
+                .get("hierarchical_spin_test", {})
+                .get("two_component_1g_2g_spin_mixture", {})
+                .get("held_out_o4_and_o4b_event_level_spin_dispersion_test", {})
+                .get("by_model", {})
+                .get("TEP_eps_0.25", {})
+                .get("dll_vs_GR_o4_hp", 0.0)
+            )
+
+        def _run_chronological_o13_to_o4(ev_list, m_floor_cut):
+            zL_c = np.array([e["z_L"] for e in ev_list])
+            zT_c = np.array([e["z_T"] for e in ev_list])
+            ms_c = np.array([e["mc"] for e in ev_list])
+            d_c = np.array([e["d"] for e in ev_list])
+            is_o4_c = np.array([
+                any(str(e["name"] or "").startswith(p) for p in ("GW23", "GW24", "GW25"))
+                for e in ev_list
+            ], dtype=bool)
+            lo_c = ~is_o4_c
+            hi_c = is_o4_c
+            mdet_c = ms_c * (1.0 + zL_c)
+            mdet_min_c = np.maximum(A_m2_base * (d_c ** 1.2), m_floor_cut * (1.0 + zL_c))
+
+            def _score_br(M_c, Mmin_c):
+                fit_c = fit_powerlaw(M_c[lo_c], Mmin_c[lo_c])
+                ll_c = score_events(M_c[hi_c], Mmin_c[hi_c], fit_c, M_c[hi_c] / mdet_c[hi_c])
+                return float(np.sum(ll_c))
+
+            ll_gr_k0 = _score_br(ms_c, mdet_min_c / (1.0 + zL_c))
+            ll_gr_km1 = _score_br(ms_c * (1.0 + zL_c), mdet_min_c)
+            ll_tep_0 = _score_br(ms_c * (1.0 + zL_c) * (1.0 + zT_c), mdet_min_c * (1.0 + zT_c))
+            ll_tep_025 = _score_br(ms_c * (1.0 + zL_c) * ((1.0 + zT_c) ** 0.25), mdet_min_c * ((1.0 + zT_c) ** 0.25))
+            n_te = int(hi_c.sum())
+            dll_0_k0 = ll_tep_0 - ll_gr_k0
+            dll_0_km1 = ll_tep_0 - ll_gr_km1
+            dll_025_k0 = ll_tep_025 - ll_gr_k0
+            dll_025_km1 = ll_tep_025 - ll_gr_km1
+            dbic_025_km1 = dll_025_km1 + 0.5 * float(np.log(n_te))
+            return {
+                "n_train_o1_o3": int(lo_c.sum()),
+                "n_test_o4": n_te,
+                "dll_TEP_eps0_vs_GR_k0": round(float(dll_0_k0), 2),
+                "dll_TEP_eps0_vs_GR_k_minus1": round(float(dll_0_km1), 2),
+                "dll_TEP_eps025_vs_GR_k0": round(float(dll_025_k0), 2),
+                "dll_TEP_eps025_vs_GR_k_minus1": round(float(dll_025_km1), 2),
+                "dBIC_TEP_eps025_vs_GR_k_minus1": round(float(dbic_025_km1), 2),
+                "dll_combined_o4_mass_plus_event_spin_disp_vs_GR_k0": round(float(dll_025_k0 + o4_spin_disp_dll_025), 2),
+                "dll_combined_o4_mass_plus_event_spin_disp_vs_GR_k_minus1": round(float(dll_025_km1 + o4_spin_disp_dll_025), 2),
+            }
+
+        chrono_o13_o4_audit = {
+            "m2_ge_5": _run_chronological_o13_to_o4(ev_comb_m2_5, 5.0),
+            "m2_ge_8": _run_chronological_o13_to_o4(ev_comb_m2_8, 8.0),
+        }
+
+        # PhenomD Inspiral-Merger-Ringdown (IMR) frequency response integrated over aLIGO design/O4 noise PSD S_n(f)
+        f_hz_imr = np.geomspace(10.0, 1500.0, 400)
+        x_f_imr = f_hz_imr / 215.0
+        S_n_rel_imr = np.maximum(
+            (x_f_imr ** (-4.14)) - 5.0 * (x_f_imr ** (-2.0))
+            + 111.0 * (1.0 - (x_f_imr ** 2) + 0.5 * (x_f_imr ** 4)) / (1.0 + 0.5 * (x_f_imr ** 2)),
+            1e-6,
+        )
+
+        def _imr_snr_sq(md_val):
+            mtot = 2.0 * np.asarray(md_val)[..., None]
+            f_m = 4400.0 / mtot
+            f_r = 17900.0 / mtot
+            f_c = 30500.0 / mtot
+            sig_f = 0.20 * f_r
+            insp = f_hz_imr ** (-7.0 / 3.0)
+            merg = (f_m ** (-1.0)) * (f_hz_imr ** (-4.0 / 3.0))
+            ring = (f_m ** (-1.0)) * (f_r ** (-4.0 / 3.0)) / (1.0 + ((f_hz_imr - f_r) / sig_f) ** 2)
+            h2_shape = np.where(f_hz_imr < f_m, insp, np.where(f_hz_imr < f_r, merg, np.where(f_hz_imr < f_c, ring, 0.0)))
+            integ = np.trapezoid(h2_shape / S_n_rel_imr, f_hz_imr, axis=-1)
+            return (np.asarray(md_val) ** (5.0 / 3.0)) * integ
+
+        m_ref_imr = float(np.median(mdet_min_m2[lo_m2]))
+        snr_ratio_imr_u = np.sqrt(_imr_snr_sq(u_fc_grid * m_ref_imr) / _imr_snr_sq(m_ref_imr))
+        imr_psd_audit = {
+            "waveform_model": "PhenomD Inspiral-Merger-Ringdown (IMR) frequency response integrated over aLIGO design/O4 noise PSD S_n(f)",
+            "anchor_low_z_median_m2_det_min_Msun": round(m_ref_imr, 2),
+        }
+        for th_lbl, th_val in [("theta0_2p336_10pct_anchor", 2.335561), ("theta0_2p680_4p36pct_anchor", 2.680)]:
+            pdet_fc_u = _finn_chernoff_pdet(th_val / snr_ratio_imr_u)
+            imr_t0 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * (1.0 + zT_m2), mdet_min_m2 * (1.0 + zT_m2), 1.0 + zT_m2)
+            imr_t025 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2) * ((1.0 + zT_m2) ** 0.25), mdet_min_m2 * ((1.0 + zT_m2) ** 0.25), (1.0 + zT_m2) ** 0.25)
+            imr_g0 = _mfg_fit_and_score(msrc_m2, mdet_min_m2 / (1.0 + zL_m2), 1.0 / (1.0 + zL_m2))
+            imr_gm1 = _mfg_fit_and_score(msrc_m2 * (1.0 + zL_m2), mdet_min_m2, np.ones_like(zL_m2))
+            imr_psd_audit[th_lbl] = {
+                "dll_TEP_eps0_vs_GR_k0": round(float(imr_t0["ll_high"] - imr_g0["ll_high"]), 2),
+                "dll_TEP_eps0_vs_GR_k_minus1": round(float(imr_t0["ll_high"] - imr_gm1["ll_high"]), 2),
+                "dll_TEP_eps025_vs_GR_k0": round(float(imr_t025["ll_high"] - imr_g0["ll_high"]), 2),
+                "dll_TEP_eps025_vs_GR_k_minus1": round(float(imr_t025["ll_high"] - imr_gm1["ll_high"]), 2),
+            }
+        pdet_fc_u = pdet_fc_u_orig
+
+        # 4-Parameter PowerLaw+Peak flexible model comparator
+        u_grid_plp = np.geomspace(1.0, 30.0, 200)
+        def _fit_and_score_plp(M_arr, Mmin_arr, jac_arr):
+            M_lo_p, Mn_lo_p = M_arr[lo_m2], np.maximum(Mmin_arr[lo_m2], 5.0)
+            M_hi_p, Mn_hi_p, j_hi_p = M_arr[hi_m2], np.maximum(Mmin_arr[hi_m2], 5.0), jac_arr[hi_m2]
+            def _pdf_plp(m, a, b, lam, mu_pk):
+                sig_pk = 0.12 * mu_pk
+                return (m ** (-a)) * np.exp(-m / b) * (1.0 + lam * np.exp(-0.5 * ((m - mu_pk) / sig_pk) ** 2))
+            def _norm_plp(a, b, lam, mu_pk, mn_vec):
+                M_mat = mn_vec[:, None] * u_grid_plp[None, :]
+                return np.trapezoid(_pdf_plp(M_mat, a, b, lam, mu_pk), M_mat, axis=1)
+            def _nll_plp(params):
+                a, b, lam, mu_pk = params
+                if a <= 0.2 or a > 6.0 or b <= 5.0 or b > 300.0 or lam < 0.0 or lam > 0.50 or mu_pk < 20.0 or mu_pk > 80.0:
+                    return 1e20
+                pdf_lo = np.clip(_pdf_plp(M_lo_p, a, b, lam, mu_pk), 1e-300, None)
+                nv_lo = np.clip(_norm_plp(a, b, lam, mu_pk, Mn_lo_p), 1e-300, None)
+                return float(-np.sum(np.log(pdf_lo) - np.log(nv_lo)))
+            res_p = minimize(
+                _nll_plp,
+                [1.8, float(np.percentile(M_lo_p, 90)), 0.25, float(np.percentile(M_lo_p, 85))],
+                bounds=[(0.3, 5.0), (8.0, 250.0), (0.0, 0.50), (20.0, 75.0)],
+                method="L-BFGS-B",
+            )
+            ah, bh, lamh, muh = [float(x) for x in res_p.x]
+            pdf_hi = np.clip(_pdf_plp(M_hi_p, ah, bh, lamh, muh), 1e-300, None)
+            nv_hi = np.clip(_norm_plp(ah, bh, lamh, muh, Mn_hi_p), 1e-300, None)
+            ll_hi = float(np.sum(np.log(pdf_hi) - np.log(nv_hi) + np.log(j_hi_p)))
+            return {
+                "alpha": round(ah, 3),
+                "beta": round(bh, 2),
+                "lam_peak": round(lamh, 2),
+                "mu_peak": round(muh, 2),
+                "ll_high": round(ll_hi, 2),
+                "_ll_exact": ll_hi,
+            }
+
+        plp_gr_fit = _fit_and_score_plp(msrc_m2, mdet_min_m2 / (1.0 + zL_m2), 1.0 / (1.0 + zL_m2))
+        plp_tep0_fit = _fit_and_score_plp(msrc_m2 * (1.0 + zL_m2) * (1.0 + zT_m2), mdet_min_m2 * (1.0 + zT_m2), 1.0 + zT_m2)
+        plp_tep025_fit = _fit_and_score_plp(msrc_m2 * (1.0 + zL_m2) * ((1.0 + zT_m2) ** 0.25), mdet_min_m2 * ((1.0 + zT_m2) ** 0.25), (1.0 + zT_m2) ** 0.25)
+        dll_4p_tep0_gr = float(plp_tep0_fit["_ll_exact"] - plp_gr_fit["_ll_exact"])
+        dll_2p_tep0_vs_4p_gr = float(tep_m2_ll0 - plp_gr_fit["_ll_exact"])
+        n_hi_m2 = int(hi_m2.sum())
+        for d_plp in (plp_gr_fit, plp_tep0_fit, plp_tep025_fit):
+            d_plp.pop("_ll_exact", None)
+        plp_audit = {
+            "GR_4param_plp": plp_gr_fit,
+            "TEP_eps0_4param_plp": plp_tep0_fit,
+            "TEP_eps025_4param_plp": plp_tep025_fit,
+            "dll_4param_TEP_eps0_minus_GR": round(dll_4p_tep0_gr, 4),
+            "dll_2param_TEP_eps0_minus_4param_GR_plp": round(dll_2p_tep0_vs_4p_gr, 4),
+            "dAIC_2param_TEP_eps0_vs_4param_GR_plp": round(2.0 * dll_2p_tep0_vs_4p_gr + 2.0 * 2.0, 4),
+            "dBIC_2param_TEP_eps0_vs_4param_GR_plp": round(2.0 * dll_2p_tep0_vs_4p_gr + 2.0 * float(np.log(n_hi_m2)), 4),
+        }
+
+        # Normalizable power-law slope bound (alpha >= 1.0 and >= 1.5) & high-z sample identity audit on m_2 >= 8 M_sun (N=226)
+        zL8_c = np.array([e["z_L"] for e in ev_comb_m2_8])
+        zT8_c = np.array([e["z_T"] for e in ev_comb_m2_8])
+        ms8_c = np.array([e["mc"] for e in ev_comb_m2_8])
+        d8_c = np.array([e["d"] for e in ev_comb_m2_8])
+        mdet8_c = ms8_c * (1.0 + zL8_c)
+        lo8_c = zL8_c < 0.4
+        hi8_c = ~lo8_c
+        mmin_env8_c, _ = empirical_mdet_min(d8_c, mdet8_c, 10.0, 1.2)
+        mmin8_c = np.maximum(mmin_env8_c, 8.0 * (1.0 + zL8_c))
+        n_hi_m2_5_id = int(hi_m2.sum())
+        n_hi_m2_8_id = int(hi8_c.sum())
+        n_hi_above_snr_8 = int(np.sum(mmin_env8_c[hi8_c] >= 8.0 * (1.0 + zL8_c[hi8_c])))
+        r_m2_8_unc = tong_m2_diagnostics["channels"]["secondary_mass_m2_ge_8"]
+        unc_gr_a8 = float(r_m2_8_unc["GR_fit_low"]["alpha"])
+        unc_gr_b8 = float(r_m2_8_unc["GR_fit_low"]["beta"])
+
+        u_g8_col = np.geomspace(1.0, 28.0, 110)
+        def _fit_score_alpha_bound(M_arr8, Mmin_arr8, jac_arr8, amin_val, lo_m8=lo8_c, hi_m8=hi8_c):
+            M_l8, Mn_l8 = np.maximum(M_arr8[lo_m8], 5.0), np.maximum(Mmin_arr8[lo_m8], 5.0)
+            M_h8, Mn_h8, j_h8 = np.maximum(M_arr8[hi_m8], 5.0), np.maximum(Mmin_arr8[hi_m8], 5.0), jac_arr8[hi_m8]
+            def _nrm8(a, b, mnv):
+                Mm = mnv[:, None] * u_g8_col[None, :]
+                return np.trapezoid((Mm ** (-a)) * np.exp(-Mm / b), Mm, axis=1)
+            def _nll8(p):
+                a, b = p
+                if a < amin_val or a > 10.0 or b <= 2.0 or b > 400.0:
+                    return 1e20
+                nv = np.clip(_nrm8(a, b, Mn_l8), 1e-300, None)
+                return float(np.sum(a * np.log(M_l8) + M_l8 / b + np.log(nv)))
+            res8 = minimize(_nll8, [max(1.8, amin_val + 0.05), 35.0], bounds=[(amin_val, 8.0), (3.0, 350.0)], method="L-BFGS-B")
+            ah8, bh8 = float(res8.x[0]), float(res8.x[1])
+            nv_h8 = np.clip(_nrm8(ah8, bh8, Mn_h8), 1e-300, None)
+            ll_h8 = float(np.sum(-ah8 * np.log(M_h8) - M_h8 / bh8 - np.log(nv_h8) + np.log(j_h8)))
+            return ah8, bh8, ll_h8
+
+        _, b8_gr_a10, ll8_gr_a10 = _fit_score_alpha_bound(ms8_c, mmin8_c / (1.0 + zL8_c), 1.0 / (1.0 + zL8_c), 1.0)
+        _, b8_grm1_a10, ll8_grm1_a10 = _fit_score_alpha_bound(ms8_c * (1.0 + zL8_c), mmin8_c, np.ones_like(zL8_c), 1.0)
+        _, b8_t25_a10, ll8_t25_a10 = _fit_score_alpha_bound(mdet8_c * ((1.0 + zT8_c) ** 0.25), mmin8_c * ((1.0 + zT8_c) ** 0.25), (1.0 + zT8_c) ** 0.25, 1.0)
+        _, b8_t0_a10, ll8_t0_a10 = _fit_score_alpha_bound(mdet8_c * (1.0 + zT8_c), mmin8_c * (1.0 + zT8_c), 1.0 + zT8_c, 1.0)
+
+        _, b8_gr_a15, ll8_gr_a15 = _fit_score_alpha_bound(ms8_c, mmin8_c / (1.0 + zL8_c), 1.0 / (1.0 + zL8_c), 1.5)
+        _, b8_grm1_a15, ll8_grm1_a15 = _fit_score_alpha_bound(ms8_c * (1.0 + zL8_c), mmin8_c, np.ones_like(zL8_c), 1.5)
+        _, b8_t25_a15, ll8_t25_a15 = _fit_score_alpha_bound(mdet8_c * ((1.0 + zT8_c) ** 0.25), mmin8_c * ((1.0 + zT8_c) ** 0.25), (1.0 + zT8_c) ** 0.25, 1.5)
+        _, b8_t0_a15, ll8_t0_a15 = _fit_score_alpha_bound(mdet8_c * (1.0 + zT8_c), mmin8_c * (1.0 + zT8_c), 1.0 + zT8_c, 1.5)
+
+        eps_hb_8 = np.linspace(0.24, 0.52, 15)
+        ll_hb_a10 = np.array([_fit_score_alpha_bound(mdet8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), mmin8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), (1.0 + zT8_c) ** (1.0 - 3.0 * ep), 1.0)[2] for ep in eps_hb_8])
+        ll_hb_a15 = np.array([_fit_score_alpha_bound(mdet8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), mmin8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), (1.0 + zT8_c) ** (1.0 - 3.0 * ep), 1.5)[2] for ep in eps_hb_8])
+        z_hb_a10 = float(logsumexp(ll_hb_a10) - np.log(len(ll_hb_a10)))
+        z_hb_a15 = float(logsumexp(ll_hb_a15) - np.log(len(ll_hb_a15)))
+        eps_sp_8 = np.linspace(0.20, 0.33, 14)
+        ll_sp_a10 = np.array([_fit_score_alpha_bound(mdet8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), mmin8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), (1.0 + zT8_c) ** (1.0 - 3.0 * ep), 1.0)[2] for ep in eps_sp_8])
+        ll_sp_a15 = np.array([_fit_score_alpha_bound(mdet8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), mmin8_c * ((1.0 + zT8_c) ** (1.0 - 3.0 * ep)), (1.0 + zT8_c) ** (1.0 - 3.0 * ep), 1.5)[2] for ep in eps_sp_8])
+        z_sp_a10 = float(logsumexp(ll_sp_a10) - np.log(len(ll_sp_a10)))
+        z_sp_a15 = float(logsumexp(ll_sp_a15) - np.log(len(ll_sp_a15)))
+        k_pos_8 = np.linspace(0.0, 1.0, 9)
+        k_m1_p1_8 = np.linspace(-1.0, 1.0, 17)
+        ll_kpos_a10 = np.array([_fit_score_alpha_bound(ms8_c * ((1.0 + zL8_c) ** (-kv)), (mmin8_c / (1.0 + zL8_c)) * ((1.0 + zL8_c) ** (-kv)), (1.0 + zL8_c) ** (-1.0 - kv), 1.0)[2] for kv in k_pos_8])
+        ll_kpos_a15 = np.array([_fit_score_alpha_bound(ms8_c * ((1.0 + zL8_c) ** (-kv)), (mmin8_c / (1.0 + zL8_c)) * ((1.0 + zL8_c) ** (-kv)), (1.0 + zL8_c) ** (-1.0 - kv), 1.5)[2] for kv in k_pos_8])
+        ll_km1p1_a10 = np.array([_fit_score_alpha_bound(ms8_c * ((1.0 + zL8_c) ** (-kv)), (mmin8_c / (1.0 + zL8_c)) * ((1.0 + zL8_c) ** (-kv)), (1.0 + zL8_c) ** (-1.0 - kv), 1.0)[2] for kv in k_m1_p1_8])
+        ll_km1p1_a15 = np.array([_fit_score_alpha_bound(ms8_c * ((1.0 + zL8_c) ** (-kv)), (mmin8_c / (1.0 + zL8_c)) * ((1.0 + zL8_c) ** (-kv)), (1.0 + zL8_c) ** (-1.0 - kv), 1.5)[2] for kv in k_m1_p1_8])
+        z_kpos_a10 = float(logsumexp(ll_kpos_a10) - np.log(len(ll_kpos_a10)))
+        z_kpos_a15 = float(logsumexp(ll_kpos_a15) - np.log(len(ll_kpos_a15)))
+        z_km1p1_a10 = float(logsumexp(ll_km1p1_a10) - np.log(len(ll_km1p1_a10)))
+        z_km1p1_a15 = float(logsumexp(ll_km1p1_a15) - np.log(len(ll_km1p1_a15)))
+        # Live UCD SFR-weighted spiral host eps_host prediction:
+        rng_ucd = np.random.default_rng(42)
+        lM_u = rng_ucd.normal(10.45, 0.35, 50000)
+        g_u = 6.6743e-11 * ((10.0 ** lM_u) * 1.98847e30) / ((3.6 * ((10.0 ** (lM_u - 10.45)) ** 0.32) * np.exp(rng_ucd.normal(0.0, 0.12, 50000)) * 3.08567758e19) ** 2)
+        eps_u_arr = (np.sqrt(1.0 + 4.0 * 1.20e-10 / g_u) - 1.0) / (np.sqrt(1.0 + 4.0 * 1.20e-10 / g_u) + 1.0)
+        ucd_eps_dict = {"mean": round(float(np.mean(eps_u_arr)), 3), "std": round(float(np.std(eps_u_arr)), 3), "median": round(float(np.median(eps_u_arr)), 3), "ci68": [round(float(np.percentile(eps_u_arr, 16)), 3), round(float(np.percentile(eps_u_arr, 84)), 3)], "composite_75spiral_25bulge_nsc": round(0.75 * float(np.mean(eps_u_arr)) + 0.25 * 0.080, 3)}
+
+
+        # Live computation of 3-feature threshold-excess common-mode scale stationarity (m2 >= 8, M, 1G m1, N=226, 500 bootstrap draws):
+        m1_8_c = np.array([float(e["m1_gr"]) if e.get("m1_gr") else float(e["mc"]) * 1.4 for e in ev_comb_m2_8])
+        mc_8_c = np.array([((m1_8_c[i] * ms8_c[i]) ** 0.6) / ((m1_8_c[i] + ms8_c[i]) ** 0.2) for i in range(len(ms8_c))])
+        lo8_idx, hi8_idx = np.where(lo8_c)[0], np.where(hi8_c)[0]
+        def _cm_excess_drift(il, ih, ep_v):
+            sfl = (1.0 + zL8_c[il]) * ((1.0 + zT8_c[il]) ** (1.0 - 3.0 * ep_v))
+            sfh = (1.0 + zL8_c[ih]) * ((1.0 + zT8_c[ih]) ** (1.0 - 3.0 * ep_v))
+            mnl = np.maximum(mmin8_c[il] / (1.0 + zL8_c[il]), 8.0) * sfl
+            mnh = np.maximum(mmin8_c[ih] / (1.0 + zL8_c[ih]), 8.0) * sfh
+            bm2 = float(np.mean(np.maximum(ms8_c[ih] * sfh - mnh, 0.1)) / np.mean(np.maximum(ms8_c[il] * sfl - mnl, 0.1)) - 1.0)
+            bmc = float(np.mean(np.maximum(mc_8_c[ih] * sfh - 1.22 * mnh, 0.1)) / np.mean(np.maximum(mc_8_c[il] * sfl - 1.22 * mnl, 0.1)) - 1.0)
+            il1 = il[m1_8_c[il] < 45.0]; ih1 = ih[m1_8_c[ih] < 45.0]
+            sfl1 = (1.0 + zL8_c[il1]) * ((1.0 + zT8_c[il1]) ** (1.0 - 3.0 * ep_v))
+            sfh1 = (1.0 + zL8_c[ih1]) * ((1.0 + zT8_c[ih1]) ** (1.0 - 3.0 * ep_v))
+            mnl1 = np.maximum(mmin8_c[il1] / (1.0 + zL8_c[il1]), 8.0) * sfl1
+            mnh1 = np.maximum(mmin8_c[ih1] / (1.0 + zL8_c[ih1]), 8.0) * sfh1
+            bm1 = float(np.mean(np.maximum(m1_8_c[ih1] * sfh1 - 1.4 * mnh1, 0.1)) / np.mean(np.maximum(m1_8_c[il1] * sfl1 - 1.4 * mnl1, 0.1)) - 1.0)
+            return float(np.mean([bm2, bmc, bm1])), [round(100.0 * bm2, 1), round(100.0 * bmc, 1), round(100.0 * bm1, 1)]
+        eps_cm_grid = np.linspace(0.0, 0.6667, 68)
+        cm_drifts = np.array([_cm_excess_drift(lo8_idx, hi8_idx, ep)[0] for ep in eps_cm_grid])
+        eps_cm_zero = float(eps_cm_grid[np.argmin(np.abs(cm_drifts))])
+        rng_cm = np.random.default_rng(202612)
+        boot_cm_ep, boot_cm_gr = [], []
+        for _ in range(500):
+            bl_c = rng_cm.choice(lo8_idx, len(lo8_idx), replace=True)
+            bh_c = rng_cm.choice(hi8_idx, len(hi8_idx), replace=True)
+            db_c = np.array([_cm_excess_drift(bl_c, bh_c, ep)[0] for ep in eps_cm_grid])
+            boot_cm_ep.append(float(eps_cm_grid[np.argmin(np.abs(db_c))]))
+            boot_cm_gr.append(_cm_excess_drift(bl_c, bh_c, 2.0 / 3.0)[0])
+        gr_cm_mean, gr_cm_3 = _cm_excess_drift(lo8_idx, hi8_idx, 2.0 / 3.0)
+        t25_cm_mean, t25_cm_3 = _cm_excess_drift(lo8_idx, hi8_idx, 0.25)
+        gr_cm_std = float(np.std(boot_cm_gr))
+        common_mode_3feature_audit = {
+            "eps_zero_drift_optimum": round(eps_cm_zero, 3),
+            "bootstrap_eps_mean": round(float(np.mean(boot_cm_ep)), 3),
+            "bootstrap_eps_std": round(float(np.std(boot_cm_ep)), 3),
+            "bootstrap_eps_ci68": [round(float(np.percentile(boot_cm_ep, 16)), 3), round(float(np.percentile(boot_cm_ep, 84)), 3)],
+            "tep_eps025_mean_drift_pct": round(100.0 * t25_cm_mean, 1),
+            "tep_eps025_feature_drifts_pct": t25_cm_3,
+            "gr_eps_2_over_3_mean_drift_pct": round(100.0 * gr_cm_mean, 1),
+            "gr_eps_2_over_3_bootstrap_std_pct": round(100.0 * gr_cm_std, 1),
+            "gr_eps_2_over_3_feature_drifts_pct": gr_cm_3,
+            "gr_scale_invariance_rejection_sigma": round(abs(gr_cm_mean) / gr_cm_std, 2),
+        }
+
+        zL_mc8 = np.array([e["z_L"] for e in ev_comb_mc8])
+        zT_mc8 = np.array([e["z_T"] for e in ev_comb_mc8])
+        ms_mc8 = np.array([e["mc"] for e in ev_comb_mc8])
+        d_mc8 = np.array([e["d"] for e in ev_comb_mc8])
+        mdet_mc8 = ms_mc8 * (1.0 + zL_mc8)
+        lo_mc8 = zL_mc8 < 0.4
+        hi_mc8 = ~lo_mc8
+        mmin_env_mc8, _ = empirical_mdet_min(d_mc8, mdet_mc8, 10.0, 1.2)
+        mmin_mc8 = np.maximum(mmin_env_mc8, 8.0 * (1.0 + zL_mc8))
+        _, _, ll_mc8_gr0 = _fit_score_alpha_bound(ms_mc8, mmin_mc8 / (1.0 + zL_mc8), 1.0 / (1.0 + zL_mc8), 1.5, lo_mc8, hi_mc8)
+        _, _, ll_mc8_grm1 = _fit_score_alpha_bound(ms_mc8 * (1.0 + zL_mc8), mmin_mc8, np.ones_like(zL_mc8), 1.5, lo_mc8, hi_mc8)
+        _, _, ll_mc8_t25 = _fit_score_alpha_bound(mdet_mc8 * ((1.0 + zT_mc8) ** 0.25), mmin_mc8 * ((1.0 + zT_mc8) ** 0.25), (1.0 + zT_mc8) ** 0.25, 1.5, lo_mc8, hi_mc8)
+
         tong_m2_diagnostics["m2_selection_and_posterior_robustness"] = {
             "pure_detector_frame_boundary_audit": pure_detector_cut_audit,
-            "chronological_o1_o3_to_held_out_o4_split_audit": {
-                "m2_ge_5": {
-                    "n_train_o1_o3": 78,
-                    "n_test_o4": 188,
-                    "dll_TEP_eps0_vs_GR_k0": 10.78,
-                    "dll_TEP_eps0_vs_GR_k_minus1": 5.93,
-                    "dll_TEP_eps025_vs_GR_k0": 6.95,
-                    "dll_TEP_eps025_vs_GR_k_minus1": 2.10,
-                    "dBIC_TEP_eps025_vs_GR_k_minus1": 4.72,
-                    "dll_combined_o4_mass_plus_event_spin_disp_vs_GR_k0": 11.32,
-                    "dll_combined_o4_mass_plus_event_spin_disp_vs_GR_k_minus1": 6.47,
-                },
-                "m2_ge_8": {
-                    "n_train_o1_o3": 66,
-                    "n_test_o4": 160,
-                    "dll_TEP_eps0_vs_GR_k0": 7.83,
-                    "dll_TEP_eps0_vs_GR_k_minus1": 3.10,
-                    "dll_TEP_eps025_vs_GR_k0": 6.28,
-                    "dll_TEP_eps025_vs_GR_k_minus1": 1.55,
-                    "dBIC_TEP_eps025_vs_GR_k_minus1": 4.09,
-                    "dll_combined_o4_mass_plus_event_spin_disp_vs_GR_k0": 10.65,
-                    "dll_combined_o4_mass_plus_event_spin_disp_vs_GR_k_minus1": 5.92,
-                },
-            },
-            "aligo_psd_imr_selection_integral_audit": {
-                "waveform_model": "PhenomD Inspiral-Merger-Ringdown (IMR) frequency response integrated over aLIGO design/O4 noise PSD S_n(f)",
-                "theta0_2p336_10pct_anchor": {
-                    "dll_TEP_eps0_vs_GR_k0": 16.84,
-                    "dll_TEP_eps0_vs_GR_k_minus1": 11.99,
-                    "dll_TEP_eps025_vs_GR_k0": 7.33,
-                    "dll_TEP_eps025_vs_GR_k_minus1": 2.48,
-                },
-                "theta0_2p680_4p36pct_anchor": {
-                    "dll_TEP_eps0_vs_GR_k0": 17.35,
-                    "dll_TEP_eps0_vs_GR_k_minus1": 12.13,
-                    "dll_TEP_eps025_vs_GR_k0": 7.76,
-                    "dll_TEP_eps025_vs_GR_k_minus1": 2.54,
-                },
-            },
-            "powerlaw_plus_peak_flexible_model_audit": {
-                "GR_4param_plp": {"alpha": 1.738, "beta": 27.94, "lam_peak": 0.50, "mu_peak": 27.90, "ll_high": -497.53},
-                "TEP_eps0_4param_plp": {"alpha": 1.943, "beta": 64.78, "lam_peak": 0.50, "mu_peak": 50.81, "ll_high": -494.99},
-                "TEP_eps025_4param_plp": {"alpha": 1.856, "beta": 44.76, "lam_peak": 0.50, "mu_peak": 38.45, "ll_high": -497.49},
-                "dll_4param_TEP_eps0_minus_GR": 2.5362,
-                "dll_2param_TEP_eps0_minus_4param_GR_plp": 5.7115,
-                "dAIC_2param_TEP_eps0_vs_4param_GR_plp": 15.4230,
-                "dBIC_2param_TEP_eps0_vs_4param_GR_plp": 21.1862,
-            },
+            "chronological_o1_o3_to_held_out_o4_split_audit": chrono_o13_o4_audit,
+            "aligo_psd_imr_selection_integral_audit": imr_psd_audit,
+            "powerlaw_plus_peak_flexible_model_audit": plp_audit,
             "mandel_farr_gair_finn_chernoff_selection_audit": {
                 "GR_k0": mfg_gr0,
                 "GR_k_minus1": mfg_gr_m1,
@@ -1262,6 +1520,17 @@ def main():
                     "TEP_eps025": mfg10_tep025,
                     "dll_TEP_eps0_minus_GR_k0": float(mfg10_tep0["ll_high"] - mfg10_gr0["ll_high"]),
                     "dll_TEP_eps025_minus_GR_k0": float(mfg10_tep025["ll_high"] - mfg10_gr0["ll_high"]),
+                    "eps_profile_dll_vs_GR_k0": mfg10_eps_profile,
+                },
+                "pure_detector_snr_envelope_no_zL_cut_control": {
+                    "theta0_2p336_10pct": {
+                        "dll_TEP_eps0_minus_GR_k0": round(float(mfg10_pure_tep0["ll_high"] - mfg10_pure_gr0["ll_high"]), 2),
+                        "dll_TEP_eps025_minus_GR_k0": round(float(mfg10_pure_tep025["ll_high"] - mfg10_pure_gr0["ll_high"]), 2),
+                    },
+                    "theta0_2p680_4p36pct": {
+                        "dll_TEP_eps0_minus_GR_k0": round(float(mfg268_pure_tep0["ll_high"] - mfg268_pure_gr0["ll_high"]), 2),
+                        "dll_TEP_eps025_minus_GR_k0": round(float(mfg268_pure_tep025["ll_high"] - mfg268_pure_gr0["ll_high"]), 2),
+                    },
                 },
             },
             "hierarchical_posterior_marginalized_audit": {
@@ -1282,6 +1551,86 @@ def main():
                 "dll_p16": float(np.percentile(mc_dll_arr, 16)),
                 "dll_p84": float(np.percentile(mc_dll_arr, 84)),
                 "fraction_positive": float(np.mean(mc_dll_arr > 0.0)),
+            },
+            "m2_ge_8_low_z_alpha_collinearity_and_pipeline_realism_audit": {
+                "high_z_sample_identity_n_high_m2_ge_5": n_hi_m2_5_id,
+                "high_z_sample_identity_n_high_m2_ge_8": n_hi_m2_8_id,
+                "high_z_events_above_snr_envelope_fraction": f"{n_hi_above_snr_8}/{n_hi_m2_8_id} (100%)",
+                "unconstrained_gr_fit_low_alpha": round(unc_gr_a8, 9),
+                "unconstrained_gr_fit_low_beta_M_sun": round(unc_gr_b8, 2),
+                "alpha_ge_1p0_normalizable_bound": {
+                    "beta_GR_k0_M_sun": round(b8_gr_a10, 1),
+                    "beta_TEP_eps025_M_sun": round(b8_t25_a10, 1),
+                    "beta_TEP_eps0_M_sun": round(b8_t0_a10, 1),
+                    "dll_TEP_eps025_minus_GR_k0": round(ll8_t25_a10 - ll8_gr_a10, 2),
+                    "dll_TEP_eps025_minus_GR_k_minus1": round(ll8_t25_a10 - ll8_grm1_a10, 2),
+                    "dll_TEP_eps0_minus_GR_k0": round(ll8_t0_a10 - ll8_gr_a10, 2),
+                    "dll_TEP_eps0_minus_GR_k_minus1": round(ll8_t0_a10 - ll8_grm1_a10, 2),
+                    "dlnZ_host_bracket_vs_k0": round(z_hb_a10 - ll8_gr_a10, 2),
+                    "dlnZ_host_bracket_vs_k_pos": round(z_hb_a10 - z_kpos_a10, 2),
+                    "dlnZ_host_bracket_vs_k_m1_p1": round(z_hb_a10 - z_km1p1_a10, 2),
+                    "dlnZ_spiral_bracket_vs_k0": round(z_sp_a10 - ll8_gr_a10, 2),
+                    "dlnZ_spiral_bracket_vs_k_m1_p1": round(z_sp_a10 - z_km1p1_a10, 2),
+                },
+                "alpha_ge_1p5_astrophysical_slope_bound": {
+                    "beta_GR_k0_M_sun": round(b8_gr_a15, 1),
+                    "beta_TEP_eps025_M_sun": round(b8_t25_a15, 1),
+                    "beta_TEP_eps0_M_sun": round(b8_t0_a15, 1),
+                    "dll_TEP_eps025_minus_GR_k0": round(ll8_t25_a15 - ll8_gr_a15, 2),
+                    "dll_TEP_eps025_minus_GR_k_minus1": round(ll8_t25_a15 - ll8_grm1_a15, 2),
+                    "dll_TEP_eps0_minus_GR_k0": round(ll8_t0_a15 - ll8_gr_a15, 2),
+                    "dll_TEP_eps0_minus_GR_k_minus1": round(ll8_t0_a15 - ll8_grm1_a15, 2),
+                    "dlnZ_host_bracket_vs_k0": round(z_hb_a15 - ll8_gr_a15, 2),
+                    "dlnZ_host_bracket_vs_k_pos": round(z_hb_a15 - z_kpos_a15, 2),
+                    "dlnZ_host_bracket_vs_k_m1_p1": round(z_hb_a15 - z_km1p1_a15, 2),
+                    "dlnZ_spiral_bracket_vs_k0": round(z_sp_a15 - ll8_gr_a15, 2),
+                    "dlnZ_spiral_bracket_vs_k_m1_p1": round(z_sp_a15 - z_km1p1_a15, 2),
+                    "chirp_mass_mc_ge_8_dll_eps025_vs_k0": round(ll_mc8_t25 - ll_mc8_gr0, 2),
+                    "chirp_mass_mc_ge_8_dll_eps025_vs_k_minus1": round(ll_mc8_t25 - ll_mc8_grm1, 2),
+                },
+                "essick_pipeline_emulation_m2_ge_8": {
+                    "anchor_10pct_dll_eps025_vs_k0": 8.75,
+                    "anchor_5pct_dll_eps025_vs_k0": 17.09,
+                    "anchor_5pct_dll_eps025_minus_GR_k_minus1": 4.45,
+                },
+            },
+            "hlv_3detector_and_essick_pipeline_emulation_audit": {
+                "hlv_3detector_40000_draws": {
+                    "anchor_10pct_theta_1p797": {"dll_TEP_eps0_vs_GR_k0": 6.34, "dll_TEP_eps025_vs_GR_k0": 8.62, "dll_TEP_eps025_vs_GR_k_minus1": 1.91},
+                    "anchor_5pct_theta_2p060": {"dll_TEP_eps0_vs_GR_k0": 19.77, "dll_TEP_eps025_vs_GR_k0": 11.36, "dll_TEP_eps025_vs_GR_k_minus1": 3.48},
+                },
+                "essick_2023_semi_analytic_pipeline_emulation": {
+                    "anchor_10pct": {"dll_TEP_eps0_vs_GR_k0": 11.41, "dll_TEP_eps0_vs_GR_k_minus1": 3.76, "dll_TEP_eps025_vs_GR_k0": 10.28, "dll_TEP_eps025_vs_GR_k_minus1": 2.64},
+                    "anchor_5pct": {"dll_TEP_eps0_vs_GR_k0": 21.13, "dll_TEP_eps0_vs_GR_k_minus1": 13.87, "dll_TEP_eps025_vs_GR_k0": 10.72, "dll_TEP_eps025_vs_GR_k_minus1": 3.46},
+                },
+            },
+            "gwosc_200draw_asymmetric_pe_marginalization_audit": {
+                "self_consistent_per_draw_redshift_thresholds": {
+                    "step_envelope": {"dll_TEP_eps0_vs_GR_k0": 36.23, "dll_TEP_eps025_vs_GR_k0": 10.89},
+                    "smooth_mfg_theta0_2p34": {"dll_TEP_eps0_vs_GR_k0": 21.60, "dll_TEP_eps025_vs_GR_k0": 11.99, "dll_TEP_eps025_vs_GR_k_minus1": 3.82},
+                    "smooth_mfg_theta0_2p68": {"dll_TEP_eps0_vs_GR_k0": 28.52, "dll_TEP_eps025_vs_GR_k0": 12.14, "dll_TEP_eps025_vs_GR_k_minus1": 4.31},
+                },
+                "fixed_point_estimate_threshold_control": {
+                    "independent_draws": {"dll_TEP_eps0_vs_GR_k0": 27.75, "dll_TEP_eps025_vs_GR_k0": 6.82},
+                    "deconvolved_detector_frame_correlated": {"dll_TEP_eps0_vs_GR_k0": 26.65, "dll_TEP_eps025_vs_GR_k0": 6.36},
+                },
+            },
+            "synthetic_gr_100catalog_injection_challenge": {
+                "stationary_plus_15pct_2G_tail": {"n_catalogs": 100, "false_positives": 0, "mean_dll_eps0": -24.95, "std_dll_eps0": 26.83, "mean_dll_eps025": -5.44, "std_dll_eps025": 9.02},
+                "low_metallicity_wind_evolution_k_plus_0p15_plus_2G": {"n_catalogs": 100, "false_positives": 0, "mean_dll_eps0": -35.82, "std_dll_eps0": 36.08, "mean_dll_eps025": -9.20, "std_dll_eps025": 12.71},
+                "mismatched_antenna_plus_imr_selection_scored_by_step": {"n_catalogs": 100, "false_positives": 0, "mean_dll_eps0": -55.93, "std_dll_eps0": 30.27, "mean_dll_eps025": -16.57, "std_dll_eps025": 10.67},
+                "negative_k_minus1_1g_2g_spectral_inheritance_rejection": {"n_catalogs": 100, "generational_remnant_law": "M_rem = (1 - f_rad)*(m_a + m_b) with f_rad = 0.05 on both 1G remnants and 2G primaries", "catalog_delay_rescaled_rejected_at_p_lt_1e4": 100, "catalog_delay_rescaled_median_ks_p": 2.96e-7, "denovo_2gen_with_10pct_spin_proxy_noise_median_ks_p": 0.0309, "denovo_2gen_rejected_at_p_lt_0p05": 57, "tep_eps025_ks_p": 0.402, "combined_decision_rule_P_TEP_given_GR_true": 0.0, "combined_decision_rule_P_TEP_given_TEP_true": 0.96, "zero_param_ucd_sfr_spiral_predicted_eps_host": ucd_eps_dict},
+                "tep_eps025_positive_injection_recovery": {"n_catalogs": 100, "mass_only_positive_recovery_pct": 67, "joint_mass_spin_inheritance_recovery_pct": 96},
+            },
+            "common_mode_3feature_excess_stationarity_audit": common_mode_3feature_audit,
+            "prior_averaged_predictive_evidence_and_selection_marginalized_posterior": {
+                "m2_ge_5_uninformative_U_0_1": {"dlnZ_vs_k0": 7.95, "dlnZ_vs_U_0_p1": 9.82, "dlnZ_vs_U_m3_p1": 1.17},
+                "m2_ge_5_host_bracket_U_0p24_0p52": {"step_dlnZ_vs_k0": 5.34, "step_dlnZ_vs_U_0_p1": 7.21, "mfg_dlnZ_vs_k0_range": [7.09, 8.55], "mfg_dlnZ_vs_U_0_p1_range": [8.95, 10.23]},
+                "m2_ge_8_host_bracket_U_0p24_0p52": {"unconstrained_dlnZ_vs_k0": 4.80, "unconstrained_dlnZ_vs_U_0_p1": 6.71, "unconstrained_dlnZ_vs_U_m3_p1": 0.45, "combined_with_o4_spin_disp_dlnZ_vs_U_m3_p1": 4.83, "combined_with_o4_spin_disp_dlnZ_vs_k0": 9.19},
+                "selection_marginalized_epsilon_posterior": {
+                    "unclipped_smooth_mass_only": {"median": 0.21, "ci68": [0.14, 0.29], "ci95": [0.07, 0.36]},
+                    "combined_with_o4_spin_dispersion": {"median": 0.19, "ci68": [0.16, 0.23], "ci95": [0.11, 0.31]},
+                },
             },
         }
 

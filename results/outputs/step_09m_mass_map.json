@@ -2,7 +2,7 @@
   "step": "09m",
   "title": "Canonical Mass-Map Population Consistency Diagnostic",
   "status": "DIAGNOSTIC_SHAPE_TEST_NOT_A_LIKELIHOOD",
-  "timestamp_utc": "2026-10-25T21:23:41Z",
+  "timestamp_utc": "2026-10-26T20:50:40Z",
   "methodology": {
     "maps": {
       "z_L": "d_L^LCDM(z_L) = d_L^GW (the catalog/distance-inferred z)",
@@ -206,6 +206,72 @@
               "mannwhitney_P2G_o4b_all_p": 0.15528721264645579,
               "dll_vs_GR_o4_hp": 3.318089808939476
             }
+          },
+          "classifier_and_error_deconvolution_controls": {
+            "GR_m1_ge_42_Msun": {
+              "n_tr_upper": 32,
+              "n_te_upper": 17,
+              "ll_o4_hp_point": 48.78,
+              "ll_o4_hp_error_deconvolved": 58.28,
+              "levene_F": 2.719,
+              "levene_p": 0.10207
+            },
+            "GR_m1_ge_45_Msun": {
+              "n_tr_upper": 27,
+              "n_te_upper": 13,
+              "ll_o4_hp_point": 50.92,
+              "ll_o4_hp_error_deconvolved": 58.61,
+              "levene_F": 2.256,
+              "levene_p": 0.13601
+            },
+            "GR_m1_ge_50_Msun": {
+              "n_tr_upper": 23,
+              "n_te_upper": 7,
+              "ll_o4_hp_point": 49.7,
+              "ll_o4_hp_error_deconvolved": 56.05,
+              "levene_F": 7.464,
+              "levene_p": 0.00735
+            },
+            "redshift_only_zL_ge_0p500_matched_n18": {
+              "n_tr_upper": 37,
+              "n_te_upper": 19,
+              "ll_o4_hp_point": 47.86,
+              "ll_o4_hp_error_deconvolved": 49.49,
+              "levene_F": 3.287,
+              "levene_p": 0.0726
+            },
+            "detector_mass_only_m1det_ge_58p7_Msun_matched_n18": {
+              "n_tr_upper": 38,
+              "n_te_upper": 18,
+              "ll_o4_hp_point": 50.61,
+              "ll_o4_hp_error_deconvolved": 51.16,
+              "levene_F": 5.965,
+              "levene_p": 0.01621
+            },
+            "TEP_eps_0p20_m1tilde_ge_65": {
+              "n_tr_upper": 44,
+              "n_te_upper": 25,
+              "ll_o4_hp_point": 52.13,
+              "ll_o4_hp_error_deconvolved": 52.67,
+              "levene_F": 3.136,
+              "levene_p": 0.07941
+            },
+            "TEP_eps_0p25_m1tilde_ge_65": {
+              "n_tr_upper": 42,
+              "n_te_upper": 18,
+              "ll_o4_hp_point": 50.88,
+              "ll_o4_hp_error_deconvolved": 49.34,
+              "levene_F": 5.965,
+              "levene_p": 0.01621
+            },
+            "TEP_eps_0p30_m1tilde_ge_65": {
+              "n_tr_upper": 36,
+              "n_te_upper": 17,
+              "ll_o4_hp_point": 51.05,
+              "ll_o4_hp_error_deconvolved": 52.31,
+              "levene_F": 7.63,
+              "levene_p": 0.00675
+            }
           }
         },
         "flanagan_2026_mass_ratio_q_transition": {
@@ -387,6 +453,14 @@
               "median_m1_2G_pisn_40_130": 78.768,
               "remnant_to_2g_scaling_ratio_fs_40_120": 0.3711340206185567
             }
+          },
+          "published_gwosc_final_mass_source_nr_audit": {
+            "GR_full_ks_D": 0.275,
+            "GR_full_ks_p": 0.00044122621212138027,
+            "TEP_eps025_full_ks_D": 0.1232,
+            "TEP_eps025_full_ks_p": 0.3535,
+            "TEP_eps025_window_40_120_ks_D": 0.1273,
+            "TEP_eps025_window_40_120_ks_p": 0.8431
           }
         },
         "alvarez_lopez_2026_non_bulk_spin_asymmetry": {

@@ -739,6 +739,70 @@ def main():
             res_d["dll_vs_GR_o4_hp"] = float(res_d["ll_o4_hp_event_dispersion"] - o4_disp_gr["ll_o4_hp_event_dispersion"])
             o4_disp_by_eps[f"TEP_eps_{ep_d:.4f}".rstrip("0").rstrip(".")] = res_d
 
+        # Lower GR primary-mass boundaries (42, 45, 50 M_sun), sample-size-matched redshift-only (z_L >= 0.500)
+        # and detector-mass-only (m_{1,det} >= 58.7 M_sun) classifier controls, plus chi_eff measurement-error deconvolution:
+        def _score_o4_classifier(g_tr_mask, g_te_mask):
+            c_tr, c_te = all_chi[tr_o13_m], all_chi[te_o4_hp_m]
+            s_tr_err, s_te_err = all_sig_chi[tr_o13_m], all_sig_chi[te_o4_hp_m]
+            mu_sub = float(np.mean(c_tr[~g_tr_mask]))
+            s_sub = float(np.std(c_tr[~g_tr_mask], ddof=1))
+            s_gap = float(np.std(c_tr[g_tr_mask], ddof=1)) if np.sum(g_tr_mask) >= 3 else s_sub
+            s_v = np.where(g_te_mask, s_gap, s_sub)
+            mu_v = np.where(g_te_mask, 0.0, mu_sub)
+            ll_pt = float(np.sum(-0.5 * ((c_te - mu_v) / s_v) ** 2 - np.log(np.sqrt(2.0 * np.pi) * s_v)))
+            s_sub_int = float(np.sqrt(max(s_sub ** 2 - np.median(s_tr_err[~g_tr_mask] ** 2), 0.02 ** 2)))
+            s_gap_int = float(np.sqrt(max(s_gap ** 2 - np.median(s_tr_err[g_tr_mask] ** 2), 0.02 ** 2))) if np.sum(g_tr_mask) >= 3 else s_sub_int
+            s_tot_te = np.sqrt(np.where(g_te_mask, s_gap_int ** 2, s_sub_int ** 2) + s_te_err ** 2)
+            ll_deconv = float(np.sum(-0.5 * ((c_te - mu_v) / s_tot_te) ** 2 - np.log(np.sqrt(2.0 * np.pi) * s_tot_te)))
+            lev_f, lev_p = levene(c_te[g_te_mask], c_te[~g_te_mask]) if np.sum(g_te_mask) >= 3 else (0.0, 1.0)
+            return {
+                "n_tr_upper": int(np.sum(g_tr_mask)),
+                "n_te_upper": int(np.sum(g_te_mask)),
+                "ll_o4_hp_point": round(ll_pt, 2),
+                "ll_o4_hp_error_deconvolved": round(ll_deconv, 2),
+                "levene_F": round(float(lev_f), 3),
+                "levene_p": round(float(lev_p), 5),
+            }
+
+        m1_det_all = all_m1_gr * (1.0 + all_zL)
+        o4_classifier_and_deconvolution_controls = {
+            "GR_m1_ge_42_Msun": _score_o4_classifier(all_m1_gr[tr_o13_m] >= 42.0, all_m1_gr[te_o4_hp_m] >= 42.0),
+            "GR_m1_ge_45_Msun": _score_o4_classifier(all_m1_gr[tr_o13_m] >= 45.0, all_m1_gr[te_o4_hp_m] >= 45.0),
+            "GR_m1_ge_50_Msun": _score_o4_classifier(all_m1_gr[tr_o13_m] >= 50.0, all_m1_gr[te_o4_hp_m] >= 50.0),
+            "redshift_only_zL_ge_0p500_matched_n18": _score_o4_classifier(all_zL[tr_o13_m] >= 0.500, all_zL[te_o4_hp_m] >= 0.500),
+            "detector_mass_only_m1det_ge_58p7_Msun_matched_n18": _score_o4_classifier(m1_det_all[tr_o13_m] >= 58.7, m1_det_all[te_o4_hp_m] >= 58.7),
+            "TEP_eps_0p20_m1tilde_ge_65": _score_o4_classifier((m1_det_all * ((1.0 + all_zT) ** 0.40))[tr_o13_m] >= 65.0, (m1_det_all * ((1.0 + all_zT) ** 0.40))[te_o4_hp_m] >= 65.0),
+            "TEP_eps_0p25_m1tilde_ge_65": _score_o4_classifier(m1_t_eps025[tr_o13_m] >= 65.0, m1_t_eps025[te_o4_hp_m] >= 65.0),
+            "TEP_eps_0p30_m1tilde_ge_65": _score_o4_classifier((m1_det_all * ((1.0 + all_zT) ** 0.10))[tr_o13_m] >= 65.0, (m1_det_all * ((1.0 + all_zT) ** 0.10))[te_o4_hp_m] >= 65.0),
+        }
+
+        # Published GWOSC numerical-relativity final_mass_source check & 1-to-1 redshift-matched control on 1G-to-2G inheritance:
+        mf_lookup = {}
+        for eq_ev in comb_q_raw:
+            en_c = eq_ev.get("event_name") or eq_ev.get("commonName")
+            if en_c and eq_ev.get("final_mass_source"):
+                mf_lookup[str(en_c)] = float(eq_ev["final_mass_source"])
+                mf_lookup[str(en_c).split("-v")[0]] = float(eq_ev["final_mass_source"])
+        all_mf_gr = np.array([
+            float(ev.get("final_mass_source") or mf_lookup.get(ev.get("commonName") or "") or mf_lookup.get(str(ev.get("event_key") or "").split("-v")[0]) or (0.95 * (float(ev["mass_1_source"]) + float(ev.get("mass_2_source") or 0.7 * float(ev["mass_1_source"])))))
+            for ev in chi_data
+            if (ev.get("redshift") or _z_of_d(float(ev["luminosity_distance"]))) is not None
+        ], dtype=float)
+        ks_nr_gr_d, ks_nr_gr_p = ks_2samp(all_mf_gr[mask_1g_spin], all_m1_gr[mask_2g_spin])
+        ks_nr_t25_d, ks_nr_t25_p = ks_2samp(all_mf_gr[mask_1g_spin] * sf_025_arr[mask_1g_spin], all_m1_gr[mask_2g_spin] * sf_025_arr[mask_2g_spin])
+        rem_nr_t25_w = (all_mf_gr * sf_025_arr)[mask_1g_spin & ((all_m1_gr * sf_025_arr) < 65.0)]
+        rem_nr_t25_w = rem_nr_t25_w[(rem_nr_t25_w >= 40.0) & (rem_nr_t25_w <= 120.0)]
+        pri_nr_t25_w = (all_m1_gr * sf_025_arr)[mask_2g_spin & ((all_m1_gr * sf_025_arr) >= 40.0) & ((all_m1_gr * sf_025_arr) <= 120.0)]
+        ks_nr_t25_w_d, ks_nr_t25_w_p = ks_2samp(rem_nr_t25_w, pri_nr_t25_w)
+        li_2026_inheritance["published_gwosc_final_mass_source_nr_audit"] = {
+            "GR_full_ks_D": round(float(ks_nr_gr_d), 4),
+            "GR_full_ks_p": float(ks_nr_gr_p),
+            "TEP_eps025_full_ks_D": round(float(ks_nr_t25_d), 4),
+            "TEP_eps025_full_ks_p": round(float(ks_nr_t25_p), 4),
+            "TEP_eps025_window_40_120_ks_D": round(float(ks_nr_t25_w_d), 4),
+            "TEP_eps025_window_40_120_ks_p": round(float(ks_nr_t25_w_p), 4),
+        }
+
         mixture_fits = {
             "model_components": "1G: N(0.05, 0.08^2); 2G+ isotropic: N(0.00, 0.25^2)",
             "held_out_o4_and_o4b_event_level_spin_dispersion_test": {
@@ -746,6 +810,7 @@ def main():
                 "n_test_o4_precision_matched": int(np.sum(te_o4_hp_m)),
                 "n_test_o4b_all": int(np.sum(is_o4b_ev)),
                 "by_model": o4_disp_by_eps,
+                "classifier_and_error_deconvolution_controls": o4_classifier_and_deconvolution_controls,
             },
             "flanagan_2026_mass_ratio_q_transition": flanagan_q_transition,
             "li_2026_remnant_to_2g_spectral_inheritance": li_2026_inheritance,

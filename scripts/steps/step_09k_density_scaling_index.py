@@ -166,8 +166,14 @@ def run():
             "m_phi_sq_over_H_sq": round(ratio, 2),
         })
 
-    # Consistency with the joint-fit posterior (step_07c): n = 1.49 +/- 0.86
-    n_joint, n_joint_err = 1.49, 0.86
+    # Consistency with the joint-fit posterior (step_07c)
+    s07c_path = RESULTS_DIR / "step_07c_independent_only_mcmc.json"
+    if s07c_path.exists():
+        s07c_stats = json.loads(s07c_path.read_text()).get("tep_joint_fit", {}).get("posterior_statistics", {})
+        n_joint = round(float(s07c_stats.get("n_mean", 1.47)), 2)
+        n_joint_err = round(float(s07c_stats.get("n_std", 0.86)), 2)
+    else:
+        n_joint, n_joint_err = 1.47, 0.86
     pull = abs(n_eff - 1.0) / 1.0
     joint_consistent = abs(n_joint - n_eff) < n_joint_err
 
@@ -196,7 +202,7 @@ def run():
             f"Minimum-tracking of the quartic effective potential gives n = {n_eff:.3f} "
             f"(exact leading value 1; correction from the A(phi)^{{1/3}} factor). "
             f"The tracking is adiabatic: m_phi/H >= {math.sqrt(min(t['m_phi_sq_over_H_sq'] for t in track)):.1f} "
-            "over z <= 3. The joint-fit posterior n = 1.49 +/- 0.86 is consistent with the derived index."
+            f"over z <= 3. The joint-fit posterior n = {n_joint:.2f} +/- {n_joint_err:.2f} is consistent with the derived index."
         ),
     }
 

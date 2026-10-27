@@ -150,8 +150,8 @@ class HTMLToMarkdownConverter {
             // still contain citation files for sibling TEP papers.
             const citationPath = path.join(__dirname, '..', 'CITATION.cff');
             let author = manifest.author || 'Matthew Lukin Smawfield';
-            let version = manifest.version || 'v0.4 (Maputo)';
-            let dateReleased = manifest.date || '2026-09-30';
+            let version = manifest.version || 'v0.5 (Maputo)';
+            let dateReleased = manifest.first_published || '30 September 2026';
             let doi = manifest.doi || '';
             
             if (fs.existsSync(citationPath)) {
@@ -166,7 +166,7 @@ class HTMLToMarkdownConverter {
             }
             const dateObj = new Date(dateReleased);
             if (!Number.isNaN(dateObj.getTime())) {
-                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                const options = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
                 dateReleased = dateObj.toLocaleDateString('en-GB', options);
             }
 
