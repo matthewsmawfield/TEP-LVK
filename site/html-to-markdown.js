@@ -150,7 +150,7 @@ class HTMLToMarkdownConverter {
             // still contain citation files for sibling TEP papers.
             const citationPath = path.join(__dirname, '..', 'CITATION.cff');
             let author = manifest.author || 'Matthew Lukin Smawfield';
-            let version = manifest.version || 'v0.5 (Maputo)';
+            let version = manifest.version || 'v0.6 (Maputo)';
             let dateReleased = manifest.first_published || '30 September 2026';
             let doi = manifest.doi || '';
             
