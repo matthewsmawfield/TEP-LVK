@@ -57,5 +57,5 @@
       "mass_map_ratio_correct_over_inverted": 0.012345679012345677
     }
   ],
-  "statement": "The two-metric action with M_e = A_e M\u0303 and stationary transport produces Xi = 1/(1+z). The inverted map is not this action."
+  "statement": "Checks the specified source mass and endpoint template against its implementation."
 }

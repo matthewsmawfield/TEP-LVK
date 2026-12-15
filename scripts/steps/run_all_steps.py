@@ -53,6 +53,9 @@ STEPS = [
     ("step_09_generate_figures.py", "Generate manuscript figures from real pipeline outputs"),
     ("step_09m_mass_map.py", "Canonical Rule-16 mass-map population consistency diagnostic (catalog-free)"),
     ("step_09n_mass_population.py", "Two-sided mass-population likelihood test: GR vs TEP bookkeeping with empirical selection envelope"),
+    ("step_09o_negative_k_injection.py", "Negative-k GR-truth injection challenge (issue #26): k=-1,-2,-3 false-positive rates + joint m2>=5/m2>=8 cross-cut + TEP-truth recovery"),
+    ("step_09r_kernel_consistent_rerank.py", "Kernel-consistent from-scratch host re-ranking over full pre-truncation cones (no LCDM-rank truncation) with scrambled-pairing noise null"),
+    ("step_09s_marginal_likelihood_dark_sirens.py", "Full-cone distance-kernel diagnostic inspired by Gray et al. (2020), with full-sky Monte Carlo marginalization, empirical completeness, geometry-preserving redshift-scramble null, and GR/TEP injection calibration (not an exact Gray/gwcosmo reproduction)"),
     ("step_10_pipeline_audit.py", "Pipeline audit: verify execution integrity and output consistency"),
 ]
 

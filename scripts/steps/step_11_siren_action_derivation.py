@@ -1,37 +1,9 @@
 #!/usr/bin/env python3
-"""Derive the Rule 16 standard-siren map from the two-metric action.
+"""Check the Rule 16 standard-siren template against its implementation.
 
-The matter action is written on g̃_μν = A²(φ) g_μν + B(φ) ∇_μφ ∇_νφ.
-The Einstein–Hilbert term and the tensor wave operator are written on g.
-Rule 16 fixes the bookkeeping; this step derives it and rejects the
-inverted map d_L^GW = A^{-1} d_L^EM.
-
-Chain, with the observer convention A_0 = 1 and 1+z = A_0/A_e:
-
-1. Emission. The Einstein-frame stress tensor sourced by matter that
-   couples through g̃ = A² g (conformal sector; the disformal piece does
-   not rescale the trace at this order) is T_g^{μν} = A^6 T̃^{μν}.
-   The quadrupole that sources h_ij therefore carries the Einstein-frame
-   chirp mass M_e = A_e M̃.
-
-2. Transport. On a stationary gravitational background the coordinate
-   time interval is preserved, Δt_o = Δt_e, and the coordinate frequency
-   is preserved, f_o = f_e. There is no expansion stretch.
-
-3. Readout. A matter clock at the observer measures f̃_o = f_o/A_0.
-   With A_0 = 1, f̃_o = f_e. The strain amplitude is invariant under the
-   constant ambient conformal factor.
-
-4. Inference. A GR template attributes the amplitude and the frequency
-   evolution to a detector-frame mass and a luminosity distance. Matching
-   the Einstein-frame quadrupole gives
-       M_det = A_0 A_e M̃ = M̃/(1+z),
-       d_L^GW / d_L^EM = A_e = 1/(1+z).
-   The inverted assignment d_L^GW = A^{-1} d_L^EM is the GR redshifted-mass
-   convention, not this action. At z=1 the two maps differ by a factor 4
-   in the inferred source-frame mass.
-
-No population likelihood is computed here. The identities are algebraic.
+The emission mass, endpoint calibration and distance map are inputs. Paper 0
+Appendix A5 supplies homogeneous tensor propagation on the resolved background.
+The examples below check template identities and mass conversions.
 """
 from __future__ import annotations
 
@@ -85,7 +57,7 @@ def derive(z: float, matter_mass: float, matter_distance: float) -> dict:
 
 def main():
     rows = [derive(z, 1.4, 40.0) for z in (0.0, 0.5, 1.0, 2.0)]
-    # Algebraic identities. These are the derivation, not a fit.
+    # Algebraic identities. These compare the assigned map with its implementation.
     checks = {
         "xi_equals_rule16": all(
             np.isclose(r["Xi"], siren_distance_ratio(r["z"])) for r in rows
@@ -123,8 +95,7 @@ def main():
         "checks": checks,
         "examples": rows,
         "statement": (
-            "The two-metric action with M_e = A_e M̃ and stationary transport "
-            "produces Xi = 1/(1+z). The inverted map is not this action."
+            "Checks the specified source mass and endpoint template against its implementation."
         ),
     }
     dest = PROJECT / "results" / "outputs" / "step_11_siren_action_derivation.json"

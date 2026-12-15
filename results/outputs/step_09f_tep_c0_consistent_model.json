@@ -1,7 +1,7 @@
 {
   "step": "09f",
   "title": "TEP-C0 Consistent Model Test",
-  "timestamp_utc": "2026-10-17T15:32:57Z",
+  "timestamp_utc": "2026-12-08T15:00:37Z",
   "n_events": 73,
   "A_0": 1.0,
   "fit_results": {
@@ -30,9 +30,613 @@
       "sample_mean_1_over_1pz": 0.7878271979362607,
       "predicted_LCDM_prior_dragged_H0_km_s_Mpc": 55.147903855538246,
       "observed_free_fit_H0_km_s_Mpc": 56.0,
-      "explanation_of_H0_56_artifact": "The 72 dark-siren candidate hosts were pre-selected by a LCDM distance kernel d_L^LCDM(z_cat; H0~70) ~= d_L^GW. Fitting d_L^GW = d_L^EM(z_cat; H0_fit)/(1+z_cat) to LCDM-selected redshifts mechanically scales H0_fit by <1/(1+z_cat)> = 0.7878, predicting H0_fit = 70.0 * 0.7878 = 55.1 km/s/Mpc, within 0.9 km/s/Mpc of the observed best fit 56.0 km/s/Mpc. Remapping each event's redshift posterior onto the self-consistent TEP kernel at fixed canonical H0 = 68.18 km/s/Mpc returns -2 ln L = 944.31, identical to the LCDM host-kernel baseline at H0 = 70: the TEP kernel at canonical H0 reproduces the LCDM association quality exactly while recovering the canonical Hubble scale, i.e. the H0 -> 56 shift is an LCDM-conditioned prior-drag artifact, not a likelihood requirement. Evaluating the same fixed H0 = 68.18 on the LCDM-selected (unremapped) redshifts costs -2 ln L = 962.04, quantifying the prior-drag penalty. On the spectroscopic bright siren GW170817 (z = 0.0098), fixed H0 = 68.18 gives -2 ln L = 4.94 (TEP) vs 4.95 (LCDM), essentially degenerate at z << 1.",
+      "explanation_of_H0_56_artifact": "The 72 dark-siren candidate hosts were pre-selected by a LCDM distance kernel d_L^LCDM(z_cat; H0~70) ~= d_L^GW. Fitting d_L^GW = d_L^EM(z_cat; H0_fit)/(1+z_cat) to LCDM-selected redshifts mechanically scales H0_fit by <1/(1+z_cat)> = 0.7878, predicting H0_fit = 70.0 * 0.7878 = 55.1 km/s/Mpc, within 0.9 km/s/Mpc of the observed best fit 56.0 km/s/Mpc. The genuine TEP-kernel reassociation test (genuine_tep_kernel_reweighting) keeps every candidate galaxy at its observed spectroscopic redshift and reweights each event's pool with the TEP distance kernel at fixed canonical H0 = 68.18 km/s/Mpc: it returns -2 ln L = 954.51 versus 939.36 for the LCDM kernel at H0 = 70 on the same pools (Delta = +15.15), a non-tautological kernel comparison. Evaluating the same fixed H0 = 68.18 on the LCDM-weighted (unreweighted) pools costs -2 ln L = 962.04, quantifying the prior-drag penalty when the TEP kernel is denied its own association. The earlier z-remap construction returned -2 ln L = 944.31 by algebraic identity and is withdrawn as evidence (issues.md #109). On the spectroscopic bright siren GW170817 (z = 0.0098), fixed H0 = 68.18 gives -2 ln L = 4.94 (TEP) vs 4.95 (LCDM), essentially degenerate at z << 1.",
       "chi2_fixed68_on_lcdm_selected_hosts": 962.0386468600016,
-      "chi2_fixed68_on_tep_kernel_hosts": 944.3052132050118,
+      "genuine_tep_kernel_reweighting": {
+        "description": "Genuine TEP-kernel host reassociation: candidate galaxies remain at their observed spectroscopic redshifts; each event's stored candidate pool is reweighted with the TEP distance kernel d_L^GW = d_L^EM(z; 68.18)/(1+z) using the exact per-galaxy conversion of the skymap 3D association log-weight. Replaces the withdrawn tautological z-remap composite (issues.md #109).",
+        "H0_TEP_canonical_km_s_Mpc": 68.18,
+        "H0_LCDM_baseline_km_s_Mpc": 70.0,
+        "n_events": 72,
+        "n_galaxies_dropped_missing_consistency_fields": 0,
+        "neg2lnL_lcdm70_stored_weights": 939.3647045474013,
+        "neg2lnL_tep68_genuine_reweighted": 954.5109044673386,
+        "delta_neg2lnL_tep_minus_lcdm": 15.146199919937317,
+        "per_event_delta_median": 0.2779815973909443,
+        "per_event_delta_mean": 0.21036388777690673,
+        "n_events_tep_preferred": 18,
+        "n_events_lcdm_preferred": 54,
+        "truncated_evidence_ratio_median": 0.734937727729682,
+        "stored_pool_lcdm_weight_mass_median": 0.028811541412380494,
+        "caveats": [
+          "Stored candidate pools are the top-200 galaxies by LCDM-ranked association weight (step_02); the truncated-evidence ratio is therefore a lower bound on the full TEP association evidence.",
+          "The upstream pre-filter (0.1 < d_L^lcdm(z;70)/d_L^GW < 10) is cosmology-agnostic at the widths relevant here: TEP-preferred hosts at ratio ~ (70/68.18)(1+z) pass it with wide margin, and pool coverage of the TEP-preferred band is near-complete (median ~100% of stored galaxies within 30% of the TEP-required ratio).",
+          "A full from-scratch re-ranking of the raw GLADE+/DESI cones with the TEP kernel (including selection-efficiency propagation and TEP/GR injection recovery) remains registered as open work; this step performs the exact reweighting on the stored pools."
+        ],
+        "per_event": [
+          {
+            "event": "GW190408_181802",
+            "neg2lnL_lcdm70_stored": 12.534611308008802,
+            "neg2lnL_tep68_reweighted": 13.169634065810008,
+            "delta_neg2lnL": 0.635022757801206,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.6819304212256699,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190412",
+            "neg2lnL_lcdm70_stored": 10.600789569599323,
+            "neg2lnL_tep68_reweighted": 10.196116799318707,
+            "delta_neg2lnL": -0.4046727702806159,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8229011939421171,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190425",
+            "neg2lnL_lcdm70_stored": 8.603393609107407,
+            "neg2lnL_tep68_reweighted": 8.591206781562397,
+            "delta_neg2lnL": -0.012186827545010104,
+            "truncated_evidence_ratio_tep_over_lcdm": 1.0049900220539265,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190503_185404",
+            "neg2lnL_lcdm70_stored": 15.251836499315253,
+            "neg2lnL_tep68_reweighted": 15.324444918612508,
+            "delta_neg2lnL": 0.07260841929725537,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9999760793516694,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190512_180714",
+            "neg2lnL_lcdm70_stored": 12.726455463149023,
+            "neg2lnL_tep68_reweighted": 13.000773209541745,
+            "delta_neg2lnL": 0.2743177463927218,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.7788918177467996,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190513_205428",
+            "neg2lnL_lcdm70_stored": 13.511459362492229,
+            "neg2lnL_tep68_reweighted": 13.91122610799309,
+            "delta_neg2lnL": 0.39976674550086067,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.5713458159799335,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190519_153544",
+            "neg2lnL_lcdm70_stored": 15.014570761046599,
+            "neg2lnL_tep68_reweighted": 14.505588520736298,
+            "delta_neg2lnL": -0.508982240310301,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.3495434147804176,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190521",
+            "neg2lnL_lcdm70_stored": 17.448697466664914,
+            "neg2lnL_tep68_reweighted": 17.540699067413907,
+            "delta_neg2lnL": 0.09200160074899344,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8806710332611655,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190521_074359",
+            "neg2lnL_lcdm70_stored": 12.433049145774262,
+            "neg2lnL_tep68_reweighted": 12.836672903623697,
+            "delta_neg2lnL": 0.4036237578494344,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.6660771077693555,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190602_175927",
+            "neg2lnL_lcdm70_stored": 15.543605358322036,
+            "neg2lnL_tep68_reweighted": 15.685477017925804,
+            "delta_neg2lnL": 0.14187165960376724,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.829788157989569,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190630_185205",
+            "neg2lnL_lcdm70_stored": 12.308568029277186,
+            "neg2lnL_tep68_reweighted": 12.317866991080006,
+            "delta_neg2lnL": 0.00929896180281986,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8459601811750541,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190706_222641",
+            "neg2lnL_lcdm70_stored": 15.871043407697734,
+            "neg2lnL_tep68_reweighted": 15.719792986118856,
+            "delta_neg2lnL": -0.1512504215788777,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.12431361940706802,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190707_093326",
+            "neg2lnL_lcdm70_stored": 11.891205704074462,
+            "neg2lnL_tep68_reweighted": 11.877198146602424,
+            "delta_neg2lnL": -0.014007557472037746,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8538485119569409,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190727_060333",
+            "neg2lnL_lcdm70_stored": 15.642307030066613,
+            "neg2lnL_tep68_reweighted": 16.20173978752777,
+            "delta_neg2lnL": 0.559432757461158,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.5454251537118382,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190728_064510",
+            "neg2lnL_lcdm70_stored": 11.625471779774074,
+            "neg2lnL_tep68_reweighted": 11.914483959319616,
+            "delta_neg2lnL": 0.2890121795455425,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8908571374215801,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190814",
+            "neg2lnL_lcdm70_stored": 8.56692473735525,
+            "neg2lnL_tep68_reweighted": 8.612699960238434,
+            "delta_neg2lnL": 0.04577522288318292,
+            "truncated_evidence_ratio_tep_over_lcdm": 1.0938888561191813,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190828_063405",
+            "neg2lnL_lcdm70_stored": 13.552057689808887,
+            "neg2lnL_tep68_reweighted": 14.529317974233946,
+            "delta_neg2lnL": 0.9772602844250589,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.5726810608018025,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190915_235702",
+            "neg2lnL_lcdm70_stored": 13.013221522291044,
+            "neg2lnL_tep68_reweighted": 13.267736403788742,
+            "delta_neg2lnL": 0.2545148814976983,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.6757770136707089,
+            "n_pool": 200
+          },
+          {
+            "event": "GW190924_021846",
+            "neg2lnL_lcdm70_stored": 10.938282825961924,
+            "neg2lnL_tep68_reweighted": 11.071119555749533,
+            "delta_neg2lnL": 0.1328367297876092,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9765114368143697,
+            "n_pool": 200
+          },
+          {
+            "event": "GW191109_010717",
+            "neg2lnL_lcdm70_stored": 14.281483091483219,
+            "neg2lnL_tep68_reweighted": 13.652888306872235,
+            "delta_neg2lnL": -0.6285947846109838,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.5271212889506978,
+            "n_pool": 200
+          },
+          {
+            "event": "GW191129_134029",
+            "neg2lnL_lcdm70_stored": 11.40931468911519,
+            "neg2lnL_tep68_reweighted": 11.453161099361207,
+            "delta_neg2lnL": 0.04384641024601699,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8834125794615142,
+            "n_pool": 200
+          },
+          {
+            "event": "GW191204_171526",
+            "neg2lnL_lcdm70_stored": 11.238559982813296,
+            "neg2lnL_tep68_reweighted": 11.215147891109735,
+            "delta_neg2lnL": -0.023412091703560733,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9653108049492193,
+            "n_pool": 200
+          },
+          {
+            "event": "GW191216_213338",
+            "neg2lnL_lcdm70_stored": 9.694878115952186,
+            "neg2lnL_tep68_reweighted": 9.682571798935562,
+            "delta_neg2lnL": -0.012306317016623325,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9788156145858413,
+            "n_pool": 200
+          },
+          {
+            "event": "GW191222_033537",
+            "neg2lnL_lcdm70_stored": 16.383205113065742,
+            "neg2lnL_tep68_reweighted": 16.56169013392659,
+            "delta_neg2lnL": 0.1784850208608475,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8648774460508266,
+            "n_pool": 200
+          },
+          {
+            "event": "GW200112_155838",
+            "neg2lnL_lcdm70_stored": 12.600024991877698,
+            "neg2lnL_tep68_reweighted": 13.079430744512779,
+            "delta_neg2lnL": 0.47940575263508123,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8509725866204249,
+            "n_pool": 200
+          },
+          {
+            "event": "GW200129_065458",
+            "neg2lnL_lcdm70_stored": 11.576660074327112,
+            "neg2lnL_tep68_reweighted": 11.589518545526312,
+            "delta_neg2lnL": 0.012858471199200139,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.7314140283500626,
+            "n_pool": 200
+          },
+          {
+            "event": "GW200224_222234",
+            "neg2lnL_lcdm70_stored": 12.771573140873542,
+            "neg2lnL_tep68_reweighted": 13.481029702007024,
+            "delta_neg2lnL": 0.7094565611334822,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.5089790097138202,
+            "n_pool": 200
+          },
+          {
+            "event": "GW200225_060421",
+            "neg2lnL_lcdm70_stored": 12.657461983090283,
+            "neg2lnL_tep68_reweighted": 12.529656785804859,
+            "delta_neg2lnL": -0.12780519728542394,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.7686631705838655,
+            "n_pool": 200
+          },
+          {
+            "event": "GW200311_115853",
+            "neg2lnL_lcdm70_stored": 12.438630892384477,
+            "neg2lnL_tep68_reweighted": 13.272938867790675,
+            "delta_neg2lnL": 0.8343079754061975,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.812700688958676,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240413_022019",
+            "neg2lnL_lcdm70_stored": 10.564229027552503,
+            "neg2lnL_tep68_reweighted": 10.849218671754342,
+            "delta_neg2lnL": 0.28498964420183803,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9931253934789219,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240428_225440",
+            "neg2lnL_lcdm70_stored": 11.140042288857515,
+            "neg2lnL_tep68_reweighted": 11.572844320024206,
+            "delta_neg2lnL": 0.43280203116669114,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8378789727338025,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240511_031507",
+            "neg2lnL_lcdm70_stored": 13.313454097719244,
+            "neg2lnL_tep68_reweighted": 13.876523442650402,
+            "delta_neg2lnL": 0.5630693449311579,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.4182577570105382,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240513_183302",
+            "neg2lnL_lcdm70_stored": 13.380094377409973,
+            "neg2lnL_tep68_reweighted": 13.955904584664179,
+            "delta_neg2lnL": 0.5758102072542055,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.46667241435636625,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240514_121713",
+            "neg2lnL_lcdm70_stored": 13.877784892404474,
+            "neg2lnL_tep68_reweighted": 14.960727837693645,
+            "delta_neg2lnL": 1.0829429452891706,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.3727917559748898,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240515_005301",
+            "neg2lnL_lcdm70_stored": 15.093046367689244,
+            "neg2lnL_tep68_reweighted": 15.69046004614104,
+            "delta_neg2lnL": 0.5974136784517956,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.33823984638293886,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240615_113620",
+            "neg2lnL_lcdm70_stored": 12.511367335793636,
+            "neg2lnL_tep68_reweighted": 13.695439576642077,
+            "delta_neg2lnL": 1.1840722408484403,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.7724962123797164,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240615_160735",
+            "neg2lnL_lcdm70_stored": 15.216222963868997,
+            "neg2lnL_tep68_reweighted": 15.96800763966855,
+            "delta_neg2lnL": 0.7517846757995521,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.3532235273118981,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240621_195059",
+            "neg2lnL_lcdm70_stored": 11.82349753425446,
+            "neg2lnL_tep68_reweighted": 12.415142518854307,
+            "delta_neg2lnL": 0.5916449845998457,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.7384614271093015,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240622_004008",
+            "neg2lnL_lcdm70_stored": 12.864670356263087,
+            "neg2lnL_tep68_reweighted": 12.796491218617838,
+            "delta_neg2lnL": -0.06817913764524874,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.7221867778529537,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240629_145256",
+            "neg2lnL_lcdm70_stored": 12.192509628885727,
+            "neg2lnL_tep68_reweighted": 12.715996629166694,
+            "delta_neg2lnL": 0.5234870002809675,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.785753886871542,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240705_053215",
+            "neg2lnL_lcdm70_stored": 14.678721658582806,
+            "neg2lnL_tep68_reweighted": 15.602639754366535,
+            "delta_neg2lnL": 0.9239180957837299,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.23628276298792436,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240716_034900",
+            "neg2lnL_lcdm70_stored": 14.821872428036912,
+            "neg2lnL_tep68_reweighted": 14.116334242612123,
+            "delta_neg2lnL": -0.7055381854247891,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.3884757208206448,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240910_103535",
+            "neg2lnL_lcdm70_stored": 11.470606347140837,
+            "neg2lnL_tep68_reweighted": 11.764402988289076,
+            "delta_neg2lnL": 0.2937966411482389,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9792424264978522,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240915_001357",
+            "neg2lnL_lcdm70_stored": 12.023020871114257,
+            "neg2lnL_tep68_reweighted": 12.778291764558983,
+            "delta_neg2lnL": 0.7552708934447256,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.986147272383563,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240915_105151",
+            "neg2lnL_lcdm70_stored": 11.22411004112559,
+            "neg2lnL_tep68_reweighted": 11.240154267484666,
+            "delta_neg2lnL": 0.01604422635907632,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9216912905560043,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240919_061559",
+            "neg2lnL_lcdm70_stored": 13.362261166888928,
+            "neg2lnL_tep68_reweighted": 13.643906615278095,
+            "delta_neg2lnL": 0.28164544838916683,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.4637712969639879,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240920_073424",
+            "neg2lnL_lcdm70_stored": 12.975017007640513,
+            "neg2lnL_tep68_reweighted": 12.821847864454352,
+            "delta_neg2lnL": -0.1531691431861617,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.6563623976543062,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240920_124024",
+            "neg2lnL_lcdm70_stored": 11.446571101142556,
+            "neg2lnL_tep68_reweighted": 12.316732011382562,
+            "delta_neg2lnL": 0.8701609102400063,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8142876669762623,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240922_142106",
+            "neg2lnL_lcdm70_stored": 12.235331140023522,
+            "neg2lnL_tep68_reweighted": 12.68130112724183,
+            "delta_neg2lnL": 0.4459699872183087,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8367358765712903,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240923_204006",
+            "neg2lnL_lcdm70_stored": 15.262696973729803,
+            "neg2lnL_tep68_reweighted": 15.496708651514389,
+            "delta_neg2lnL": 0.23401167778458642,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.18850452201022644,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240925_005809",
+            "neg2lnL_lcdm70_stored": 9.899563087941441,
+            "neg2lnL_tep68_reweighted": 9.869557721660007,
+            "delta_neg2lnL": -0.030005366281434576,
+            "truncated_evidence_ratio_tep_over_lcdm": 1.164626866920198,
+            "n_pool": 200
+          },
+          {
+            "event": "GW240930_035959",
+            "neg2lnL_lcdm70_stored": 14.24083292602076,
+            "neg2lnL_tep68_reweighted": 12.385396538624509,
+            "delta_neg2lnL": -1.8554363873962512,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.6451580863695648,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241006_015333",
+            "neg2lnL_lcdm70_stored": 13.148868108137552,
+            "neg2lnL_tep68_reweighted": 13.414531465257415,
+            "delta_neg2lnL": 0.26566335711986255,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.5176332415714671,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241009_084816",
+            "neg2lnL_lcdm70_stored": 12.566557871896899,
+            "neg2lnL_tep68_reweighted": 12.713311785773776,
+            "delta_neg2lnL": 0.14675391387687675,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.7979676466117507,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241102_124058",
+            "neg2lnL_lcdm70_stored": 9.553909181763743,
+            "neg2lnL_tep68_reweighted": 9.675709212980786,
+            "delta_neg2lnL": 0.12180003121704353,
+            "truncated_evidence_ratio_tep_over_lcdm": 1.017237966318529,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241102_144729",
+            "neg2lnL_lcdm70_stored": 15.062009465352709,
+            "neg2lnL_tep68_reweighted": 15.499512088056383,
+            "delta_neg2lnL": 0.4375026227036738,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.40538588492923056,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241111_111552",
+            "neg2lnL_lcdm70_stored": 13.00800609702942,
+            "neg2lnL_tep68_reweighted": 13.379292170441667,
+            "delta_neg2lnL": 0.3712860734122483,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.69642586428967,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241113_163507",
+            "neg2lnL_lcdm70_stored": 13.04000872300728,
+            "neg2lnL_tep68_reweighted": 13.006055266845669,
+            "delta_neg2lnL": -0.03395345616161016,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.686934693845443,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241114_235258",
+            "neg2lnL_lcdm70_stored": 11.599725683674256,
+            "neg2lnL_tep68_reweighted": 11.737575272236773,
+            "delta_neg2lnL": 0.13784958856251706,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9154721359744026,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241127_061008",
+            "neg2lnL_lcdm70_stored": 13.25118890618201,
+            "neg2lnL_tep68_reweighted": 14.427119320547291,
+            "delta_neg2lnL": 1.175930414365281,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8443815285769908,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241129_021832",
+            "neg2lnL_lcdm70_stored": 14.018606107162514,
+            "neg2lnL_tep68_reweighted": 15.10160243862314,
+            "delta_neg2lnL": 1.0829963314606257,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.3786943224761127,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241130_034908",
+            "neg2lnL_lcdm70_stored": 13.829430055153079,
+            "neg2lnL_tep68_reweighted": 14.170700939787391,
+            "delta_neg2lnL": 0.3412708846343122,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.6472335149714762,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241210_060606",
+            "neg2lnL_lcdm70_stored": 14.591146269835846,
+            "neg2lnL_tep68_reweighted": 15.162923925001586,
+            "delta_neg2lnL": 0.5717776551657394,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.6117291299971271,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241225_042553",
+            "neg2lnL_lcdm70_stored": 10.912768093712863,
+            "neg2lnL_tep68_reweighted": 10.986003845457976,
+            "delta_neg2lnL": 0.07323575174511276,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.8293983989170286,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241225_082815",
+            "neg2lnL_lcdm70_stored": 14.039258447889585,
+            "neg2lnL_tep68_reweighted": 13.81408335136201,
+            "delta_neg2lnL": -0.2251750965275754,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.3906774474462896,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241230_233618",
+            "neg2lnL_lcdm70_stored": 19.175957721074326,
+            "neg2lnL_tep68_reweighted": 15.006423530732002,
+            "delta_neg2lnL": -4.169534190342324,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.21393166928930898,
+            "n_pool": 200
+          },
+          {
+            "event": "GW241231_054133",
+            "neg2lnL_lcdm70_stored": 11.446991227207548,
+            "neg2lnL_tep68_reweighted": 12.084487345140996,
+            "delta_neg2lnL": 0.6374961179334484,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.9166916791806657,
+            "n_pool": 200
+          },
+          {
+            "event": "GW250104_015122",
+            "neg2lnL_lcdm70_stored": 15.650932337561178,
+            "neg2lnL_tep68_reweighted": 16.102868581963772,
+            "delta_neg2lnL": 0.45193624440259406,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.15345981953576557,
+            "n_pool": 200
+          },
+          {
+            "event": "GW250109_010541",
+            "neg2lnL_lcdm70_stored": 14.94785895606889,
+            "neg2lnL_tep68_reweighted": 15.479731032908083,
+            "delta_neg2lnL": 0.5318720768391927,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.3036149956077184,
+            "n_pool": 200
+          },
+          {
+            "event": "GW250118_170523",
+            "neg2lnL_lcdm70_stored": 13.313055714768407,
+            "neg2lnL_tep68_reweighted": 13.601961252397203,
+            "delta_neg2lnL": 0.28890553762879634,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.4028603419504777,
+            "n_pool": 200
+          },
+          {
+            "event": "GW250119_025138",
+            "neg2lnL_lcdm70_stored": 14.561491958865698,
+            "neg2lnL_tep68_reweighted": 15.626617812133487,
+            "delta_neg2lnL": 1.065125853267789,
+            "truncated_evidence_ratio_tep_over_lcdm": 0.44090555974619927,
+            "n_pool": 200
+          },
+          {
+            "event": "GW250119_190238",
+            "neg2lnL_lcdm70_stored": 13.900066656200941,
+            "neg2lnL_tep68_reweighted": 13.514534763302304,
+            "delta_neg2lnL": -0.3855318928986371,
+            "truncated_evidence_ratio_tep_over_lcdm": 1.0705788713328401,
+            "n_pool": 200
+          }
+        ]
+      },
+      "algebraic_identity_diagnostic": {
+        "description": "The z-remap composite dL_endpoint_c0(z_TEP(z); 68.18) with z_TEP solving dL_endpoint_c0(z_TEP; 68.18) = dL_lcdm(z; 70) is algebraically forced to equal the LCDM target point-by-point; the resulting -2 ln L equality with the LCDM baseline is an identity, not evidence. Zero evidentiary content; retained as a numerical sanity check only (issues.md #109).",
+        "max_relative_deviation_over_z_probes": 4.21818135976082e-12,
+        "neg2lnL_forced_equality_value": 944.3052132050118,
+        "status": "withdrawn as evidence; diagnostic only"
+      },
       "gw170817_bright_siren_chi2_fixed68_tep": 4.9441673597463724,
       "gw170817_bright_siren_chi2_fixed68_lcdm": 4.948375430954768,
       "bright_siren_forecast_fixed_H0_68p18": [

@@ -1,4 +1,4 @@
-v0.6 (Maputo) — 28 October 2026 — Abstract synchronization with the Paper 6 potential-share identification
+v0.7 (Maputo) — 15 December 2026 — Shared-cone tensor propagation restatement and marginal dark-siren likelihood validation
 
-- Restated the Paper 6 kinetic-screening comparison in the abstract under the potential-share identification ε_host = a_φ/(g_host + a_φ), reporting the disk-integrated tracking fraction 0.243 ± 0.052 alongside the bulge/NSC-host bracket 0.197–0.202, synchronizing with the published Paper 6 (v0.12, New Delhi) presentation
-- No change to data, pipeline, results, or conclusions; all numerical results remain as published in v0.5
+- Restated gravitational-wave propagation and standard-siren luminosity-distance normalization on the shared B=0 characteristic cone of the standalone two-metric action
+- Added kernel-consistent host-galaxy reranking, negative-coupling injection controls, and marginal dark-siren likelihood checks on GWTC-3, and synchronized companion citations

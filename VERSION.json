@@ -1,11 +1,11 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "codename": "Maputo",
-  "date": "2026-10-28",
+  "date": "2026-12-15",
   "author": "Matthew Lukin Smawfield",
   "description": "Temporal Equivalence Principle: A Standard-Siren Test of Bi-Metric Gravitational-Wave Propagation",
   "status": "Preprint",
   "paper": "22",
   "doi": "10.5281/zenodo.20572695",
-  "previous_version": "0.5"
+  "previous_version": "0.6"
 }

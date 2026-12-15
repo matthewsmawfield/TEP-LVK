@@ -1,0 +1,65 @@
+2026-12-09 22:53:50 [PROCESS] [STEP 09o] Negative-k GR-truth injection challenge...
+2026-12-09 22:55:03 [INFO]     GR k=-1: 20/100 catalogs
+2026-12-09 22:55:33 [PROCESS] [STEP 09o] Negative-k GR-truth injection challenge...
+2026-12-09 22:56:18 [INFO]     GR k=-1: 40/100 catalogs
+2026-12-09 22:57:38 [INFO]     GR k=-1: 60/100 catalogs
+2026-12-09 22:59:09 [INFO]     GR k=-1: 80/100 catalogs
+2026-12-09 22:59:12 [INFO]     GR k=-1: 20/100 catalogs
+2026-12-09 23:01:27 [PROCESS] [STEP 09o] Negative-k GR-truth injection challenge...
+2026-12-09 23:02:43 [INFO]     GR k=-1: 20/100 catalogs
+2026-12-09 23:02:44 [INFO]     GR k=-1: 40/100 catalogs
+2026-12-09 23:04:01 [INFO]     GR k=-1: 40/100 catalogs
+2026-12-09 23:05:24 [INFO]     GR k=-1: 60/100 catalogs
+2026-12-09 23:06:10 [INFO]     GR k=-1: 60/100 catalogs
+2026-12-09 23:06:49 [INFO]     GR k=-1: 80/100 catalogs
+2026-12-09 23:08:26 [INFO]     GR k=-1: 100/100 catalogs
+2026-12-09 23:08:26 [INFO]   k=-1: FP eps025=25/100 joint=18/100
+2026-12-09 23:09:42 [INFO]     GR k=-2: 20/100 catalogs
+2026-12-09 23:10:59 [INFO]     GR k=-2: 40/100 catalogs
+2026-12-09 23:12:22 [INFO]     GR k=-2: 60/100 catalogs
+2026-12-09 23:13:48 [INFO]     GR k=-2: 80/100 catalogs
+2026-12-09 23:15:12 [INFO]     GR k=-2: 100/100 catalogs
+2026-12-09 23:15:12 [INFO]   k=-2: FP eps025=26/100 joint=18/100
+2026-12-09 23:16:31 [INFO]     GR k=-3: 20/100 catalogs
+2026-12-09 23:18:04 [INFO]     GR k=-3: 40/100 catalogs
+2026-12-09 23:19:22 [INFO]     GR k=-3: 60/100 catalogs
+2026-12-09 23:20:41 [INFO]     GR k=-3: 80/100 catalogs
+2026-12-09 23:22:10 [INFO]     GR k=-3: 100/100 catalogs
+2026-12-09 23:22:10 [INFO]   k=-3: FP eps025=25/100 joint=14/100
+2026-12-09 23:23:17 [INFO]     TEP eps=0.25 truth: 20/100 catalogs
+2026-12-09 23:24:24 [INFO]     TEP eps=0.25 truth: 40/100 catalogs
+2026-12-09 23:25:26 [INFO]     TEP eps=0.25 truth: 60/100 catalogs
+2026-12-09 23:26:25 [INFO]     TEP eps=0.25 truth: 80/100 catalogs
+2026-12-09 23:27:32 [INFO]     TEP eps=0.25 truth: 100/100 catalogs
+2026-12-09 23:27:32 [INFO]   TEP eps=0.25 control: recovery=17/100 joint=10/100
+2026-12-09 23:27:32 [SUCCESS] 
+[STEP 09o] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09o_negative_k_injection.json
+2026-12-09 23:42:24 [PROCESS] [STEP 09o] Negative-k GR-truth injection challenge...
+2026-12-09 23:45:19 [PROCESS] [STEP 09o] Negative-k GR-truth injection challenge...
+2026-12-09 23:46:30 [INFO]     GR k=-1: 20/100 catalogs
+2026-12-09 23:47:44 [INFO]     GR k=-1: 40/100 catalogs
+2026-12-09 23:48:56 [INFO]     GR k=-1: 60/100 catalogs
+2026-12-09 23:50:10 [INFO]     GR k=-1: 80/100 catalogs
+2026-12-09 23:51:33 [INFO]     GR k=-1: 100/100 catalogs
+2026-12-09 23:51:33 [INFO]   k=-1: FP eps025=25/100 joint=18/100
+2026-12-09 23:52:41 [INFO]     GR k=-2: 20/100 catalogs
+2026-12-09 23:53:50 [INFO]     GR k=-2: 40/100 catalogs
+2026-12-09 23:55:04 [INFO]     GR k=-2: 60/100 catalogs
+2026-12-09 23:56:18 [INFO]     GR k=-2: 80/100 catalogs
+2026-12-09 23:57:33 [INFO]     GR k=-2: 100/100 catalogs
+2026-12-09 23:57:33 [INFO]   k=-2: FP eps025=26/100 joint=18/100
+2026-12-09 23:58:46 [INFO]     GR k=-3: 20/100 catalogs
+2026-12-10 00:00:11 [INFO]     GR k=-3: 40/100 catalogs
+2026-12-10 00:01:18 [INFO]     GR k=-3: 60/100 catalogs
+2026-12-10 00:02:27 [INFO]     GR k=-3: 80/100 catalogs
+2026-12-10 00:03:46 [INFO]     GR k=-3: 100/100 catalogs
+2026-12-10 00:03:46 [INFO]   k=-3: FP eps025=25/100 joint=14/100
+2026-12-10 00:04:48 [INFO]     TEP eps=0.25 truth: 20/100 catalogs
+2026-12-10 00:05:51 [INFO]     TEP eps=0.25 truth: 40/100 catalogs
+2026-12-10 00:06:51 [INFO]     TEP eps=0.25 truth: 60/100 catalogs
+2026-12-10 00:07:52 [INFO]     TEP eps=0.25 truth: 80/100 catalogs
+2026-12-10 00:09:00 [INFO]     TEP eps=0.25 truth: 100/100 catalogs
+2026-12-10 00:09:00 [INFO]   TEP eps=0.25 control: recovery=30/100 joint=15/100
+2026-12-10 00:09:01 [INFO]   magnitude: real eps0=+11.02 vs GR max +1.73; real eps025=+7.05 vs GR max +1.60
+2026-12-10 00:09:01 [SUCCESS] 
+[STEP 09o] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09o_negative_k_injection.json

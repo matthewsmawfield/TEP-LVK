@@ -50,7 +50,7 @@ def load_citation_metadata():
         else:
             with open(citation_file, 'r') as f:
                 content = f.read()
-            version_match = re.search(r'version:\s*"?([^"\n]+)"?', content)
+            version_match = re.search(r'^version:\s*"?([^"\n]+)"?', content, re.MULTILINE)
             version_str = version_match.group(1).strip() if version_match else 'v0.1'
 
         pattern = r'^(v?[\d.]+)(?:\s*\(([^)]+)\))?$'

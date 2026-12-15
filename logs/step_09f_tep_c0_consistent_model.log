@@ -308,3 +308,26 @@
 2026-10-17 16:32:57 [INFO] Alternative A(z)=exp(beta*phi0/(1+z)) stays close to ΛCDM (deviation < 1.3%).
 2026-10-17 16:32:57 [SUCCESS] 
 [STEP 09f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09f_tep_c0_consistent_model.json
+2026-12-08 17:59:31 [PROCESS] [STEP 09f] TEP-C0 consistent model test...
+2026-12-08 17:59:32 [INFO] Using 73 independent events
+2026-12-08 17:59:32 [INFO] === 1. ΛCDM baseline ===
+2026-12-08 17:59:35 [INFO] LCDM: H0=70.0, chi2=944.305
+2026-12-08 17:59:35 [INFO] === 2. TEP-C0 endpoint: A(z)=A_0/(1+z) ===
+2026-12-08 17:59:40 [INFO] C0 endpoint: H0=56.0, chi2=943.142, Δχ²=+1.163
+2026-12-08 17:59:40 [INFO] === 3. TEP-C0 Jordan-frame (regularized) ===
+2026-12-08 18:00:32 [INFO] C0 Jordan: H0=40.0, chi2=1676.016, Δχ²=-731.711
+2026-12-08 18:00:32 [INFO] === 4. Alternative: A(z)=exp(beta*phi0/(1+z)) ===
+2026-12-08 18:00:35 [INFO] Alternative: H0=69.0, chi2=944.401, Δχ²=-0.096
+2026-12-08 18:00:35 [INFO] === 5. Distance comparison ===
+2026-12-08 18:00:35 [INFO] z=0.01: LCDM=43.2, C0-endpoint=42.7 (-0.99%), C0-Jordan=0.0 (-100.00%), Alt=42.6 (-1.28%)
+2026-12-08 18:00:35 [INFO] z=0.05: LCDM=222.2, C0-endpoint=211.6 (-4.76%), C0-Jordan=0.0 (-100.00%), Alt=219.4 (-1.23%)
+2026-12-08 18:00:35 [INFO] z=0.10: LCDM=459.8, C0-endpoint=418.0 (-9.09%), C0-Jordan=0.0 (-100.00%), Alt=454.4 (-1.17%)
+2026-12-08 18:00:35 [INFO] z=0.20: LCDM=977.9, C0-endpoint=814.9 (-16.67%), C0-Jordan=0.0 (-100.00%), Alt=967.4 (-1.08%)
+2026-12-08 18:00:35 [INFO] z=0.30: LCDM=1547.7, C0-endpoint=1190.5 (-23.08%), C0-Jordan=0.0 (-100.00%), Alt=1532.3 (-1.00%)
+2026-12-08 18:00:35 [INFO] z=0.50: LCDM=2818.4, C0-endpoint=1878.9 (-33.33%), C0-Jordan=0.0 (-100.00%), Alt=2794.0 (-0.86%)
+2026-12-08 18:00:37 [INFO] === 6. Summary ===
+2026-12-08 18:00:37 [INFO] TEP-C0 A(z)=A_0/(1+z) gives dramatically different distances from ΛCDM at z>0.
+2026-12-08 18:00:37 [INFO] At z=0.5: C0-endpoint distance is -33.3% below ΛCDM.
+2026-12-08 18:00:37 [INFO] Alternative A(z)=exp(beta*phi0/(1+z)) stays close to ΛCDM (deviation < 1.3%).
+2026-12-08 18:00:37 [SUCCESS] 
+[STEP 09f] Complete. Output: /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_09f_tep_c0_consistent_model.json

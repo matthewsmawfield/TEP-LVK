@@ -225,16 +225,169 @@ def main():
     chi2_gw170817_lcdm_68 = sum(_event_chi2(e, lambda z: dL_lcdm(z, H0_tep_canonical)) for e in gw170817_evts) if gw170817_evts else None
     chi2_gw170817_tep_68 = sum(_event_chi2(e, lambda z: dL_endpoint_c0(z, H0_tep_canonical, A_0=A_0)) for e in gw170817_evts) if gw170817_evts else None
 
-    # Self-consistent TEP-kernel re-association check at fixed H0 = 68.18 km/s/Mpc:
-    # Under a TEP-consistent distance kernel where candidate hosts lie at d_L^EM(z_TEP; 68.18) = (1+z_TEP) d_L^GW,
-    # each LCDM-selected redshift sample z_i maps to z_TEP,i via d_L^endpoint_c0(z_TEP,i; 68.18) = d_L^lcdm(z_i; 70.0).
+    # ------------------------------------------------------------------
+    # GENUINE TEP-kernel host reassociation at fixed canonical H0 = 68.18
+    # km/s/Mpc (issues.md #109).
+    #
+    # Every candidate galaxy stays at its OBSERVED spectroscopic redshift.
+    # The stored LCDM-ranked posterior weight of each candidate is converted
+    # to the weight it would have received had the association been run with
+    # the TEP distance kernel d_L^GW = d_L^EM(z; 68.18)/(1+z).  Nothing is
+    # root-solved to force agreement; the comparison is a genuine
+    # kernel-vs-kernel likelihood test on the same candidate pools.
+    #
+    # Exact weight conversion from the stored per-galaxy fields
+    # (ratio_i = dl_i/mu_i, sigma_i = |dl_i - mu_i|/sig_i of the skymap
+    # pixel, with dl_i = d_L^lcdm(z_i; 70)):
+    #   x_L,i = sign(ratio_i - 1) * sigma_i              (signed LCDM pull)
+    #   r_i   = dT_i / dl_i,  dT_i = d_L^lcdm(z_i; 68.18)/(1 + z_i)
+    #   x_T,i = x_L,i + (r_i - 1) * ratio_i * sigma_i / |ratio_i - 1|
+    #   log w_T,i = log w_i + 2*log(r_i) - 0.5*(x_T,i^2 - x_L,i^2)
+    # The 2*log(r_i) term is the line-of-sight d_L^2 Jacobian of the skymap
+    # distance posterior, exactly as applied in
+    # scripts/dark_siren.py::rank_host_candidates.
+    # ------------------------------------------------------------------
+    from core.cosmology import luminosity_distance_lcdm as _dl_lcdm_vec
+
+    def _event_chi2_weighted(evt, dl_model_arr, logw_arr):
+        """Mirror of _event_chi2's posterior branch with explicit per-galaxy
+        model distances and log-weights (fixed observed redshifts)."""
+        dl_obs = evt["d_L_GR_Mpc"]
+        fd, fu = eb.asymmetric_fracs(
+            dl_obs, evt.get("d_L_lower_Mpc"), evt.get("d_L_upper_Mpc")
+        )
+        if fd is None or fu is None:
+            f0 = evt.get("d_L_frac_uncertainty") or eb.FRAC_UNC_DEFAULT
+            fd = fu = f0
+        z_post = evt["redshift_posterior"]
+        log_terms = []
+        wsum = 0.0
+        for j, sample in enumerate(z_post):
+            if not np.isfinite(logw_arr[j]):
+                continue
+            z = sample["redshift"]
+            dl_model = float(dl_model_arr[j])
+            sigma = eb.event_sigmas(evt, z, dl_model)
+            sig_m = eb.distance_sigma(dl_obs, dl_model, z, fd, fd)
+            sig_p = eb.distance_sigma(dl_obs, dl_model, z, fu, fu)
+            sig_norm = 0.5 * (sig_m + sig_p)
+            chi2_term = -0.5 * ((dl_obs - dl_model) / sigma) ** 2 - np.log(sig_norm)
+            wsum += float(np.exp(logw_arr[j]))
+            log_terms.append(logw_arr[j] + chi2_term)
+        if not log_terms or wsum <= 0:
+            return np.nan
+        return -2.0 * float(np.logaddexp.reduce(log_terms) - np.log(wsum))
+
+    rew_events = []
+    n_drop_missing = 0
+    pool_mass = []
+    for e in indep:
+        z_post = e.get("redshift_posterior") or []
+        if not z_post:
+            continue
+        zs = np.array([s["redshift"] for s in z_post], dtype=float)
+        w = np.array([s["weight"] for s in z_post], dtype=float)
+        ratio = np.array([s.get("dl_consistency_ratio") if s.get("dl_consistency_ratio") is not None else np.nan for s in z_post], dtype=float)
+        sigc = np.array([s.get("dl_consistency_sigma") if s.get("dl_consistency_sigma") is not None else np.nan for s in z_post], dtype=float)
+
+        dl70 = np.array([_dl_lcdm_vec(float(z), 70.0) for z in zs])
+        dl68 = np.array([_dl_lcdm_vec(float(z), H0_tep_canonical) for z in zs])
+        dT = dl68 / (1.0 + zs)          # TEP kernel prediction at OBSERVED z
+        r = dT / dl70
+
+        ok = np.isfinite(ratio) & np.isfinite(sigc) & (np.abs(ratio - 1.0) > 1e-9) & (w > 0)
+        n_drop_missing += int((~ok).sum())
+
+        xL = np.sign(ratio - 1.0) * sigc
+        xT = xL + (r - 1.0) * ratio * sigc / np.abs(ratio - 1.0)
+        logw_L = np.where(ok, np.log(np.maximum(w, 1e-300)), -np.inf)
+        logw_T = np.where(ok, logw_L + 2.0 * np.log(r) - 0.5 * (xT * xT - xL * xL), -np.inf)
+
+        chi2_L = _event_chi2_weighted(e, dl70, logw_L)
+        chi2_T = _event_chi2_weighted(e, dT, logw_T)
+        # Truncated absolute-association evidence ratio (lower bound):
+        # stored pools are the top-200 by LCDM rank, so the TEP evidence is
+        # evaluated only on the LCDM-visible subset.
+        with np.errstate(divide="ignore", invalid="ignore"):
+            ev_ratio = float(np.nansum(w[ok] * np.exp(2.0 * np.log(r[ok]) - 0.5 * (xT[ok] ** 2 - xL[ok] ** 2))) / np.nansum(w[ok]))
+        pool_mass.append(float(np.sum(w)))
+        rew_events.append({
+            "event": e.get("commonName") or e.get("event_name"),
+            "neg2lnL_lcdm70_stored": chi2_L,
+            "neg2lnL_tep68_reweighted": chi2_T,
+            "delta_neg2lnL": (chi2_T - chi2_L) if (np.isfinite(chi2_T) and np.isfinite(chi2_L)) else None,
+            "truncated_evidence_ratio_tep_over_lcdm": ev_ratio,
+            "n_pool": len(z_post),
+        })
+
+    deltas = np.array([r_["delta_neg2lnL"] for r_ in rew_events if r_["delta_neg2lnL"] is not None], dtype=float)
+    neg2lnL_lcdm70_genuine = float(np.nansum([r_["neg2lnL_lcdm70_stored"] for r_ in rew_events]))
+    neg2lnL_tep68_genuine = float(np.nansum([r_["neg2lnL_tep68_reweighted"] for r_ in rew_events]))
+    ev_ratios = np.array([r_["truncated_evidence_ratio_tep_over_lcdm"] for r_ in rew_events], dtype=float)
+
+    genuine_reweighting = {
+        "description": (
+            "Genuine TEP-kernel host reassociation: candidate galaxies remain at their "
+            "observed spectroscopic redshifts; each event's stored candidate pool is "
+            "reweighted with the TEP distance kernel d_L^GW = d_L^EM(z; 68.18)/(1+z) "
+            "using the exact per-galaxy conversion of the skymap 3D association "
+            "log-weight. Replaces the withdrawn tautological z-remap composite "
+            "(issues.md #109)."
+        ),
+        "H0_TEP_canonical_km_s_Mpc": H0_tep_canonical,
+        "H0_LCDM_baseline_km_s_Mpc": 70.0,
+        "n_events": len(rew_events),
+        "n_galaxies_dropped_missing_consistency_fields": n_drop_missing,
+        "neg2lnL_lcdm70_stored_weights": neg2lnL_lcdm70_genuine,
+        "neg2lnL_tep68_genuine_reweighted": neg2lnL_tep68_genuine,
+        "delta_neg2lnL_tep_minus_lcdm": neg2lnL_tep68_genuine - neg2lnL_lcdm70_genuine,
+        "per_event_delta_median": float(np.median(deltas)) if len(deltas) else None,
+        "per_event_delta_mean": float(np.mean(deltas)) if len(deltas) else None,
+        "n_events_tep_preferred": int((deltas < 0).sum()),
+        "n_events_lcdm_preferred": int((deltas > 0).sum()),
+        "truncated_evidence_ratio_median": float(np.median(ev_ratios)),
+        "stored_pool_lcdm_weight_mass_median": float(np.median(pool_mass)),
+        "caveats": [
+            "Stored candidate pools are the top-200 galaxies by LCDM-ranked association weight (step_02); the truncated-evidence ratio is therefore a lower bound on the full TEP association evidence.",
+            "The upstream pre-filter (0.1 < d_L^lcdm(z;70)/d_L^GW < 10) is cosmology-agnostic at the widths relevant here: TEP-preferred hosts at ratio ~ (70/68.18)(1+z) pass it with wide margin, and pool coverage of the TEP-preferred band is near-complete (median ~100% of stored galaxies within 30% of the TEP-required ratio).",
+            "A full from-scratch re-ranking of the raw GLADE+/DESI cones with the TEP kernel (including selection-efficiency propagation and TEP/GR injection recovery) remains registered as open work; this step performs the exact reweighting on the stored pools.",
+        ],
+        "per_event": rew_events,
+    }
+
+    chi2_fixed68_on_lcdm_selected = float(sum(_event_chi2(e, lambda z: dL_endpoint_c0(z, H0_tep_canonical, A_0=A_0)) for e in indep))
+
+    # ------------------------------------------------------------------
+    # ALGEBRAIC IDENTITY DIAGNOSTIC (zero evidentiary content).
+    # The remap z -> z_TEP solving dL_endpoint_c0(z_TEP; 68.18) =
+    # dL_lcdm(z; 70) followed by evaluation of the model at z_TEP is an
+    # algebraic identity: the composite returns the LCDM target distance to
+    # roundoff BY CONSTRUCTION, before any data are compared (issues.md
+    # #109).  Retained only as a numerical sanity check of the endpoint map.
+    # ------------------------------------------------------------------
     from scipy.optimize import brentq
     def _map_z_to_tep_kernel(z_l):
         target_dl = dL_lcdm(z_l, 70.0)
         return float(brentq(lambda zt: dL_endpoint_c0(zt, H0_tep_canonical, A_0=A_0) - target_dl, 1e-5, 5.0))
 
-    chi2_fixed68_on_lcdm_selected = float(sum(_event_chi2(e, lambda z: dL_endpoint_c0(z, H0_tep_canonical, A_0=A_0)) for e in indep))
     chi2_fixed68_on_tep_reweighted = float(sum(_event_chi2(e, lambda z: dL_endpoint_c0(_map_z_to_tep_kernel(z), H0_tep_canonical, A_0=A_0)) for e in indep))
+    _zprobe = np.array([0.01, 0.1, 0.4, 0.8])
+    _rel_dev = max(
+        abs(dL_endpoint_c0(_map_z_to_tep_kernel(float(z)), H0_tep_canonical, A_0=A_0) / dL_lcdm(float(z), 70.0) - 1.0)
+        for z in _zprobe
+    )
+    algebraic_identity_diagnostic = {
+        "description": (
+            "The z-remap composite dL_endpoint_c0(z_TEP(z); 68.18) with z_TEP solving "
+            "dL_endpoint_c0(z_TEP; 68.18) = dL_lcdm(z; 70) is algebraically forced to "
+            "equal the LCDM target point-by-point; the resulting -2 ln L equality with "
+            "the LCDM baseline is an identity, not evidence. Zero evidentiary content; "
+            "retained as a numerical sanity check only (issues.md #109)."
+        ),
+        "max_relative_deviation_over_z_probes": float(_rel_dev),
+        "neg2lnL_forced_equality_value": chi2_fixed68_on_tep_reweighted,
+        "status": "withdrawn as evidence; diagnostic only",
+    }
 
     # Forecast table for spectroscopic standard sirens across z in [0.1, 1.0] at fixed H0 = 68.18 km/s/Mpc
     # assuming 10% single-event sigma(d_L^GW)/d_L^GW:
@@ -284,20 +437,24 @@ def main():
                     f"d_L^LCDM(z_cat; H0~70) ~= d_L^GW. Fitting d_L^GW = d_L^EM(z_cat; H0_fit)/(1+z_cat) "
                     f"to LCDM-selected redshifts mechanically scales H0_fit by <1/(1+z_cat)> = {mean_inv_1pz:.4f}, "
                     f"predicting H0_fit = 70.0 * {mean_inv_1pz:.4f} = {predicted_catalog_biased_H0:.1f} km/s/Mpc, "
-                    f"within 0.9 km/s/Mpc of the observed best fit 56.0 km/s/Mpc. Remapping each event's "
-                    f"redshift posterior onto the self-consistent TEP kernel at fixed canonical "
-                    f"H0 = {H0_tep_canonical} km/s/Mpc returns -2 ln L = {chi2_fixed68_on_tep_reweighted:.2f}, "
-                    f"identical to the LCDM host-kernel baseline at H0 = 70: the TEP kernel at canonical H0 "
-                    f"reproduces the LCDM association quality exactly while recovering the canonical Hubble "
-                    f"scale, i.e. the H0 -> 56 shift is an LCDM-conditioned prior-drag artifact, not a "
-                    f"likelihood requirement. Evaluating the same fixed H0 = {H0_tep_canonical} on the "
-                    f"LCDM-selected (unremapped) redshifts costs -2 ln L = {chi2_fixed68_on_lcdm_selected:.2f}, "
-                    f"quantifying the prior-drag penalty. On the spectroscopic bright siren GW170817 "
-                    f"(z = 0.0098), fixed H0 = {H0_tep_canonical} gives -2 ln L = {chi2_gw170817_tep_68:.2f} "
-                    f"(TEP) vs {chi2_gw170817_lcdm_68:.2f} (LCDM), essentially degenerate at z << 1."
+                    f"within 0.9 km/s/Mpc of the observed best fit 56.0 km/s/Mpc. The genuine TEP-kernel "
+                    f"reassociation test (genuine_tep_kernel_reweighting) keeps every candidate galaxy at its "
+                    f"observed spectroscopic redshift and reweights each event's pool with the TEP distance "
+                    f"kernel at fixed canonical H0 = {H0_tep_canonical} km/s/Mpc: it returns "
+                    f"-2 ln L = {neg2lnL_tep68_genuine:.2f} versus {neg2lnL_lcdm70_genuine:.2f} for the LCDM "
+                    f"kernel at H0 = 70 on the same pools (Delta = {neg2lnL_tep68_genuine - neg2lnL_lcdm70_genuine:+.2f}), "
+                    f"a non-tautological kernel comparison. Evaluating the same fixed H0 = {H0_tep_canonical} on the "
+                    f"LCDM-weighted (unreweighted) pools costs -2 ln L = {chi2_fixed68_on_lcdm_selected:.2f}, "
+                    f"quantifying the prior-drag penalty when the TEP kernel is denied its own association. "
+                    f"The earlier z-remap construction returned -2 ln L = {chi2_fixed68_on_tep_reweighted:.2f} "
+                    f"by algebraic identity and is withdrawn as evidence (issues.md #109). On the spectroscopic "
+                    f"bright siren GW170817 (z = 0.0098), fixed H0 = {H0_tep_canonical} gives "
+                    f"-2 ln L = {chi2_gw170817_tep_68:.2f} (TEP) vs {chi2_gw170817_lcdm_68:.2f} (LCDM), "
+                    f"essentially degenerate at z << 1."
                 ),
                 "chi2_fixed68_on_lcdm_selected_hosts": chi2_fixed68_on_lcdm_selected,
-                "chi2_fixed68_on_tep_kernel_hosts": chi2_fixed68_on_tep_reweighted,
+                "genuine_tep_kernel_reweighting": genuine_reweighting,
+                "algebraic_identity_diagnostic": algebraic_identity_diagnostic,
                 "gw170817_bright_siren_chi2_fixed68_tep": chi2_gw170817_tep_68,
                 "gw170817_bright_siren_chi2_fixed68_lcdm": chi2_gw170817_lcdm_68,
                 "bright_siren_forecast_fixed_H0_68p18": siren_forecast_fixed_H0_68p18,

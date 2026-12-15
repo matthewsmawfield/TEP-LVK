@@ -2,9 +2,9 @@
   "step": "10",
   "title": "Pipeline Audit",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-10-27T00:15:58Z",
+  "timestamp_utc": "2026-12-09T20:58:27Z",
   "overall_status": "PASS",
-  "git_commit": "987882155c173c0a5d5e3bc7576324df24fd964e",
+  "git_commit": "cc3a439f6a786fb2debafb9d8aa96d347cefc47e",
   "system": "Darwin MacBook-Pro-2.local 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:12 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6050 arm64",
   "output_manifest": [
     {
@@ -113,8 +113,13 @@
       "size_bytes": 59570
     },
     {
+      "file": "step_09o_negative_k_injection.json",
+      "sha256": "42776001e1cdc3b56c107eecad711a427f0348b30603204f374948309e070cbe",
+      "size_bytes": 26977
+    },
+    {
       "file": "step_10_pipeline_audit.json",
-      "sha256": "de3064f93acda678fd1f8bdec82483a62eac2a9511a43821c3c6c55e4ae5313b",
+      "sha256": "1bdc49946a5497792bbfd567373cfebf4acda2e5bef8f52b8e889efe365580b7",
       "size_bytes": 10383
     }
   ],
@@ -132,6 +137,8 @@
     "step_09j_disformal_tep_model.json",
     "step_09k_density_scaling_index.json",
     "step_09l_canonical_rule16_contract.json",
+    "step_09r_kernel_consistent_rerank.json",
+    "step_09s_marginal_likelihood_dark_sirens.json",
     "step_11_siren_action_derivation.json"
   ],
   "script_hashes": [
@@ -241,7 +248,7 @@
     },
     {
       "file": "step_09f_tep_c0_consistent_model.py",
-      "sha256": "9a77518cded91c713b8d7fd1ca867fb62a52e55c9975ec01aa2987f681ad0fbf"
+      "sha256": "83eaa854047e3d8a69660848cccf6d4c3ef711aeee8b4972f7d949ed4b8f53d4"
     },
     {
       "file": "step_09g_bimetric_distance_probe.py",
@@ -276,12 +283,24 @@
       "sha256": "3df13afaa031b3e1d94ca1970ff9ef6f0a1f664ecef3a810174c18ce2660963f"
     },
     {
+      "file": "step_09o_negative_k_injection.py",
+      "sha256": "f4bb7d31d0d3db2192ad6bc14c8543445d89271e8b1b40a1476f92c227287987"
+    },
+    {
+      "file": "step_09r_kernel_consistent_rerank.py",
+      "sha256": "b9514df5fee9d9ca69d02e20d483c5fa2400651b96eb4b1c29cec92f6f9801c7"
+    },
+    {
+      "file": "step_09s_marginal_likelihood_dark_sirens.py",
+      "sha256": "64ce33616949b2221d3eb7f8704ea4530d22b18b3453cbbe3da8eb5f2bca1918"
+    },
+    {
       "file": "step_10_pipeline_audit.py",
       "sha256": "91a5311074dc9561dc36fc92a5fcbd397bc2964463018efdab118f6196e6e763"
     },
     {
       "file": "step_11_siren_action_derivation.py",
-      "sha256": "49e4eac2ef3ebac45a4c718a47a9833562f1000d11b7751f6f2a9e3c7268c3ac"
+      "sha256": "32a54d212f9e1b942fb0043cec3e28a2c7f7bfd8ac6117aa626b695b4330145c"
     }
   ],
   "note": "Research audit recording pipeline execution provenance for the canonical run_all_steps.py step list."
