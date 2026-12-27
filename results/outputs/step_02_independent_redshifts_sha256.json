@@ -1,0 +1,11 @@
+{
+  "schema": "tep_lvk_large_result_evidence/v1",
+  "artifact": "results/outputs/step_02_independent_redshifts.json",
+  "compressed_evidence_file": "results/outputs/step_02_independent_redshifts.json.gz",
+  "restore_command": "gzip -dc results/outputs/step_02_independent_redshifts.json.gz > results/outputs/step_02_independent_redshifts.json",
+  "uncompressed_size_bytes": 151800917,
+  "compressed_size_bytes": 26504605,
+  "uncompressed_sha256": "5f3de6234e9fa70c4e78f33254a98167611438a8caaf24e7315ca81aa92d232a",
+  "compressed_sha256": "d268572218bcc16d97544e4f1071b3cd3da6cfb030f5cafe90de858de44f63cd",
+  "note": "Canonical compressed evidence for the full independent-redshift siren artifact. Because the uncompressed JSON exceeds GitHub's 100 MB hard per-file limit, it is gitignored locally and inventoried with SHA-256 provenance in LARGE_RESULT_ARTIFACT_MANIFEST.json while the byte-identical .json.gz archive is tracked in the repository."
+}

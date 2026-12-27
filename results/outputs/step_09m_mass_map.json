@@ -2,7 +2,7 @@
   "step": "09m",
   "title": "Canonical Mass-Map Population Consistency Diagnostic",
   "status": "DIAGNOSTIC_SHAPE_TEST_NOT_A_LIKELIHOOD",
-  "timestamp_utc": "2026-10-26T20:50:40Z",
+  "timestamp_utc": "2026-12-24T09:00:19Z",
   "methodology": {
     "maps": {
       "z_L": "d_L^LCDM(z_L) = d_L^GW (the catalog/distance-inferred z)",
@@ -41,9 +41,9 @@
       "gt_130": 1
     },
     "spearman_matterMass_vs_zTrue": 0.9298848464411706,
-    "spearman_matterMass_vs_zTrue_p": 2.0674799912589882e-19,
+    "spearman_matterMass_vs_zTrue_p": 2.0674799912589776e-19,
     "spearman_reportedMass_vs_zL": 0.7339985072489286,
-    "spearman_reportedMass_vs_zL_p": 2.135775363326134e-08
+    "spearman_reportedMass_vs_zL_p": 2.135775363326137e-08
   },
   "population_stationarity_null": {
     "z_split": 0.3,
@@ -58,7 +58,7 @@
     "inference_scope": "Uncorrected two-sample KS on observed, differently selected distributions; its p-value is not a population-stationarity or TEP-exclusion p-value.",
     "ks_lowz_intrinsic_vs_hiz_matter": 1.0,
     "ks_pvalue": 2.082103768164476e-12,
-    "ks_lowz_vs_hiz_reported_control": 0.782608695652174,
+    "ks_lowz_vs_hiz_reported_control": 0.7826086956521738,
     "ks_pvalue_control": 3.4123598656447594e-07
   },
   "pair_instability_gap_diagnostics": {
@@ -86,19 +86,19 @@
       "n_gwosc_unique_bbh": 276,
       "spearman_m1_tilde_vs_abs_chi_eff": {
         "rho": 0.1524107439491724,
-        "p": 0.011232700565053075
+        "p": 0.011232700565053077
       },
       "spearman_z_true_vs_abs_chi_eff": {
         "rho": 0.1485814918033993,
-        "p": 0.013475510934700024
+        "p": 0.013475510934700036
       },
       "spearman_m1_tilde_vs_signed_chi_eff": {
         "rho": 0.0686145396678294,
-        "p": 0.2559246289281119
+        "p": 0.2559246289281115
       },
       "levene_variance_test_m1_ge_65_vs_lt_65": {
         "F": 4.069871832774311,
-        "p": 0.04462949564216181
+        "p": 0.04462949564216208
       },
       "below_65_M_sun": {
         "n": 113,
@@ -118,7 +118,7 @@
         "n_matched": 42,
         "spearman_m1_tilde_vs_E_abs_chi_eff": {
           "rho": 0.6933268511829245,
-          "p": 3.589467339942487e-07
+          "p": 3.5894673399424804e-07
         },
         "mannwhitney_ge65_vs_lt65_p": 1.1580770661899731e-05
       },
@@ -147,7 +147,7 @@
               "sigma_gap_trained_o1_o3": 0.2641559254326438,
               "n_gap_o4_hp": 42,
               "levene_F_o4_hp": 0.19133348207659567,
-              "levene_p_o4_hp": 0.6626825410369006,
+              "levene_p_o4_hp": 0.6626825410369016,
               "mannwhitney_abs_chi_o4_hp_p": 0.7322515723381675,
               "mannwhitney_P2G_o4_hp_p": 0.4218938896315718,
               "n_gap_o4b_all": 59,
@@ -160,7 +160,7 @@
               "sigma_gap_trained_o1_o3": 0.27739462887166705,
               "n_gap_o4_hp": 25,
               "levene_F_o4_hp": 3.135904091021052,
-              "levene_p_o4_hp": 0.07940709159226708,
+              "levene_p_o4_hp": 0.07940709159226728,
               "mannwhitney_abs_chi_o4_hp_p": 0.06807123619227691,
               "mannwhitney_P2G_o4_hp_p": 0.1918937494867577,
               "n_gap_o4b_all": 47,
@@ -173,7 +173,7 @@
               "sigma_gap_trained_o1_o3": 0.27568150166459565,
               "n_gap_o4_hp": 18,
               "levene_F_o4_hp": 5.965496530103784,
-              "levene_p_o4_hp": 0.016210757492264347,
+              "levene_p_o4_hp": 0.016210757492264315,
               "mannwhitney_abs_chi_o4_hp_p": 0.04229571685915186,
               "mannwhitney_P2G_o4_hp_p": 0.046278968812417116,
               "n_gap_o4b_all": 41,
@@ -186,7 +186,7 @@
               "sigma_gap_trained_o1_o3": 0.28797321303998297,
               "n_gap_o4_hp": 17,
               "levene_F_o4_hp": 7.630317484870291,
-              "levene_p_o4_hp": 0.006747543886780095,
+              "levene_p_o4_hp": 0.006747543886780085,
               "mannwhitney_abs_chi_o4_hp_p": 0.033214652179647655,
               "mannwhitney_P2G_o4_hp_p": 0.015867785435752606,
               "n_gap_o4b_all": 35,
@@ -199,7 +199,7 @@
               "sigma_gap_trained_o1_o3": 0.2695396245367317,
               "n_gap_o4_hp": 14,
               "levene_F_o4_hp": 3.059168420852314,
-              "levene_p_o4_hp": 0.08312371474075768,
+              "levene_p_o4_hp": 0.08312371474075701,
               "mannwhitney_abs_chi_o4_hp_p": 0.050009952033032046,
               "mannwhitney_P2G_o4_hp_p": 0.05915419432729489,
               "n_gap_o4b_all": 28,
@@ -305,23 +305,23 @@
             "abs_chi_thr_0.10": {
               "n_1g_proxy": 150,
               "n_2g_proxy": 126,
-              "gr_ks_D": 0.3676190476190476,
+              "gr_ks_D": 0.3676190476190475,
               "gr_ks_p": 9.198999743649749e-09,
-              "tep_eps025_ks_D": 0.2003174603174603,
+              "tep_eps025_ks_D": 0.20031746031746028,
               "tep_eps025_ks_p": 0.006809869806062564
             },
             "abs_chi_thr_0.15": {
               "n_1g_proxy": 203,
               "n_2g_proxy": 73,
-              "gr_ks_D": 0.26513260004048855,
+              "gr_ks_D": 0.26513260004048844,
               "gr_ks_p": 0.0007977625885959524,
-              "tep_eps025_ks_D": 0.11829408192185707,
+              "tep_eps025_ks_D": 0.11829408192185709,
               "tep_eps025_ks_p": 0.4022310342099519
             },
             "abs_chi_thr_0.20": {
               "n_1g_proxy": 221,
               "n_2g_proxy": 55,
-              "gr_ks_D": 0.21522007404360347,
+              "gr_ks_D": 0.21522007404360338,
               "gr_ks_p": 0.028666520630462364,
               "tep_eps025_ks_D": 0.13220896750308514,
               "tep_eps025_ks_p": 0.38894613275098394
@@ -331,23 +331,23 @@
             "GR": {
               "full_catalog_bhattacharyya_bc": 0.9739521240256463,
               "full_catalog_log_mass_bhattacharyya_bc": 0.9592351134145587,
-              "full_catalog_ks_D": 0.26513260004048855,
+              "full_catalog_ks_D": 0.26513260004048844,
               "full_catalog_ks_p": 0.0007977625885959524,
               "full_catalog_mannwhitney_p": 0.001981282310766032,
               "median_M_rem_1G_all": 58.805,
               "median_m1_2G_all": 39.8,
               "ratio_m1_2G_to_M_rem_1G_all": 0.6768131961567894,
               "frame_consistent_pisn_40_120_bc": 0.8774954942759672,
-              "frame_consistent_pisn_40_120_ks_D": 0.23609022556390977,
+              "frame_consistent_pisn_40_120_ks_D": 0.23609022556390968,
               "frame_consistent_pisn_40_120_ks_p": 0.09658098387117718,
               "frame_consistent_median_M_rem_1G_40_120": 60.324999999999996,
               "frame_consistent_median_m1_2G_40_120": 60.0,
               "p95_m2_ceiling_Msun": 42.650000000000006,
               "p95_m2_ceiling_40_120_bc": 0.8660512085641234,
-              "p95_m2_ceiling_40_120_ks_D": 0.25746753246753246,
+              "p95_m2_ceiling_40_120_ks_D": 0.2574675324675325,
               "p95_m2_ceiling_40_120_ks_p": 0.05922928827908317,
               "pisn_window_bhattacharyya_bc": 0.9703018815269846,
-              "pisn_window_ks_D_ge40": 0.2062015503875969,
+              "pisn_window_ks_D_ge40": 0.20620155038759685,
               "pisn_window_ks_p_ge40": 0.1636577907613204,
               "median_M_rem_1G_ge40": 63.459999999999994,
               "median_m1_2G_pisn_40_130": 60.0,
@@ -356,7 +356,7 @@
             "TEP_eps_0": {
               "full_catalog_bhattacharyya_bc": 0.971902423445799,
               "full_catalog_log_mass_bhattacharyya_bc": 0.9816881074413033,
-              "full_catalog_ks_D": 0.11680950131587826,
+              "full_catalog_ks_D": 0.1168095013158783,
               "full_catalog_ks_p": 0.4175932024477868,
               "full_catalog_mannwhitney_p": 0.9305133404215039,
               "median_M_rem_1G_all": 127.27492674543663,
@@ -369,10 +369,10 @@
               "frame_consistent_median_m1_2G_40_120": 74.91047453065052,
               "p95_m2_ceiling_Msun": 230.07580403044554,
               "p95_m2_ceiling_40_120_bc": 0.9870635315596609,
-              "p95_m2_ceiling_40_120_ks_D": 0.2047930283224401,
+              "p95_m2_ceiling_40_120_ks_D": 0.20479302832244006,
               "p95_m2_ceiling_40_120_ks_p": 0.5664658747532105,
               "pisn_window_bhattacharyya_bc": 0.9497832913651195,
-              "pisn_window_ks_D_ge40": 0.2703349282296651,
+              "pisn_window_ks_D_ge40": 0.2703349282296652,
               "pisn_window_ks_p_ge40": 0.22891431177007582,
               "median_M_rem_1G_ge40": 74.82858800376309,
               "median_m1_2G_pisn_40_130": 85.56678073848659,
@@ -381,23 +381,23 @@
             "TEP_eps_0.25": {
               "full_catalog_bhattacharyya_bc": 0.9853345205930536,
               "full_catalog_log_mass_bhattacharyya_bc": 0.983679467142394,
-              "full_catalog_ks_D": 0.11829408192185707,
+              "full_catalog_ks_D": 0.11829408192185709,
               "full_catalog_ks_p": 0.4022310342099519,
               "full_catalog_mannwhitney_p": 0.3041473040575964,
               "median_M_rem_1G_all": 90.28555244853146,
               "median_m1_2G_all": 76.53196606703385,
               "ratio_m1_2G_to_M_rem_1G_all": 0.8476657005633539,
               "frame_consistent_pisn_40_120_bc": 0.9963392571724015,
-              "frame_consistent_pisn_40_120_ks_D": 0.12012987012987013,
+              "frame_consistent_pisn_40_120_ks_D": 0.12012987012986998,
               "frame_consistent_pisn_40_120_ks_p": 0.8924612927543429,
               "frame_consistent_median_M_rem_1G_40_120": 79.139536509521,
               "frame_consistent_median_m1_2G_40_120": 75.19676019011735,
               "p95_m2_ceiling_Msun": 91.48919526479202,
               "p95_m2_ceiling_40_120_bc": 0.9831101631428489,
-              "p95_m2_ceiling_40_120_ks_D": 0.2111801242236025,
+              "p95_m2_ceiling_40_120_ks_D": 0.21118012422360244,
               "p95_m2_ceiling_40_120_ks_p": 0.2530243660456096,
               "pisn_window_bhattacharyya_bc": 0.9698889395413237,
-              "pisn_window_ks_D_ge40": 0.18262987012987014,
+              "pisn_window_ks_D_ge40": 0.1826298701298702,
               "pisn_window_ks_p_ge40": 0.3834470687718709,
               "median_M_rem_1G_ge40": 79.139536509521,
               "median_m1_2G_pisn_40_130": 78.83012153598959,
@@ -406,7 +406,7 @@
             "TEP_eps_0.30": {
               "full_catalog_bhattacharyya_bc": 0.9811612134680344,
               "full_catalog_log_mass_bhattacharyya_bc": 0.9823474802880159,
-              "full_catalog_ks_D": 0.1500101221404953,
+              "full_catalog_ks_D": 0.1500101221404952,
               "full_catalog_ks_p": 0.15812640258856248,
               "full_catalog_mannwhitney_p": 0.16817672715141252,
               "median_M_rem_1G_all": 83.54312759856332,
@@ -422,7 +422,7 @@
               "p95_m2_ceiling_40_120_ks_D": 0.16714285714285715,
               "p95_m2_ceiling_40_120_ks_p": 0.4131447918274459,
               "pisn_window_bhattacharyya_bc": 0.9465314409485,
-              "pisn_window_ks_D_ge40": 0.23578751164958062,
+              "pisn_window_ks_D_ge40": 0.23578751164958045,
               "pisn_window_ks_p_ge40": 0.09137008158475995,
               "median_M_rem_1G_ge40": 79.02088681486732,
               "median_m1_2G_pisn_40_130": 82.920263845882,
@@ -431,7 +431,7 @@
             "TEP_eps_0.3333": {
               "full_catalog_bhattacharyya_bc": 0.9802658577079287,
               "full_catalog_log_mass_bhattacharyya_bc": 0.9807505438183239,
-              "full_catalog_ks_D": 0.16971455563803226,
+              "full_catalog_ks_D": 0.16971455563803217,
               "full_catalog_ks_p": 0.07892126253824497,
               "full_catalog_mannwhitney_p": 0.10577992577926786,
               "median_M_rem_1G_all": 80.3776,
@@ -444,10 +444,10 @@
               "frame_consistent_median_m1_2G_40_120": 77.31899999999999,
               "p95_m2_ceiling_Msun": 69.08500000000001,
               "p95_m2_ceiling_40_120_bc": 0.9929830083410822,
-              "p95_m2_ceiling_40_120_ks_D": 0.1762820512820513,
+              "p95_m2_ceiling_40_120_ks_D": 0.17628205128205124,
               "p95_m2_ceiling_40_120_ks_p": 0.3320545474152317,
               "pisn_window_bhattacharyya_bc": 0.9629096183960557,
-              "pisn_window_ks_D_ge40": 0.168913560666138,
+              "pisn_window_ks_D_ge40": 0.16891356066613805,
               "pisn_window_ks_p_ge40": 0.3517711665275209,
               "median_M_rem_1G_ge40": 79.13499999999999,
               "median_m1_2G_pisn_40_130": 78.768,
@@ -764,11 +764,11 @@
         "per_event_2g_posterior_responsibility_test": {
           "spearman_m1_tilde_eps0_vs_P2G": {
             "rho": 0.20813996847637933,
-            "p": 0.0005007008518606416
+            "p": 0.0005007008518606414
           },
           "spearman_m1_tilde_eps025_vs_P2G": {
             "rho": 0.22631547605368252,
-            "p": 0.00014938557130912705
+            "p": 0.000149385571309127
           },
           "mannwhitney_P2G_gap_vs_subgap_eps025_p": 0.013652949588242237,
           "mannwhitney_P2G_ge65_vs_lt65_eps0_p": 0.015765372810366832

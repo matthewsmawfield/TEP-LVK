@@ -53,21 +53,25 @@ from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 RESULTS_DIR = PROJECT_ROOT / "results" / "outputs"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
+from core import constants as tep_const
+
 OUTPUT = RESULTS_DIR / "step_09k_density_scaling_index.json"
 STEP_ID = "step_09k_density_scaling_index"
 
-# Cosmological parameters (Planck 2018, consistent with the pipeline)
+# Cosmological parameters (Planck 2018, historical expanding-background
+# matter-dilution benchmark rho_m ~ (1+z)^3 per Paper 22 Section 2.1)
 H0_KM_S_MPC = 67.4
 OMEGA_M = 0.315
 OMEGA_L = 1.0 - OMEGA_M
 
-# Planck-unit conversions (unreduced M_Pl = 1.2209e19 GeV)
-M_PL_GEV = 1.2209e19
-H_PL_S = 5.391e-44          # Planck time, s
-KM_S_MPC_TO_S = 3.2408e-20  # 1 (km/s)/Mpc in s^-1
-GEV3_TO_MPL4 = (1.0 / M_PL_GEV) ** 4 * (1.973e-16) ** -3  # not needed; use rho via H^2
+# Canonical reduced Planck-unit conversions from core.constants:
+#   M_Pl_red = 1 / sqrt(8 * pi * G) = 2.435e18 GeV
+#   t_Pl_red = hbar / M_Pl_red      = HBAR_GEV_S / M_PL_REDUCED_GEV
+M_PL_RED_GEV = tep_const.M_PL_REDUCED_GEV
+T_PL_RED_S = tep_const.HBAR_GEV_S / M_PL_RED_GEV
+KM_S_MPC_TO_S = 1e3 / tep_const.MPC_TO_M  # 1 (km/s)/Mpc in s^-1
 
-BETA_A = -1.0
+BETA_A = tep_const.BETA_A   # -1.0 (Rule 3)
 PHI0_LAB = 0.013            # frozen lab-sector amplitude used in the primary test
 
 
@@ -76,17 +80,17 @@ def conformal_A(phi):
 
 
 def rho_m_pl4(z):
-    """Mean matter density in M_Pl^4 units: rho = 3 H^2 M_Pl^2 / (8 pi)
-    evaluated with H0 in Planck units (M_Pl = 1)."""
-    H0_pl = H0_KM_S_MPC * KM_S_MPC_TO_S * H_PL_S
-    rho_c0 = 3.0 * H0_pl ** 2 / (8.0 * math.pi)
+    """Mean matter density in canonical reduced-M_Pl^4 units:
+    rho_c = 3 H^2 M_Pl_red^2 => rho_c / M_Pl_red^4 = 3 (H / M_Pl_red)^2."""
+    H0_red = H0_KM_S_MPC * KM_S_MPC_TO_S * T_PL_RED_S
+    rho_c0 = 3.0 * H0_red ** 2
     return OMEGA_M * rho_c0 * (1.0 + z) ** 3
 
 
 def H_sq_pl(z):
-    """H^2(z) in Planck units (matter+Lambda)."""
-    H0_pl = H0_KM_S_MPC * KM_S_MPC_TO_S * H_PL_S
-    return H0_pl ** 2 * (OMEGA_M * (1.0 + z) ** 3 + OMEGA_L)
+    """H^2(z) in canonical reduced Planck units (M_Pl_red = 1)."""
+    H0_red = H0_KM_S_MPC * KM_S_MPC_TO_S * T_PL_RED_S
+    return H0_red ** 2 * (OMEGA_M * (1.0 + z) ** 3 + OMEGA_L)
 
 
 def solve_phi_min(rho, lam):

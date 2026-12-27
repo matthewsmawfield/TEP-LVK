@@ -1,65 +1,78 @@
 <h2>Data Availability &amp; Reproducibility</h2>
 
 <p>
-    All data used in this analysis are publicly available and reproducibly downloaded. No synthetic, fabricated, or simulated data is used in the main analysis.
+ All data used in this analysis are publicly available and reproducibly downloaded. No synthetic, fabricated, or simulated data is used in the main analysis.
 </p>
 
 <p>
-    Synthetic catalogs appear only in the synthetic-injection sensitivity-calibration diagnostic, where mock distances are generated from the real event redshift and uncertainty structure to estimate false-positive and recovery rates. They are not used as observational evidence in the main ΛCDM/TEP comparison.
+ Synthetic catalogs appear only in the synthetic-injection sensitivity-calibration diagnostic, where mock distances are generated from the real event redshift and uncertainty structure to estimate false-positive and recovery rates. They are not used as observational evidence in the main ΛCDM/TEP comparison.
 </p>
 
 <p>
-    <em>Data sources:</em>
+ <em>Data sources:</em>
 </p>
 
 <ul>
-    <li>GWOSC combined catalogs: GWTC-1-confident, GWTC-2, GWTC-2.1-confident, GWTC-3-confident, GWTC-4.0, GWTC-4.1, O4 Discovery Papers, GWTC-5.0 — <a href="https://gwosc.org/">gwosc.org</a></li>
-    <li>GraceDB public skymaps (bayestar.fits.gz): <a href="https://gracedb.ligo.org/">gracedb.ligo.org</a></li>
-    <li>GLADE+ Galaxy Catalog (VizieR VII/291): <a href="https://glade.plus/">glade.plus</a></li>
-    <li>DESI DR1 redshift catalogs (zpix-main-dark + zpix-main-bright zcatalog monoliths, 13.4M good-galaxy spectroscopic redshifts): <a href="https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/zcatalog/v1/">data.desi.lbl.gov</a></li>
-    <li>NASA/IPAC Extragalactic Database redshift-bearing objects: <a href="https://ned.ipac.caltech.edu/">ned.ipac.caltech.edu</a></li>
+ <li>GWOSC combined catalogs: GWTC-1-confident, GWTC-2, GWTC-2.1-confident, GWTC-3-confident, GWTC-4.0, GWTC-4.1, O4 Discovery Papers, GWTC-5.0, and GWTC-6.0 O4c holdout medians and 303-siren localization statistics (<code>data/gwtc6_o4c/</code>; Zenodo <a href="https://doi.org/10.5281/zenodo.24369472">10.5281/zenodo.24369472</a>) — <a href="https://gwosc.org/">gwosc.org</a></li>
+ <li>GraceDB public skymaps (bayestar.fits.gz): <a href="https://gracedb.ligo.org/">gracedb.ligo.org</a></li>
+ <li>GLADE+ Galaxy Catalog (VizieR VII/291): <a href="https://glade.plus/">glade.plus</a></li>
+ <li>DESI DR1 redshift catalogs (zpix-main-dark + zpix-main-bright zcatalog monoliths, 13.4M good-galaxy spectroscopic redshifts): <a href="https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/zcatalog/v1/">data.desi.lbl.gov</a></li>
+ <li>NASA/IPAC Extragalactic Database redshift-bearing objects: <a href="https://ned.ipac.caltech.edu/">ned.ipac.caltech.edu</a></li>
 </ul>
 
 <p>
-    <em>Pipeline steps (27 sequential stages):</em>
+ <em>Pipeline steps (33 sequential stages orchestrated by <code>scripts/steps/run_all_steps.py</code>):</em>
 </p>
 
 <table class="results-table">
-    <caption>Table 3. Sequential pipeline execution stages (Steps 00–10).</caption>
-    <thead>
-        <tr><th scope="col">Step</th><th scope="col">Script</th><th scope="col">Description</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>00</td><td><code>step_00_download_gwtc5_catalog.py</code></td><td>Download combined GWTC catalogs from GWOSC</td></tr>
-        <tr><td>01</td><td><code>step_01_precision_filtering.py</code></td><td>Filter events by SNR &gt; 12 and high confidence</td></tr>
-        <tr><td>01b</td><td><code>step_01b_download_desi.py</code></td><td>Download DESI DR1 zcatalog monoliths and build the HEALPix-indexed 13.4M-galaxy cache (optional, ~20 GB download)</td></tr>
-        <tr><td>02</td><td><code>step_02_independent_redshifts.py</code></td><td>Build independent-redshift dataset (bright + GLADE+/DESI DR1 dark sirens)</td></tr>
-        <tr><td>02b</td><td><code>step_02b_host_association_systematics.py</code></td><td>Host-association systematics: cone coverage, misassociation bound, concordance-bias injection, and environmental host-luminosity split</td></tr>
-        <tr><td>02c</td><td><code>step_02c_desi_supplement.py</code></td><td>Merge DESI DR1 candidates into stored host pools and rebuild posteriors</td></tr>
-        <tr><td>03</td><td><code>step_03_compute_dl_gr.py</code></td><td>Extract GR luminosity distances from LVK posteriors</td></tr>
-        <tr><td>04</td><td><code>step_04_compute_dl_tep.py</code></td><td>Compute TEP conformal scaling and matter-frame corrected distances</td></tr>
-        <tr><td>04b</td><td><code>step_04b_metric_direction_audit.py</code></td><td>Audit A(z) vs 1/A(z), model-side vs data-side transformation conventions</td></tr>
-        <tr><td>05</td><td><code>step_05_hubble_diagram.py</code></td><td>Construct Hubble diagram data</td></tr>
-        <tr><td>06</td><td><code>step_06_h0_reconciliation.py</code></td><td>Secondary analysis: fit H₀ from full sample including fallback redshifts</td></tr>
-        <tr><td>06b</td><td><code>step_06b_h0_reconciliation_independent.py</code></td><td>Primary analysis: fit H₀ from independent-only redshifts (no circularity)</td></tr>
-        <tr><td>07</td><td><code>step_07_statistical_tests.py</code></td><td>Goodness-of-fit, tension metrics, and model comparison for both analyses</td></tr>
-        <tr><td>07b</td><td><code>step_07b_tep_matched_filter.py</code></td><td>Primary discovery statistic: TEP-template residual projection and wrong-sign test</td></tr>
-        <tr><td>07c</td><td><code>step_07c_independent_only_mcmc.py</code></td><td>Primary independent-only joint MCMC with posterior gamma projection</td></tr>
-        <tr><td>07d</td><td><code>step_07d_fallback_only_control.py</code></td><td>Fallback-only control MCMC (distance-inferred redshifts are cosmology-blind; machinery null)</td></tr>
-        <tr><td>07f</td><td><code>step_07f_per_galaxy_likelihood.py</code></td><td>Per-galaxy hypothesis-consistent siren likelihood with multi-decoy and discriminating-subset nulls</td></tr>
-        <tr><td>08</td><td><code>step_08_synthetic_injections.py</code></td><td>Synthetic injection test: recovery and false-positive calibration</td></tr>
-        <tr><td>08e</td><td><code>step_08e_event_jackknife_influence.py</code></td><td>Event jackknife: leave-one-out, redshift cuts, and precision cuts</td></tr>
-        <tr><td>09</td><td><code>step_09_generate_figures.py</code></td><td>Generate manuscript figures from real pipeline outputs</td></tr>
-        <tr><td>09f</td><td><code>step_09f_tep_c0_consistent_model.py</code></td><td>Canonical endpoint map $\Xi(z)=1/(1+z)$ split-normal distance likelihood, candidate-pool reweighting at fixed $H_0=68.18$, and bright-siren $5\sigma$ sample-size forecast</td></tr>
-        <tr><td>09k</td><td><code>step_09k_density_scaling_index.py</code></td><td>Quartic density-tracking effective exponent ($n_{\rm eff}=0.982$) and adiabatic mass-to-Hubble ratio audit</td></tr>
-        <tr><td>09m</td><td><code>step_09m_mass_map.py</code></td><td>Canonical bi-metric mass-inversion map, matched PISN-gap occupation, 1G+2G spin mixture, held-out O4/O4b event-level spin-dispersion test (with redshift-only, detector-mass, and error-deconvolved controls), 1G-remnant to 2G-primary spectral inheritance (including published GWOSC NR remnant masses), non-bulk spin asymmetry, nested temporal-well GW-recoil retention (vs GR+NFW), GW231123 resolution, and joint mass+spin \(\epsilon\) profile (catalog-free)</td></tr>
-        <tr><td>09n</td><td><code>step_09n_mass_population.py</code></td><td>Two-sided mass-population likelihood test: GR vs TEP bookkeeping, cumulative GWTC secondary-mass \(m_2\) taper, pure detector-frame boundary audit, Finn&ndash;Chernoff, aLIGO IMR-PSD, 3-detector H1&ndash;L1&ndash;V1, and Essick (2023) search-pipeline selection integrals, 200-draw GWOSC PE marginalization, 100-catalog synthetic GR injection challenge, prior-averaged predictive evidence, chronological O1&ndash;O3 to O4 split, PowerLaw+Peak comparator, bidirectional GR evolution scan, chirp-mass ladder coherence, and \(\Xi_0\) degeneracy</td></tr>
-        <tr><td>09o</td><td><code>step_09o_negative_k_injection.py</code></td><td>300-catalog synthetic negative-evolution GR injection audit ($k \in \{-1, -2, -3\}$) testing TEP mimicry in the out-of-sample $m_2$ mass-taper channel</td></tr>
-        <tr><td>09s</td><td><code>step_09s_marginal_likelihood_dark_sirens.py</code></td><td>Exploratory full-cone distance-kernel diagnostic inspired by Gray et al. (2020), not an exact Gray/gwcosmo reproduction; full-sky Monte Carlo, empirical redshift-only completeness proxy, geometry-preserving redshift-scramble null, and distance-kernel sign checks (not host-association injection validation)</td></tr>
-        <tr><td>10</td><td><code>step_10_pipeline_audit.py</code></td><td>Pipeline audit: verify execution integrity and output consistency</td></tr>
-    </tbody>
+ <caption>Table 6. Sequential pipeline execution stages orchestrated by <code>run_all_steps.py</code> (32 stages, Steps 00&ndash;10).</caption>
+ <thead>
+ <tr><th scope="col">Step</th><th scope="col">Script</th><th scope="col">Description</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>00</td><td><code>step_00_download_gwtc5_catalog.py</code></td><td>Download combined GWTC catalogs from GWOSC</td></tr>
+ <tr><td>00e</td><td><code>step_00e_download_gwtc6_cosmo.py</code></td><td>Checksummed download/verification of the public GWTC-6 cosmology posterior archive, run list, README, and spin-marginalized gwcosmo injection file (Zenodo 10.5281/zenodo.24369472)</td></tr>
+ <tr><td>01</td><td><code>step_01_precision_filtering.py</code></td><td>Filter events by SNR &gt; 12 and high confidence</td></tr>
+ <tr><td>01b</td><td><code>step_01b_download_desi.py</code></td><td>Download DESI DR1 zcatalog monoliths and build the HEALPix-indexed 13.4M-galaxy cache (optional, ~20 GB download)</td></tr>
+ <tr><td>02</td><td><code>step_02_independent_redshifts.py</code></td><td>Build independent-redshift dataset (bright + GLADE+/DESI DR1 dark sirens)</td></tr>
+ <tr><td>02b</td><td><code>step_02b_host_association_systematics.py</code></td><td>Host-association systematics: cone coverage, misassociation bound, concordance-bias injection, and environmental host-luminosity split</td></tr>
+ <tr><td>02c</td><td><code>step_02c_desi_supplement.py</code></td><td>Merge DESI DR1 candidates into stored host pools and rebuild posteriors</td></tr>
+ <tr><td>03</td><td><code>step_03_compute_dl_gr.py</code></td><td>Extract GR luminosity distances from LVK posteriors</td></tr>
+ <tr><td>04</td><td><code>step_04_compute_dl_tep.py</code></td><td>Compute TEP conformal scaling and matter-frame corrected distances</td></tr>
+ <tr><td>04b</td><td><code>step_04b_metric_direction_audit.py</code></td><td>Audit A(z) vs 1/A(z), model-side vs data-side transformation conventions</td></tr>
+ <tr><td>05</td><td><code>step_05_hubble_diagram.py</code></td><td>Construct Hubble diagram data</td></tr>
+ <tr><td>06</td><td><code>step_06_h0_reconciliation.py</code></td><td>Secondary analysis: fit H<sub>0</sub> from full sample including fallback redshifts</td></tr>
+ <tr><td>06b</td><td><code>step_06b_h0_reconciliation_independent.py</code></td><td>Primary analysis: fit H<sub>0</sub> from independent-only redshifts (no circularity)</td></tr>
+ <tr><td>07</td><td><code>step_07_statistical_tests.py</code></td><td>Goodness-of-fit, tension metrics, and model comparison for both analyses</td></tr>
+ <tr><td>07b</td><td><code>step_07b_tep_matched_filter.py</code></td><td>Primary discovery statistic: TEP-template residual projection and wrong-sign test</td></tr>
+ <tr><td>07c</td><td><code>step_07c_independent_only_mcmc.py</code></td><td>Primary independent-only joint MCMC with posterior gamma projection</td></tr>
+ <tr><td>07d</td><td><code>step_07d_fallback_only_control.py</code></td><td>Fallback-only control MCMC (distance-inferred redshifts are cosmology-blind; machinery null)</td></tr>
+ <tr><td>07f</td><td><code>step_07f_per_galaxy_likelihood.py</code></td><td>Per-galaxy hypothesis-consistent siren likelihood with multi-decoy and discriminating-subset nulls</td></tr>
+ <tr><td>08</td><td><code>step_08_synthetic_injections.py</code></td><td>Synthetic injection test: recovery and false-positive calibration</td></tr>
+ <tr><td>08e</td><td><code>step_08e_event_jackknife_influence.py</code></td><td>Event jackknife: leave-one-out, redshift cuts, and precision cuts</td></tr>
+ <tr><td>09</td><td><code>step_09_generate_figures.py</code></td><td>Generate manuscript figures from real pipeline outputs</td></tr>
+ <tr><td>09m</td><td><code>step_09m_mass_map.py</code></td><td>Canonical bi-metric mass-inversion map, matched PISN-gap occupation, 1G+2G spin mixture, held-out O4/O4b event-level spin-dispersion test (with redshift-only, detector-mass, and error-deconvolved controls), 1G-remnant to 2G-primary spectral inheritance (including published GWOSC NR remnant masses), non-bulk spin asymmetry, nested temporal-well GW-recoil retention (vs GR+NFW), GW231123 resolution, and joint mass+spin \(\epsilon\) profile (catalog-free)</td></tr>
+ <tr><td>09n</td><td><code>step_09n_mass_population.py</code></td><td>Population fits, mass cuts, and empirical selection diagnostics</td></tr>
+ <tr><td>09o</td><td><code>step_09o_negative_k_injection.py</code></td><td>Tapered-population simulations with 300 evolving-GR catalogues and 100 TEP controls (\(k \in \{-1, -2, -3\}\)) testing TEP mimicry in the out-of-sample \(m_2\) mass-taper channel</td></tr>
+ <tr><td>09r</td><td><code>step_09r_kernel_consistent_rerank.py</code></td><td>Kernel-consistent from-scratch host re-ranking over full pre-truncation cones with scrambled-pairing noise null</td></tr>
+ <tr><td>09s</td><td><code>step_09s_marginal_likelihood_dark_sirens.py</code></td><td>Exploratory full-cone distance-kernel diagnostic inspired by Gray et al. (2020), not an exact Gray/gwcosmo reproduction; full-sky Monte Carlo, empirical redshift-only completeness proxy, geometry-preserving redshift-scramble null, and distance-kernel sign checks (not host-association injection validation)</td></tr>
+ <tr><td>10</td><td><code>step_10_gwtc6_o4c_and_303siren.py</code></td><td>O4c detector-mass scores, conditional simulations (via <code>o4c_calibration.py</code>), paired bootstrap, and 303-siren comparison</td></tr>
+ <tr><td>10b</td><td><code>step_10b_o4c_hard_cut.py</code></td><td>O4c hard-cut sensitivity check for secondary and chirp mass</td></tr>
+ <tr><td>10c</td><td><code>step_10c_gwtc6_spectral_siren_data_audit.py</code></td><td>GWTC-6 spectral-siren provenance audit: Zenodo checksum validation, 3,175,403-row injection-file structure, independent recomputation of the released \(\Xi_0\) posterior summaries, and prior-sensitivity test showing the stationary-GR spectral inference is not a direct TEP endpoint test</td></tr>
+ <tr><td>10d</td><td><code>step_10d_o4c_hierarchy.py</code></td><td>Joint O4c population inference, posterior reweighting, search selection, and leave-one-out validation (see <code>data/gwtc6_o4c/HIERARCHY.md</code>)</td></tr>
+ <tr><td>10e</td><td><code>step_10e_o4c_native.py</code></td><td>TEP-native O4c population comparison (with helper <code>o4c_native.py</code>): proper-time delay-convolved merger rates, Paper 6 environmental tracking ensemble, spin-channel separation, and multi-peak/taper families (Section 5.11, Table 5)</td></tr>
+ <tr><td>10-audit</td><td><code>step_10_pipeline_audit.py</code></td><td>Pipeline audit: verify execution integrity and output consistency</td></tr>
+ </tbody>
 </table>
 
 <p>
-    The complete analysis pipeline, including all step scripts, is available at <a href="https://github.com/matthewsmawfield/TEP-LVK">github.com/matthewsmawfield/TEP-LVK</a>.
+ Standalone auxiliary diagnostic and symbolic-audit scripts invoked outside the 33-stage sequential runner include <code>step_09f_tep_c0_consistent_model.py</code> (canonical \(\Xi(z) = (1+z)^{-1}\) split-normal distance likelihood and bright-siren \(5\sigma\) sample-size forecast), <code>step_09k_density_scaling_index.py</code> (quartic density-tracking exponent \(n_{\rm eff} = 0.982\) and adiabatic mass-to-Hubble ratio audit), and <code>step_99_sympy_lvk_audit.py</code> (first-principles SymPy symbolic contract audit), while <code>step_10e_validation.py</code> (bidirectional mock injection-recovery validation for Step 10e) runs as stage 32 of <code>run_all_steps.py</code>, supported by the O4c helper modules <code>o4c_calibration.py</code>, <code>o4c_native.py</code>, and <code>o4c_spin_extraction.py</code>.
+</p>
+
+<p>
+ The full Step 02 independent-redshift artifact is a 145 MiB row-level JSON table. Its canonical release-evidence form is <code>results/outputs/step_02_independent_redshifts.json.gz</code> (25 MiB), with uncompressed and compressed SHA-256 hashes in <code>results/outputs/step_02_independent_redshifts_sha256.json</code>; <code>gzip -dc results/outputs/step_02_independent_redshifts.json.gz &gt; results/outputs/step_02_independent_redshifts.json</code> restores the byte-identical analysis artifact.
+</p>
+
+<p>
+ The complete analysis pipeline, including all step scripts, is available at <a href="https://github.com/matthewsmawfield/TEP-LVK">github.com/matthewsmawfield/TEP-LVK</a>.
 </p>

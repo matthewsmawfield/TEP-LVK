@@ -1,0 +1,10 @@
+{
+  "record": 22286569,
+  "stored_o4c": 663942,
+  "far_lt_one": 412687,
+  "below_antenna": 6118,
+  "first_record": 1880000,
+  "last_record": 2582397,
+  "sha256_records": "e5ba56b80c114b422d6612f6b2372f5b71435141650cc7a741645d084be13395",
+  "verified": "Contiguous GPS-ordered tail through EOF, beginning before O4c. Range reads, no whole-file checksum."
+}

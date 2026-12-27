@@ -1,4 +1,6 @@
-v0.7 (Maputo) — 15 December 2026 — Shared-cone tensor propagation restatement and marginal dark-siren likelihood validation
+v0.8 (Maputo) — 27 December 2026 — Cumulative GWTC-1 to GWTC-6.0 population analysis and O4c proper-time rate model
 
-- Restated gravitational-wave propagation and standard-siren luminosity-distance normalization on the shared B=0 characteristic cone of the standalone two-metric action
-- Added kernel-consistent host-galaxy reranking, negative-coupling injection controls, and marginal dark-siren likelihood checks on GWTC-3, and synchronized companion citations
+- Evaluated the canonical TEP mass-transfer scaling across the cumulative GWTC-1 through GWTC-6.0 catalog (N = 330): at eps = 0.25, TEP gains +13.42 log-likelihood units over stationary GR and +4.32 over evolving GR (k = -1), matching Paper 6's zero-parameter spiral prediction within 0.26 sigma.
+- Scored 34 high-redshift O4c holdout binary black holes (+3.021 over stationary GR, 27/34 won, p = 0.00064 fixed), collapsed the O4c chirp-mass ladder phase drift from 90.2 deg to 16.6-0.5 deg, and confirmed the chronological O1-O3 to O4 spin-dispersion holdout (+11.32).
+- Implemented the injection-calibrated 66-event O4c proper-time merger-rate model with environmental tracking dispersion, decisively excluding negative GR mass evolution (k = -2, -3 by 9.4-17.7 log units) and auditing the GWTC-6.0 303-siren Xi_0 prior sensitivity.
+- Standardized equation boxing, sequential numbering, and internal equation cross-references throughout.

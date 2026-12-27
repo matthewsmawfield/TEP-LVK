@@ -1,0 +1,30 @@
+{
+  "step": "99",
+  "name": "TEP-LVK First-Principles SymPy Audit",
+  "timestamp_utc": "2026-12-27T10:12:24.028187+00:00",
+  "audits": {
+    "audit_1_inspiral_mass_map": {
+      "M_det_GR": "M_tilde*zp1**(3*eps - 1)",
+      "pinned_eps0": "M_tilde/zp1",
+      "gr_coincidence_eps2_3": "M_tilde*zp1",
+      "full_tracking_eps1": "M_tilde*zp1**2",
+      "verified": true
+    },
+    "audit_2_quartic_tracking_reduced_mpl": {
+      "m_phi_sq_over_H_sq_exact_reduced_Mpl": "3*Omega_m*(u_min + 3)*exp(-u_min)/u_min",
+      "reduced_over_unreduced_m2_factor": "8*pi",
+      "reduced_over_unreduced_lambda_factor": "(8*pi)^2",
+      "z0_m_phi_over_H_at_u0p013": 14.704,
+      "step_09k_z0_rel_err": 1.4179413468287514e-05,
+      "verified": true
+    },
+    "audit_3_galactic_transfer_bracket": {
+      "eps_host_formula": "(sqrt(4*a_eff/g + 1) - 1)/(sqrt(4*a_eff/g + 1) + 1)",
+      "dense_core_limit_g_inf": 0,
+      "diffuse_dwarf_limit_g_0": 1,
+      "high_g_asymptotic": "a_eff / g",
+      "verified": true
+    }
+  },
+  "status": "PASSED"
+}

@@ -11,6 +11,15 @@ This document provides complete provenance information for all external data use
 - GWOSC: https://gwosc.org/
 - Zenodo mirror: TBD upon official release
 
+## 1A. GWTC-6.0 O4c and Cosmology Data Releases
+
+- **Source:** LIGO-Virgo-KAGRA Collaboration, GWTC-6.0 (December 2026)
+- **Cosmology release:** Zenodo [10.5281/zenodo.24369472](https://doi.org/10.5281/zenodo.24369472)
+- **Ingestion:** `scripts/steps/step_00e_download_gwtc6_cosmo.py` downloads the 303-siren cosmology hyperposterior archive, run list, README, event-localization table, and spin-marginalized gwcosmo injection file only when absent or checksum-mismatched.
+- **Verification:** `scripts/steps/step_10c_gwtc6_spectral_siren_data_audit.py` verifies Zenodo MD5 checksums, audits the 3,175,403-row injection structure, independently recomputes the released spectral-siren `Xi_0` posterior summaries, and records the prior-boundary limitation of the stationary-GR analysis.
+- **Local cache:** `data/raw/lvk_gwtc6_cosmo/` is gitignored because the injection file is 170 MiB and the hyperposterior archive is 411 MiB; both are reproducibly fetched and checksum-verified.
+- **Use boundary:** the audit supports provenance, posterior reproduction, and selection-input validation. It is not represented as a full TEP hierarchical reanalysis.
+
 ## 2. Galaxy Catalog Redshifts
 
 - **Source:** Dálya et al. (GLADE+)
@@ -54,6 +63,7 @@ ls -R data/raw/
 | Dataset | Source | Method | Verified |
 |---------|--------|--------|----------|
 | GWTC-5.0 posteriors | LVK Collaboration (May 2026) | Automated download from GWOSC | ✓ |
+| GWTC-6.0 cosmology release | LVK Collaboration / Zenodo 24369472 | Checksummed download plus independent posterior/injection audit | ✓ |
 | GLADE+ catalog | GLADE+ | Automated VizieR cone query | ✓ |
 | NED redshift cones | NASA/IPAC NED | Optional capped cone query | ✓ |
 | DESI DR1 subsets | DESI Collaboration | Optional local subset via `TEP_DESI_LOCAL_CATALOG` | ✓ |
@@ -64,4 +74,4 @@ ls -R data/raw/
 
 *All data is real. No synthetic, fabricated, or simulated data is used in the main analysis.*
 
-*Last updated: 2026-05-29*
+*Last updated: 2026-12-24*

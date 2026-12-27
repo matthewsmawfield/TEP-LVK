@@ -1,0 +1,99 @@
+2026-12-23 23:19:59 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren bi-metric cancellation...
+2026-12-23 23:20:07 [INFO]   O4c Unseen (N_hi=34): eps=0.20 wins=27/34 (p=4.11e-04, dll=+1.92); eps=0.25 wins=27/34 (dll=+1.66); eps=0.30 wins=28/34
+2026-12-23 23:20:07 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-23 23:20:07 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-23 23:20:07 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-23 23:20:07 [INFO]   LVK 303-Siren Xi_app (eps=0.25): z=0.15 -> 1.210, z=0.30 -> 1.109, z=0.50 -> 0.998
+2026-12-23 23:20:07 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-23 23:55:28 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren bi-metric cancellation...
+2026-12-23 23:55:35 [INFO]   O4c Unseen (N_hi=34): eps=0.20 wins=27/34 (p=4.11e-04, dll=+1.92); eps=0.25 wins=27/34 (dll=+1.66); eps=0.30 wins=28/34
+2026-12-23 23:55:35 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-23 23:55:35 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-23 23:55:35 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-23 23:55:35 [INFO]   LVK 303-Siren Xi_app (eps=0.25): z=0.15 -> 1.210, z=0.30 -> 1.109, z=0.50 -> 0.998
+2026-12-23 23:55:35 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 00:38:27 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 00:38:35 [INFO]   O4c Unseen (N_hi=34): eps=0.20 wins=27/34 (p=4.11e-04, dll=+1.92); eps=0.25 wins=27/34 (dll=+1.66); eps=0.30 wins=28/34
+2026-12-24 00:38:35 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 00:38:35 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 00:38:35 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 00:38:35 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 00:38:35 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 11:53:39 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 11:54:00 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 11:54:34 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 11:54:38 [INFO]   O4c Unseen (N_hi=34): eps=0.20 wins=29/34 (legacy normalization, dll=+3.22); eps=0.25 wins=30/34 (dll=+2.69); eps=0.30 wins=30/34
+2026-12-24 11:54:38 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 11:54:38 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 11:54:38 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 11:54:38 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 11:54:38 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 11:54:56 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 11:55:00 [INFO]   O4c Unseen (N_hi=34): eps=0.20 wins=29/34 (legacy normalization, dll=+3.22); eps=0.25 wins=30/34 (dll=+2.69); eps=0.30 wins=30/34
+2026-12-24 11:55:00 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 11:55:00 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 11:55:00 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 11:55:00 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 11:55:00 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 11:58:31 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 11:58:32 [INFO]   O4c Unseen (N_hi=34): eps=0.20 wins=29/34 (legacy normalization, dll=+3.22); eps=0.25 wins=30/34 (dll=+2.69); eps=0.30 wins=30/34
+2026-12-24 11:58:32 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 11:58:32 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 11:58:32 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 11:58:32 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 11:58:32 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 11:59:18 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 11:59:27 [INFO]   O4c Unseen (N_hi=34): eps=0.20 wins=29/34 (legacy normalization, dll=+3.22); eps=0.25 wins=30/34 (dll=+2.69); eps=0.30 wins=30/34
+2026-12-24 11:59:27 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 11:59:27 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 11:59:27 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 11:59:27 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 11:59:27 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 12:00:08 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 12:00:18 [INFO] O4c eps=0.25 vs GR wins=28/34 dll=+1.702 scan p=0.03968
+2026-12-24 12:00:18 [INFO] O4c eps=0.25 vs drift wins=27/34 dll=+0.644 scan p=0.15188
+2026-12-24 12:00:18 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 12:00:18 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 12:00:18 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 12:00:18 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 12:00:18 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 12:00:43 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 12:00:52 [INFO] O4c eps=0.25 vs GR wins=28/34 dll=+1.702 scan p=0.03968
+2026-12-24 12:00:52 [INFO] O4c eps=0.25 vs drift wins=27/34 dll=+0.644 scan p=0.15188
+2026-12-24 12:00:52 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 12:00:52 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 12:00:52 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 12:00:52 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 12:00:52 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 12:04:01 [PROCESS] [STEP 10 GWTC-6.0] Evaluating unseen O4c holdout & LVK 303-siren model dependence...
+2026-12-24 12:04:11 [INFO] O4c eps=0.25 vs GR wins=28/34 dll=+1.702 scan p=0.03968
+2026-12-24 12:04:11 [INFO] O4c eps=0.25 vs drift wins=27/34 dll=+0.644 scan p=0.15188
+2026-12-24 12:04:11 [INFO]   Cumulative GWTC-1..6.0 MFG (N=332, N_hi=165): eps=0.25 dll=+13.18 vs GR (+4.20 vs k=-1); eps=0 dll=+23.44
+2026-12-24 12:04:11 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 12:04:11 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 12:04:11 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 12:04:11 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 12:07:15 [PROCESS] [STEP 10 GWTC-6.0] Evaluating retrospective O4c split & LVK 303-siren model dependence...
+2026-12-24 12:07:25 [INFO] O4c eps=0.25 vs GR wins=28/34 dll=+1.702 scan p=0.03968
+2026-12-24 12:07:25 [INFO] O4c eps=0.25 vs drift wins=27/34 dll=+0.644 scan p=0.15188
+2026-12-24 12:07:25 [INFO]   Cumulative GWTC-1..6.0 MFG (N=330, N_hi=163): eps=0.25 dll=+7.73 vs GR (+2.86 vs k=-1); eps=0 dll=+16.48
+2026-12-24 12:07:25 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 12:07:25 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 12:07:25 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 12:07:25 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-24 12:34:58 [PROCESS] [STEP 10 GWTC-6.0] Evaluating retrospective O4c split & LVK 303-siren model dependence...
+2026-12-24 12:35:09 [INFO] O4c eps=0.25 vs GR wins=27/34 dll=+3.021 scan p=0.00914
+2026-12-24 12:35:09 [INFO] O4c eps=0.25 vs drift wins=25/34 dll=+1.002 scan p=0.09194
+2026-12-24 12:35:09 [INFO]   Cumulative GWTC-1..6.0 MFG (N=330, N_hi=163): eps=0.25 dll=+13.42 vs GR (+4.32 vs k=-1); eps=0 dll=+20.12
+2026-12-24 12:35:09 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-24 12:35:09 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-24 12:35:09 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-24 12:35:09 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json
+2026-12-27 14:36:52 [PROCESS] [STEP 10 GWTC-6.0] Evaluating retrospective O4c split & LVK 303-siren model dependence...
+2026-12-27 14:37:03 [INFO] O4c eps=0.25 vs GR wins=27/34 dll=+3.021 scan p=0.00914
+2026-12-27 14:37:03 [INFO] O4c eps=0.25 vs drift wins=25/34 dll=+1.002 scan p=0.09194
+2026-12-27 14:37:03 [INFO]   Cumulative GWTC-1..6.0 MFG (N=330, N_hi=163): eps=0.25 dll=+13.42 vs GR (+4.32 vs k=-1); eps=0 dll=+20.12
+2026-12-27 14:37:03 [INFO]   Cumulative m2>=8 step (N=285): alpha_GR=0.966, eps=0.25 dll=+7.97 vs GR (+2.16 vs k=-1)
+2026-12-27 14:37:03 [INFO]   Tiwari O4c (N=66, r=1.95): GR drift=90.2 deg -> TEP(eps=1/3)=16.6 deg, TEP(eps=0.40)=0.5 deg
+2026-12-27 14:37:03 [INFO]   LVK 303-siren audit: stationary-GR Xi_0 posterior is a competing mass-assumption analysis, not direct TEP corroboration.
+2026-12-27 14:37:03 [SUCCESS] [STEP 10 GWTC-6.0] Complete. Output written to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-LVK/results/outputs/step_10_gwtc6_o4c_and_303siren.json

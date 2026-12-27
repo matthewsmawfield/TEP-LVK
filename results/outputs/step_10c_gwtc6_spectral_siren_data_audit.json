@@ -1,0 +1,206 @@
+{
+  "step": "10c_gwtc6_spectral_siren_data_audit",
+  "title": "GWTC-6 Spectral-Siren Data-Release Provenance and Xi0 Prior-Sensitivity Audit",
+  "status": "PASS",
+  "timestamp_utc": "2026-12-27T09:12:46Z",
+  "zenodo_record": "10.5281/zenodo.24369472",
+  "file_verification": {
+    "gwcosmo-FAR-LT-inf-SNR-gt-0-mixture-semi_o1_o2-real_o3_o4a_o4bc-polar_spins_20260902012458UTC_PEspin_prior_Eq14.h5": {
+      "exists": true,
+      "size_bytes": 177828744,
+      "md5": "0fac2d0d7ad695d3ef10a770b5384170",
+      "sha256": "a68a295434431f48c55d3ba7f5b6c162ce30ab5829a8fab5a14b17360bd6313e",
+      "zenodo_md5": "0fac2d0d7ad695d3ef10a770b5384170",
+      "status": "PASS"
+    },
+    "results.tar.gz": {
+      "exists": true,
+      "size_bytes": 431428486,
+      "md5": "50c4996b7db4432e2c6d607dc72cc32c",
+      "sha256": "f104dc359b90896baa2d7e8d2ae766a9fec2a5a41c1a61078ae1aabd8419353e",
+      "zenodo_md5": "50c4996b7db4432e2c6d607dc72cc32c",
+      "status": "PASS"
+    },
+    "gwtc6_cosmo_runs_list.txt": {
+      "exists": true,
+      "size_bytes": 3177,
+      "md5": "75b9a7f47029b452fa3c6f79cc4634a8",
+      "sha256": "69f94f24d3b4faf224b42803d39719296711e3571dd81445c4e20ea5e4556f26",
+      "zenodo_md5": "75b9a7f47029b452fa3c6f79cc4634a8",
+      "status": "PASS"
+    },
+    "README.md": {
+      "exists": true,
+      "size_bytes": 2047,
+      "md5": "5105156a85a8a6b9a0866fbd0a93310e",
+      "sha256": "844b45a4c3171efb72b85dc0f1130153abea796c4479b3192636fdfc011d288f",
+      "zenodo_md5": "5105156a85a8a6b9a0866fbd0a93310e",
+      "status": "PASS"
+    }
+  },
+  "injection_file_audit": {
+    "description": "Spin-marginalized injections for gwcosmo",
+    "root_keys": [
+      "NdetTot",
+      "NsimTot",
+      "Tobs",
+      "dl",
+      "ifar",
+      "m1d",
+      "m2d",
+      "ntotal",
+      "pini",
+      "run",
+      "snr"
+    ],
+    "array_lengths": {
+      "dl": 3175403,
+      "ifar": 3175403,
+      "m1d": 3175403,
+      "m2d": 3175403,
+      "pini": 3175403,
+      "run": 3175403,
+      "snr": 3175403
+    },
+    "scalars": {
+      "NdetTot": 3175403.0,
+      "NsimTot": 1949680513.0,
+      "Tobs": 3.790364793266915,
+      "ntotal": 1949680513.0
+    },
+    "m1_detector_frame_Msun_quantiles": {
+      "q05": 3.8155119425685458,
+      "q50": 70.57031022239926,
+      "q95": 178.62974531768833,
+      "min": 1.0109901922823206,
+      "max": 1214.5877116614881
+    },
+    "luminosity_distance_Mpc_quantiles": {
+      "q05": 276.78269653320314,
+      "q50": 2835.1073639112105,
+      "q95": 9907.935635465445,
+      "min": 1.7835829257965088,
+      "max": 26034.413001213077
+    },
+    "snr_positive_rows": 593005,
+    "ifar_positive_rows": 2582398,
+    "ifar_gt_1_rows": 1624913,
+    "finn_chernoff_zero_efficiency_audit": {
+      "threshold_A_train": 0.0016679523351729338,
+      "theta0_fc": 2.68,
+      "ifar_gt_1_total": 1624913,
+      "zero_efficiency_rows": 26725,
+      "zero_efficiency_fraction": 0.016447,
+      "unique_run_labels": [
+        0.0
+      ]
+    },
+    "snr_zero_rows": 2582398,
+    "ifar_zero_rows": 593005,
+    "rows_with_snr_and_ifar_both_positive": 0,
+    "interpretation": "The file mixes semi-analytic and real-pipeline injection channels; SNR and IFAR are sparse, mutually exclusive row-level diagnostics in this release. It is a valid selection input but is not by itself a spectral-siren likelihood."
+  },
+  "posterior_summaries_recomputed_from_release": {
+    "result_GWTC6_20260921_icarogw_Xi0n_fp_spectral.json": {
+      "description": "FullPop-4.0 uniform Xi0 >= 0.435",
+      "n_posterior_samples": 3911,
+      "xi0_q05": 0.773,
+      "xi0_q16": 0.9674,
+      "xi0_median": 1.3118,
+      "xi0_q84": 2.0921,
+      "xi0_q95": 3.8479,
+      "xi0_probability_lt_1": 0.1902,
+      "xi0_probability_lt_0p5": 0.0043,
+      "xi0_at_max_posterior_sample_log_likelihood": 1.2903,
+      "n_median": 2.9682,
+      "h0_q16": 62.793,
+      "h0_median": 81.384,
+      "h0_q84": 102.588,
+      "log_evidence": -1559.1308,
+      "log_evidence_err": 0.2056,
+      "xi0_prior_family": "Uniform",
+      "xi0_prior_minimum": 0.435,
+      "xi0_prior_maximum": 10.0,
+      "canonical_tep_endpoint_xi0_zero_inside_prior": false,
+      "gr_xi0_one_inside_q16_q84": true
+    },
+    "result_GWTC6_20260921_icarogw_Xi0n_fp3p_spectral_wide_log.json": {
+      "description": "FullPop-3-Peaks log-uniform Xi0",
+      "n_posterior_samples": 3905,
+      "xi0_q05": 0.6726,
+      "xi0_q16": 0.8888,
+      "xi0_median": 1.2065,
+      "xi0_q84": 1.7239,
+      "xi0_q95": 2.5061,
+      "xi0_probability_lt_1": 0.2748,
+      "xi0_probability_lt_0p5": 0.0205,
+      "xi0_at_max_posterior_sample_log_likelihood": 1.1604,
+      "n_median": 3.2942,
+      "h0_q16": 54.718,
+      "h0_median": 70.809,
+      "h0_q84": 92.651,
+      "log_evidence": -1558.738,
+      "log_evidence_err": 0.2177,
+      "xi0_prior_family": "LogUniform",
+      "xi0_prior_minimum": 0.1,
+      "xi0_prior_maximum": 10.0,
+      "canonical_tep_endpoint_xi0_zero_inside_prior": false,
+      "gr_xi0_one_inside_q16_q84": true
+    },
+    "result_GWTC6_20260921_icarogw_Xi0n_fp_spectral_wide_log.json": {
+      "description": "FullPop-4.0 log-uniform Xi0",
+      "n_posterior_samples": 3838,
+      "xi0_q05": 0.4024,
+      "xi0_q16": 0.7332,
+      "xi0_median": 1.0751,
+      "xi0_q84": 1.5012,
+      "xi0_q95": 1.932,
+      "xi0_probability_lt_1": 0.4085,
+      "xi0_probability_lt_0p5": 0.0743,
+      "xi0_at_max_posterior_sample_log_likelihood": 0.2666,
+      "n_median": 3.1895,
+      "h0_q16": 56.292,
+      "h0_median": 73.654,
+      "h0_q84": 96.61,
+      "log_evidence": -1558.2802,
+      "log_evidence_err": 0.205,
+      "xi0_prior_family": "LogUniform",
+      "xi0_prior_minimum": 0.1,
+      "xi0_prior_maximum": 10.0,
+      "canonical_tep_endpoint_xi0_zero_inside_prior": false,
+      "gr_xi0_one_inside_q16_q84": true
+    }
+  },
+  "crosschecks": {
+    "fullpop4_log_uniform_matches_published_table": {
+      "recomputed_median": 1.0751,
+      "recomputed_q16_q84": [
+        0.7332,
+        1.5012
+      ],
+      "published_rounded": "1.1 (+0.4/-0.3)"
+    },
+    "fullpop3p_log_uniform_matches_published_table": {
+      "recomputed_median": 1.2065,
+      "recomputed_q16_q84": [
+        0.8888,
+        1.7239
+      ],
+      "published_rounded": "1.2 (+0.5/-0.3)"
+    },
+    "prior_sensitivity_fullpop4": {
+      "median_logU_0p1_10": 1.0751,
+      "median_uniform_0p435_10": 1.3118,
+      "delta_median": 0.2367,
+      "probability_xi0_lt_1_logU": 0.4085,
+      "probability_xi0_lt_1_uniform": 0.1902
+    }
+  },
+  "scientific_verdict": {
+    "public_xi0_posterior_status": "GR Xi0=1 remains inside the q16-q84 interval for both log-uniform spectral-siren runs.",
+    "canonical_tep_endpoint_status": "Canonical TEP Xi0=0 is outside every released Xi0 prior; the runs do not sample the endpoint.",
+    "prior_sensitivity": "Changing only the Xi0 prior family/lower edge shifts the FullPop-4.0 median from 1.075 to 1.312, so the posterior is prior-sensitive near the low-Xi boundary.",
+    "direct_test_boundary": "These verified inputs are sufficient for provenance, posterior reproduction, and selection-file validation, but not for a full TEP hierarchical reanalysis. That analysis requires event-level posterior samples for all spectral sirens together with the injection weighting; the released hyperposterior JSONs do not contain those inputs.",
+    "manuscript_use": "The LVK 303-siren posterior must be described as a model-dependent competing analysis, not as TEP corroboration."
+  }
+}

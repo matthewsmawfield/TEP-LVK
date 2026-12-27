@@ -32,6 +32,7 @@ from scripts.utils.logger import TEPLogger, set_step_logger
 
 STEPS = [
     ("step_00_download_gwtc5_catalog.py", "Download combined GWTC catalogs (GWTC-1 through GWTC-5.0 + GWTC-4.0/4.1 + O4 Discovery Papers) from GWOSC"),
+    ("step_00e_download_gwtc6_cosmo.py", "Download/verify the public GWTC-6 cosmology posterior archive and spin-marginalized injection file (Zenodo 24369472)"),
     ("step_01_precision_filtering.py", "Filter combined GWTC events by SNR > 12 and high confidence"),
     ("step_01b_download_desi.py", "Download DESI DR1 zcatalog monoliths and build the nside=64-indexed galaxy cache (optional, ~20 GB download)"),
     ("step_02_independent_redshifts.py", "Build independent-redshift dataset (bright sirens + GLADE+/DESI DR1 dark sirens)"),
@@ -56,6 +57,12 @@ STEPS = [
     ("step_09o_negative_k_injection.py", "Negative-k GR-truth injection challenge (issue #26): k=-1,-2,-3 false-positive rates + joint m2>=5/m2>=8 cross-cut + TEP-truth recovery"),
     ("step_09r_kernel_consistent_rerank.py", "Kernel-consistent from-scratch host re-ranking over full pre-truncation cones (no LCDM-rank truncation) with scrambled-pairing noise null"),
     ("step_09s_marginal_likelihood_dark_sirens.py", "Full-cone distance-kernel diagnostic inspired by Gray et al. (2020), with full-sky Monte Carlo marginalization, empirical completeness, geometry-preserving redshift-scramble null, and GR/TEP injection calibration (not an exact Gray/gwcosmo reproduction)"),
+    ("step_10_gwtc6_o4c_and_303siren.py", "Out-of-sample GWTC-6.0 O4c BBH population evaluation and model-dependence audit of the LVK 303-siren spectral-siren Xi_0 inference"),
+    ("step_10b_o4c_hard_cut.py", "O4c hard-cut sensitivity for secondary and chirp mass"),
+    ("step_10c_gwtc6_spectral_siren_data_audit.py", "Verified GWTC-6 spectral-siren data-release audit: checksum provenance, injection structure, independent Xi0 posterior reproduction, and prior-sensitivity boundary"),
+    ("step_10d_o4c_hierarchy.py", "O4c joint posterior and GPS-matched search-injection comparison"),
+    ("step_10e_o4c_native.py", "O4c native-population comparison: environmental tracking distribution, proper-time delay-convolved merger rates, spin-separated channels"),
+    ("step_10e_validation.py", "Validate the native O4c environmental comparison, volume controls and mock recovery"),
     ("step_10_pipeline_audit.py", "Pipeline audit: verify execution integrity and output consistency"),
 ]
 

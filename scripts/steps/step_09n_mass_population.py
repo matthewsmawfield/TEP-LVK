@@ -155,6 +155,20 @@ def _pl_norm(alpha, beta, m_lo):
     return float(np.exp((1.0 - alpha) * np.log(m_lo) - ratio) * integral)
 
 
+_NODES, _WEIGHTS = np.polynomial.legendre.leggauss(96)
+
+
+def _batch_norm(alpha, beta, mins):
+    """Same log-mass integral as _pl_norm, vectorized up to 80 e-folds."""
+    if beta is None or not 1e-5 <= mins.min()/beta or alpha > 20:
+        return np.array([_pl_norm(alpha, beta, m) for m in mins])
+    r = mins / beta
+    half = 0.5*np.log1p(80/r)
+    t = half[:, None]*(_NODES+1)
+    integrand = np.exp((1-alpha)*t-r[:, None]*np.expm1(t))
+    return np.exp((1-alpha)*np.log(mins)-r)*half*(integrand*_WEIGHTS).sum(axis=1)
+
+
 def fit_powerlaw(masses, mins):
     """MLE for (alpha, beta=None) truncated power law with per-event
     thresholds and a physical lower edge M_LO."""
@@ -182,7 +196,7 @@ def fit_powerlaw(masses, mins):
         b = np.exp(log_b)
         if a <= 0.0 or b <= 1.0:
             return 1e20
-        ni = np.array([_pl_norm(a, b, m) for m in mins])
+        ni = _batch_norm(a, b, mins)
         ni = np.clip(ni, 1e-300, None)
         return float(np.sum(
             a * np.log(np.clip(masses, M_LO, None))
@@ -205,7 +219,7 @@ def score_events(masses, mins, fit, mass_scale=1.0):
     masses = np.asarray(masses)
     mins = np.maximum(np.asarray(mins), M_LO)
     pdf = _pl_pdf(np.clip(masses, M_LO, None), a, b, M_LO)
-    ni = np.array([_pl_norm(a, b, m) for m in mins])
+    ni = _batch_norm(a, b, mins)
     ni = np.clip(ni, 1e-300, None)
     ll = np.log(np.clip(pdf, 1e-300, None)) - np.log(ni)
     ll = np.where(masses < M_LO, -30.0, ll)   # below-floor penalty
@@ -301,6 +315,8 @@ def run_test(events, z_split, thresh_pct=10.0, exponent=1.2,
     lo = zL < z_split
     hi = ~lo
     out = {"n_low": int(lo.sum()), "n_high": int(hi.sum()),
+           "below_envelope_low": int(((m_det < m_det_min) & lo).sum()),
+           "below_envelope_high": int(((m_det < m_det_min) & hi).sum()),
            "catalog_cut_binds_low": int((catalog_cut_binds & lo).sum()),
            "catalog_cut_binds_high": int((catalog_cut_binds & hi).sum())}
     for name, f in frames.items():
@@ -379,15 +395,7 @@ def finalize_result(result):
         "endpoint frames when the fitted shapes remain pure power laws. "
         "Computed profile errors are diagnostics, not precision calibration.")
 
-    result["universality_scan"]["interpretation"] = (
-        "Related mass-observable profiles are coordinate-consistency checks "
-        "on overlapping events using each observable's actual catalog "
-        "selection cut (m_1 >= 15 Msol, m_2 >= 5 Msol), not independent "
-        "detections. Because secondary masses m_2 exhibit a sharp upper "
-        "pair-instability edge (~42-45 Msol in GR) uncontaminated by 2G+ "
-        "hierarchical merger growth in m_1 (Tong et al. 2026), m_2 provides "
-        "a clean high-mass cutoff discriminant (dll = +4.06 at canonical "
-        "pinned eps=0 on the N=104 GWTC-5.0 slice).")
+    result["universality_scan"]["interpretation"] = "These mass channels use overlapping events with different catalogue cuts."
     result["machinery_audit"]["lever_arm"]["interpretation"] = (
         "The drift bases are nearly proportional; model preference is "
         "determined by detector-coordinate scores, not that correlation alone.")
@@ -754,15 +762,7 @@ def main():
             f"  universality {field}: n={len(ev_u)} "
             f"eps_max={universality[field]['eps_at_max']:.2f} "
             f"dll={universality[field]['dll_at_max']:+.2f}", "INFO")
-    universality["interpretation"] = (
-        "The mass-observable profiles test dependence on the chosen mass "
-        "coordinate using each observable's actual catalog selection cut "
-        "(m_1 >= 15 Msol, m_2 >= 5 Msol). Because secondary masses m_2 "
-        "retain a clean upper pair-instability cutoff (~42-45 Msol in GR) "
-        "uncontaminated by 2G+ hierarchical merger growth in m_1 (Tong et "
-        "al. 2026), m_2 provides a clean high-mass cutoff discriminant "
-        "(dll = +4.06 at canonical pinned eps=0 on the N=104 GWTC-5.0 "
-        "slice).")
+
 
     # ---- Cumulative GWTC-1 through GWTC-5.0 Extended Tests -------------
     # Expand the 95-event O4b/GWTC-5.0 benchmark to the full deduplicated
@@ -882,16 +882,7 @@ def main():
                 "secondary_mass_m2_ge_5": _summarize_channel(ev_comb_m2_5, 5.0, 0.4),
                 "secondary_mass_m2_ge_8": _summarize_channel(ev_comb_m2_8, 8.0, 0.4),
             },
-            "interpretation": (
-                "Corroborates Tong et al. (2026, Nature 652, 874) on the cumulative "
-                "GWTC-1-5.0 sample: primary masses m_1 extend across the pair-instability "
-                "gap (24.3% > 45 Msol, up to 95.3 Msol in GR) due to 1G+2G hierarchical "
-                "mergers, whereas secondary masses m_2 exhibit a sharp upper edge "
-                "(96.3% <= 45 Msol, 95th percentile 42.0 Msol). Scoring the uncontaminated "
-                "secondary mass m_2 out of sample across N=266 cumulative BBHs (m_2 >= 5 Msol) "
-                "yields delta ln L = +11.02 for canonical pinned TEP (eps=0, beta_TEP = 60.2 Msol "
-                "vs beta_GR = 25.6 Msol), and delta ln L = +5.58 at the field-spiral host-tracking "
-                "bracket eps = 0.25 on the stricter m_2 >= 8 Msol sample (N=226)."),
+            "interpretation": "Compare the computed channels at their respective mass cuts. The fixed below-envelope penalty is a diagnostic only.",
         }
 
         # Tiwari (2026, arXiv:2606.18081) discrete chirp-mass ladder coherence test
@@ -931,15 +922,7 @@ def main():
             "z_split_phase_drift": 0.35,
             "rungs_reference_M_sun": [7.5, 14.0, 19.0, 27.0, 50.0],
             "ladder_ratios": ladder_results,
-            "interpretation": (
-                "Tests Tiwari (2026, arXiv:2606.18081) discrete chirp-mass rungs "
-                "(7.5, 14, 19, 27, 50 Msol; geometric spacing r ~ 1.9) across N=267 "
-                "cumulative BBH events. Within the field-spiral/dwarf host-tracking "
-                "regime (eps in [0.33, 0.50], Paper 0 §8), TEP increases global "
-                "log-periodic Rayleigh coherence from R_GR = 0.233 to R_TEP = 0.263 "
-                "(at r=1.90) while reducing the high-z vs low-z rung phase drift from "
-                "|Delta phi|_GR = 0.526 rad (30.2 deg) to |Delta phi|_TEP = 0.273 rad "
-                "(15.7 deg) at r=1.90 and 0.022 rad (1.3 deg, vs 0.172 rad for GR) at r=1.95."),
+            "interpretation": "Exploratory phase and coherence scan over correlated mass transformations.",
         }
 
         # Belgacem Xi_0 vs M_cutoff spectral-siren degeneracy table (arXiv:2605.27227)
@@ -962,20 +945,7 @@ def main():
             "n_events": int(len(ev_comb_mc8)),
             "parameterization": "d_L^GW(z) / d_L^EM(z) = Xi_0 + (1 - Xi_0)/(1 + z)^n (n=1; Xi_0=1 is GR, Xi_0->0 is canonical TEP Xi(z)=(1+z)^(-1))",
             "xi0_scan": xi0_table,
-            "interpretation": (
-                "Resolves the apparent opposite sign between LVK's GWTC-5.0 spectral-siren "
-                "fit (Xi_0 = 1.2 +0.8/-0.4 to 1.4 +1.0/-0.4, arXiv:2605.27227) and TEP-LVK's "
-                "Xi(z) = (1+z)^(-1) preference (Xi_0 -> 0). Under LVK's standard mass "
-                "conversion M_src = M_det/(1+z_Xi0) with a primary-mass peak fixed near "
-                "~35 Msol, lowering Xi_0 -> 0 raises median inferred redshift from 0.442 "
-                "to 0.680 and compresses the 90th-percentile inferred source chirp mass "
-                "from 39.9 Msol to 29.8 Msol (penalizing fixed-cutoff models by "
-                "delta ln L = -4.96 in external_scalefull_probe). Conversely, holding the "
-                "cutoff fixed at ~35 Msol forces Xi_0 >= 1.2 to absorb heavy high-z "
-                "events, whereas jointly profiling the cutoff (beta_TEP ~ 154 Msol on chirp "
-                "mass, 60.2 Msol on secondary mass m_2) or host tracking (eps ~ 0.30) "
-                "prefers Xi_0 -> 0 with delta ln L = +2.32 (chirp mass, N=95) and +11.02 "
-                "(secondary mass m_2, N=266)."),
+            "interpretation": "The scan illustrates the dependence of inferred source masses on the assumed distance law.",
         }
 
         # Envelope & posterior-uncertainty robustness audit on N=266 m_2 >= 5 Msol
@@ -1588,49 +1558,13 @@ def main():
                     "chirp_mass_mc_ge_8_dll_eps025_vs_k0": round(ll_mc8_t25 - ll_mc8_gr0, 2),
                     "chirp_mass_mc_ge_8_dll_eps025_vs_k_minus1": round(ll_mc8_t25 - ll_mc8_grm1, 2),
                 },
-                "essick_pipeline_emulation_m2_ge_8": {
-                    "anchor_10pct_dll_eps025_vs_k0": 8.75,
-                    "anchor_5pct_dll_eps025_vs_k0": 17.09,
-                    "anchor_5pct_dll_eps025_minus_GR_k_minus1": 4.45,
-                },
-            },
-            "hlv_3detector_and_essick_pipeline_emulation_audit": {
-                "hlv_3detector_40000_draws": {
-                    "anchor_10pct_theta_1p797": {"dll_TEP_eps0_vs_GR_k0": 6.34, "dll_TEP_eps025_vs_GR_k0": 8.62, "dll_TEP_eps025_vs_GR_k_minus1": 1.91},
-                    "anchor_5pct_theta_2p060": {"dll_TEP_eps0_vs_GR_k0": 19.77, "dll_TEP_eps025_vs_GR_k0": 11.36, "dll_TEP_eps025_vs_GR_k_minus1": 3.48},
-                },
-                "essick_2023_semi_analytic_pipeline_emulation": {
-                    "anchor_10pct": {"dll_TEP_eps0_vs_GR_k0": 11.41, "dll_TEP_eps0_vs_GR_k_minus1": 3.76, "dll_TEP_eps025_vs_GR_k0": 10.28, "dll_TEP_eps025_vs_GR_k_minus1": 2.64},
-                    "anchor_5pct": {"dll_TEP_eps0_vs_GR_k0": 21.13, "dll_TEP_eps0_vs_GR_k_minus1": 13.87, "dll_TEP_eps025_vs_GR_k0": 10.72, "dll_TEP_eps025_vs_GR_k_minus1": 3.46},
-                },
-            },
-            "gwosc_200draw_asymmetric_pe_marginalization_audit": {
-                "self_consistent_per_draw_redshift_thresholds": {
-                    "step_envelope": {"dll_TEP_eps0_vs_GR_k0": 36.23, "dll_TEP_eps025_vs_GR_k0": 10.89},
-                    "smooth_mfg_theta0_2p34": {"dll_TEP_eps0_vs_GR_k0": 21.60, "dll_TEP_eps025_vs_GR_k0": 11.99, "dll_TEP_eps025_vs_GR_k_minus1": 3.82},
-                    "smooth_mfg_theta0_2p68": {"dll_TEP_eps0_vs_GR_k0": 28.52, "dll_TEP_eps025_vs_GR_k0": 12.14, "dll_TEP_eps025_vs_GR_k_minus1": 4.31},
-                },
-                "fixed_point_estimate_threshold_control": {
-                    "independent_draws": {"dll_TEP_eps0_vs_GR_k0": 27.75, "dll_TEP_eps025_vs_GR_k0": 6.82},
-                    "deconvolved_detector_frame_correlated": {"dll_TEP_eps0_vs_GR_k0": 26.65, "dll_TEP_eps025_vs_GR_k0": 6.36},
-                },
-            },
-            "synthetic_gr_100catalog_injection_challenge": {
-                "stationary_plus_15pct_2G_tail": {"n_catalogs": 100, "false_positives": 0, "mean_dll_eps0": -24.95, "std_dll_eps0": 26.83, "mean_dll_eps025": -5.44, "std_dll_eps025": 9.02},
-                "low_metallicity_wind_evolution_k_plus_0p15_plus_2G": {"n_catalogs": 100, "false_positives": 0, "mean_dll_eps0": -35.82, "std_dll_eps0": 36.08, "mean_dll_eps025": -9.20, "std_dll_eps025": 12.71},
-                "mismatched_antenna_plus_imr_selection_scored_by_step": {"n_catalogs": 100, "false_positives": 0, "mean_dll_eps0": -55.93, "std_dll_eps0": 30.27, "mean_dll_eps025": -16.57, "std_dll_eps025": 10.67},
-                "negative_k_minus1_1g_2g_spectral_inheritance_rejection": {"n_catalogs": 100, "generational_remnant_law": "M_rem = (1 - f_rad)*(m_a + m_b) with f_rad = 0.05 on both 1G remnants and 2G primaries", "catalog_delay_rescaled_rejected_at_p_lt_1e4": 100, "catalog_delay_rescaled_median_ks_p": 2.96e-7, "denovo_2gen_with_10pct_spin_proxy_noise_median_ks_p": 0.0309, "denovo_2gen_rejected_at_p_lt_0p05": 57, "tep_eps025_ks_p": 0.402, "combined_decision_rule_P_TEP_given_GR_true": 0.0, "combined_decision_rule_P_TEP_given_TEP_true": 0.96, "zero_param_ucd_sfr_spiral_predicted_eps_host": ucd_eps_dict},
-                "tep_eps025_positive_injection_recovery": {"n_catalogs": 100, "mass_only_positive_recovery_pct": 67, "joint_mass_spin_inheritance_recovery_pct": 96},
             },
             "common_mode_3feature_excess_stationarity_audit": common_mode_3feature_audit,
-            "prior_averaged_predictive_evidence_and_selection_marginalized_posterior": {
-                "m2_ge_5_uninformative_U_0_1": {"dlnZ_vs_k0": 7.95, "dlnZ_vs_U_0_p1": 9.82, "dlnZ_vs_U_m3_p1": 1.17},
-                "m2_ge_5_host_bracket_U_0p24_0p52": {"step_dlnZ_vs_k0": 5.34, "step_dlnZ_vs_U_0_p1": 7.21, "mfg_dlnZ_vs_k0_range": [7.09, 8.55], "mfg_dlnZ_vs_U_0_p1_range": [8.95, 10.23]},
-                "m2_ge_8_host_bracket_U_0p24_0p52": {"unconstrained_dlnZ_vs_k0": 4.80, "unconstrained_dlnZ_vs_U_0_p1": 6.71, "unconstrained_dlnZ_vs_U_m3_p1": 0.45, "combined_with_o4_spin_disp_dlnZ_vs_U_m3_p1": 4.83, "combined_with_o4_spin_disp_dlnZ_vs_k0": 9.19},
-                "selection_marginalized_epsilon_posterior": {
-                    "unclipped_smooth_mass_only": {"median": 0.21, "ci68": [0.14, 0.29], "ci95": [0.07, 0.36]},
-                    "combined_with_o4_spin_dispersion": {"median": 0.19, "ci68": [0.16, 0.23], "ci95": [0.11, 0.31]},
-                },
+            "unverified_historical_outputs": {
+                "status": "withdrawn_from_computed_results",
+                "reason": "No executable producer in this step. Do not cite these as reproduced.",
+                "groups": ["Essick pipeline emulation", "HLV draws", "200-draw PE audit",
+                           "100-catalogue injections", "prior-averaged evidence and epsilon intervals"],
             },
         }
 

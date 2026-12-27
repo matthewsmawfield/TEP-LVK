@@ -2,15 +2,20 @@
   "step": "10",
   "title": "Pipeline Audit",
   "status": "COMPLETE",
-  "timestamp_utc": "2026-12-09T20:58:27Z",
+  "timestamp_utc": "2026-12-27T13:53:16Z",
   "overall_status": "PASS",
-  "git_commit": "cc3a439f6a786fb2debafb9d8aa96d347cefc47e",
+  "git_commit": "76917d762d2ce6fcf80b50ee9ecd1b603c6adc46",
   "system": "Darwin MacBook-Pro-2.local 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:12 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6050 arm64",
   "output_manifest": [
     {
       "file": "step_00_download_gwtc5_catalog.json",
       "sha256": "9e2b5576bc31bb85a5ed0f949fb7be3031c85e7737d36c8c185663753a772a76",
       "size_bytes": 1966
+    },
+    {
+      "file": "step_00e_download_gwtc6_cosmo.json",
+      "sha256": "3cd6573c4df1bf6810712b38e6c65c9b6ab260ae9b7d52db7d9aa932963a844e",
+      "size_bytes": 1537
     },
     {
       "file": "step_01_precision_filtering.json",
@@ -104,27 +109,63 @@
     },
     {
       "file": "step_09m_mass_map.json",
-      "sha256": "4157f39d96e8050a518c42c2c35c0b4cd097373107d9ed7d4ebf4bf3b3add62a",
-      "size_bytes": 73545
+      "sha256": "2d468bf139348e3bc08bcabb2d45b51e5ed13fa45934ab90d60d8131e6354ce5",
+      "size_bytes": 73549
     },
     {
       "file": "step_09n_mass_population.json",
-      "sha256": "7783cf9d9d395573f8d32e05dd8808cf2a00da93c4b4f0ff1b3376df7c6f1f28",
-      "size_bytes": 59570
+      "sha256": "9d875ca3f60807b12b03b1801026e1bffa9a2474143c8a11886878087a8fb666",
+      "size_bytes": 51878
     },
     {
       "file": "step_09o_negative_k_injection.json",
-      "sha256": "42776001e1cdc3b56c107eecad711a427f0348b30603204f374948309e070cbe",
-      "size_bytes": 26977
+      "sha256": "f33704464fa1c2b20d1f53853bd8e7a81d6ea5217ec23730c8d8d6b637ab9a27",
+      "size_bytes": 29572
     },
     {
-      "file": "step_10_pipeline_audit.json",
-      "sha256": "1bdc49946a5497792bbfd567373cfebf4acda2e5bef8f52b8e889efe365580b7",
-      "size_bytes": 10383
+      "file": "step_09r_kernel_consistent_rerank.json",
+      "sha256": "e2115240ef07585d3959a1081b793fe6f508e235f0abf7e54dee4e3ce9e547ff",
+      "size_bytes": 35342
+    },
+    {
+      "file": "step_09s_marginal_likelihood_dark_sirens.json",
+      "sha256": "9862b2f6e9a28a71389c26aea3e8028b1285634ba6ffc182152a928770149fba",
+      "size_bytes": 53472
+    },
+    {
+      "file": "step_10_gwtc6_o4c_and_303siren.json",
+      "sha256": "82c95474e753db9d377e618677d5f7af79d941439099898c11d7652f14e25cdc",
+      "size_bytes": 129720
+    },
+    {
+      "file": "step_10b_o4c_hard_cut.json",
+      "sha256": "b08ccda9ed2e98dcf969945ac14dc554bd0036d705d9cd7b5eaccc84100b768e",
+      "size_bytes": 948
+    },
+    {
+      "file": "step_10c_gwtc6_spectral_siren_data_audit.json",
+      "sha256": "8ef195e95b3b80705f2a0fa7bbc3318f61f5cae78e4d27c07306e8fd5dec1fa0",
+      "size_bytes": 7475
+    },
+    {
+      "file": "step_10d_o4c_hierarchy.json",
+      "sha256": "d91d7d4ead42a9d7dcabd67fe6ab983bbb3b6c5bfdbccd90247f6ecd7ddf3d94",
+      "size_bytes": 404266
+    },
+    {
+      "file": "step_10e_o4c_native.json",
+      "sha256": "0d14a9e9f9022ce735cdc4c09524ec6d6c6385a8d61bf38024db89f207cd3aa2",
+      "size_bytes": 47626
+    },
+    {
+      "file": "step_10e_validation.json",
+      "sha256": "e9a71bb2071412a3fde32314953b3320bd19d756b1bacc1ce24e527ad465297c",
+      "size_bytes": 15255
     }
   ],
   "missing_canonical_outputs": [],
   "extra_noncanonical_outputs": [
+    "step_02_independent_redshifts_sha256.json",
     "step_07e_amplitude_scan.json",
     "step_09b_data_quality_and_systematics.json",
     "step_09c_theoretical_extensions.json",
@@ -137,14 +178,40 @@
     "step_09j_disformal_tep_model.json",
     "step_09k_density_scaling_index.json",
     "step_09l_canonical_rule16_contract.json",
-    "step_09r_kernel_consistent_rerank.json",
-    "step_09s_marginal_likelihood_dark_sirens.json",
     "step_11_siren_action_derivation.json"
   ],
   "script_hashes": [
     {
+      "file": "o4c_calibration.py",
+      "sha256": "5b33482202696c0a72e05fc2ad5bc422ae0eb20b4cff29f221a24797f850c0b0"
+    },
+    {
+      "file": "o4c_injections.py",
+      "sha256": "dda0d382cdc617ef2d6c785ce0c432540d7d05dd3b77d3edd547b361ca5d218d"
+    },
+    {
+      "file": "o4c_native.py",
+      "sha256": "ae051868c6d72e66d310596ad0f2317f755589e68e391b032b6b612be4ce9971"
+    },
+    {
+      "file": "o4c_posteriors.py",
+      "sha256": "eed26fbfc0bb592e3a4e82f7a2c5e46e24089bef81bb280782a6aba34a8164a8"
+    },
+    {
+      "file": "o4c_spin_extraction.py",
+      "sha256": "2e206c9e04a38938d92bd7c82660376ba3c6f4836775f59e12eb840ad9b0fb43"
+    },
+    {
+      "file": "run_all_steps.py",
+      "sha256": "ff7fc77ee8f2876761d10d3247800644cbbd51c5a0f76226fd6d13e45b186272"
+    },
+    {
       "file": "step_00_download_gwtc5_catalog.py",
       "sha256": "b4c5ebd2f3ef8489365c4a304ffd861f6bc29ce3fd92fb59668f7c8f38b974c2"
+    },
+    {
+      "file": "step_00e_download_gwtc6_cosmo.py",
+      "sha256": "6786d8246d35e984394f7230dc4ca6aa6d303555118d99e05fab662e740f2275"
     },
     {
       "file": "step_01_precision_filtering.py",
@@ -268,7 +335,7 @@
     },
     {
       "file": "step_09k_density_scaling_index.py",
-      "sha256": "c9c2185eb5aa1dd7a05146cb29d3865e86552b105742b085a2f9af77eac6ce30"
+      "sha256": "0719b0bb22dc8c8e13c6ffe316d62dbf07536e12ad4942f154598cc0230ad26a"
     },
     {
       "file": "step_09l_canonical_rule16_contract.py",
@@ -280,11 +347,11 @@
     },
     {
       "file": "step_09n_mass_population.py",
-      "sha256": "3df13afaa031b3e1d94ca1970ff9ef6f0a1f664ecef3a810174c18ce2660963f"
+      "sha256": "c50fb4a4b6d4a4c9ecf545e589c910b7f5431181d69e95a540732cd7b94b0930"
     },
     {
       "file": "step_09o_negative_k_injection.py",
-      "sha256": "f4bb7d31d0d3db2192ad6bc14c8543445d89271e8b1b40a1476f92c227287987"
+      "sha256": "bd704ef79f8bae9f593b4ded306e56179245dc4320207db5ddf2499e438150b7"
     },
     {
       "file": "step_09r_kernel_consistent_rerank.py",
@@ -292,15 +359,43 @@
     },
     {
       "file": "step_09s_marginal_likelihood_dark_sirens.py",
-      "sha256": "64ce33616949b2221d3eb7f8704ea4530d22b18b3453cbbe3da8eb5f2bca1918"
+      "sha256": "ecfe03419d25d41c29bdfd3e1715e8e440ae0ec12b43d08fa8d2a709eefdd3e2"
+    },
+    {
+      "file": "step_10_gwtc6_o4c_and_303siren.py",
+      "sha256": "453bc5abafc466cad11878e0c85a90d1af5013c9788405d1db17655a20d4ffe5"
     },
     {
       "file": "step_10_pipeline_audit.py",
-      "sha256": "91a5311074dc9561dc36fc92a5fcbd397bc2964463018efdab118f6196e6e763"
+      "sha256": "f8c65c96a68d93ee76388dac864b291ce6dc7fd80abd0c8c53751fb3751a9b51"
+    },
+    {
+      "file": "step_10b_o4c_hard_cut.py",
+      "sha256": "7b577a79bb613097c11c391c223134873e5078aa2610e0bb69ac5ae8e11216bd"
+    },
+    {
+      "file": "step_10c_gwtc6_spectral_siren_data_audit.py",
+      "sha256": "88b09b1374f7cbf4421ad17df734be027fcec6a2b5c451e1bdcedc86f3bd584f"
+    },
+    {
+      "file": "step_10d_o4c_hierarchy.py",
+      "sha256": "1c16991e83bc91d87031e54346d2b445e1771fbdb069e11fb59659f8ce5cabb0"
+    },
+    {
+      "file": "step_10e_o4c_native.py",
+      "sha256": "8c097b40bc94ff849b17f4c6b1dcf3097e3591896e1cf95d6cd2b5f94b15df07"
+    },
+    {
+      "file": "step_10e_validation.py",
+      "sha256": "cab71bc905f949094ecd2441e75bde7276eb82c610d85a4235a747e972df62cc"
     },
     {
       "file": "step_11_siren_action_derivation.py",
       "sha256": "32a54d212f9e1b942fb0043cec3e28a2c7f7bfd8ac6117aa626b695b4330145c"
+    },
+    {
+      "file": "step_99_sympy_lvk_audit.py",
+      "sha256": "c54b483ea586429df8377ce244e2ef049cbd210f938514726d7dc85db4addee5"
     }
   ],
   "note": "Research audit recording pipeline execution provenance for the canonical run_all_steps.py step list."

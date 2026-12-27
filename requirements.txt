@@ -9,6 +9,7 @@ astroquery==0.4.7
 numpy==2.3.4
 scipy==1.16.2
 pandas==2.3.3
+h5py==3.16.0
 healpy==1.19.0
 corner==2.2.3
 emcee==3.1.6

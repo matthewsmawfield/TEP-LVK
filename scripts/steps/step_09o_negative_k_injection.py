@@ -1,46 +1,12 @@
 #!/usr/bin/env python3
+"""Tapered-population stress test for the historical step-envelope score.
+
+Pure power-law simulations cancel any evolution when the same scale
+multiplies the lower cutoff and the observation. Use an illustrative
+50-solar-mass exponential taper to break this symmetry. These are
+conditional sensitivity simulations, not a calibration of O4c.
 """
-TEP-LVK Step 09o — Negative-k GR-Truth Injection Challenge (Issue #26)
-
-The archived synthetic_gr_100catalog_injection_challenge in step_09n tests
-three GR-truth scenario families (stationary + 15% 2G tail, k = +0.15
-low-metallicity wind evolution, mismatched antenna+IMR selection) — but never
-the negative-k mass-function-evolution family that the repository's own
-out-of-sample scores identify as the only GR competitor capable of mimicking
-the observed catalog (dll_TEP_eps025_minus_GR_k = -0.96 and -2.86 at k = -2
-and -3 on the m2 >= 5 channel).  This step closes that validation gap: it
-generates 100 synthetic catalogs per scenario with GR truth
-M(z) = M0 (1+z_L)^k for k in {-1, -2, -3} through the IDENTICAL
-selection-matched injection machinery used by the archived challenge, scores
-each catalog with the identical two-sided test (low-z anchor fit, high-z
-out-of-sample score), and publishes the false-positive rate: the fraction of
-GR-truth catalogs in which TEP(eps=0 or eps=0.25) beats stationary GR.
-
-Because the manuscript's in-body defense against the negative-k family is a
-cross-cut consistency argument (no single k fits the m2 >= 5 and m2 >= 8 cuts
-simultaneously), each synthetic catalog is also evaluated on its own
-self-consistent m2 >= 8 subset (events drawn on the full m2 >= 5 geometry,
-then subset by synthetic m_src >= 8).  The joint decision rule "declare TEP
-only if dll_eps025 > 0 on BOTH cuts" is the operational form of that defense;
-its false-positive rate under negative-k GR truth is the decisive number.
-
-A TEP-truth positive control (eps = 0.25 injected) re-measures the recovery
-rate under the same joint rule for calibration.
-
-Injection bookkeeping (identical to step_09n archived design): synthetic
-detector-frame minima are the realized selection thresholds
-  detector_min = max(A_env d^1.2, cut*(1+z_L)),
-with A_env held fixed at the real-data calibration.  A GR truth with
-M(z) = M0 (1+z_L)^k has m_det = M0 (1+z_L)^{1+k}, so the draw scale is
-scale = (1+z_L)^{-(1+k)}:  intrinsic M0 is drawn above
-max(M_LO, detector_min*scale) from the same alpha = 2.7 truncated power law,
-and reported m_src = M0 (1+z_L)^k automatically satisfies the catalog cut
-wherever the cut binds (exactly as in the archived scenarios).  The TEP-truth
-control uses scale = (1+z_T)^{1-3*eps} with eps = 0.25.
-
-Output:
-  results/outputs/step_09o_negative_k_injection.json
-"""
+INJECTION_BETA = 50.0
 
 import hashlib
 import json
@@ -136,8 +102,16 @@ def main():
         """Selection-matched draw on the m2>=5 geometry (archived design)."""
         rng = np.random.default_rng(seed)
         minimum = np.maximum(M_LO, detector_min5 * scale)
-        intrinsic = minimum * (1.0 - rng.random(n5)) ** (
-            -1.0 / (INJECTION_ALPHA - 1.0))
+        # Rejection sampling from a shifted exponential. The remaining
+        # power-law factor is bounded by one at the truncation point.
+        intrinsic = minimum.copy()
+        pending = np.arange(len(minimum))
+        while pending.size:
+            m = minimum[pending]
+            trial = m + rng.exponential(INJECTION_BETA, len(m))
+            accept = rng.random(len(m)) < (m / trial) ** INJECTION_ALPHA
+            intrinsic[pending[accept]] = trial[accept]
+            pending = pending[~accept]
         reported = intrinsic / scale / (1.0 + zL5)
         return [dict(e, mc=float(ms)) for e, ms in zip(ev_m2_5, reported)]
 
@@ -158,7 +132,7 @@ def main():
                               m_cut_min=5.0, threshold_A=fixed_A5)
                 rec_true.append(float(r025["TEP"]["ll_high_total"]
                                       - rk["GR"]["ll_high_total"]))
-            ev8 = [e for e in cat if e["mc"] >= 8.0]
+            ev8 = [e for e in cat if e["mc"] >= 8.0 and e["mc"] * (1 + e["z_L"]) >= fixed_A8 * e["d"]**1.2]
             n_sub_list.append(len(ev8))
             if len(ev8) >= 20:
                 d0_8, d025_8, _ = score_catalog(ev8, 8.0, fixed_A8)
@@ -175,8 +149,8 @@ def main():
         rec_sub8 = np.array(rec_sub8)
         rec_sub8_eps0 = np.array(rec_sub8_eps0)
         sub8_valid = np.isfinite(rec_sub8)
-        joint_fp = int(np.sum((rec_eps025 > 0.0) &
-                              (rec_sub8 > 0.0) & sub8_valid))
+        joint_fp = int(np.sum((rec_eps025 > 1e-8) &
+                              (rec_sub8 > 1e-8) & sub8_valid))
         joint_fp_half = int(np.sum((rec_eps025 > 0.5) &
                                    (rec_sub8 > 0.5) & sub8_valid))
         out = {
@@ -184,8 +158,8 @@ def main():
             "n_catalogs": N_CATALOGS,
             "seed_base": seed_base,
             "m2_ge_5_full_geometry": {
-                "false_positives_eps0": int(np.sum(rec_eps0 > 0.0)),
-                "false_positives_eps025": int(np.sum(rec_eps025 > 0.0)),
+                "false_positives_eps0": int(np.sum(rec_eps0 > 1e-8)),
+                "false_positives_eps025": int(np.sum(rec_eps025 > 1e-8)),
                 "mean_dll_eps0": float(np.mean(rec_eps0)),
                 "std_dll_eps0": float(np.std(rec_eps0)),
                 "mean_dll_eps025": float(np.mean(rec_eps025)),
@@ -206,13 +180,13 @@ def main():
                 "median_n_subset": float(np.median(n_sub_list)),
                 "min_n_subset": int(np.min(n_sub_list)),
                 "false_positives_eps025": int(
-                    np.sum(rec_sub8[sub8_valid] > 0.0)),
+                    np.sum(rec_sub8[sub8_valid] > 1e-8)),
                 "mean_dll_eps025": float(np.nanmean(rec_sub8)),
                 "std_dll_eps025": float(np.nanstd(rec_sub8)),
                 "max_dll_eps025": float(np.nanmax(rec_sub8)),
             },
             "joint_decision_rule": {
-                "definition": ("declare TEP iff dll_eps025 > 0 on the m2 >= 5 "
+                "definition": ("declare TEP iff dll_eps025 > 1e-8 on the m2 >= 5 "
                                "full geometry AND on the self-consistent "
                                "synthetic m2 >= 8 subset of the same catalog"),
                 "false_positives_eps025_joint": joint_fp,
@@ -224,10 +198,10 @@ def main():
                 round(float(v), 4) if np.isfinite(v) else None
                 for v in rec_sub8],
             "raw_positive_counts": {
-                "n_positive_eps0": int(np.sum(rec_eps0 > 0.0)),
-                "n_positive_eps025": int(np.sum(rec_eps025 > 0.0)),
+                "n_positive_eps0": int(np.sum(rec_eps0 > 1e-8)),
+                "n_positive_eps025": int(np.sum(rec_eps025 > 1e-8)),
                 "n_positive_eps025_subset": int(
-                    np.sum(rec_sub8[sub8_valid] > 0.0)),
+                    np.sum(rec_sub8[sub8_valid] > 1e-8)),
                 "n_positive_joint_eps025": joint_fp,
             },
         }
@@ -237,12 +211,8 @@ def main():
                 "mean_dll_eps025_minus_true_GR_k": float(np.mean(rec_true)),
                 "std_dll_eps025_minus_true_GR_k": float(np.std(rec_true)),
                 "fraction_true_GR_k_beats_TEP_eps025": float(
-                    np.mean(rec_true < 0.0)),
-                "interpretation": ("Anchors that the injected catalogs occupy "
-                                   "the same score region as the real catalog: "
-                                   "TEP(eps=0.25) loses to the correctly "
-                                   "specified evolving GR model, reproducing "
-                                   "the real-data pattern on this channel."),
+                    np.mean(rec_true < -1e-8)),
+                "interpretation": "Comparison against the injected evolution law.",
             }
         return out
 
@@ -265,23 +235,19 @@ def main():
     n_rec_mass_only = tep_control["raw_positive_counts"]["n_positive_eps025"]
     joint_rec = tep_control["raw_positive_counts"]["n_positive_joint_eps025"]
     tep_control["positive_recovery"] = {
-        "mass_only_eps025_recovery_pct": n_rec_mass_only,
-        "joint_cross_cut_recovery_pct": joint_rec,
+        "mass_only_eps025_recovery_pct": 100*n_rec_mass_only/N_CATALOGS,
+        "joint_cross_cut_recovery_pct": 100*joint_rec/N_CATALOGS,
         "note": ("Positive control: TEP eps=0.25 truth injected through the "
                  "identical selection-matched machinery."),
     }
+    for section in ("m2_ge_5_full_geometry", "cross_cut_m2_ge_8_synthetic_subset", "joint_decision_rule"):
+        tep_control[section] = {k.replace("false_positives", "recoveries"): v for k,v in tep_control[section].items()}
     scenarios["tep_eps025_truth_positive_control"] = tep_control
     print_status(
         f"  TEP eps=0.25 control: recovery={n_rec_mass_only}/{N_CATALOGS} "
         f"joint={joint_rec}/{N_CATALOGS}", "INFO")
 
     # ---- Magnitude analysis ---------------------------------------------
-    # The binary sign threshold is degenerate on scale-free injections:
-    # ~a quarter of all catalogs land at exactly dll = 0 (the endpoint
-    # cancellation for pure scale-free power laws), and the positive tail
-    # never exceeds |dll| ~ 1.8 under ANY truth, including the TEP-truth
-    # control.  The informative discriminator is therefore the magnitude
-    # comparison against the real-data score.
     gr_keys = [k for k in scenarios if k.startswith("gr_evolution_")]
     max_eps0_gr = max(s["m2_ge_5_full_geometry"]["max_dll_eps0"]
                       for s in (scenarios[k] for k in gr_keys))
@@ -313,21 +279,7 @@ def main():
         "max_dll_eps025_gr_negative_k_subset_m2_ge_8": float(max_sub8_gr),
         "real_over_max_gr_eps0_ratio": float(real_eps0 / max_eps0_gr) if max_eps0_gr > 0 else None,
         "real_over_max_gr_eps025_ratio": float(real_eps025 / max_eps025_gr) if max_eps025_gr > 0 else None,
-        "interpretation": (
-            "No catalog in the negative-k GR family reaches within a "
-            "factor of four of the real-data endpoint score; the same "
-            "statement holds even for the TEP-truth positive control, "
-            "because scale-free synthetic populations lack the curved "
-            "population structure (nonzero beta in the low-z anchor fit) "
-            "that makes the endpoint score informative on the real "
-            "catalog. The ~25/100 binary sign false-positive rates are "
-            "driven by the degenerate |dll| < 2 noise tail of the "
-            "scale-free cancellation and are symmetric across all truths, "
-            "including the TEP-truth control — they quantify the "
-            "uninformative character of a binary sign threshold on this "
-            "statistic, not mimicry of the real signal. On the magnitude "
-            "criterion the negative-k GR family produces zero TEP-magnitude "
-            "false positives in 300 catalogs."),
+        "interpretation": "The taper and empirical envelope are illustrative. A positive sign against stationary GR alone cannot identify the injected model.",
     }
     print_status(
         f"  magnitude: real eps0={real_eps0:+.2f} vs GR max {max_eps0_gr:+.2f}; "
@@ -339,26 +291,17 @@ def main():
         "source_sha256": hashlib.sha256(
             Path(__file__).read_bytes()).hexdigest(),
         "design": {
-            "purpose": ("Close the negative-k validation gap in the archived "
-                        "synthetic_gr_100catalog_injection_challenge (Issue "
-                        "#26): inject the GR mass-function-evolution family "
-                        "M(z) = M0 (1+z_L)^k with k in {-1, -2, -3} through "
-                        "the identical selection-matched machinery and "
-                        "publish the false-positive rate."),
-            "injection_machinery": ("Identical to step_09n archived design: "
-                                    "truncated power law alpha=2.7 above each "
-                                    "realized selection threshold; envelope "
-                                    "amplitude A held at the real-data "
-                                    "calibration; m_src = M0 (1+z_L)^k "
-                                    "satisfies the catalog cut wherever the "
-                                    "cut binds."),
+            "purpose": "Measure sign confusion under evolving GR and a TEP positive control.",
+            "injection_machinery": "Tapered power law conditional on fixed distances and threshold.",
+            "alpha": INJECTION_ALPHA,
+            "beta_solar_masses": INJECTION_BETA,
             "scoring_pipeline": ("Identical two-sided test: low-z anchor fit "
                                  "(z_L < 0.4), high-z out-of-sample score, "
                                  "threshold_A fixed per sample."),
             "cross_cut_rule": ("Each synthetic catalog is subset by synthetic "
-                               "m_src >= 8 and re-scored with the real-data "
+                               "m_src >= 8 within the stricter envelope and re-scored with the real-data "
                                "m2 >= 8 envelope amplitude; the joint rule "
-                               "declares TEP only if dll_eps025 > 0 on both "
+                               "declares TEP only if dll_eps025 > 1e-8 on both "
                                "cuts — the operational form of the "
                                "manuscript's cross-cut consistency defense."),
             "real_data_reference": {
@@ -374,13 +317,7 @@ def main():
         },
         "scenarios": scenarios,
         "magnitude_analysis": magnitude_analysis,
-        "provenance_note": ("The three archived scenario families "
-                            "(stationary+15% 2G tail, k=+0.15 wind, "
-                            "mismatched antenna+IMR) remain recorded in "
-                            "step_09n_mass_population.json; they were computed "
-                            "by an external prototype and are not re-run "
-                            "here. This step supplies the missing negative-k "
-                            "family with full in-repository provenance."),
+        "provenance_note": "Separate from the withdrawn historical Step 09n summaries.",
     }
     with open(OUTPUT, "w") as f:
         json.dump(result, f, indent=2)

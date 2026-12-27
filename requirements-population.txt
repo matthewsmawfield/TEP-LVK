@@ -1,0 +1,6 @@
+# Numerical environment used for the December 2026 population rerun, Python 3.14.
+numpy==2.5.5
+scipy==1.18.1
+pandas==2.3.3
+h5py==3.16.0
+requests>=2.32

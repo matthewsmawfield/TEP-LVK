@@ -2,7 +2,7 @@
   "step": "09n",
   "title": "Two-Sided Mass-Population Likelihood Test",
   "status": "POPULATION_LIKELIHOOD_SHAPE_TEST",
-  "timestamp_utc": "2026-10-27T00:06:06Z",
+  "timestamp_utc": "2026-12-24T09:00:08Z",
   "methodology": {
     "score_coordinate": "detector_frame_chirp_mass",
     "jacobian": "ln p(m_det|z) = ln p(M|z) + ln|dM/dm_det|",
@@ -26,6 +26,8 @@
   "results": {
     "n_low": 45,
     "n_high": 50,
+    "below_envelope_low": 1,
+    "below_envelope_high": 4,
     "catalog_cut_binds_low": 30,
     "catalog_cut_binds_high": 0,
     "threshold_A": 0.0015914546927664748,
@@ -33,14 +35,14 @@
       "fit_low": {
         "alpha": 1.8508489085543671,
         "beta": 32.667649957618266,
-        "nll": 143.46899207969767
+        "nll": 143.46899207969747
       },
       "score_coordinate": "detector_frame_chirp_mass",
       "log_jacobian_high_total": -25.172924010047172,
       "log_jacobian_low_total": -9.763711147310131,
-      "ll_high_total": -191.0001189072264,
-      "ll_high_median_per_event": -3.7447069961066823,
-      "ll_low_total": -153.2327032270078,
+      "ll_high_total": -191.00011890722587,
+      "ll_high_median_per_event": -3.7447069961066775,
+      "ll_low_total": -153.23270322700762,
       "n_high_above_65": 0,
       "n_low_above_65": 0,
       "max_high": 49.3,
@@ -51,218 +53,218 @@
       "fit_low": {
         "alpha": 2.354154262625058,
         "beta": 154.33272587628585,
-        "nll": 166.16824985002313
+        "nll": 166.16824985002282
       },
       "score_coordinate": "detector_frame_chirp_mass",
       "log_jacobian_high_total": 42.833838540981496,
       "log_jacobian_low_total": 12.332620046000516,
-      "ll_high_total": -188.6790455527098,
-      "ll_high_median_per_event": -3.6791365127389373,
-      "ll_low_total": -153.83562980402263,
+      "ll_high_total": -188.6790455527094,
+      "ll_high_median_per_event": -3.6791365127389306,
+      "ll_low_total": -153.83562980402232,
       "n_high_above_65": 43,
       "n_low_above_65": 2,
       "max_high": 317.85903639333094,
       "median_high": 111.0520840038686,
       "median_low": 22.483808132235477
     },
-    "dll_TEP_minus_GR_high": 2.3210733545166136
+    "dll_TEP_minus_GR_high": 2.3210733545164715
   },
   "amplitude_scan": {
     "a_0": {
-      "ll_high_TEP_frame": -190.9575248933613,
-      "dll_vs_GR": 0.042594013865112856,
+      "ll_high_TEP_frame": -190.95752489336107,
+      "dll_vs_GR": 0.04259401386480022,
       "n_high_above_65": 0,
       "median_high": 29.35729231830293
     },
     "a_0.1": {
-      "ll_high_TEP_frame": -190.86197335294742,
-      "dll_vs_GR": 0.13814555427899222,
+      "ll_high_TEP_frame": -190.86197335294716,
+      "dll_vs_GR": 0.138145554278708,
       "n_high_above_65": 0,
       "median_high": 31.35792212163897
     },
     "a_0.2": {
-      "ll_high_TEP_frame": -190.76314536205734,
-      "dll_vs_GR": 0.23697354516906444,
+      "ll_high_TEP_frame": -190.76314536205706,
+      "dll_vs_GR": 0.23697354516880864,
       "n_high_above_65": 0,
       "median_high": 34.31888166588183
     },
     "a_0.3": {
-      "ll_high_TEP_frame": -190.65819015367128,
-      "dll_vs_GR": 0.3419287535551234,
+      "ll_high_TEP_frame": -190.65819015367103,
+      "dll_vs_GR": 0.3419287535548392,
       "n_high_above_65": 0,
       "median_high": 38.18032383048953
     },
     "a_0.5": {
-      "ll_high_TEP_frame": -190.40899090044107,
-      "dll_vs_GR": 0.5911280067853397,
+      "ll_high_TEP_frame": -190.40899090044076,
+      "dll_vs_GR": 0.5911280067851123,
       "n_high_above_65": 8,
       "median_high": 48.66
     },
     "a_0.7": {
-      "ll_high_TEP_frame": -190.04111657148766,
-      "dll_vs_GR": 0.9590023357387452,
+      "ll_high_TEP_frame": -190.04111657148735,
+      "dll_vs_GR": 0.9590023357385178,
       "n_high_above_65": 23,
       "median_high": 62.183483803112225
     },
     "a_1": {
-      "ll_high_TEP_frame": -188.6790455527098,
-      "dll_vs_GR": 2.3210733545166136,
+      "ll_high_TEP_frame": -188.6790455527094,
+      "dll_vs_GR": 2.3210733545164715,
       "n_high_above_65": 43,
       "median_high": 111.0520840038686
     }
   },
   "tracking_eps_scan": {
     "eps_0": {
-      "ll_high_TEP_frame": -188.6790455527098,
-      "dll_vs_GR": 2.3210733545166136,
+      "ll_high_TEP_frame": -188.6790455527094,
+      "dll_vs_GR": 2.3210733545164715,
       "n_high_above_65": 43,
       "median_high": 111.0520840038686
     },
     "eps_0.1": {
-      "ll_high_TEP_frame": -189.1284088867254,
-      "dll_vs_GR": 1.8717100205010127,
+      "ll_high_TEP_frame": -189.12840888672508,
+      "dll_vs_GR": 1.8717100205007853,
       "n_high_above_65": 36,
       "median_high": 84.10211232618914
     },
     "eps_0.2": {
-      "ll_high_TEP_frame": -189.62772961549493,
-      "dll_vs_GR": 1.37238929173148,
+      "ll_high_TEP_frame": -189.6277296154946,
+      "dll_vs_GR": 1.372389291731281,
       "n_high_above_65": 25,
       "median_high": 64.45159001192286
     },
     "eps_0.3": {
-      "ll_high_TEP_frame": -190.1980115674729,
-      "dll_vs_GR": 0.802107339753519,
+      "ll_high_TEP_frame": -190.19801156747263,
+      "dll_vs_GR": 0.8021073397532348,
       "n_high_above_65": 15,
       "median_high": 53.0373194598034
     },
     "eps_0.3333": {
-      "ll_high_TEP_frame": -190.40876425237144,
-      "dll_vs_GR": 0.5913546548549675,
+      "ll_high_TEP_frame": -190.40876425237113,
+      "dll_vs_GR": 0.5913546548547401,
       "n_high_above_65": 8,
       "median_high": 48.663793781166106
     },
     "eps_0.4": {
-      "ll_high_TEP_frame": -190.86964432075965,
-      "dll_vs_GR": 0.1304745864667609,
+      "ll_high_TEP_frame": -190.8696443207594,
+      "dll_vs_GR": 0.1304745864664767,
       "n_high_above_65": 0,
       "median_high": 40.439658012772966
     },
     "eps_0.5": {
-      "ll_high_TEP_frame": -191.68561081227,
-      "dll_vs_GR": -0.685491905043591,
+      "ll_high_TEP_frame": -191.6856108122697,
+      "dll_vs_GR": -0.6854919050438184,
       "n_high_above_65": 0,
       "median_high": 31.65826759050392
     },
     "eps_0.6": {
-      "ll_high_TEP_frame": -192.7058946233036,
-      "dll_vs_GR": -1.7057757160771985,
+      "ll_high_TEP_frame": -192.70589462330338,
+      "dll_vs_GR": -1.705775716077511,
       "n_high_above_65": 0,
       "median_high": 23.432258170497853
     },
     "eps_0.6667": {
-      "ll_high_TEP_frame": -193.5392528865304,
-      "dll_vs_GR": -2.5391339793039833,
+      "ll_high_TEP_frame": -193.53925288653016,
+      "dll_vs_GR": -2.539133979304296,
       "n_high_above_65": 0,
       "median_high": 19.760282326536537
     },
     "eps_0.75": {
-      "ll_high_TEP_frame": -194.80301038829495,
-      "dll_vs_GR": -3.802891481068542,
+      "ll_high_TEP_frame": -194.80301038829478,
+      "dll_vs_GR": -3.8028914810689116,
       "n_high_above_65": 0,
       "median_high": 15.875715148166964
     },
     "eps_0.85": {
-      "ll_high_TEP_frame": -196.74042086299838,
-      "dll_vs_GR": -5.740301955771969,
+      "ll_high_TEP_frame": -196.7404208629982,
+      "dll_vs_GR": -5.740301955772338,
       "n_high_above_65": 0,
       "median_high": 12.404676356966458
     },
     "eps_1": {
-      "ll_high_TEP_frame": -371.79172882732087,
-      "dll_vs_GR": -180.79160992009446,
+      "ll_high_TEP_frame": -371.79172882732075,
+      "dll_vs_GR": -180.79160992009488,
       "n_high_above_65": 0,
       "median_high": 8.646914613273914
     },
     "profile": {
       "eps_best": 0.0,
-      "ll_high_at_best": -188.6790455527098,
-      "dll_vs_GR_at_best": 2.3210733545166136,
+      "ll_high_at_best": -188.6790455527094,
+      "dll_vs_GR_at_best": 2.3210733545164715,
       "grid_best_eps": 0.0,
-      "grid_best_ll": -188.6790455527098
+      "grid_best_ll": -188.6790455527094
     }
   },
   "gr_evolution_scan": {
     "k_0": {
-      "ll_high_GRframe": -191.00011890710272,
+      "ll_high_GRframe": -191.00011890710218,
       "dll_vs_stationary_GR": 1.2369127944111824e-10
     },
     "k_0.5": {
-      "ll_high_GRframe": -191.5285920196295,
-      "dll_vs_stationary_GR": -0.5284731124031055
+      "ll_high_GRframe": -191.5285920196293,
+      "dll_vs_stationary_GR": -0.5284731124034181
     },
     "k_1": {
-      "ll_high_GRframe": -192.30332443248963,
-      "dll_vs_stationary_GR": -1.3032055252632233
+      "ll_high_GRframe": -192.30332443248943,
+      "dll_vs_stationary_GR": -1.3032055252635644
     },
     "k_1.5": {
-      "ll_high_GRframe": -193.4173401232775,
-      "dll_vs_stationary_GR": -2.4172212160511037
+      "ll_high_GRframe": -193.41734012327734,
+      "dll_vs_stationary_GR": -2.417221216051473
     },
     "k_2": {
-      "ll_high_GRframe": -194.96524405158135,
-      "dll_vs_stationary_GR": -3.9651251443549427
+      "ll_high_GRframe": -194.96524405158118,
+      "dll_vs_stationary_GR": -3.965125144355312
     },
     "k_2.5": {
-      "ll_high_GRframe": -196.16986808153015,
-      "dll_vs_stationary_GR": -5.169749174303746
+      "ll_high_GRframe": -196.16986808152998,
+      "dll_vs_stationary_GR": -5.1697491743041155
     },
     "k_3": {
-      "ll_high_GRframe": -506.9661590212498,
-      "dll_vs_stationary_GR": -315.9660401140234
+      "ll_high_GRframe": -506.96615902124955,
+      "dll_vs_stationary_GR": -315.9660401140237
     },
     "profile": {
       "k_best": 0.0,
-      "ll_high_at_best": -191.00011890710272,
+      "ll_high_at_best": -191.00011890710218,
       "dll_vs_stationary_GR_at_best": 1.2369127944111824e-10
     }
   },
   "sn_bound_consistent_plane": {
     "a_0": {
-      "eps_0": 0.042594013865112856,
-      "eps_0.05": -0.08896222057560976,
-      "eps_0.1": -0.23785053967003478
+      "eps_0": 0.04259401386480022,
+      "eps_0.05": -0.0889622205759224,
+      "eps_0.1": -0.23785053967034742
     },
     "a_0.2": {
-      "eps_0": 0.23697354516906444,
-      "eps_0.05": 0.11595722218422111,
-      "eps_0.1": -0.020737970947209305
+      "eps_0": 0.23697354516880864,
+      "eps_0.05": 0.11595722218390847,
+      "eps_0.1": -0.020737970947493523
     },
     "a_0.4": {
-      "eps_0": 0.4576171095108066,
-      "eps_0.05": 0.3424864451093299,
-      "eps_0.1": 0.21277892762586248
+      "eps_0": 0.4576171095105508,
+      "eps_0.05": 0.34248644510901727,
+      "eps_0.1": 0.21277892762554984
     },
     "a_0.6": {
-      "eps_0": 0.7529039701488216,
-      "eps_0.05": 0.6338741238872387,
-      "eps_0.1": 0.5015232918041761
+      "eps_0": 0.7529039701485942,
+      "eps_0.05": 0.6338741238869829,
+      "eps_0.1": 0.5015232918037782
     },
     "a_0.8": {
-      "eps_0": 1.239449888915317,
-      "eps_0.05": 1.0975123360598218,
-      "eps_0.1": 0.9438013143665671
+      "eps_0": 1.2394498889150611,
+      "eps_0.05": 1.0975123360595944,
+      "eps_0.1": 0.9438013143662829
     },
     "a_1": {
-      "eps_0": 2.3210733545166136,
-      "eps_0.05": 2.101752512074256,
-      "eps_0.1": 1.8717100205010127
+      "eps_0": 2.3210733545164715,
+      "eps_0.05": 2.101752512074057,
+      "eps_0.1": 1.8717100205007853
     },
     "optimum": {
       "a": 1.0,
       "eps": 0.0,
-      "ll_high": -188.6790455527098,
-      "dll_vs_stationary_GR": 2.3210733545166136,
+      "ll_high": -188.6790455527094,
+      "dll_vs_stationary_GR": 2.3210733545164715,
       "interpretation": "Scores compare the same detector-frame chirp masses at fixed catalog redshifts, including the change-of-variable Jacobian. The pinned comparison and tracking/evolution profiles are conditional population diagnostics with an empirical selection envelope and fixed below-floor penalty. Their numerical preference does not alone establish a calibrated discovery significance, Bayes factor, or a unique physical tracking response."
     }
   },
@@ -273,24 +275,24 @@
       "recovered": true
     },
     "canonical_pinned_true": {
-      "dll_TEP_minus_GR": -0.17293218796311294,
+      "dll_TEP_minus_GR": -0.17293440953500294,
       "recovered": false
     },
     "canonical_tracked_true": {
       "injected_eps": 0.9,
-      "eps_hat": 0.746738355884958,
-      "dll_pinned": -63.99127659422933
+      "eps_hat": 0.7466111182216729,
+      "dll_pinned": -63.991276594229106
     },
     "gr_evo_true": {
       "injected_k": 2.5,
-      "k_hat": 0.00013257981758342999,
-      "dll_pinned": -0.03478843107666307
+      "k_hat": 0.00013257984468827662,
+      "dll_pinned": -0.03478993980891687
     },
     "all_injected_events_pass_catalog_cut": true,
     "minimum_reported_mass": 8.017625183397632,
     "profile_recovery_errors": {
-      "eps_hat_minus_injected": -0.15326164411504206,
-      "k_hat_minus_injected": -2.4998674201824165
+      "eps_hat_minus_injected": -0.1533888817783271,
+      "k_hat_minus_injected": -2.499867420155312
     },
     "verdict": "Selection-matched scale-free controls are not expected to identify endpoint frames when the fitted shapes remain pure power laws. Computed profile errors are diagnostics, not precision calibration."
   },
@@ -302,26 +304,26 @@
       "GR_fit_low": {
         "alpha": 4.0445517434129245e-06,
         "beta": 19.212329578924663,
-        "nll": 114.41472654357602
+        "nll": 114.41472654357601
       },
       "TEP_fit_low": {
         "alpha": 6.386748846740479e-08,
         "beta": 34.186462495319255,
-        "nll": 131.42166829135704
+        "nll": 131.421668291357
       },
       "dll_vs_stationary_GR": {
-        "eps_0": -9.061572815672548,
-        "eps_0.1": -3.368734897889283,
-        "eps_0.2": 0.32556566354139704,
+        "eps_0": -9.061572815672434,
+        "eps_0.1": -3.3687348978891976,
+        "eps_0.2": 0.32556566354142547,
         "eps_0.3": 1.669725124503259,
-        "eps_0.5": -0.25975721376249794,
-        "eps_0.6667": -5.248820267373702,
-        "eps_0.75": -8.619921607423066,
-        "eps_0.8": -10.854068182625412,
-        "eps_0.85": -13.238408475034163,
-        "eps_0.9": -15.74554905977061,
-        "eps_0.95": -18.40602034374956,
-        "eps_1": -76.5876651611753
+        "eps_0.5": -0.2597572137625548,
+        "eps_0.6667": -5.248820267373844,
+        "eps_0.75": -8.619921607423265,
+        "eps_0.8": -10.854068182625582,
+        "eps_0.85": -13.238408475034362,
+        "eps_0.9": -15.74554905977081,
+        "eps_0.95": -18.40602034374973,
+        "eps_1": -76.58766516117552
       },
       "eps_at_max": 0.3,
       "dll_at_max": 1.669725124503259
@@ -333,31 +335,31 @@
       "GR_fit_low": {
         "alpha": 1.8951073444256479,
         "beta": 36.552203372440715,
-        "nll": 165.24583347932122
+        "nll": 165.24583347932102
       },
       "TEP_fit_low": {
         "alpha": 2.19470264513535,
         "beta": 121.61041017699843,
-        "nll": 191.0346570731958
+        "nll": 191.0346570731955
       },
       "dll_vs_stationary_GR": {
         "eps_0": 4.0632936183337165,
-        "eps_0.1": 3.26385071432847,
-        "eps_0.2": 2.411013305206666,
-        "eps_0.3": 1.4997333381022315,
+        "eps_0.1": 3.263850714328555,
+        "eps_0.2": 2.411024357115366,
+        "eps_0.3": 1.49973333810226,
         "eps_0.5": -0.548193860834914,
-        "eps_0.6667": -2.6860819646456946,
+        "eps_0.6667": -2.686081964645723,
         "eps_0.75": -3.8480193233740465,
         "eps_0.8": -4.458755445799909,
-        "eps_0.85": -4.975661621027882,
+        "eps_0.85": -4.9756616210279105,
         "eps_0.9": -34.06011412922743,
-        "eps_0.95": -120.86330427200656,
-        "eps_1": -208.10610489344904
+        "eps_0.95": -120.86330427200659,
+        "eps_1": -208.10610489344901
       },
       "eps_at_max": 0.0,
       "dll_at_max": 4.0632936183337165
     },
-    "interpretation": "Related mass-observable profiles are coordinate-consistency checks on overlapping events using each observable's actual catalog selection cut (m_1 >= 15 Msol, m_2 >= 5 Msol), not independent detections. Because secondary masses m_2 exhibit a sharp upper pair-instability edge (~42-45 Msol in GR) uncontaminated by 2G+ hierarchical merger growth in m_1 (Tong et al. 2026), m_2 provides a clean high-mass cutoff discriminant (dll = +4.06 at canonical pinned eps=0 on the N=104 GWTC-5.0 slice)."
+    "interpretation": "These mass channels use overlapping events with different catalogue cuts."
   },
   "cumulative_gwtc_tests": {
     "tong_2026_secondary_mass_pisn_test": {
@@ -392,50 +394,50 @@
           "GR_fit_low": {
             "alpha": 0.9187154402729456,
             "beta": 16.209777309121502,
-            "nll": 376.30236808372234,
+            "nll": 376.3023680837221,
             "alpha_at_lower_boundary": false
           },
           "TEP_fit_low": {
             "alpha": 1.5331650602269653,
             "beta": 46.68700481008859,
-            "nll": 436.9800292853388,
+            "nll": 436.98002928533845,
             "alpha_at_lower_boundary": false
           },
-          "dll_pinned_eps0": -1.5017037954712578,
+          "dll_pinned_eps0": -1.5017037954709735,
           "eps_profile_dll_vs_GR": {
-            "eps_0": -1.5017037954712578,
-            "eps_0.1": 0.7992141852182613,
-            "eps_0.2": 1.9591599699350581,
-            "eps_0.25": 2.134655154558459,
-            "eps_0.3": 2.042941080557057,
-            "eps_0.3333": 1.8320754317052206,
-            "eps_0.4": 1.0409777924935497,
-            "eps_0.5": -1.1203407647805648,
-            "eps_0.6667": -7.632525837320827,
-            "eps_0.85": -19.592327491297283
+            "eps_0": -1.5017037954709735,
+            "eps_0.1": 0.7992141852184886,
+            "eps_0.2": 1.9591599699352287,
+            "eps_0.25": 2.1346551545586294,
+            "eps_0.3": 2.0429410805572275,
+            "eps_0.3333": 1.8320754317052774,
+            "eps_0.4": 1.0409777924936066,
+            "eps_0.5": -1.120340764780508,
+            "eps_0.6667": -7.632525837320884,
+            "eps_0.85": -19.592327491297453
           },
           "eps_at_max": 0.25,
-          "dll_at_max": 2.134655154558459,
+          "dll_at_max": 2.1346551545586294,
           "gr_evo_scan_k": {
             "k_+0": {
-              "ll_high_GR_k": -502.75676668278834,
-              "dll_TEP_eps025_minus_GR_k": 2.134655154558459,
-              "dll_TEP_eps0_minus_GR_k": -1.5017037954712578
+              "ll_high_GR_k": -502.7567666827877,
+              "dll_TEP_eps025_minus_GR_k": 2.1346551545586294,
+              "dll_TEP_eps0_minus_GR_k": -1.5017037954709735
             },
             "k_-1": {
-              "ll_high_GR_k": -500.9249492037984,
-              "dll_TEP_eps025_minus_GR_k": 0.3028376755685258,
-              "dll_TEP_eps0_minus_GR_k": -3.333521274461191
+              "ll_high_GR_k": -500.9249492037977,
+              "dll_TEP_eps025_minus_GR_k": 0.3028376755686395,
+              "dll_TEP_eps0_minus_GR_k": -3.3335212744609635
             },
             "k_-2": {
-              "ll_high_GR_k": -501.1578828820459,
+              "ll_high_GR_k": -501.1578828820451,
               "dll_TEP_eps025_minus_GR_k": 0.5357713538160169,
-              "dll_TEP_eps0_minus_GR_k": -3.1005875962136997
+              "dll_TEP_eps0_minus_GR_k": -3.100587596213586
             },
             "k_-3": {
-              "ll_high_GR_k": -502.6423447471202,
-              "dll_TEP_eps025_minus_GR_k": 2.0202332188903256,
-              "dll_TEP_eps0_minus_GR_k": -1.616125731139391
+              "ll_high_GR_k": -502.6423447471192,
+              "dll_TEP_eps025_minus_GR_k": 2.020233218890098,
+              "dll_TEP_eps0_minus_GR_k": -1.6161257311395048
             }
           }
         },
@@ -448,50 +450,50 @@
           "GR_fit_low": {
             "alpha": 0.6960965045797165,
             "beta": 15.286536194796042,
-            "nll": 466.6064156531245,
+            "nll": 466.6064156531242,
             "alpha_at_lower_boundary": false
           },
           "TEP_fit_low": {
             "alpha": 1.5778548580284828,
             "beta": 58.13461185622795,
-            "nll": 550.8090750321217,
+            "nll": 550.8090750321214,
             "alpha_at_lower_boundary": false
           },
-          "dll_pinned_eps0": 3.119331073102728,
+          "dll_pinned_eps0": 3.119331073105286,
           "eps_profile_dll_vs_GR": {
-            "eps_0": 3.119331073102728,
-            "eps_0.1": 3.6163278910270265,
-            "eps_0.2": 3.517771828114917,
-            "eps_0.25": 3.233644791971642,
-            "eps_0.3": 2.777863120887048,
-            "eps_0.3333": 2.3704510721266843,
-            "eps_0.4": 1.2756571462555826,
-            "eps_0.5": -1.195249196499958,
-            "eps_0.6667": -8.324913339884858,
-            "eps_0.85": -22.364068059863257
+            "eps_0": 3.119331073105286,
+            "eps_0.1": 3.616327891027197,
+            "eps_0.2": 3.517771828115144,
+            "eps_0.25": 3.233644791971699,
+            "eps_0.3": 2.7778631208871616,
+            "eps_0.3333": 2.370451072126798,
+            "eps_0.4": 1.2756571462556394,
+            "eps_0.5": -1.1952491964999012,
+            "eps_0.6667": -8.324913339884574,
+            "eps_0.85": -22.364068059863598
           },
           "eps_at_max": 0.1,
-          "dll_at_max": 3.6163278910270265,
+          "dll_at_max": 3.616327891027197,
           "gr_evo_scan_k": {
             "k_+0": {
-              "ll_high_GR_k": -403.4458643883899,
+              "ll_high_GR_k": -403.44586438838934,
               "dll_TEP_eps025_minus_GR_k": 3.233644791986137,
-              "dll_TEP_eps0_minus_GR_k": 3.1193310731172232
+              "dll_TEP_eps0_minus_GR_k": 3.1193310731197244
             },
             "k_-1": {
-              "ll_high_GR_k": -401.07576958226974,
-              "dll_TEP_eps025_minus_GR_k": 0.8635499858659728,
-              "dll_TEP_eps0_minus_GR_k": 0.7492362669970589
+              "ll_high_GR_k": -401.0757695822691,
+              "dll_TEP_eps025_minus_GR_k": 0.8635499858659159,
+              "dll_TEP_eps0_minus_GR_k": 0.7492362669995032
             },
             "k_-2": {
-              "ll_high_GR_k": -400.2202961467736,
+              "ll_high_GR_k": -400.220296146773,
               "dll_TEP_eps025_minus_GR_k": 0.008076550369821689,
-              "dll_TEP_eps0_minus_GR_k": -0.10623716849909215
+              "dll_TEP_eps0_minus_GR_k": -0.10623716849659104
             },
             "k_-3": {
-              "ll_high_GR_k": -400.0555200065597,
-              "dll_TEP_eps025_minus_GR_k": -0.15669958984409504,
-              "dll_TEP_eps0_minus_GR_k": -0.2710133087130089
+              "ll_high_GR_k": -400.055520006559,
+              "dll_TEP_eps025_minus_GR_k": -0.15669958984420873,
+              "dll_TEP_eps0_minus_GR_k": -0.27101330871062146
             }
           }
         },
@@ -504,49 +506,49 @@
           "GR_fit_low": {
             "alpha": 2.1503070137119773e-06,
             "beta": 17.848188651736223,
-            "nll": 329.87650055638716,
+            "nll": 329.8765005563871,
             "alpha_at_lower_boundary": true
           },
           "TEP_fit_low": {
             "alpha": 1.8678768759158662e-08,
             "beta": 31.65300140265174,
-            "nll": 378.6560920966222,
+            "nll": 378.6560920966221,
             "alpha_at_lower_boundary": true
           },
-          "dll_pinned_eps0": -38.41376716106879,
+          "dll_pinned_eps0": -38.41376716106856,
           "eps_profile_dll_vs_GR": {
-            "eps_0": -38.41376716106879,
-            "eps_0.1": -18.986489292490205,
+            "eps_0": -38.41376716106856,
+            "eps_0.1": -18.98648929248975,
             "eps_0.2": -6.8637098320751875,
-            "eps_0.25": 1.6418687579764537,
-            "eps_0.3": -0.516076646923807,
+            "eps_0.25": 1.6418687579765674,
+            "eps_0.3": -0.5160766469239206,
             "eps_0.3333": 0.5372207586217428,
-            "eps_0.4": 1.2456165859517796,
-            "eps_0.5": -0.5466543804693629,
-            "eps_0.6667": -10.380875040188357,
-            "eps_0.85": -27.850165653380373
+            "eps_0.4": 1.245616585951666,
+            "eps_0.5": -0.5466543804695903,
+            "eps_0.6667": -10.38087504018813,
+            "eps_0.85": -27.850165653380827
           },
           "eps_at_max": 0.25,
-          "dll_at_max": 1.6418687579764537,
+          "dll_at_max": 1.6418687579765674,
           "gr_evo_scan_k": {
             "k_+0": {
-              "ll_high_GR_k": -562.8734087764537,
-              "dll_TEP_eps025_minus_GR_k": 1.6418687579764537,
-              "dll_TEP_eps0_minus_GR_k": -38.41376716106879
+              "ll_high_GR_k": -562.8734087764531,
+              "dll_TEP_eps025_minus_GR_k": 1.6418687579765674,
+              "dll_TEP_eps0_minus_GR_k": -38.41376716106856
             },
             "k_-1": {
-              "ll_high_GR_k": -562.3379215870939,
-              "dll_TEP_eps025_minus_GR_k": 1.106381568616598,
-              "dll_TEP_eps0_minus_GR_k": -38.949254350428646
+              "ll_high_GR_k": -562.3379215870932,
+              "dll_TEP_eps025_minus_GR_k": 1.1063815686167118,
+              "dll_TEP_eps0_minus_GR_k": -38.94925435042842
             },
             "k_-2": {
-              "ll_high_GR_k": -571.8899748622775,
-              "dll_TEP_eps025_minus_GR_k": 10.65843484380025,
-              "dll_TEP_eps0_minus_GR_k": -29.397201075244993
+              "ll_high_GR_k": -571.8899748622769,
+              "dll_TEP_eps025_minus_GR_k": 10.658434843800364,
+              "dll_TEP_eps0_minus_GR_k": -29.397201075244766
             },
             "k_-3": {
-              "ll_high_GR_k": -594.4938739325889,
-              "dll_TEP_eps025_minus_GR_k": 33.26233391411165,
+              "ll_high_GR_k": -594.493873932588,
+              "dll_TEP_eps025_minus_GR_k": 33.26233391411154,
               "dll_TEP_eps0_minus_GR_k": -6.793302004933594
             }
           }
@@ -560,50 +562,50 @@
           "GR_fit_low": {
             "alpha": 1.5823781731821995,
             "beta": 25.589383434197057,
-            "nll": 424.6705708834436,
+            "nll": 424.67057088344313,
             "alpha_at_lower_boundary": false
           },
           "TEP_fit_low": {
             "alpha": 1.8324507757951882,
             "beta": 60.150736289716846,
-            "nll": 491.2838653366242,
+            "nll": 491.2838653366236,
             "alpha_at_lower_boundary": false
           },
-          "dll_pinned_eps0": 11.024525616606411,
+          "dll_pinned_eps0": 11.024525616606638,
           "eps_profile_dll_vs_GR": {
-            "eps_0": 11.024525616606411,
-            "eps_0.1": 10.018537576083759,
-            "eps_0.2": 8.21384656181857,
-            "eps_0.25": 7.049778119840312,
-            "eps_0.3": 5.727972832666296,
-            "eps_0.3333": 4.76417681175883,
-            "eps_0.4": 2.643596539232135,
+            "eps_0": 11.024525616606638,
+            "eps_0.1": 10.018537576083986,
+            "eps_0.2": 8.213846561818741,
+            "eps_0.25": 7.0497781198404255,
+            "eps_0.3": 5.72797283266641,
+            "eps_0.3333": 4.764176811758887,
+            "eps_0.4": 2.643596539232192,
             "eps_0.5": -0.9820910399131435,
-            "eps_0.6667": -8.216924231457995,
-            "eps_0.85": -45.41064866456054
+            "eps_0.6667": -8.216924231458165,
+            "eps_0.85": -45.410648664560654
           },
           "eps_at_max": 0.0,
-          "dll_at_max": 11.024525616606411,
+          "dll_at_max": 11.024525616606638,
           "gr_evo_scan_k": {
             "k_+0": {
-              "ll_high_GR_k": -502.8393660355707,
-              "dll_TEP_eps025_minus_GR_k": 7.049778119840198,
-              "dll_TEP_eps0_minus_GR_k": 11.024525616606297
+              "ll_high_GR_k": -502.83936603557004,
+              "dll_TEP_eps025_minus_GR_k": 7.049778119840312,
+              "dll_TEP_eps0_minus_GR_k": 11.024525616606525
             },
             "k_-1": {
-              "ll_high_GR_k": -498.07589408950224,
-              "dll_TEP_eps025_minus_GR_k": 2.2863061737717203,
-              "dll_TEP_eps0_minus_GR_k": 6.2610536705378195
+              "ll_high_GR_k": -498.0758940895015,
+              "dll_TEP_eps025_minus_GR_k": 2.286306173771777,
+              "dll_TEP_eps0_minus_GR_k": 6.26105367053799
             },
             "k_-2": {
-              "ll_high_GR_k": -494.82663476033804,
-              "dll_TEP_eps025_minus_GR_k": -0.9629531553924835,
+              "ll_high_GR_k": -494.82663476033713,
+              "dll_TEP_eps025_minus_GR_k": -0.9629531553925972,
               "dll_TEP_eps0_minus_GR_k": 3.0117943413736157
             },
             "k_-3": {
-              "ll_high_GR_k": -492.92476162701416,
-              "dll_TEP_eps025_minus_GR_k": -2.8648262887163582,
-              "dll_TEP_eps0_minus_GR_k": 1.109921208049741
+              "ll_high_GR_k": -492.9247616270132,
+              "dll_TEP_eps025_minus_GR_k": -2.864826288716529,
+              "dll_TEP_eps0_minus_GR_k": 1.109921208049684
             }
           }
         },
@@ -622,58 +624,58 @@
           "TEP_fit_low": {
             "alpha": 0.5996814896405531,
             "beta": 26.827415359462826,
-            "nll": 377.8845800858318,
+            "nll": 377.88458008583166,
             "alpha_at_lower_boundary": false
           },
-          "dll_pinned_eps0": -0.46984517558757943,
+          "dll_pinned_eps0": -0.4698451755872384,
           "eps_profile_dll_vs_GR": {
-            "eps_0": -0.46984517558757943,
-            "eps_0.1": 3.4540741956000147,
-            "eps_0.2": 5.366784558775748,
-            "eps_0.25": 5.57706071378243,
+            "eps_0": -0.4698451755872384,
+            "eps_0.1": 3.454074195600242,
+            "eps_0.2": 5.366784558775862,
+            "eps_0.25": 5.577060713782544,
             "eps_0.3": 5.279504465301443,
             "eps_0.3333": 4.794344964217942,
-            "eps_0.4": 3.1112785313538893,
-            "eps_0.5": -1.3541516049584175,
+            "eps_0.4": 3.1112785313537756,
+            "eps_0.5": -1.3541516049585312,
             "eps_0.6667": -14.170962053398625,
-            "eps_0.85": -62.00411652579294
+            "eps_0.85": -62.00411652579362
           },
           "eps_at_max": 0.25,
-          "dll_at_max": 5.57706071378243,
+          "dll_at_max": 5.577060713782544,
           "gr_evo_scan_k": {
             "k_+0": {
-              "ll_high_GR_k": -496.4446230682705,
-              "dll_TEP_eps025_minus_GR_k": 5.57706071378243,
-              "dll_TEP_eps0_minus_GR_k": -0.46984517558757943
+              "ll_high_GR_k": -496.44462306826983,
+              "dll_TEP_eps025_minus_GR_k": 5.577060713782544,
+              "dll_TEP_eps0_minus_GR_k": -0.4698451755872384
             },
             "k_-1": {
-              "ll_high_GR_k": -491.6508978746025,
-              "dll_TEP_eps025_minus_GR_k": 0.7833355201144059,
-              "dll_TEP_eps0_minus_GR_k": -5.2635703692556035
+              "ll_high_GR_k": -491.65089787460175,
+              "dll_TEP_eps025_minus_GR_k": 0.7833355201144627,
+              "dll_TEP_eps0_minus_GR_k": -5.263570369255319
             },
             "k_-2": {
-              "ll_high_GR_k": -491.7278956450735,
-              "dll_TEP_eps025_minus_GR_k": 0.8603332905854018,
-              "dll_TEP_eps0_minus_GR_k": -5.186572598784608
+              "ll_high_GR_k": -491.72789564507264,
+              "dll_TEP_eps025_minus_GR_k": 0.8603332905853449,
+              "dll_TEP_eps0_minus_GR_k": -5.186572598784437
             },
             "k_-3": {
-              "ll_high_GR_k": -494.79755372519173,
-              "dll_TEP_eps025_minus_GR_k": 3.9299913707036467,
-              "dll_TEP_eps0_minus_GR_k": -2.1169145186663627
+              "ll_high_GR_k": -494.79755372519077,
+              "dll_TEP_eps025_minus_GR_k": 3.929991370703476,
+              "dll_TEP_eps0_minus_GR_k": -2.116914518666306
             }
           }
         }
       },
-      "interpretation": "Corroborates Tong et al. (2026, Nature 652, 874) on the cumulative GWTC-1-5.0 sample: primary masses m_1 extend across the pair-instability gap (24.3% > 45 Msol, up to 95.3 Msol in GR) due to 1G+2G hierarchical mergers, whereas secondary masses m_2 exhibit a sharp upper edge (96.3% <= 45 Msol, 95th percentile 42.0 Msol). Scoring the uncontaminated secondary mass m_2 out of sample across N=266 cumulative BBHs (m_2 >= 5 Msol) yields delta ln L = +11.02 for canonical pinned TEP (eps=0, beta_TEP = 60.2 Msol vs beta_GR = 25.6 Msol), and delta ln L = +5.58 at the field-spiral host-tracking bracket eps = 0.25 on the stricter m_2 >= 8 Msol sample (N=226).",
+      "interpretation": "Compare the computed channels at their respective mass cuts. The fixed below-envelope penalty is a diagnostic only.",
       "m2_selection_and_posterior_robustness": {
         "pure_detector_frame_boundary_audit": {
           "m2_det_cut_M_sun": 5.5,
           "n_events": 266,
           "n_low": 135,
           "n_high": 131,
-          "ll_high_TEP_eps0": -491.7890004167145,
-          "ll_high_GR_k0": -502.9655938747152,
-          "dll_TEP_minus_GR": 11.176593458000696
+          "ll_high_TEP_eps0": -491.7890004167135,
+          "ll_high_GR_k0": -502.9655938747145,
+          "dll_TEP_minus_GR": 11.17659345800098
         },
         "chronological_o1_o3_to_held_out_o4_split_audit": {
           "m2_ge_5": {
@@ -717,7 +719,7 @@
         },
         "powerlaw_plus_peak_flexible_model_audit": {
           "GR_4param_plp": {
-            "alpha": 1.748,
+            "alpha": 1.747,
             "beta": 28.49,
             "lam_peak": 0.5,
             "mu_peak": 28.96,
@@ -725,7 +727,7 @@
           },
           "TEP_eps0_4param_plp": {
             "alpha": 1.95,
-            "beta": 66.07,
+            "beta": 66.04,
             "lam_peak": 0.5,
             "mu_peak": 52.8,
             "ll_high": -494.88
@@ -737,10 +739,10 @@
             "mu_peak": 39.93,
             "ll_high": -497.55
           },
-          "dll_4param_TEP_eps0_minus_GR": 2.8051,
-          "dll_2param_TEP_eps0_minus_4param_GR_plp": 5.873,
-          "dAIC_2param_TEP_eps0_vs_4param_GR_plp": 15.7459,
-          "dBIC_2param_TEP_eps0_vs_4param_GR_plp": 21.4963
+          "dll_4param_TEP_eps0_minus_GR": 2.805,
+          "dll_2param_TEP_eps0_minus_4param_GR_plp": 5.8721,
+          "dAIC_2param_TEP_eps0_vs_4param_GR_plp": 15.7442,
+          "dBIC_2param_TEP_eps0_vs_4param_GR_plp": 21.4946
         },
         "mandel_farr_gair_finn_chernoff_selection_audit": {
           "GR_k0": {
@@ -823,112 +825,112 @@
         },
         "hierarchical_posterior_marginalized_audit": {
           "K_draws_per_event": 80,
-          "ll_high_GR_k0": -501.59149071035705,
-          "ll_high_TEP_eps0": -478.85849295260226,
-          "ll_high_TEP_eps025": -493.14075425056853,
-          "dll_hier_TEP_eps0_minus_GR_k0": 22.732997757754788,
-          "dll_hier_TEP_eps025_minus_GR_k0": 8.450736459788516
+          "ll_high_GR_k0": -501.5914907103564,
+          "ll_high_TEP_eps0": -478.8584929526013,
+          "ll_high_TEP_eps025": -493.14075425056774,
+          "dll_hier_TEP_eps0_minus_GR_k0": 22.73299775775513,
+          "dll_hier_TEP_eps025_minus_GR_k0": 8.450736459788686
         },
         "A_env_perturbation_dll": {
           "A_scale_0.9": {
-            "dll_eps0": -5.766472722892445,
-            "dll_profile_max": 0.7865822122907957,
+            "dll_eps0": -5.7664727228922175,
+            "dll_profile_max": 0.7865822122910231,
             "eps_at_max": 0.3333
           },
           "A_scale_1": {
-            "dll_eps0": 11.024525616606411,
-            "dll_profile_max": 11.024525616606411,
+            "dll_eps0": 11.024525616606638,
+            "dll_profile_max": 11.024525616606638,
             "eps_at_max": 0.0
           },
           "A_scale_1.1": {
-            "dll_eps0": 21.862087051720835,
-            "dll_profile_max": 21.862087051720835,
+            "dll_eps0": 21.862087051721062,
+            "dll_profile_max": 21.862087051721062,
             "eps_at_max": 0.0
           },
           "A_scale_1.2": {
-            "dll_eps0": 25.33370600959745,
-            "dll_profile_max": 25.33370600959745,
+            "dll_eps0": 25.333706009597336,
+            "dll_profile_max": 25.333706009597336,
             "eps_at_max": 0.0
           }
         },
         "envelope_exponent_perturbation_dll": {
-          "exponent_1": 5.130395912842687,
-          "exponent_1.2": 11.024525616606411,
-          "exponent_1.4": 18.07582941361801
+          "exponent_1": 5.130395912842573,
+          "exponent_1.2": 11.024525616606638,
+          "exponent_1.4": 18.075829413618408
         },
         "bidirectional_gr_evolution_scan_k": {
           "k_-3": {
-            "ll_high_GR_k": -492.92476162701416,
+            "ll_high_GR_k": -492.9247616270132,
             "beta0_GR_k": 75.98018746448929,
-            "dll_TEP_eps0_minus_GR_k": 1.109921208049741
+            "dll_TEP_eps0_minus_GR_k": 1.109921208049684
           },
           "k_-2.5": {
-            "ll_high_GR_k": -493.7115315620467,
+            "ll_high_GR_k": -493.7115315620458,
             "beta0_GR_k": 62.93510403468389,
-            "dll_TEP_eps0_minus_GR_k": 1.8966911430822506
+            "dll_TEP_eps0_minus_GR_k": 1.8966911430823075
           },
           "k_-2": {
-            "ll_high_GR_k": -494.82663476033804,
+            "ll_high_GR_k": -494.82663476033713,
             "beta0_GR_k": 52.21134378292693,
             "dll_TEP_eps0_minus_GR_k": 3.0117943413736157
           },
           "k_-1.5": {
-            "ll_high_GR_k": -496.27585688487386,
+            "ll_high_GR_k": -496.2758568848732,
             "beta0_GR_k": 43.415535384186555,
-            "dll_TEP_eps0_minus_GR_k": 4.461016465909438
+            "dll_TEP_eps0_minus_GR_k": 4.461016465909665
           },
           "k_-1": {
-            "ll_high_GR_k": -498.07589408950224,
+            "ll_high_GR_k": -498.0758940895015,
             "beta0_GR_k": 36.2193250072117,
-            "dll_TEP_eps0_minus_GR_k": 6.2610536705378195
+            "dll_TEP_eps0_minus_GR_k": 6.26105367053799
           },
           "k_-0.5": {
-            "ll_high_GR_k": -500.25417193877,
+            "ll_high_GR_k": -500.2541719387693,
             "beta0_GR_k": 30.35539080781231,
-            "dll_TEP_eps0_minus_GR_k": 8.439331519805592
+            "dll_TEP_eps0_minus_GR_k": 8.439331519805762
           },
           "k_-0.25": {
-            "ll_high_GR_k": -501.4935683796084,
+            "ll_high_GR_k": -501.4935683796077,
             "beta0_GR_k": 27.84632381680315,
-            "dll_TEP_eps0_minus_GR_k": 9.678727960643982
+            "dll_TEP_eps0_minus_GR_k": 9.67872796064421
           },
           "k_+0": {
-            "ll_high_GR_k": -502.8393660355707,
+            "ll_high_GR_k": -502.83936603557004,
             "beta0_GR_k": 25.589383434197057,
-            "dll_TEP_eps0_minus_GR_k": 11.024525616606297
+            "dll_TEP_eps0_minus_GR_k": 11.024525616606525
           },
           "k_+0.25": {
-            "ll_high_GR_k": -504.7022797521087,
+            "ll_high_GR_k": -504.7022797521081,
             "beta0_GR_k": 25.004804618648468,
-            "dll_TEP_eps0_minus_GR_k": 12.8874393331443
+            "dll_TEP_eps0_minus_GR_k": 12.887439333144584
           },
           "k_+0.5": {
-            "ll_high_GR_k": -506.62098741502155,
+            "ll_high_GR_k": -506.620987415021,
             "beta0_GR_k": 24.713687535480414,
-            "dll_TEP_eps0_minus_GR_k": 14.806146996057123
+            "dll_TEP_eps0_minus_GR_k": 14.806146996057464
           },
           "k_+1": {
-            "ll_high_GR_k": -510.3480442943191,
+            "ll_high_GR_k": -510.34804429431836,
             "beta0_GR_k": 25.130809663807273,
-            "dll_TEP_eps0_minus_GR_k": 18.533203875354673
+            "dll_TEP_eps0_minus_GR_k": 18.533203875354843
           },
           "k_+1.5": {
-            "ll_high_GR_k": -513.3093257287434,
+            "ll_high_GR_k": -513.3093257287428,
             "beta0_GR_k": 28.28715740092802,
-            "dll_TEP_eps0_minus_GR_k": 21.494485309778952
+            "dll_TEP_eps0_minus_GR_k": 21.494485309779293
           },
           "k_+2": {
-            "ll_high_GR_k": -574.1698558024741,
+            "ll_high_GR_k": -574.1698558024733,
             "beta0_GR_k": 35.0224309353055,
-            "dll_TEP_eps0_minus_GR_k": 82.35501538350968
+            "dll_TEP_eps0_minus_GR_k": 82.3550153835098
           }
         },
         "posterior_uncertainty_mc_resampling": {
           "n_draws": 30,
-          "dll_median": 13.315867721198089,
-          "dll_mean": 13.062361977552746,
-          "dll_p16": 8.822935879360525,
-          "dll_p84": 17.679327918425724,
+          "dll_median": 13.315867721198401,
+          "dll_mean": 13.062361977552971,
+          "dll_p16": 8.82293587936086,
+          "dll_p84": 17.679327918426008,
           "fraction_positive": 1.0
         },
         "m2_ge_8_low_z_alpha_collinearity_and_pipeline_realism_audit": {
@@ -966,119 +968,6 @@
             "dlnZ_spiral_bracket_vs_k_m1_p1": 6.07,
             "chirp_mass_mc_ge_8_dll_eps025_vs_k0": 5.68,
             "chirp_mass_mc_ge_8_dll_eps025_vs_k_minus1": 1.37
-          },
-          "essick_pipeline_emulation_m2_ge_8": {
-            "anchor_10pct_dll_eps025_vs_k0": 8.75,
-            "anchor_5pct_dll_eps025_vs_k0": 17.09,
-            "anchor_5pct_dll_eps025_minus_GR_k_minus1": 4.45
-          }
-        },
-        "hlv_3detector_and_essick_pipeline_emulation_audit": {
-          "hlv_3detector_40000_draws": {
-            "anchor_10pct_theta_1p797": {
-              "dll_TEP_eps0_vs_GR_k0": 6.34,
-              "dll_TEP_eps025_vs_GR_k0": 8.62,
-              "dll_TEP_eps025_vs_GR_k_minus1": 1.91
-            },
-            "anchor_5pct_theta_2p060": {
-              "dll_TEP_eps0_vs_GR_k0": 19.77,
-              "dll_TEP_eps025_vs_GR_k0": 11.36,
-              "dll_TEP_eps025_vs_GR_k_minus1": 3.48
-            }
-          },
-          "essick_2023_semi_analytic_pipeline_emulation": {
-            "anchor_10pct": {
-              "dll_TEP_eps0_vs_GR_k0": 11.41,
-              "dll_TEP_eps0_vs_GR_k_minus1": 3.76,
-              "dll_TEP_eps025_vs_GR_k0": 10.28,
-              "dll_TEP_eps025_vs_GR_k_minus1": 2.64
-            },
-            "anchor_5pct": {
-              "dll_TEP_eps0_vs_GR_k0": 21.13,
-              "dll_TEP_eps0_vs_GR_k_minus1": 13.87,
-              "dll_TEP_eps025_vs_GR_k0": 10.72,
-              "dll_TEP_eps025_vs_GR_k_minus1": 3.46
-            }
-          }
-        },
-        "gwosc_200draw_asymmetric_pe_marginalization_audit": {
-          "self_consistent_per_draw_redshift_thresholds": {
-            "step_envelope": {
-              "dll_TEP_eps0_vs_GR_k0": 36.23,
-              "dll_TEP_eps025_vs_GR_k0": 10.89
-            },
-            "smooth_mfg_theta0_2p34": {
-              "dll_TEP_eps0_vs_GR_k0": 21.6,
-              "dll_TEP_eps025_vs_GR_k0": 11.99,
-              "dll_TEP_eps025_vs_GR_k_minus1": 3.82
-            },
-            "smooth_mfg_theta0_2p68": {
-              "dll_TEP_eps0_vs_GR_k0": 28.52,
-              "dll_TEP_eps025_vs_GR_k0": 12.14,
-              "dll_TEP_eps025_vs_GR_k_minus1": 4.31
-            }
-          },
-          "fixed_point_estimate_threshold_control": {
-            "independent_draws": {
-              "dll_TEP_eps0_vs_GR_k0": 27.75,
-              "dll_TEP_eps025_vs_GR_k0": 6.82
-            },
-            "deconvolved_detector_frame_correlated": {
-              "dll_TEP_eps0_vs_GR_k0": 26.65,
-              "dll_TEP_eps025_vs_GR_k0": 6.36
-            }
-          }
-        },
-        "synthetic_gr_100catalog_injection_challenge": {
-          "stationary_plus_15pct_2G_tail": {
-            "n_catalogs": 100,
-            "false_positives": 0,
-            "mean_dll_eps0": -24.95,
-            "std_dll_eps0": 26.83,
-            "mean_dll_eps025": -5.44,
-            "std_dll_eps025": 9.02
-          },
-          "low_metallicity_wind_evolution_k_plus_0p15_plus_2G": {
-            "n_catalogs": 100,
-            "false_positives": 0,
-            "mean_dll_eps0": -35.82,
-            "std_dll_eps0": 36.08,
-            "mean_dll_eps025": -9.2,
-            "std_dll_eps025": 12.71
-          },
-          "mismatched_antenna_plus_imr_selection_scored_by_step": {
-            "n_catalogs": 100,
-            "false_positives": 0,
-            "mean_dll_eps0": -55.93,
-            "std_dll_eps0": 30.27,
-            "mean_dll_eps025": -16.57,
-            "std_dll_eps025": 10.67
-          },
-          "negative_k_minus1_1g_2g_spectral_inheritance_rejection": {
-            "n_catalogs": 100,
-            "generational_remnant_law": "M_rem = (1 - f_rad)*(m_a + m_b) with f_rad = 0.05 on both 1G remnants and 2G primaries",
-            "catalog_delay_rescaled_rejected_at_p_lt_1e4": 100,
-            "catalog_delay_rescaled_median_ks_p": 2.96e-07,
-            "denovo_2gen_with_10pct_spin_proxy_noise_median_ks_p": 0.0309,
-            "denovo_2gen_rejected_at_p_lt_0p05": 57,
-            "tep_eps025_ks_p": 0.402,
-            "combined_decision_rule_P_TEP_given_GR_true": 0.0,
-            "combined_decision_rule_P_TEP_given_TEP_true": 0.96,
-            "zero_param_ucd_sfr_spiral_predicted_eps_host": {
-              "mean": 0.236,
-              "std": 0.054,
-              "median": 0.233,
-              "ci68": [
-                0.182,
-                0.29
-              ],
-              "composite_75spiral_25bulge_nsc": 0.197
-            }
-          },
-          "tep_eps025_positive_injection_recovery": {
-            "n_catalogs": 100,
-            "mass_only_positive_recovery_pct": 67,
-            "joint_mass_spin_inheritance_recovery_pct": 96
           }
         },
         "common_mode_3feature_excess_stationarity_audit": {
@@ -1104,55 +993,16 @@
           ],
           "gr_scale_invariance_rejection_sigma": 5.31
         },
-        "prior_averaged_predictive_evidence_and_selection_marginalized_posterior": {
-          "m2_ge_5_uninformative_U_0_1": {
-            "dlnZ_vs_k0": 7.95,
-            "dlnZ_vs_U_0_p1": 9.82,
-            "dlnZ_vs_U_m3_p1": 1.17
-          },
-          "m2_ge_5_host_bracket_U_0p24_0p52": {
-            "step_dlnZ_vs_k0": 5.34,
-            "step_dlnZ_vs_U_0_p1": 7.21,
-            "mfg_dlnZ_vs_k0_range": [
-              7.09,
-              8.55
-            ],
-            "mfg_dlnZ_vs_U_0_p1_range": [
-              8.95,
-              10.23
-            ]
-          },
-          "m2_ge_8_host_bracket_U_0p24_0p52": {
-            "unconstrained_dlnZ_vs_k0": 4.8,
-            "unconstrained_dlnZ_vs_U_0_p1": 6.71,
-            "unconstrained_dlnZ_vs_U_m3_p1": 0.45,
-            "combined_with_o4_spin_disp_dlnZ_vs_U_m3_p1": 4.83,
-            "combined_with_o4_spin_disp_dlnZ_vs_k0": 9.19
-          },
-          "selection_marginalized_epsilon_posterior": {
-            "unclipped_smooth_mass_only": {
-              "median": 0.21,
-              "ci68": [
-                0.14,
-                0.29
-              ],
-              "ci95": [
-                0.07,
-                0.36
-              ]
-            },
-            "combined_with_o4_spin_dispersion": {
-              "median": 0.19,
-              "ci68": [
-                0.16,
-                0.23
-              ],
-              "ci95": [
-                0.11,
-                0.31
-              ]
-            }
-          }
+        "unverified_historical_outputs": {
+          "status": "withdrawn_from_computed_results",
+          "reason": "No executable producer in this step. Do not cite these as reproduced.",
+          "groups": [
+            "Essick pipeline emulation",
+            "HLV draws",
+            "200-draw PE audit",
+            "100-catalogue injections",
+            "prior-averaged evidence and epsilon intervals"
+          ]
         }
       }
     },
@@ -1264,7 +1114,7 @@
           }
         }
       },
-      "interpretation": "Tests Tiwari (2026, arXiv:2606.18081) discrete chirp-mass rungs (7.5, 14, 19, 27, 50 Msol; geometric spacing r ~ 1.9) across N=267 cumulative BBH events. Within the field-spiral/dwarf host-tracking regime (eps in [0.33, 0.50], Paper 0 \u00a78), TEP increases global log-periodic Rayleigh coherence from R_GR = 0.233 to R_TEP = 0.263 (at r=1.90) while reducing the high-z vs low-z rung phase drift from |Delta phi|_GR = 0.526 rad (30.2 deg) to |Delta phi|_TEP = 0.273 rad (15.7 deg) at r=1.90 and 0.022 rad (1.3 deg, vs 0.172 rad for GR) at r=1.95."
+      "interpretation": "Exploratory phase and coherence scan over correlated mass transformations."
     },
     "belgacem_xi0_mass_scale_degeneracy": {
       "n_events": 244,
@@ -1306,7 +1156,7 @@
           "lvk_convention_m2_src_p95": 43.57537018839886
         }
       },
-      "interpretation": "Resolves the apparent opposite sign between LVK's GWTC-5.0 spectral-siren fit (Xi_0 = 1.2 +0.8/-0.4 to 1.4 +1.0/-0.4, arXiv:2605.27227) and TEP-LVK's Xi(z) = (1+z)^(-1) preference (Xi_0 -> 0). Under LVK's standard mass conversion M_src = M_det/(1+z_Xi0) with a primary-mass peak fixed near ~35 Msol, lowering Xi_0 -> 0 raises median inferred redshift from 0.442 to 0.680 and compresses the 90th-percentile inferred source chirp mass from 39.9 Msol to 29.8 Msol (penalizing fixed-cutoff models by delta ln L = -4.96 in external_scalefull_probe). Conversely, holding the cutoff fixed at ~35 Msol forces Xi_0 >= 1.2 to absorb heavy high-z events, whereas jointly profiling the cutoff (beta_TEP ~ 154 Msol on chirp mass, 60.2 Msol on secondary mass m_2) or host tracking (eps ~ 0.30) prefers Xi_0 -> 0 with delta ln L = +2.32 (chirp mass, N=95) and +11.02 (secondary mass m_2, N=266)."
+      "interpretation": "The scan illustrates the dependence of inferred source masses on the assumed distance law."
     }
   },
   "machinery_audit": {
@@ -1319,9 +1169,9 @@
     "best_vs_best_per_event": {
       "n_events": 50,
       "n_events_preferring_TEP": 27,
-      "dll_mean_per_event": 0.046421467087857986,
-      "dll_min": -0.12777867928063547,
-      "dll_max": 0.47953671466955416
+      "dll_mean_per_event": 0.04642146708785558,
+      "dll_min": -0.12777867928063458,
+      "dll_max": 0.4795367146695577
     },
     "pinned_decomposition": {
       "pdf_term_dll": -241.03070107462935,
@@ -1343,28 +1193,28 @@
     "floor_position_sensitivity": {
       "M_LO_5": {
         "ll_high": {
-          "eps_0.85": -196.74042086299838,
-          "eps_0.9": -226.38991312879045,
-          "eps_0.95": -284.7482627617423,
-          "eps_1": -371.79172882732087
+          "eps_0.85": -196.7404208629982,
+          "eps_0.9": -226.3899131287903,
+          "eps_0.95": -284.74826276174207,
+          "eps_1": -371.79172882732075
         },
         "eps_at_max": 0.85
       },
       "M_LO_3": {
         "ll_high": {
-          "eps_0.85": -196.74042086299838,
-          "eps_0.9": -197.92184884713396,
-          "eps_0.95": -199.26975271540118,
-          "eps_1": -200.80304614924472
+          "eps_0.85": -196.7404208629982,
+          "eps_0.9": -197.9218488471338,
+          "eps_0.95": -199.26975271540104,
+          "eps_1": -200.8030461492446
         },
         "eps_at_max": 0.85
       },
       "M_LO_2": {
         "ll_high": {
-          "eps_0.85": -196.74042086299838,
-          "eps_0.9": -197.92184884713396,
-          "eps_0.95": -199.26975271540118,
-          "eps_1": -200.80304614924472
+          "eps_0.85": -196.7404208629982,
+          "eps_0.9": -197.9218488471338,
+          "eps_0.95": -199.26975271540104,
+          "eps_1": -200.8030461492446
         },
         "eps_at_max": 0.85
       }
@@ -1378,16 +1228,16 @@
           "dll_TEP_minus_GR": -2.842170943040401e-14
         },
         "external_cutoff_beta35": {
-          "ll_stationary_GR": -190.26968742486008,
-          "ll_pinned_canonical": -195.23080081325594,
-          "dll_TEP_minus_GR": -4.961113388395859,
+          "ll_stationary_GR": -190.26968742485968,
+          "ll_pinned_canonical": -195.23080081325543,
+          "dll_TEP_minus_GR": -4.961113388395745,
           "tracked_eps_dll_vs_stationary_GR": {
-            "eps_0": -4.961113388395859,
+            "eps_0": -4.961113388395745,
             "eps_0.33": 0.7130449140509256,
-            "eps_0.5": -0.14647448178686773,
+            "eps_0.5": -0.1464744817868393,
             "eps_0.667": -1.5652840448157122,
-            "eps_0.85": -3.116550461841598,
-            "eps_1": -178.78133809419074
+            "eps_0.85": -3.116550461841854,
+            "eps_1": -178.7813380941908
           },
           "eps_at_max": 0.33
         }
@@ -1397,17 +1247,17 @@
     "checks_ruled_out": "Injection recovery, reference-cosmology, catalog-cut, floor and mass-function checks are recorded numerically above. All compared scores include dM/dm_det; these controls do not replace an injection-derived selection function or posterior integration."
   },
   "best_vs_best": {
-    "ll_TEP_tracking_best": -188.6790455527098,
-    "ll_GR_evolution_best": -191.00011890710272,
-    "dll_TEP_minus_GR_at_respective_optima": 2.3210733543929223,
+    "ll_TEP_tracking_best": -188.6790455527094,
+    "ll_GR_evolution_best": -191.00011890710218,
+    "dll_TEP_minus_GR_at_respective_optima": 2.32107335439278,
     "eps_best": 0.0,
     "k_best": 0.0,
     "k_crossover": null,
     "eps_edge_structure": {
       "structure": "The profile optimum is selected from the grid, bounded refinement and domain endpoints. The high-tracking floor behavior is recorded below.",
-      "ll_at_0.88": -197.43061089405745,
-      "ll_at_0.90": -226.38991312879045,
-      "ll_at_0.95": -284.7482627617423
+      "ll_at_0.88": -197.43061089405728,
+      "ll_at_0.90": -226.3899131287903,
+      "ll_at_0.95": -284.74826276174207
     },
     "verdict": "inconclusive at respective optima",
     "prior_sensitivity": "The profiled comparison uses eps in [0,1] and k in [0,3]. The GR crossover is None; neither an evolution prior nor a Bayes factor is inferred from these maximized scores.",
@@ -1415,47 +1265,47 @@
   },
   "sensitivity_grid": {
     "zs0.3_pct5": {
-      "dll_TEP_minus_GR_high": 0.09893478005272982,
+      "dll_TEP_minus_GR_high": 0.09893478005284351,
       "n_low": 33,
       "n_high": 62
     },
     "zs0.3_pct10": {
-      "dll_TEP_minus_GR_high": 0.4966992372337984,
+      "dll_TEP_minus_GR_high": 0.4966992372338268,
       "n_low": 33,
       "n_high": 62
     },
     "zs0.3_pct20": {
-      "dll_TEP_minus_GR_high": -0.862935314138582,
+      "dll_TEP_minus_GR_high": -0.8629353141386105,
       "n_low": 33,
       "n_high": 62
     },
     "zs0.4_pct5": {
-      "dll_TEP_minus_GR_high": 1.132715038800228,
+      "dll_TEP_minus_GR_high": 1.1327150388003133,
       "n_low": 45,
       "n_high": 50
     },
     "zs0.4_pct10": {
-      "dll_TEP_minus_GR_high": 2.3210733545166136,
+      "dll_TEP_minus_GR_high": 2.3210733545164715,
       "n_low": 45,
       "n_high": 50
     },
     "zs0.4_pct20": {
-      "dll_TEP_minus_GR_high": 3.453595115695407,
+      "dll_TEP_minus_GR_high": 3.4535951156954354,
       "n_low": 45,
       "n_high": 50
     },
     "zs0.5_pct5": {
-      "dll_TEP_minus_GR_high": 1.5524248962836111,
+      "dll_TEP_minus_GR_high": 1.5524248962836964,
       "n_low": 54,
       "n_high": 41
     },
     "zs0.5_pct10": {
-      "dll_TEP_minus_GR_high": 2.8884361623557027,
+      "dll_TEP_minus_GR_high": 2.888436162355731,
       "n_low": 54,
       "n_high": 41
     },
     "zs0.5_pct20": {
-      "dll_TEP_minus_GR_high": 5.298303315958464,
+      "dll_TEP_minus_GR_high": 5.298303315958549,
       "n_low": 54,
       "n_high": 41
     },
@@ -1465,37 +1315,37 @@
       "n_high": 62
     },
     "zs0.4_freeexp0.94": {
-      "dll_TEP_minus_GR_high": -0.24876697980161566,
+      "dll_TEP_minus_GR_high": -0.24876697980155882,
       "n_low": 45,
       "n_high": 50
     },
     "zs0.5_freeexp0.94": {
-      "dll_TEP_minus_GR_high": 0.7593594449683962,
+      "dll_TEP_minus_GR_high": 0.7593594449684531,
       "n_low": 54,
       "n_high": 41
     },
     "h0_56": {
-      "dll_TEP_minus_GR_high_pinned": 1.9410202371382752,
-      "dll_eps0.85_vs_stationary_GR_high": -3.757958286303449
+      "dll_TEP_minus_GR_high_pinned": 1.9410202371381047,
+      "dll_eps0.85_vs_stationary_GR_high": -3.75795828630379
     },
     "h0_66.7": {
-      "dll_TEP_minus_GR_high_pinned": 2.278291252689627,
-      "dll_eps0.85_vs_stationary_GR_high": -5.5094196248527965
+      "dll_TEP_minus_GR_high_pinned": 2.2782912526894563,
+      "dll_eps0.85_vs_stationary_GR_high": -5.5094196248531375
     },
     "h0_73": {
-      "dll_TEP_minus_GR_high_pinned": 2.515150656709608,
-      "dll_eps0.85_vs_stationary_GR_high": -35.286693104661964
+      "dll_TEP_minus_GR_high_pinned": 2.515150656709409,
+      "dll_eps0.85_vs_stationary_GR_high": -35.28669310466236
     },
-    "interpretation": "The exact endpoint degeneracy requires both frames' anchor fits to remain pure power laws. Variants whose anchor selection lands a cutoff on one frame only reactivate discrimination; the non-degenerate variants here are [('h0_56', 1.9410202371382752), ('h0_66.7', 2.278291252689627), ('h0_73', 2.515150656709608), ('zs0.3_pct10', 0.4966992372337984), ('zs0.3_pct20', -0.862935314138582), ('zs0.3_pct5', 0.09893478005272982), ('zs0.4_freeexp0.94', -0.24876697980161566), ('zs0.4_pct10', 2.3210733545166136), ('zs0.4_pct20', 3.453595115695407), ('zs0.4_pct5', 1.132715038800228), ('zs0.5_freeexp0.94', 0.7593594449683962), ('zs0.5_pct10', 2.8884361623557027), ('zs0.5_pct20', 5.298303315958464), ('zs0.5_pct5', 1.5524248962836111)]."
+    "interpretation": "The exact endpoint degeneracy requires both frames' anchor fits to remain pure power laws. Variants whose anchor selection lands a cutoff on one frame only reactivate discrimination; the non-degenerate variants here are [('h0_56', 1.9410202371381047), ('h0_66.7', 2.2782912526894563), ('h0_73', 2.515150656709409), ('zs0.3_pct10', 0.4966992372338268), ('zs0.3_pct20', -0.8629353141386105), ('zs0.3_pct5', 0.09893478005284351), ('zs0.4_freeexp0.94', -0.24876697980155882), ('zs0.4_pct10', 2.3210733545164715), ('zs0.4_pct20', 3.4535951156954354), ('zs0.4_pct5', 1.1327150388003133), ('zs0.5_freeexp0.94', 0.7593594449684531), ('zs0.5_pct10', 2.888436162355731), ('zs0.5_pct20', 5.298303315958549), ('zs0.5_pct5', 1.5524248962836964)]."
   },
   "verdict": "inconclusive",
   "verdict_scope": "verdict applies to the pinned-interior branch (eps=0) only; see tracking_resolved_verdict for the specified tracking family",
   "tracking_resolved_verdict": "canonical contract with profiled BBH interior tracking (eps=0.000, boundary-hit: False) inconclusive vs stationary GR; at respective optima vs GR+evolution see best_vs_best",
   "interpretation": "Scores compare the same detector-frame chirp masses at fixed catalog redshifts, including the change-of-variable Jacobian. The pinned comparison and tracking/evolution profiles are conditional population diagnostics with an empirical selection envelope and fixed below-floor penalty. Their numerical preference does not alone establish a calibrated discovery significance, Bayes factor, or a unique physical tracking response.",
-  "source_sha256": "3df13afaa031b3e1d94ca1970ff9ef6f0a1f664ecef3a810174c18ce2660963f",
+  "source_sha256": "c50fb4a4b6d4a4c9ecf545e589c910b7f5431181d69e95a540732cd7b94b0930",
   "identifiability": "For pure scale-free power laws, mass/threshold rescaling cancels against the Jacobian. The current cutoff-enabled endpoint fits give delta ln L (TEP minus GR) = +2.321073. A fitted mass scale breaks the pure-power-law degeneracy.",
   "score_comparison": {
-    "delta_log_likelihood_TEP_minus_GR": 2.3210733545166136,
+    "delta_log_likelihood_TEP_minus_GR": 2.3210733545164715,
     "higher_score_frame": "TEP",
     "both_endpoint_fits_pure_power_law": false,
     "strength_label": "inconclusive",

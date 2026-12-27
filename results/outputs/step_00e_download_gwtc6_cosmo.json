@@ -1,0 +1,40 @@
+{
+  "step": "00e_download_gwtc6_cosmo",
+  "status": "PASS",
+  "timestamp_utc": "2026-12-23T21:47:59Z",
+  "zenodo_record": "10.5281/zenodo.24369472",
+  "files": {
+    "README.md": {
+      "status": "PASS",
+      "action": "present",
+      "size_bytes": 2047,
+      "md5": "5105156a85a8a6b9a0866fbd0a93310e",
+      "expected_md5": "5105156a85a8a6b9a0866fbd0a93310e",
+      "url": "https://zenodo.org/records/24369472/files/README.md"
+    },
+    "gwtc6_cosmo_runs_list.txt": {
+      "status": "PASS",
+      "action": "present",
+      "size_bytes": 3177,
+      "md5": "75b9a7f47029b452fa3c6f79cc4634a8",
+      "expected_md5": "75b9a7f47029b452fa3c6f79cc4634a8",
+      "url": "https://zenodo.org/records/24369472/files/gwtc6_cosmo_runs_list.txt"
+    },
+    "results.tar.gz": {
+      "status": "PASS",
+      "action": "present",
+      "size_bytes": 431428486,
+      "md5": "50c4996b7db4432e2c6d607dc72cc32c",
+      "expected_md5": "50c4996b7db4432e2c6d607dc72cc32c",
+      "url": "https://zenodo.org/records/24369472/files/results.tar.gz"
+    },
+    "gwcosmo-FAR-LT-inf-SNR-gt-0-mixture-semi_o1_o2-real_o3_o4a_o4bc-polar_spins_20260902012458UTC_PEspin_prior_Eq14.h5": {
+      "status": "PASS",
+      "action": "present",
+      "size_bytes": 177828744,
+      "md5": "0fac2d0d7ad695d3ef10a770b5384170",
+      "expected_md5": "0fac2d0d7ad695d3ef10a770b5384170",
+      "url": "https://zenodo.org/records/24369472/files/gwcosmo-FAR-LT-inf-SNR-gt-0-mixture-semi_o1_o2-real_o3_o4a_o4bc-polar_spins_20260902012458UTC_PEspin_prior_Eq14.h5"
+    }
+  }
+}

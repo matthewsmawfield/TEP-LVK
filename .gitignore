@@ -52,6 +52,9 @@ site/dist/
 results/**/*.fits
 results/**/*.hdf5
 data/raw/external/Cepheid-Distance-Ladder-Data/
+# GWTC-6 cosmology inputs are reproducibly fetched and checksum-verified by step_00e
+# (170 MiB injection H5 + 411 MiB results archive); do not commit the cache.
+data/raw/lvk_gwtc6_cosmo/
 
 # Private research notes (should never be committed)
 research
@@ -65,3 +68,10 @@ manuscripts/
 # Cleanup / hygiene rules
 .pytest_cache/
 .venv*/
+
+# Reduced posterior and selection inputs used by Step 10d
+!data/gwtc6_o4c/hierarchy/*.npz
+
+# Regenerable intermediate exceeding GitHub's 100 MB per-file limit (byte-identical .json.gz tracked;
+# inventoried with SHA-256 in root LARGE_RESULT_ARTIFACT_MANIFEST.json)
+results/outputs/step_02_independent_redshifts.json

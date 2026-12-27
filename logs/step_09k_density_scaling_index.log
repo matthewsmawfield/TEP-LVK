@@ -13,3 +13,13 @@
 2026-10-26 12:20:59 [INFO] Derived n = 0.9817 (leading: 1)
 2026-10-26 12:20:59 [INFO] Implied lambda = 2.342e-118 (M_Pl^4 units)
 2026-10-26 12:20:59 [INFO] min m_phi/H = 2.55
+2026-12-27 12:14:32 [INFO] Starting step_09k_density_scaling_index
+2026-12-27 12:14:32 [SUCCESS] Step step_09k_density_scaling_index completed
+2026-12-27 12:14:32 [INFO] Derived n = 0.9817 (leading: 1)
+2026-12-27 12:14:32 [INFO] Implied lambda = 1.480e-115 (M_Pl^4 units)
+2026-12-27 12:14:32 [INFO] min m_phi/H = 12.8
+2026-12-27 13:06:00 [INFO] Starting step_09k_density_scaling_index
+2026-12-27 13:06:00 [SUCCESS] Step step_09k_density_scaling_index completed
+2026-12-27 13:06:00 [INFO] Derived n = 0.9817 (leading: 1)
+2026-12-27 13:06:00 [INFO] Implied lambda = 1.480e-115 (M_Pl^4 units)
+2026-12-27 13:06:00 [INFO] min m_phi/H = 12.8

@@ -55,7 +55,7 @@ def main():
     # Collect canonical step outputs
     step_outputs = sorted(
         p for p in RESULTS_DIR.glob("step_*.json")
-        if p.name in canonical_outputs
+        if p.name in canonical_outputs and p.name != "step_10_pipeline_audit.json"
     )
     output_manifest = []
     for out_file in step_outputs:
@@ -85,7 +85,7 @@ def main():
     # Script integrity
     scripts_dir = PROJECT_ROOT / "scripts" / "steps"
     script_hashes = []
-    for script in sorted(scripts_dir.glob("step_*.py")):
+    for script in sorted([*scripts_dir.glob("step_*.py"), *scripts_dir.glob("o4c_*.py"), scripts_dir / "run_all_steps.py"]):
         script_hashes.append({
             "file": script.name,
             "sha256": sha256_file(script),
